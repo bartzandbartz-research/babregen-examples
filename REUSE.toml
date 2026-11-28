@@ -1,0 +1,10 @@
+version = 1
+SPDX-PackageName = "babregen-examples"
+SPDX-PackageSupplier = "bartzbeielstein <32470350+bartzbeielstein@users.noreply.github.com>"
+SPDX-PackageDownloadLocation = "https://gitlab.git.nrw/thomas.bartz-beielstein/babregen-examples"
+
+[[annotations]]
+path = "**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 bartzbeielstein"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
