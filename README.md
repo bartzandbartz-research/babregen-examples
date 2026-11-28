@@ -44,7 +44,8 @@ subfolder of this repository, once the files of the example are committed.
 ## Tags
 
 A commit is tagged `babregen-vX.Y.Z` once every example passes `make check` against
-babregen X.Y.Z. To check out the examples for a release, use that tag.
+babregen X.Y.Z. The first one is `babregen-v0.0.1`. To check out the examples for a release,
+use that tag.
 
 ## Check all examples
 
