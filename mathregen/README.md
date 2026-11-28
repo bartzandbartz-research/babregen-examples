@@ -26,12 +26,8 @@ Both functions take an `int` and return an `int`. A `bool`, a `float` or a strin
 make sync     # environment
 make test     # unit tests and durable evaluations
 make guard    # babregen check --strict and ruff
-make score    # judge the two Fibonacci candidates in candidates/
+make score    # judge the candidates in candidates/ with babregen score
 ```
-
-`make sync` needs babregen 0.0.1 on PyPI. Before that, install a local checkout of
-babregen into an environment and run the targets with `make RUN= ...`, which uses the
-`babregen` and `pytest` on the PATH.
 
 ## What is here
 
@@ -47,15 +43,16 @@ babregen into an environment and run the targets with `make RUN= ...`, which use
 
 ## Commands that need git
 
-`babregen score` and `babregen local` judge against the last commit and need `regen/` at
-the top of a git repository. This directory is a subdirectory of babregen-examples, so
-run them in a copy with a repository of its own. `make score` does that.
+`babregen score` and `babregen local` judge against the last commit, so the project must
+be in a git repository; a subfolder of one, as here, is fine. A dirty file inside this
+directory is refused, a dirty file elsewhere in the repository does not matter. Commit
+your changes first. `make score` runs in place and writes its run directory to a
+temporary directory, so the working tree stays clean (`--out DIR` chooses another).
 
 ```bash
-cp -R mathregen /tmp/mathregen-copy && cd /tmp/mathregen-copy
-git init && git add . && git commit -m copy
 babregen score fibonacci candidates/fibonacci_doubling.py   # accepted, exit 0
 babregen score fibonacci candidates/fibonacci_binet.py      # rejected, exit 1
+babregen score primes candidates/primes_sieve.py            # accepted, exit 0
 ```
 
 `babregen check`, `context`, `deletion-test`, `measures`, `compact` and `mutate` work in

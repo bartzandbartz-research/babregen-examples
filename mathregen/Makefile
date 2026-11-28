@@ -2,7 +2,7 @@
 .PHONY: help sync test regen-check regen-eval lint score guard
 
 # `uv run` starts a command in the environment of this project. Set RUN= (empty) to use
-# the babregen and pytest on the PATH, for instance before babregen 0.0.1 is on PyPI.
+# the babregen and pytest on the PATH.
 RUN ?= uv run
 
 help:  ## Show available targets
@@ -24,16 +24,13 @@ lint:  ## ruff check and format check
 	$(RUN) ruff check .
 	$(RUN) ruff format --check .
 
-# babregen score needs regen/ at the top of a git repository. This directory lies inside
-# the repository babregen-examples, so the target scores in a copy with a repository of
-# its own, in a new directory under $TMPDIR that is left for the system to clean up.
-# The first candidate must be accepted, the second one rejected.
-score:  ## Score candidates/ in a copy with its own git repository
-	tmp=$$(mktemp -d) && echo "copy: $$tmp" && \
-	git ls-files -z --cached --others --exclude-standard | tar --null -T - -cf - | tar -xf - -C "$$tmp" && \
-	cd "$$tmp" && git init -q && git add . && \
-	git -c user.name=score -c user.email=score@example.org commit -q -m copy && \
-	$(RUN) babregen score fibonacci candidates/fibonacci_doubling.py && \
-	! $(RUN) babregen score fibonacci candidates/fibonacci_binet.py
+# `score` judges against the last commit, in place; a dirty file inside this directory is
+# refused. It writes its run directory to a temporary directory (its default --out), so
+# the working tree stays clean. The first candidate must be accepted (exit 0), the second
+# one rejected (exit 1, the expected result); any other status is a failure.
+score: sync  ## Judge the candidates in candidates/ against the last commit
+	$(RUN) babregen score fibonacci candidates/fibonacci_doubling.py
+	$(RUN) babregen score primes candidates/primes_sieve.py
+	$(RUN) babregen score fibonacci candidates/fibonacci_binet.py; test $$? -eq 1
 
 guard: sync regen-check lint  ## Compliance checks before a push: regen spec and lint

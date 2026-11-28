@@ -38,9 +38,8 @@ Or let uv do it: `uv sync` in the example folder installs babregen as a developm
 dependency, and `uv run babregen check --strict` runs it. `make help` in the example
 folder lists its targets.
 
-`score` and `local` need `regen/` at the top of a git repository. An example is a
-subdirectory of this repository, so run these two in a copy with a repository of its own;
-the README of the example shows how.
+`score` and `local` judge against the last commit; they work in the example folder as a
+subfolder of this repository, once the files of the example are committed.
 
 ## Tags
 
@@ -69,7 +68,8 @@ An example is a complete project in a folder of its own:
 - `regen/` with `architecture.toml`, `units/` and `decisions/` in the format of babregen,
   and `regen/schemas/` with the output of `babregen schema architecture|unit|decision`;
 - `.taplo.toml` and `.vscode/` for the editor, as in `mathregen/`;
-- no `uv.lock` and no path override of babregen in `pyproject.toml`;
+- a `uv.lock` resolved from PyPI (`uv lock`) and no path override of babregen in
+  `pyproject.toml`;
 - `make check` passes with the folder in place.
 
 Add a row to the table above, and keep the text plain and compact.

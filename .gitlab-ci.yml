@@ -15,8 +15,7 @@ include:
 - template: Security/Secret-Detection.gitlab-ci.yml
 secret_detection:
   stage: secret-detection
-# Runs `make check` against babregen from PyPI. It fails until babregen 0.0.1 is
-# published there; it is expected to pass after the release.
+# Runs `make check` against babregen from PyPI.
 examples:
   stage: test
   image: ghcr.io/astral-sh/uv:python3.13-bookworm
