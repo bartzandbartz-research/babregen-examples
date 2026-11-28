@@ -22,5 +22,5 @@ approved_by = "bartzbeielstein"
 evidence = ["url:https://advm1.gm.fh-koeln.de/~bartz/babregen/docs/drivers.html"]
 assumes = [
     "model manifest SHA-256 6b189cafac4813766f88107e601855a267017432f11d319bb0cfde94a65d7683 (docs/drivers.qmd of babregen: one line per file of the model folder, hidden files and README.md left out)",
-    "the runs are made in a copy of mathregen/ with a git repository of its own, because babregen needs regen/ at the top of the git repository (`make score` makes such a copy)",
+    "the runs are made in mathregen/ of a clean clone of babregen-examples, on the machine that run.toml names under host",
 ]
