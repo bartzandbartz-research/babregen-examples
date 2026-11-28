@@ -37,7 +37,7 @@ make score    # judge the candidates in candidates/ with babregen score
 | `tests/` | unit tests, and the durable evaluations `test_regen_eval_*.py` (marker `regen`) |
 | `regen/` | the records: `architecture.toml`, `units/`, `decisions/` |
 | `regen/schemas/` | JSON Schemas of the records, the output of `babregen schema KIND`, read by the editor |
-| `regen/runs/` | the archive of model runs (`babregen local`); it does not exist yet and appears when a run is made |
+| `regen/runs/` | the archive of model runs (`babregen local`): a canary run and one run for each unit, made with babregen 0.0.1 on 2026-11-28 under the decision record `regen-protocol` |
 | `candidates/` | hand-written candidate modules for `babregen score`: `fibonacci_doubling.py` is accepted, `fibonacci_binet.py` is rejected (floating-point error from n = 71 on), `primes_sieve.py` is a sieve for the second unit |
 | `.taplo.toml`, `.vscode/` | editor support for the TOML records: schemas, a task that runs `babregen check`, snippets |
 
