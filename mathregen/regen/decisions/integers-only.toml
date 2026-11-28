@@ -1,0 +1,21 @@
+title = "Arguments and results are Python ints, nothing else"
+date = 2026-11-27
+status = "active"
+driver = """
+Both functions map an index to an exact integer. Python treats a bool as an int and
+converts between int and float in many places without a warning."""
+decision = """
+The functions accept an int and refuse everything else with TypeError, also a bool and
+a float with an integral value. They compute with integers only and return an int, so
+every result is exact and no result depends on the floating-point format."""
+approved_by = "bartzbeielstein"
+evidence = ["file:src/mathregen/fibonacci.py", "file:src/mathregen/primes.py"]
+assumes = ["no caller needs an approximate value for a very large index"]
+
+[[alternatives]]
+option = "accept every value that int() accepts"
+rejected_because = "fibonacci(True) and fibonacci('7') would return a number and hide the mistake of the caller"
+
+[[alternatives]]
+option = "the closed formula with the golden ratio for fibonacci"
+rejected_because = "in double precision it gives wrong last digits from about n = 70 on"

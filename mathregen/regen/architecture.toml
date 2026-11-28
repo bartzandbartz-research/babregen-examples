@@ -1,0 +1,38 @@
+# Compilation target of mathregen: the shape every regenerated module must fit into.
+# `babregen check` enforces [allowed] on the whole src/ tree.
+
+package = "mathregen"
+source_dir = "src"
+
+# Provenance of this file: the protocol under which a unit is regenerated.
+decisions = ["regen-protocol"]
+
+# Where consumers are searched: Python files below scan_dirs, text of doc_globs.
+scan_dirs = ["src", "tests", "scripts"]
+doc_globs = ["README.md"]
+
+conventions = [
+    "Python >= 3.13, standard library only: [project].dependencies stays empty",
+    "one module per function; the package __init__ re-exports the public names",
+    "arguments and results are Python ints; no floating-point arithmetic",
+    "Google-style docstring with a live ```{python} Examples block for every public function",
+]
+
+open_choices = [
+    "the algorithm (iteration or fast doubling; trial division or a sieve)",
+    "private helpers and their names",
+    "the wording of error messages",
+]
+
+known_cycles = []
+
+[pace]
+fast = "the durable evaluations (make regen-eval) and a clean babregen check"
+slow = "the durable evaluations, a clean babregen check and a decision record"
+
+# Module -> modules of the package it may import. The two function modules import
+# nothing; only the package __init__ imports them.
+[allowed]
+"__init__" = ["fibonacci", "primes"]
+fibonacci = []
+primes = []

@@ -1,0 +1,22 @@
+title = "Fibonacci numbers count from 0, primes count from 1"
+date = 2026-11-27
+status = "active"
+driver = """
+Both sequences have two conventions for the first index, and the package has to state
+one of them for each function before the first caller relies on it."""
+decision = """
+`fibonacci` counts from 0 with fibonacci(0) == 0, the convention of the OEIS (A000045)
+and of most programming texts. `nth_prime` counts from 1 with nth_prime(1) == 2, the
+convention p_1 = 2 of number theory (OEIS A000040). Each function follows the
+convention of its own literature; the README states both."""
+approved_by = "bartzbeielstein"
+evidence = ["file:README.md", "url:https://oeis.org/A000045", "url:https://oeis.org/A000040"]
+assumes = ["callers read the README or the docstring before they index"]
+
+[[alternatives]]
+option = "count both from 0"
+rejected_because = "a zeroth prime exists in no text; every table of primes would be shifted by one"
+
+[[alternatives]]
+option = "count both from 1"
+rejected_because = "fibonacci(1) == fibonacci(2) == 1 leaves no place for 0, and the identities of the sequence are stated for F(0) = 0"

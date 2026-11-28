@@ -1,0 +1,68 @@
+summary = """
+The n-th prime number, `nth_prime(n)`, for an index counted from 1. The module is one
+public function without state."""
+pace = "fast"
+public = ["nth_prime"]
+depends_on = []
+evaluations = ["tests/test_regen_eval_primes.py"]
+unit_tests = ["tests/test_primes.py"]
+
+[[intent]]
+id = "PRI-1"
+scope = "nth_prime"
+invariant = """
+The index counts from 1: `nth_prime(1) == 2`, `nth_prime(2) == 3`, and
+`nth_prime(1000) == 7919`."""
+reason = """
+Mathematical texts write the primes as p_1 = 2, p_2 = 3, ..., while Python code counts
+from 0 by habit. An implementation that follows the habit is off by one index for every
+caller."""
+evaluations = [
+    "test_the_sequence_starts_at_index_one_with_two",
+    "test_later_primes_have_their_known_values",
+]
+decisions = ["indexing-conventions"]
+
+[[intent]]
+id = "PRI-2"
+scope = "nth_prime"
+invariant = """
+Every result is a prime, the results increase strictly with the index, and no prime
+lies between `nth_prime(n)` and `nth_prime(n + 1)`."""
+reason = """
+A table of known values checks only the indices it lists. An implementation with a
+fault in its search, for example a sieve with a wrong bound, can pass the table and
+skip a prime or return a composite number elsewhere."""
+evaluations = ["test_every_result_is_prime_and_no_prime_is_skipped"]
+decisions = ["integers-only"]
+
+[[intent]]
+id = "PRI-3"
+scope = "nth_prime"
+invariant = """
+An index below 1 raises `ValueError`. An index that is not an `int` raises `TypeError`;
+this includes `bool`, and a `float` with an integral value such as `3.0`."""
+reason = """
+There is no zeroth prime, and `nth_prime(True)` would return 2 without complaint:
+Python accepts a `bool` wherever an `int` is expected unless the function refuses it."""
+evaluations = [
+    "test_an_index_below_one_raises_value_error",
+    "test_an_index_that_is_not_an_int_raises_type_error",
+    "test_a_bool_index_raises_type_error",
+]
+decisions = ["integers-only"]
+
+[[consumers]]
+ref = "src/mathregen/__init__.py"
+kind = "code"
+note = "re-exports nth_prime"
+
+[[consumers]]
+ref = "scripts/table.py"
+kind = "code"
+note = "prints the first values"
+
+[[consumers]]
+ref = "README.md"
+kind = "doc"
+note = "states the index convention and shows nth_prime(10)"

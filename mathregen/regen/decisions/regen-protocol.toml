@@ -1,0 +1,26 @@
+title = "A unit of mathregen is regenerated with one local model under fixed options"
+date = 2026-11-27
+status = "active"
+driver = """
+`babregen local` asks for an active decision record that fixes the protocol of a run
+before the first session, so that the archive says what produced a candidate and what
+counts as accepted. Each unit is run once."""
+decision = """
+(1) Generator: Qwen3-Coder-30B-A3B-Instruct, MLX 4 bit, served by LM Studio on
+localhost as `qwen/qwen3-coder-30b`, with the --model-sha256 listed under assumes and
+loaded with a context length of 32768.
+(2) Options: --template chatml --reasoning none (the model has no reasoning mode),
+--attempts 3, --temperature 0.7, --top-p 0.8, --top-k 20, --seed 1, and the other
+options at their defaults. No file is passed with --allow: the generator sees the
+bundle and nothing else.
+(3) Runs: one run for each unit, mathregen.fibonacci and mathregen.primes, after a
+canary run of the same model. A run that the driver aborts is a machine failure and is
+repeated; a completed run is not repeated, whatever its verdict.
+(4) Acceptance: the rule accept/1 of babregen, and nothing else. An accepted candidate
+is archived and reported; it does not replace the module in src/ without a review."""
+approved_by = "bartzbeielstein"
+evidence = ["url:https://advm1.gm.fh-koeln.de/~bartz/babregen/docs/drivers.html"]
+assumes = [
+    "model manifest SHA-256 6b189cafac4813766f88107e601855a267017432f11d319bb0cfde94a65d7683 (docs/drivers.qmd of babregen: one line per file of the model folder, hidden files and README.md left out)",
+    "the runs are made in a copy of mathregen/ with a git repository of its own, because babregen needs regen/ at the top of the git repository (`make score` makes such a copy)",
+]
