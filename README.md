@@ -1,93 +1,80 @@
 # babregen-examples
 
+Complete, runnable example projects for [babregen](https://gitlab.git.nrw/thomas.bartz-beielstein/babregen),
+one folder per example. Each folder is an ordinary Python project with its code, its
+tests and its `regen/` records, so that you can read it, run the commands of babregen on
+it, and copy it as a starting point. Documentation of babregen:
+<https://advm1.gm.fh-koeln.de/~bartz/babregen/>.
 
+This repository is not a package and is not published on PyPI. Only babregen is.
 
-## Getting started
+## Examples
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+| folder | what it teaches |
+|:--|:--|
+| [`mathregen/`](mathregen/) | The smallest complete project: two modules (the n-th Fibonacci number, the n-th prime) with unit records, decision records and an architecture record; durable evaluations; `check`, `deletion-test`, `context`, `measures`, `mutate`, `compact`; judging hand-written candidates with `score`; editor support for the TOML records. |
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## Get an example and run it
 
-## Add your files
-
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
+```bash
+git clone https://gitlab.git.nrw/thomas.bartz-beielstein/babregen-examples.git
+cd babregen-examples/mathregen
 ```
-cd existing_repo
-git remote add origin https://gitlab.git.nrw/thomas.bartz-beielstein/babregen-examples.git
-git branch -M main
-git push -uf origin main
+
+Instead of cloning you can download the ZIP of a tag from the GitLab page of the
+repository (Code, Download source code). The tag tells which babregen release the examples
+were checked against.
+
+Install babregen and run the commands in the example folder:
+
+```bash
+pip install babregen            # or: uv tool install babregen
+babregen check --strict
+babregen context fibonacci
+babregen measures
 ```
 
-## Integrate with your tools
+Or let uv do it: `uv sync` in the example folder installs babregen as a development
+dependency, and `uv run babregen check --strict` runs it. `make help` in the example
+folder lists its targets.
 
-* [Set up project integrations](https://gitlab.git.nrw/thomas.bartz-beielstein/babregen-examples/-/settings/integrations)
+`score` and `local` need `regen/` at the top of a git repository. An example is a
+subdirectory of this repository, so run these two in a copy with a repository of its own;
+the README of the example shows how.
 
-## Collaborate with your team
+## Tags
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+A commit is tagged `babregen-vX.Y.Z` once every example passes `make check` against
+babregen X.Y.Z. To check out the examples for a release, use that tag.
 
-## Test and Deploy
+## Check all examples
 
-Use the built-in continuous integration in GitLab.
+```bash
+make check                                  # babregen from PyPI
+make check BABREGEN=babregen==0.0.1         # a pinned release
+make check BABREGEN=git+https://gitlab.git.nrw/thomas.bartz-beielstein/babregen
+make check BABREGEN=/path/to/babregen       # a local checkout
+```
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+For every folder with a `pyproject.toml`, `make check` runs `babregen check --strict`,
+compares `regen/schemas/*.schema.json` with the output of `babregen schema KIND`, and
+runs `pytest`. It needs [uv](https://docs.astral.sh/uv/) and git.
 
-***
+## Add an example
 
-# Editing this README
+An example is a complete project in a folder of its own:
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+- `pyproject.toml`, `src/`, `tests/`, and a `README.md` that says what the example teaches
+  and how to run it;
+- `regen/` with `architecture.toml`, `units/` and `decisions/` in the format of babregen,
+  and `regen/schemas/` with the output of `babregen schema architecture|unit|decision`;
+- `.taplo.toml` and `.vscode/` for the editor, as in `mathregen/`;
+- no `uv.lock` and no path override of babregen in `pyproject.toml`;
+- `make check` passes with the folder in place.
 
-## Suggestions for a good README
+Add a row to the table above, and keep the text plain and compact.
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+## Licence
 
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+AGPL-3.0-or-later, as babregen; the text is in `LICENSES/`. Every file carries its
+licence through `REUSE.toml`; `uvx reuse lint` passes.
