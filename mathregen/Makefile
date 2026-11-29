@@ -24,10 +24,11 @@ lint:  ## ruff check and format check
 	$(RUN) ruff check .
 	$(RUN) ruff format --check .
 
-# `score` judges against the last commit, in place; a dirty file inside this directory is
-# refused. It writes its run directory to a temporary directory (its default --out), so
-# the working tree stays clean. The first candidate must be accepted (exit 0), the second
-# one rejected (exit 1, the expected result); any other status is a failure.
+# `score` judges against the last commit, in place; it does not look at the working tree,
+# so an uncommitted change is not judged. It writes its run directory to a temporary
+# directory (its default --out), so the working tree stays clean. The first two
+# candidates must be accepted (exit 0), the last one rejected (exit 1, the expected
+# result); any other status is a failure.
 score: sync  ## Judge the candidates in candidates/ against the last commit
 	$(RUN) babregen score fibonacci candidates/fibonacci_doubling.py
 	$(RUN) babregen score primes candidates/primes_sieve.py

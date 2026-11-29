@@ -44,14 +44,14 @@ subfolder of this repository, once the files of the example are committed.
 ## Tags
 
 A commit is tagged `babregen-vX.Y.Z` once every example passes `make check` against
-babregen X.Y.Z. The first one is `babregen-v0.0.1`. To check out the examples for a release,
-use that tag.
+babregen X.Y.Z: `babregen-v0.0.1`, `babregen-v0.1.0`. To check out the examples for a
+release, use that tag.
 
 ## Check all examples
 
 ```bash
 make check                                  # babregen from PyPI
-make check BABREGEN=babregen==0.0.1         # a pinned release
+make check BABREGEN=babregen==0.1.0         # a pinned release
 make check BABREGEN=git+https://gitlab.git.nrw/thomas.bartz-beielstein/babregen
 make check BABREGEN=/path/to/babregen       # a local checkout
 ```

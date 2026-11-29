@@ -44,10 +44,13 @@ make score    # judge the candidates in candidates/ with babregen score
 ## Commands that need git
 
 `babregen score` and `babregen local` judge against the last commit, so the project must
-be in a git repository; a subfolder of one, as here, is fine. A dirty file inside this
-directory is refused, a dirty file elsewhere in the repository does not matter. Commit
-your changes first. `make score` runs in place and writes its run directory to a
-temporary directory, so the working tree stays clean (`--out DIR` chooses another).
+be in a git repository; a subfolder of one, as here, is fine. `score` does not look at
+the working tree: it judges the last commit and the candidate file you name, so an
+uncommitted edit of a record, a test or another module is not part of the verdict. Only
+`local` refuses a dirty working tree, that is a dirty file inside this directory; a
+dirty file elsewhere in the repository does not matter. Commit your changes first.
+`make score` runs in place and writes its run directory to a temporary directory, so the
+working tree stays clean (`--out DIR` chooses another).
 
 ```bash
 babregen score fibonacci candidates/fibonacci_doubling.py   # accepted, exit 0
