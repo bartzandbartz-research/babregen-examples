@@ -1,0 +1,136 @@
+session 1 generate: 2065 in, 335 out, 3.2 s, stop
+session 2 repair: 2499 in, 432 out, 4.7 s, stop
+session 3 repair: 2597 in, 373 out, 4.2 s, stop
+session 4 report: 2418 in, 1115 out, 11.3 s, stop
+unit = "primes"
+protocol = "regeneration"
+protocol_record = "study-protocol"
+babregen_version = "0.2.0"
+host = "p040025"
+started = "2026-11-30T09:22:12Z"
+status = "completed"
+accepted = true
+rule = "accept/1"
+finished = "2026-11-30T09:22:37Z"
+
+[base]
+commit = "eae4473ca98613fff239e4e18d2b8ce5f2f06d67"
+
+[tool]
+python = "3.14.2"
+pytest = "9.2.0"
+packages_sha256 = "d8b2dab1706346754ed377fe90a59895aa593ffebf3682f0ef23e6182ac10341"
+scoring_timeout_s = 120.0
+
+[generator]
+model = "qwen/qwen3-coder-30b"
+model_sha256 = "6b189cafac4813766f88107e601855a267017432f11d319bb0cfde94a65d7683"
+context_length = 32768
+endpoint = "http://127.0.0.1:1234/v1/completions"
+harness = "babregen 0.2.0 local (standard-library HTTP, no tools)"
+reasoning = "none: the model has no reasoning mode"
+template = "chatml"
+max_tokens = 8192
+report_tokens = 4096
+session_timeout_s = 900.0
+temperature = 0.7
+top_p = 0.8
+top_k = 20
+seed = 2
+failure_chars = 12000
+
+[control]
+evaluations_passed = 10
+evaluations_failed = 0
+evaluations_errors = 0
+dependents_passed = 2
+dependents_failed = 0
+
+[inputs]
+bundle_sha256 = "c0da11105e0eea62e543c6b16541932cc4cff44440ff84b7464d7fbd5fc0eb0e"
+module_sha256 = "0b2c5f327ab0d67aa0f496ab774f9c46c469e4eeef36743866027e823b92562c"
+allowed = []
+allowed_sha256 = []
+
+[final]
+attempt = 3
+sha256 = "a624e20b4adfe2085ec6afc8ef5cddfe9e563b932ed7931b455dbba2d7b3dd92"
+unit_tests_passed = 0
+unit_tests_failed = 0
+unit_tests_errors = 1
+dependents_passed = 2
+dependents_failed = 0
+
+[egress]
+lsof_period_s = 0.25
+lsof_samples = 77
+remotes = ["127.0.0.1:1234"]
+
+[[session]]
+n = 1
+kind = "generate"
+seed = 2
+prompt_sha256 = "7031ac88c6ae26a3938950a2eb68ae91d9f6d70dfa81b2ca239d1eea939558d6"
+prompt_tokens = 2065
+completion_tokens = 335
+finish_reason = "stop"
+seconds = 3.2
+
+[[session]]
+n = 2
+kind = "repair"
+seed = 3
+prompt_sha256 = "f4ee2c29541d1126acbe39820b8b3b71b84352cec94b97205dabbdf9530cd189"
+prompt_tokens = 2499
+completion_tokens = 432
+finish_reason = "stop"
+seconds = 4.7
+
+[[session]]
+n = 3
+kind = "repair"
+seed = 4
+prompt_sha256 = "80d9e9004b181fe228269be481939bd6db187af399b21100fcc19d511e6e31af"
+prompt_tokens = 2597
+completion_tokens = 373
+finish_reason = "stop"
+seconds = 4.2
+
+[[session]]
+n = 4
+kind = "report"
+seed = 2
+prompt_sha256 = "af4709d1c1fb41129053e54401a1093d1b2a6d4c5fa9e6f1ae5019d5a619c0ea"
+prompt_tokens = 2418
+completion_tokens = 1115
+finish_reason = "stop"
+seconds = 11.3
+
+[[attempt]]
+n = 1
+session = 1
+wrote_module = true
+sha256 = "7a52b269123ac3d8157de6e3e6ea994fa5cb529264806ec38f957560f85d9c6f"
+evaluations_passed = 9
+evaluations_failed = 1
+evaluations_errors = 0
+
+[[attempt]]
+n = 2
+session = 2
+wrote_module = true
+sha256 = "0514585bf4e31e05cafe5fbf7ad3ed4eb57e72cce3e627be7050e9ee1d1f7908"
+evaluations_passed = 9
+evaluations_failed = 1
+evaluations_errors = 0
+
+[[attempt]]
+n = 3
+session = 3
+wrote_module = true
+sha256 = "a624e20b4adfe2085ec6afc8ef5cddfe9e563b932ed7931b455dbba2d7b3dd92"
+evaluations_passed = 10
+evaluations_failed = 0
+evaluations_errors = 0
+
+run directory: /Users/USER/workspace/mathregen-study/mathregen/regen/runs/study/primes-c-seed2-try1

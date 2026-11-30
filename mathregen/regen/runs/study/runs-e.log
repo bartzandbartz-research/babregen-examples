@@ -1,0 +1,34 @@
+$ /Users/USER/workspace/mathregen-study/mathregen/.venv/bin/babregen local mathregen.fibonacci --model qwen3.5-122b-a10b --model-sha256 d7bc12a483079e6688ac41c40e23adf1be573bd588ca1d5c7d4582ed5cb18f39 --reasoning off --context-length 131072 --max-tokens 32768 --session-timeout 5400 --template chatml --attempts 3 --temperature 0.7 --top-p 0.8 --top-k 20 --score-timeout 120 --protocol study-protocol --seed 1 --host maans14 --out regen/runs/study/fibonacci-e-seed1-try1
+  exit code 0
+fibonacci-e-seed1: completed in try 1, accepted = true
+$ /Users/USER/workspace/mathregen-study/mathregen/.venv/bin/babregen local mathregen.fibonacci --model qwen3.5-122b-a10b --model-sha256 d7bc12a483079e6688ac41c40e23adf1be573bd588ca1d5c7d4582ed5cb18f39 --reasoning off --context-length 131072 --max-tokens 32768 --session-timeout 5400 --template chatml --attempts 3 --temperature 0.7 --top-p 0.8 --top-k 20 --score-timeout 120 --protocol study-protocol --seed 2 --host maans14 --out regen/runs/study/fibonacci-e-seed2-try1
+  exit code 0
+fibonacci-e-seed2: completed in try 1, accepted = true
+$ /Users/USER/workspace/mathregen-study/mathregen/.venv/bin/babregen local mathregen.fibonacci --model qwen3.5-122b-a10b --model-sha256 d7bc12a483079e6688ac41c40e23adf1be573bd588ca1d5c7d4582ed5cb18f39 --reasoning off --context-length 131072 --max-tokens 32768 --session-timeout 5400 --template chatml --attempts 3 --temperature 0.7 --top-p 0.8 --top-k 20 --score-timeout 120 --protocol study-protocol --seed 3 --host maans14 --out regen/runs/study/fibonacci-e-seed3-try1
+  exit code 0
+fibonacci-e-seed3: completed in try 1, accepted = true
+$ /Users/USER/workspace/mathregen-study/mathregen/.venv/bin/babregen local mathregen.fibonacci --model qwen3.5-122b-a10b --model-sha256 d7bc12a483079e6688ac41c40e23adf1be573bd588ca1d5c7d4582ed5cb18f39 --reasoning off --context-length 131072 --max-tokens 32768 --session-timeout 5400 --template chatml --attempts 3 --temperature 0.7 --top-p 0.8 --top-k 20 --score-timeout 120 --protocol study-protocol --seed 4 --host maans14 --out regen/runs/study/fibonacci-e-seed4-try1
+  exit code 0
+fibonacci-e-seed4: completed in try 1, accepted = true
+$ /Users/USER/workspace/mathregen-study/mathregen/.venv/bin/babregen local mathregen.fibonacci --model qwen3.5-122b-a10b --model-sha256 d7bc12a483079e6688ac41c40e23adf1be573bd588ca1d5c7d4582ed5cb18f39 --reasoning off --context-length 131072 --max-tokens 32768 --session-timeout 5400 --template chatml --attempts 3 --temperature 0.7 --top-p 0.8 --top-k 20 --score-timeout 120 --protocol study-protocol --seed 5 --host maans14 --out regen/runs/study/fibonacci-e-seed5-try1
+  exit code 0
+fibonacci-e-seed5: completed in try 1, accepted = true
+$ /Users/USER/workspace/mathregen-study/mathregen/.venv/bin/babregen local mathregen.primes --model qwen3.5-122b-a10b --model-sha256 d7bc12a483079e6688ac41c40e23adf1be573bd588ca1d5c7d4582ed5cb18f39 --reasoning off --context-length 131072 --max-tokens 32768 --session-timeout 5400 --template chatml --attempts 3 --temperature 0.7 --top-p 0.8 --top-k 20 --score-timeout 120 --protocol study-protocol --seed 1 --host maans14 --out regen/runs/study/primes-e-seed1-try1
+  exit code 0
+primes-e-seed1: completed in try 1, accepted = true
+$ /Users/USER/workspace/mathregen-study/mathregen/.venv/bin/babregen local mathregen.primes --model qwen3.5-122b-a10b --model-sha256 d7bc12a483079e6688ac41c40e23adf1be573bd588ca1d5c7d4582ed5cb18f39 --reasoning off --context-length 131072 --max-tokens 32768 --session-timeout 5400 --template chatml --attempts 3 --temperature 0.7 --top-p 0.8 --top-k 20 --score-timeout 120 --protocol study-protocol --seed 2 --host maans14 --out regen/runs/study/primes-e-seed2-try1
+  exit code 0
+primes-e-seed2: completed in try 1, accepted = true
+$ /Users/USER/workspace/mathregen-study/mathregen/.venv/bin/babregen local mathregen.primes --model qwen3.5-122b-a10b --model-sha256 d7bc12a483079e6688ac41c40e23adf1be573bd588ca1d5c7d4582ed5cb18f39 --reasoning off --context-length 131072 --max-tokens 32768 --session-timeout 5400 --template chatml --attempts 3 --temperature 0.7 --top-p 0.8 --top-k 20 --score-timeout 120 --protocol study-protocol --seed 3 --host maans14 --out regen/runs/study/primes-e-seed3-try1
+  exit code 0
+primes-e-seed3: completed in try 1, accepted = true
+$ /Users/USER/workspace/mathregen-study/mathregen/.venv/bin/babregen local mathregen.primes --model qwen3.5-122b-a10b --model-sha256 d7bc12a483079e6688ac41c40e23adf1be573bd588ca1d5c7d4582ed5cb18f39 --reasoning off --context-length 131072 --max-tokens 32768 --session-timeout 5400 --template chatml --attempts 3 --temperature 0.7 --top-p 0.8 --top-k 20 --score-timeout 120 --protocol study-protocol --seed 4 --host maans14 --out regen/runs/study/primes-e-seed4-try1
+  exit code 0
+primes-e-seed4: completed in try 1, accepted = true
+$ /Users/USER/workspace/mathregen-study/mathregen/.venv/bin/babregen local mathregen.primes --model qwen3.5-122b-a10b --model-sha256 d7bc12a483079e6688ac41c40e23adf1be573bd588ca1d5c7d4582ed5cb18f39 --reasoning off --context-length 131072 --max-tokens 32768 --session-timeout 5400 --template chatml --attempts 3 --temperature 0.7 --top-p 0.8 --top-k 20 --score-timeout 120 --protocol study-protocol --seed 5 --host maans14 --out regen/runs/study/primes-e-seed5-try1
+  exit code 0
+primes-e-seed5: completed in try 1, accepted = true
+$ /Users/USER/workspace/mathregen-study/mathregen/.venv/bin/babregen local mathregen.fibonacci --model qwen3.5-122b-a10b --model-sha256 d7bc12a483079e6688ac41c40e23adf1be573bd588ca1d5c7d4582ed5cb18f39 --reasoning off --context-length 131072 --max-tokens 32768 --session-timeout 5400 --template chatml --attempts 3 --temperature 0.7 --top-p 0.8 --top-k 20 --score-timeout 120 --protocol study-protocol --seed 1 --host maans14 --out regen/runs/study/fibonacci-e-seed1-again-try1
+  exit code 0
+fibonacci-e-seed1-again: completed in try 1, accepted = true
+all 11 cells have ended

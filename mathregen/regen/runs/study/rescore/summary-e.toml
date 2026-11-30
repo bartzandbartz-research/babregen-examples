@@ -1,0 +1,87 @@
+[[run]]
+name = "fibonacci-e-seed1-again-try1"
+result = "reproduced"
+accepted = true
+final_attempt = 1
+candidate = "fibonacci-e-seed1-again-try1/fibonacci-1.py"
+exit_code = 0
+
+[[run]]
+name = "fibonacci-e-seed1-try1"
+result = "reproduced"
+accepted = true
+final_attempt = 1
+candidate = "fibonacci-e-seed1-try1/fibonacci-1.py"
+exit_code = 0
+
+[[run]]
+name = "fibonacci-e-seed2-try1"
+result = "reproduced"
+accepted = true
+final_attempt = 1
+candidate = "fibonacci-e-seed2-try1/fibonacci-1.py"
+exit_code = 0
+
+[[run]]
+name = "fibonacci-e-seed3-try1"
+result = "reproduced"
+accepted = true
+final_attempt = 1
+candidate = "fibonacci-e-seed3-try1/fibonacci-1.py"
+exit_code = 0
+
+[[run]]
+name = "fibonacci-e-seed4-try1"
+result = "reproduced"
+accepted = true
+final_attempt = 1
+candidate = "fibonacci-e-seed4-try1/fibonacci-1.py"
+exit_code = 0
+
+[[run]]
+name = "fibonacci-e-seed5-try1"
+result = "reproduced"
+accepted = true
+final_attempt = 1
+candidate = "fibonacci-e-seed5-try1/fibonacci-1.py"
+exit_code = 0
+
+[[run]]
+name = "primes-e-seed1-try1"
+result = "reproduced"
+accepted = true
+final_attempt = 1
+candidate = "primes-e-seed1-try1/primes-1.py"
+exit_code = 0
+
+[[run]]
+name = "primes-e-seed2-try1"
+result = "reproduced"
+accepted = true
+final_attempt = 1
+candidate = "primes-e-seed2-try1/primes-1.py"
+exit_code = 0
+
+[[run]]
+name = "primes-e-seed3-try1"
+result = "reproduced"
+accepted = true
+final_attempt = 1
+candidate = "primes-e-seed3-try1/primes-1.py"
+exit_code = 0
+
+[[run]]
+name = "primes-e-seed4-try1"
+result = "reproduced"
+accepted = true
+final_attempt = 1
+candidate = "primes-e-seed4-try1/primes-1.py"
+exit_code = 0
+
+[[run]]
+name = "primes-e-seed5-try1"
+result = "reproduced"
+accepted = true
+final_attempt = 1
+candidate = "primes-e-seed5-try1/primes-1.py"
+exit_code = 0

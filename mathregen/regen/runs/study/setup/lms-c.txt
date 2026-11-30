@@ -1,0 +1,4 @@
+
+IDENTIFIER              MODEL                   STATUS    SIZE        CONTEXT    PARALLEL    DEVICE    TTL
+qwen/qwen3-coder-30b    qwen/qwen3-coder-30b    IDLE      17.19 GB    32768      1           Local        
+

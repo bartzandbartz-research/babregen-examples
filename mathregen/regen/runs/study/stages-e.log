@@ -1,0 +1,10 @@
+== 2026-11-30T09:20:12Z manifest start
+== 2026-11-30T09:23:18Z manifest exit 0
+== 2026-11-30T09:23:18Z pytest start
+== 2026-11-30T09:23:19Z pytest exit 0
+== 2026-11-30T09:23:19Z canary start
+== 2026-11-30T09:23:34Z canary exit 0
+== 2026-11-30T09:23:40Z runs start
+== 2026-11-30T09:31:14Z runs exit 0
+== 2026-11-30T09:31:14Z rescore start
+== 2026-11-30T09:31:21Z rescore exit 0

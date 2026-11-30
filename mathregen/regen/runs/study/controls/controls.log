@@ -1,0 +1,7 @@
+fibonacci-positive: exit 0 accepted = true
+fibonacci-negative: exit 1 accepted = false
+primes-positive: exit 0 accepted = true
+primes-negative: exit 1 accepted = false
+fibonacci_doubling: exit 0 accepted = true
+primes_sieve: exit 0 accepted = true
+fibonacci_binet: exit 1 accepted = false

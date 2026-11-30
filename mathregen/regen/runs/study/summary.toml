@@ -1,0 +1,771 @@
+# Written by summarize.py from the archive; see its docstring. Seconds and tokens are
+# sums over the sessions of a run, the report session included.
+
+[[control]]
+name = "fibonacci-positive"
+unit = "fibonacci"
+accepted = true
+evaluations = [10, 0, 0]  # passed, failed, errors
+
+[[control]]
+name = "fibonacci-negative"
+unit = "fibonacci"
+accepted = false
+evaluations = [0, 0, 1]  # passed, failed, errors
+
+[[control]]
+name = "primes-positive"
+unit = "primes"
+accepted = true
+evaluations = [10, 0, 0]  # passed, failed, errors
+
+[[control]]
+name = "primes-negative"
+unit = "primes"
+accepted = false
+evaluations = [0, 0, 1]  # passed, failed, errors
+
+[[control]]
+name = "fibonacci_doubling"
+unit = "fibonacci"
+accepted = true
+evaluations = [10, 0, 0]  # passed, failed, errors
+
+[[control]]
+name = "primes_sieve"
+unit = "primes"
+accepted = true
+evaluations = [10, 0, 0]  # passed, failed, errors
+
+[[control]]
+name = "fibonacci_binet"
+unit = "fibonacci"
+accepted = false
+evaluations = [5, 5, 0]  # passed, failed, errors
+
+[[unit]]
+name = "fibonacci"
+unit = "mathregen.fibonacci"
+bundle_bytes = 7119
+mutants_planted = 11
+mutants_killed = 11
+mutation_timeout_s = 10.0
+survivors = []
+survivor_lines = []
+
+[[unit]]
+name = "primes"
+unit = "mathregen.primes"
+bundle_bytes = 7127
+mutants_planted = 31
+mutants_killed = 28
+mutation_timeout_s = 10.0
+survivors = ["M003", "M004", "M010"]
+survivor_lines = [9, 9, 13]
+
+[[cell]]
+generator = "c"
+unit = "fibonacci"
+runs_completed = 5
+runs_accepted = 4
+
+[[cell]]
+generator = "c"
+unit = "primes"
+runs_completed = 5
+runs_accepted = 5
+
+[[repeat]]
+generator = "c"
+unit = "fibonacci"
+seed = 1
+accepted = [false, true]  # first run, second run
+first_prompt_sha256_equal = true
+first_reply_sha256 = ["3861e990689082c6d91eb38af6fd79ce5178db8156361c332017a1dd8d701877", "94449e1010f2a25bf758a8efe9ae6177d42afeb2752907c89a41b704df1e781a"]
+first_reply_equal = false
+first_reply_tokens = [310, 310]
+
+[[run]]
+name = "fibonacci-c-seed1-again-try1"
+generator = "c"
+unit = "fibonacci"
+seed = 1
+host = "p040025"
+status = "completed"
+accepted = true
+attempts = 2
+sessions = 3
+seconds = 18.1
+prompt_tokens = 7094
+completion_tokens = 1759
+started = "2026-11-30T09:23:38Z"
+finished = "2026-11-30T09:23:57Z"
+final_attempt = 2
+unit_tests = [2, 0, 0]  # passed, failed, errors
+dependents = [2, 0]  # passed, failed
+reproduction = "reproduced"
+
+[[run.attempt]]
+n = 1
+wrote_module = true
+evaluations = [9, 1, 0]  # passed, failed, errors
+failing = ["tests/test_regen_eval_fibonacci.py::test_a_bool_index_raises_type_error"]
+
+[[run.attempt]]
+n = 2
+wrote_module = true
+evaluations = [10, 0, 0]  # passed, failed, errors
+failing = []
+
+[[run]]
+name = "fibonacci-c-seed1-try1"
+generator = "c"
+unit = "fibonacci"
+seed = 1
+host = "p040025"
+status = "completed"
+accepted = false
+attempts = 3
+sessions = 4
+seconds = 18.6
+prompt_tokens = 8896
+completion_tokens = 1815
+started = "2026-11-30T09:20:10Z"
+finished = "2026-11-30T09:20:29Z"
+final_attempt = 3
+unit_tests = [2, 0, 0]  # passed, failed, errors
+dependents = [2, 0]  # passed, failed
+reproduction = "reproduced"
+
+[[run.attempt]]
+n = 1
+wrote_module = false
+candidate_class = "no_module"
+
+[[run.attempt]]
+n = 2
+wrote_module = false
+candidate_class = "no_module"
+
+[[run.attempt]]
+n = 3
+wrote_module = true
+evaluations = [9, 1, 0]  # passed, failed, errors
+failing = ["tests/test_regen_eval_fibonacci.py::test_a_bool_index_raises_type_error"]
+
+[[run]]
+name = "fibonacci-c-seed2-try1"
+generator = "c"
+unit = "fibonacci"
+seed = 2
+host = "p040025"
+status = "completed"
+accepted = true
+attempts = 2
+sessions = 3
+seconds = 18.7
+prompt_tokens = 7083
+completion_tokens = 1842
+started = "2026-11-30T09:20:29Z"
+finished = "2026-11-30T09:20:49Z"
+final_attempt = 2
+unit_tests = [2, 0, 0]  # passed, failed, errors
+dependents = [2, 0]  # passed, failed
+reproduction = "reproduced"
+
+[[run.attempt]]
+n = 1
+wrote_module = true
+evaluations = [9, 1, 0]  # passed, failed, errors
+failing = ["tests/test_regen_eval_fibonacci.py::test_a_bool_index_raises_type_error"]
+
+[[run.attempt]]
+n = 2
+wrote_module = true
+evaluations = [10, 0, 0]  # passed, failed, errors
+failing = []
+
+[[run]]
+name = "fibonacci-c-seed3-try1"
+generator = "c"
+unit = "fibonacci"
+seed = 3
+host = "p040025"
+status = "completed"
+accepted = true
+attempts = 2
+sessions = 3
+seconds = 19.5
+prompt_tokens = 7097
+completion_tokens = 1902
+started = "2026-11-30T09:20:49Z"
+finished = "2026-11-30T09:21:09Z"
+final_attempt = 2
+unit_tests = [2, 0, 0]  # passed, failed, errors
+dependents = [2, 0]  # passed, failed
+reproduction = "reproduced"
+
+[[run.attempt]]
+n = 1
+wrote_module = true
+evaluations = [9, 1, 0]  # passed, failed, errors
+failing = ["tests/test_regen_eval_fibonacci.py::test_a_bool_index_raises_type_error"]
+
+[[run.attempt]]
+n = 2
+wrote_module = true
+evaluations = [10, 0, 0]  # passed, failed, errors
+failing = []
+
+[[run]]
+name = "fibonacci-c-seed4-try1"
+generator = "c"
+unit = "fibonacci"
+seed = 4
+host = "p040025"
+status = "completed"
+accepted = true
+attempts = 2
+sessions = 3
+seconds = 16.0
+prompt_tokens = 7132
+completion_tokens = 1587
+started = "2026-11-30T09:21:09Z"
+finished = "2026-11-30T09:21:26Z"
+final_attempt = 2
+unit_tests = [2, 0, 0]  # passed, failed, errors
+dependents = [2, 0]  # passed, failed
+reproduction = "reproduced"
+
+[[run.attempt]]
+n = 1
+wrote_module = true
+evaluations = [9, 1, 0]  # passed, failed, errors
+failing = ["tests/test_regen_eval_fibonacci.py::test_a_bool_index_raises_type_error"]
+
+[[run.attempt]]
+n = 2
+wrote_module = true
+evaluations = [10, 0, 0]  # passed, failed, errors
+failing = []
+
+[[run]]
+name = "fibonacci-c-seed5-try1"
+generator = "c"
+unit = "fibonacci"
+seed = 5
+host = "p040025"
+status = "completed"
+accepted = true
+attempts = 3
+sessions = 4
+seconds = 22.0
+prompt_tokens = 9254
+completion_tokens = 2183
+started = "2026-11-30T09:21:26Z"
+finished = "2026-11-30T09:21:49Z"
+final_attempt = 3
+unit_tests = [2, 0, 0]  # passed, failed, errors
+dependents = [2, 0]  # passed, failed
+reproduction = "reproduced"
+
+[[run.attempt]]
+n = 1
+wrote_module = false
+candidate_class = "no_module"
+
+[[run.attempt]]
+n = 2
+wrote_module = true
+evaluations = [9, 1, 0]  # passed, failed, errors
+failing = ["tests/test_regen_eval_fibonacci.py::test_a_bool_index_raises_type_error"]
+
+[[run.attempt]]
+n = 3
+wrote_module = true
+evaluations = [10, 0, 0]  # passed, failed, errors
+failing = []
+
+[[run]]
+name = "primes-c-seed1-try1"
+generator = "c"
+unit = "primes"
+seed = 1
+host = "p040025"
+status = "completed"
+accepted = true
+attempts = 3
+sessions = 4
+seconds = 22.3
+prompt_tokens = 9232
+completion_tokens = 2091
+started = "2026-11-30T09:21:49Z"
+finished = "2026-11-30T09:22:12Z"
+final_attempt = 3
+unit_tests = [0, 0, 1]  # passed, failed, errors
+dependents = [2, 0]  # passed, failed
+reproduction = "reproduced"
+
+[[run.attempt]]
+n = 1
+wrote_module = false
+candidate_class = "no_module"
+
+[[run.attempt]]
+n = 2
+wrote_module = true
+evaluations = [9, 1, 0]  # passed, failed, errors
+failing = ["tests/test_regen_eval_primes.py::test_a_bool_index_raises_type_error"]
+
+[[run.attempt]]
+n = 3
+wrote_module = true
+evaluations = [10, 0, 0]  # passed, failed, errors
+failing = []
+
+[[run]]
+name = "primes-c-seed2-try1"
+generator = "c"
+unit = "primes"
+seed = 2
+host = "p040025"
+status = "completed"
+accepted = true
+attempts = 3
+sessions = 4
+seconds = 23.4
+prompt_tokens = 9579
+completion_tokens = 2255
+started = "2026-11-30T09:22:12Z"
+finished = "2026-11-30T09:22:37Z"
+final_attempt = 3
+unit_tests = [0, 0, 1]  # passed, failed, errors
+dependents = [2, 0]  # passed, failed
+reproduction = "reproduced"
+
+[[run.attempt]]
+n = 1
+wrote_module = true
+evaluations = [9, 1, 0]  # passed, failed, errors
+failing = ["tests/test_regen_eval_primes.py::test_a_bool_index_raises_type_error"]
+
+[[run.attempt]]
+n = 2
+wrote_module = true
+evaluations = [9, 1, 0]  # passed, failed, errors
+failing = ["tests/test_regen_eval_primes.py::test_a_bool_index_raises_type_error"]
+
+[[run.attempt]]
+n = 3
+wrote_module = true
+evaluations = [10, 0, 0]  # passed, failed, errors
+failing = []
+
+[[run]]
+name = "primes-c-seed3-try1"
+generator = "c"
+unit = "primes"
+seed = 3
+host = "p040025"
+status = "completed"
+accepted = true
+attempts = 2
+sessions = 3
+seconds = 17.5
+prompt_tokens = 7075
+completion_tokens = 1727
+started = "2026-11-30T09:22:37Z"
+finished = "2026-11-30T09:22:55Z"
+final_attempt = 2
+unit_tests = [0, 0, 1]  # passed, failed, errors
+dependents = [2, 0]  # passed, failed
+reproduction = "reproduced"
+
+[[run.attempt]]
+n = 1
+wrote_module = true
+evaluations = [9, 1, 0]  # passed, failed, errors
+failing = ["tests/test_regen_eval_primes.py::test_a_bool_index_raises_type_error"]
+
+[[run.attempt]]
+n = 2
+wrote_module = true
+evaluations = [10, 0, 0]  # passed, failed, errors
+failing = []
+
+[[run]]
+name = "primes-c-seed4-try1"
+generator = "c"
+unit = "primes"
+seed = 4
+host = "p040025"
+status = "completed"
+accepted = true
+attempts = 3
+sessions = 4
+seconds = 20.8
+prompt_tokens = 9163
+completion_tokens = 1997
+started = "2026-11-30T09:22:55Z"
+finished = "2026-11-30T09:23:17Z"
+final_attempt = 3
+unit_tests = [0, 0, 1]  # passed, failed, errors
+dependents = [2, 0]  # passed, failed
+reproduction = "reproduced"
+
+[[run.attempt]]
+n = 1
+wrote_module = false
+candidate_class = "no_module"
+
+[[run.attempt]]
+n = 2
+wrote_module = true
+evaluations = [9, 1, 0]  # passed, failed, errors
+failing = ["tests/test_regen_eval_primes.py::test_a_bool_index_raises_type_error"]
+
+[[run.attempt]]
+n = 3
+wrote_module = true
+evaluations = [10, 0, 0]  # passed, failed, errors
+failing = []
+
+[[run]]
+name = "primes-c-seed5-try1"
+generator = "c"
+unit = "primes"
+seed = 5
+host = "p040025"
+status = "completed"
+accepted = true
+attempts = 2
+sessions = 3
+seconds = 19.9
+prompt_tokens = 6951
+completion_tokens = 1996
+started = "2026-11-30T09:23:17Z"
+finished = "2026-11-30T09:23:38Z"
+final_attempt = 2
+unit_tests = [0, 0, 1]  # passed, failed, errors
+dependents = [2, 0]  # passed, failed
+reproduction = "reproduced"
+
+[[run.attempt]]
+n = 1
+wrote_module = true
+evaluations = [9, 1, 0]  # passed, failed, errors
+failing = ["tests/test_regen_eval_primes.py::test_a_bool_index_raises_type_error"]
+
+[[run.attempt]]
+n = 2
+wrote_module = true
+evaluations = [10, 0, 0]  # passed, failed, errors
+failing = []
+
+[[cell]]
+generator = "e"
+unit = "fibonacci"
+runs_completed = 5
+runs_accepted = 5
+
+[[cell]]
+generator = "e"
+unit = "primes"
+runs_completed = 5
+runs_accepted = 5
+
+[[repeat]]
+generator = "e"
+unit = "fibonacci"
+seed = 1
+accepted = [true, true]  # first run, second run
+first_prompt_sha256_equal = true
+first_reply_sha256 = ["ec791b12902121fb9abe7d19dbc71623ec5deca3779412976c7268fb37388285", "a8dae43d20105e5b63672411251e278a9561cc2c00d1e4ef1e31e18b9995ba41"]
+first_reply_equal = false
+first_reply_tokens = [401, 293]
+
+[[run]]
+name = "fibonacci-e-seed1-again-try1"
+generator = "e"
+unit = "fibonacci"
+seed = 1
+host = "maans14"
+status = "completed"
+accepted = true
+attempts = 1
+sessions = 2
+seconds = 41.7
+prompt_tokens = 4611
+completion_tokens = 2194
+started = "2026-11-30T09:30:31Z"
+finished = "2026-11-30T09:31:14Z"
+final_attempt = 1
+unit_tests = [2, 0, 0]  # passed, failed, errors
+dependents = [2, 0]  # passed, failed
+reproduction = "reproduced"
+
+[[run.attempt]]
+n = 1
+wrote_module = true
+evaluations = [10, 0, 0]  # passed, failed, errors
+failing = []
+
+[[run]]
+name = "fibonacci-e-seed1-try1"
+generator = "e"
+unit = "fibonacci"
+seed = 1
+host = "maans14"
+status = "completed"
+accepted = true
+attempts = 1
+sessions = 2
+seconds = 55.1
+prompt_tokens = 4719
+completion_tokens = 2364
+started = "2026-11-30T09:23:40Z"
+finished = "2026-11-30T09:24:36Z"
+final_attempt = 1
+unit_tests = [2, 0, 0]  # passed, failed, errors
+dependents = [2, 0]  # passed, failed
+reproduction = "reproduced"
+
+[[run.attempt]]
+n = 1
+wrote_module = true
+evaluations = [10, 0, 0]  # passed, failed, errors
+failing = []
+
+[[run]]
+name = "fibonacci-e-seed2-try1"
+generator = "e"
+unit = "fibonacci"
+seed = 2
+host = "maans14"
+status = "completed"
+accepted = true
+attempts = 1
+sessions = 2
+seconds = 34.5
+prompt_tokens = 4611
+completion_tokens = 1538
+started = "2026-11-30T09:24:36Z"
+finished = "2026-11-30T09:25:11Z"
+final_attempt = 1
+unit_tests = [2, 0, 0]  # passed, failed, errors
+dependents = [2, 0]  # passed, failed
+reproduction = "reproduced"
+
+[[run.attempt]]
+n = 1
+wrote_module = true
+evaluations = [10, 0, 0]  # passed, failed, errors
+failing = []
+
+[[run]]
+name = "fibonacci-e-seed3-try1"
+generator = "e"
+unit = "fibonacci"
+seed = 3
+host = "maans14"
+status = "completed"
+accepted = true
+attempts = 1
+sessions = 2
+seconds = 28.8
+prompt_tokens = 4611
+completion_tokens = 1505
+started = "2026-11-30T09:25:12Z"
+finished = "2026-11-30T09:25:41Z"
+final_attempt = 1
+unit_tests = [2, 0, 0]  # passed, failed, errors
+dependents = [2, 0]  # passed, failed
+reproduction = "reproduced"
+
+[[run.attempt]]
+n = 1
+wrote_module = true
+evaluations = [10, 0, 0]  # passed, failed, errors
+failing = []
+
+[[run]]
+name = "fibonacci-e-seed4-try1"
+generator = "e"
+unit = "fibonacci"
+seed = 4
+host = "maans14"
+status = "completed"
+accepted = true
+attempts = 1
+sessions = 2
+seconds = 52.8
+prompt_tokens = 4720
+completion_tokens = 2505
+started = "2026-11-30T09:25:41Z"
+finished = "2026-11-30T09:26:35Z"
+final_attempt = 1
+unit_tests = [2, 0, 0]  # passed, failed, errors
+dependents = [2, 0]  # passed, failed
+reproduction = "reproduced"
+
+[[run.attempt]]
+n = 1
+wrote_module = true
+evaluations = [10, 0, 0]  # passed, failed, errors
+failing = []
+
+[[run]]
+name = "fibonacci-e-seed5-try1"
+generator = "e"
+unit = "fibonacci"
+seed = 5
+host = "maans14"
+status = "completed"
+accepted = true
+attempts = 1
+sessions = 2
+seconds = 31.9
+prompt_tokens = 4611
+completion_tokens = 1661
+started = "2026-11-30T09:26:35Z"
+finished = "2026-11-30T09:27:08Z"
+final_attempt = 1
+unit_tests = [2, 0, 0]  # passed, failed, errors
+dependents = [2, 0]  # passed, failed
+reproduction = "reproduced"
+
+[[run.attempt]]
+n = 1
+wrote_module = true
+evaluations = [10, 0, 0]  # passed, failed, errors
+failing = []
+
+[[run]]
+name = "primes-e-seed1-try1"
+generator = "e"
+unit = "primes"
+seed = 1
+host = "maans14"
+status = "completed"
+accepted = true
+attempts = 1
+sessions = 2
+seconds = 37.8
+prompt_tokens = 4617
+completion_tokens = 1509
+started = "2026-11-30T09:27:08Z"
+finished = "2026-11-30T09:27:47Z"
+final_attempt = 1
+unit_tests = [0, 0, 1]  # passed, failed, errors
+dependents = [2, 0]  # passed, failed
+reproduction = "reproduced"
+
+[[run.attempt]]
+n = 1
+wrote_module = true
+evaluations = [10, 0, 0]  # passed, failed, errors
+failing = []
+
+[[run]]
+name = "primes-e-seed2-try1"
+generator = "e"
+unit = "primes"
+seed = 2
+host = "maans14"
+status = "completed"
+accepted = true
+attempts = 1
+sessions = 2
+seconds = 43.5
+prompt_tokens = 4676
+completion_tokens = 2016
+started = "2026-11-30T09:27:47Z"
+finished = "2026-11-30T09:28:32Z"
+final_attempt = 1
+unit_tests = [4, 0, 0]  # passed, failed, errors
+dependents = [2, 0]  # passed, failed
+reproduction = "reproduced"
+
+[[run.attempt]]
+n = 1
+wrote_module = true
+evaluations = [10, 0, 0]  # passed, failed, errors
+failing = []
+
+[[run]]
+name = "primes-e-seed3-try1"
+generator = "e"
+unit = "primes"
+seed = 3
+host = "maans14"
+status = "completed"
+accepted = true
+attempts = 1
+sessions = 2
+seconds = 44.6
+prompt_tokens = 4670
+completion_tokens = 2078
+started = "2026-11-30T09:28:32Z"
+finished = "2026-11-30T09:29:17Z"
+final_attempt = 1
+unit_tests = [4, 0, 0]  # passed, failed, errors
+dependents = [2, 0]  # passed, failed
+reproduction = "reproduced"
+
+[[run.attempt]]
+n = 1
+wrote_module = true
+evaluations = [10, 0, 0]  # passed, failed, errors
+failing = []
+
+[[run]]
+name = "primes-e-seed4-try1"
+generator = "e"
+unit = "primes"
+seed = 4
+host = "maans14"
+status = "completed"
+accepted = true
+attempts = 1
+sessions = 2
+seconds = 39.1
+prompt_tokens = 4697
+completion_tokens = 1829
+started = "2026-11-30T09:29:17Z"
+finished = "2026-11-30T09:29:57Z"
+final_attempt = 1
+unit_tests = [4, 0, 0]  # passed, failed, errors
+dependents = [2, 0]  # passed, failed
+reproduction = "reproduced"
+
+[[run.attempt]]
+n = 1
+wrote_module = true
+evaluations = [10, 0, 0]  # passed, failed, errors
+failing = []
+
+[[run]]
+name = "primes-e-seed5-try1"
+generator = "e"
+unit = "primes"
+seed = 5
+host = "maans14"
+status = "completed"
+accepted = true
+attempts = 1
+sessions = 2
+seconds = 32.5
+prompt_tokens = 4617
+completion_tokens = 1699
+started = "2026-11-30T09:29:58Z"
+finished = "2026-11-30T09:30:31Z"
+final_attempt = 1
+unit_tests = [0, 0, 1]  # passed, failed, errors
+dependents = [2, 0]  # passed, failed
+reproduction = "reproduced"
+
+[[run.attempt]]
+n = 1
+wrote_module = true
+evaluations = [10, 0, 0]  # passed, failed, errors
+failing = []

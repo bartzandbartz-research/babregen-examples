@@ -1,0 +1,4 @@
+
+IDENTIFIER           MODEL                STATUS    SIZE        CONTEXT    PARALLEL    LOAD CONFIG    DEVICE    TTL
+qwen3.5-122b-a10b    qwen3.5-122b-a10b    IDLE      69.62 GB    131072     1           LM Studio      Local        
+

@@ -1,0 +1,25 @@
+Here are the specific places where the specification bundle was ambiguous, silent, or contradictory regarding implementation details that the `primes.py` module had to resolve:
+
+1.  **Bundle Section:** `Architecture (compilation target)` -> "open choice: the algorithm (iteration or fast doubling; trial division or a sieve)"
+    **Problem:** The bundle explicitly leaves the algorithmic strategy as an "open choice" without providing performance benchmarks, memory constraints, or preferred complexity classes (e.g., $O(N \sqrt{N})$ vs. Sieve of Eratosthenes). It does not specify whether the solution must handle extremely large $N$ (where a sieve is impossible) or if optimization for small $N$ is preferred.
+    **Module's Choice:** The module implements a **trial division** algorithm with an `is_prime` helper that checks divisors up to the square root of the candidate. It uses a simple `while` loop to increment candidates until the $n$-th prime is found, rather than a pre-computed sieve or a segmented approach.
+
+2.  **Bundle Section:** `Architecture (compilation target)` -> "open choice: private helpers and their names"
+    **Problem:** The bundle states that the choice of private helpers is open but provides no guidance on modularity. It does not specify whether the primality test logic should be extracted into a separate function, inlined for performance, or organized differently.
+    **Module's Choice:** The module defines a nested private function named `is_prime(k: int) -> bool` inside the scope of `nth_prime`. This helper encapsulates the trial division logic, keeping the main loop clean while adhering to the "one module per function" convention by not creating a separate file.
+
+3.  **Bundle Section:** `Public contract (signatures and docstrings)` -> Docstring Example: `print([nth_prime(n) for n in range(1, 11)])`
+    **Problem:** The bundle provides an example of *how* the function is used but does not explicitly define the behavior or error handling for non-positive integers in the *implementation logic* beyond the general "Raises" section. While the `Intent` PRI-3 says an index below 1 raises `ValueError`, it does not specify the exact string content of that error message, nor whether the check should happen before or after type checking.
+    **Module's Choice:** The module raises `ValueError` with the specific message `"n must be at least 1"` when `n < 1`. The check is performed immediately after the type check.
+
+4.  **Bundle Section:** `Public contract (signatures and docstrings)` -> Docstring: "Raises: TypeError: If `n` is not an ``int``, or is a ``bool``."
+    **Problem:** The bundle specifies that `bool` must raise `TypeError`, but Python's type system makes `bool` a subclass of `int`. The bundle does not explicitly define the *order* of checks (i.e., must we check `isinstance(n, bool)` before or after `isinstance(n, int)`?). If checked only with `isinstance(n, int)`, a boolean would pass as valid.
+    **Module's Choice:** The module explicitly checks `isinstance(n, bool)` *before* checking `not isinstance(n, int)`. This ensures that `True` and `False` are caught and rejected with a `TypeError` before they can be treated as integers (1 or 0).
+
+5.  **Bundle Section:** `Intent` -> PRI-2: "no prime lies between `nth_prime(n)` and `nth_prime(n + 1)`"
+    **Problem:** While the intent is clear (strict monotonicity and no skipping), the bundle does not specify *how* the implementation should guarantee this. It does not mandate a specific search step (e.g., "must check every integer") vs. an optimized skip (e.g., "skip even numbers"). An implementation that skipped checking odd numbers incorrectly or used a heuristic could theoretically pass the "table" tests but fail this invariant.
+    **Module's Choice:** The module guarantees this by iterating through every integer starting from 2 (`candidate += 1`), explicitly checking `is_prime` for each one. It skips even numbers *inside* the `is_prime` check (returning False immediately for $k > 2$ if even), but the main loop increments by 1, ensuring no integer is skipped in the search space.
+
+6.  **Bundle Section:** `Architectural convention` -> "no floating-point arithmetic"
+    **Problem:** The bundle mandates no floating-point arithmetic for results or arguments. However, calculating the square root of a candidate number (a standard optimization for primality testing) inherently involves floating-point operations (`math.sqrt` or `** 0.5`). The bundle is silent on whether intermediate floating-point calculations are permitted for optimization as long as the final result and inputs are integers.
+    **Module's Choice:** The module uses floating-point arithmetic for the `limit` calculation (`int(k**0.5) + 1`) to determine the bound for trial division. It accepts this as a necessary internal step, relying on `int()` to cast the result back to an integer for the loop range, thereby satisfying the "no floating-point arithmetic" constraint regarding *arguments* and *return values*.

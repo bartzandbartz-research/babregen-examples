@@ -1,0 +1,15 @@
+.........F                                                               [100%]
+=================================== FAILURES ===================================
+_____________________ test_a_bool_index_raises_type_error ______________________
+
+    def test_a_bool_index_raises_type_error():
+        for n in (True, False):
+>           with pytest.raises(TypeError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE TypeError
+
+tests/test_regen_eval_fibonacci.py:45: Failed
+1 failed, 9 passed in <time>
+babregen: failing evaluations
+FAILED tests/test_regen_eval_fibonacci.py::test_a_bool_index_raises_type_error
+    tests/test_regen_eval_fibonacci.py:45: Failed: DID NOT RAISE TypeError

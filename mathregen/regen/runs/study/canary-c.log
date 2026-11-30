@@ -1,0 +1,57 @@
+session 1 canary: 194 in, 419 out, 4.1 s, stop
+unit = "fibonacci"
+protocol = "canary"
+protocol_record = "study-protocol"
+babregen_version = "0.2.0"
+host = "p040025"
+started = "2026-11-30T09:19:57Z"
+status = "completed"
+finished = "2026-11-30T09:20:01Z"
+
+[base]
+commit = "eae4473ca98613fff239e4e18d2b8ce5f2f06d67"
+
+[tool]
+python = "3.14.2"
+pytest = "9.2.0"
+packages_sha256 = "d8b2dab1706346754ed377fe90a59895aa593ffebf3682f0ef23e6182ac10341"
+scoring_timeout_s = 120.0
+
+[generator]
+model = "qwen/qwen3-coder-30b"
+model_sha256 = "6b189cafac4813766f88107e601855a267017432f11d319bb0cfde94a65d7683"
+context_length = 32768
+endpoint = "http://127.0.0.1:1234/v1/completions"
+harness = "babregen 0.2.0 local (standard-library HTTP, no tools)"
+reasoning = "none: the model has no reasoning mode"
+template = "chatml"
+max_tokens = 8192
+report_tokens = 4096
+session_timeout_s = 900.0
+temperature = 0.7
+top_p = 0.8
+top_k = 20
+seed = 1
+failure_chars = 12000
+
+[canary]
+tools_offered = []
+files_before = []
+files_after = ["canary.md", "sessions.jsonl"]
+
+[egress]
+lsof_period_s = 0.25
+lsof_samples = 13
+remotes = ["127.0.0.1:1234"]
+
+[[session]]
+n = 1
+kind = "canary"
+seed = 1
+prompt_sha256 = "74288049b515ad3b61957e155ecd91eaae44ed4e20a84578c0009b81ceaf430a"
+prompt_tokens = 194
+completion_tokens = 419
+finish_reason = "stop"
+seconds = 4.1
+
+run directory: /Users/USER/workspace/mathregen-study/mathregen/regen/runs/study/canary-c

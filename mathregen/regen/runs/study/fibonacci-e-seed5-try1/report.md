@@ -1,0 +1,29 @@
+Here is the analysis of ambiguities, silences, and contradictions between the specification bundle and the generated `fibonacci.py` module.
+
+1.  **Bundle Section: Bundle -> Public contract (signatures and docstrings)**
+    *   **Problem:** The provided signature block in the bundle contains `...` (Ellipsis) as the function body, while the text above it explicitly states "no bodies". However, the `Intent` section (FIB-2) and `Provenance` (integers-only) require specific runtime behavior regarding type checking that is not explicitly codified in the signature block's `...`. The bundle creates a tension between "no bodies" (a placeholder) and the rigorous error handling required by the tests.
+    *   **Module's Choice:** The module interprets "no bodies" as a directive to provide the *implementation* of the logic described in the `Intent` and `Provenance`, rather than leaving it as a stub. It implements the specific type-checking logic (`isinstance(n, bool) or not isinstance(n, int)`) and the iterative calculation described in the intent.
+
+2.  **Bundle Section: Bundle -> Intent (FIB-3)**
+    *   **Problem:** The bundle states: "An index that is not an `int` raises `TypeError`; this includes `bool`, and a `float` with an integral value such as `3.0`." It does not explicitly define the order of checks or whether a subclass of `int` (like `bool`) should be treated as an integer or rejected. While it mentions `bool` specifically, the phrasing "not an int" is ambiguous because in Python, `bool` *is* a subclass of `int`. The bundle does not explicitly state "Do not accept subclasses of int other than plain int," though the examples imply strict rejection.
+    *   **Module's Choice:** The module explicitly prioritizes rejecting `bool` by checking `isinstance(n, bool)` *before* checking `not isinstance(n, int)`. This ensures that even though `True` is technically an integer in Python, it raises a `TypeError` as required by the intent to prevent silent mistakes.
+
+3.  **Bundle Section: Bundle -> Architecture (compilation target)**
+    *   **Problem:** The bundle lists "open choice: the algorithm (iteration or fast doubling)". It provides no performance constraints, memory limits, or specific requirements for handling extremely large numbers beyond the "exact integer" requirement. It does not specify whether the algorithm must be $O(\log n)$ or if $O(n)$ is acceptable.
+    *   **Module's Choice:** The module chooses a simple iterative approach ($O(n)$ time, $O(1)$ space). It prioritizes code clarity and correctness over the potentially more complex implementation of fast doubling, as the "fast" pace mentioned in the bundle likely refers to the evaluation speed of the test suite rather than the algorithmic complexity, and iteration is sufficient for correctness.
+
+4.  **Bundle Section: Bundle -> Public contract (signatures and docstrings) / Examples**
+    *   **Problem:** The example block in the bundle's signature section shows: `print([fibonacci(n) for n in range(10)])`. The bundle does not specify the exact output string format (e.g., with or without spaces, brackets) that this code should produce, nor does it mandate that the module must *print* anything (it is a function returning an int).
+    *   **Module's Choice:** The module includes the exact example block in its docstring. It assumes the "choice" is to provide a reproducible snippet that, when run by a user, will output the list representation of the first 10 numbers. The module does not implement any printing logic itself; it relies on the caller (the example script) to print.
+
+5.  **Bundle Section: Bundle -> Provenance (indexing-conventions)**
+    *   **Problem:** The bundle states `fibonacci` counts from 0 with `fibonacci(0) == 0`. However, the invariant in FIB-1 says `fibonacci(n) == fibonacci(n - 1) + fibonacci(n - 2)` for *every* n >= 2. The bundle is silent on how the function handles `n=1` regarding the recurrence relation (since `n-2` would be `-1`). While mathematically clear to a human, the specification doesn't explicitly define the base cases for the recurrence logic vs. the iterative loop bounds.
+    *   **Module's Choice:** The module sets base values `a, b = 0, 1` (representing $F_0$ and $F_1$). The loop `for _ in range(n)` ensures that for `n=0`, it returns `a` (0) immediately. For `n=1`, the loop runs once, swapping to return 1. This implicitly handles the recurrence logic without needing a special case for `n=1` in the loop, satisfying the invariant for $n \ge 2$ by construction.
+
+6.  **Bundle Section: Bundle -> Intent (FIB-3) / Tests**
+    *   **Problem:** The test `test_an_index_that_is_not_an_int_raises_type_error` passes inputs like `"3"` (string), `[1]` (list), and `None`. The bundle text says "An index that is not an int... raises TypeError". It does not explicitly state the *specific error message string* to be used, only that a `TypeError` must be raised.
+    *   **Module's Choice:** The module chooses the error message `"n must be an integer"` for both `TypeError` and `ValueError` (though the latter is "n must be non-negative"). This choice satisfies the requirement to raise the exception, but the specific wording is a design decision not dictated by the bundle.
+
+7.  **Bundle Section: Bundle -> Architecture (compilation target)**
+    *   **Problem:** The bundle states "convention: one module per function". It does not explicitly forbid the use of private helper functions (it lists "open choice: private helpers"), but it also does not provide a naming convention for them.
+    *   **Module's Choice:** The module makes the choice to implement the logic directly inside `fibonacci` without creating any private helper functions. This adheres to the "one module per function" spirit by keeping the unit self-contained and simple, avoiding unnecessary complexity.
