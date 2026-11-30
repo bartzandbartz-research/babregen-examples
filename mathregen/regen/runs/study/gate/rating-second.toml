@@ -1,0 +1,34 @@
+format = 1
+stage = "second"
+rater = "bartzbeielstein"
+page_sha256 = "0e7aba0dcf44a3ed45b9b86912d59ba4a9d588b563ea69c15534e5241c25ca96"
+seal_sha256 = "ef660c7ba7ce584ceb73a83db53257a730236de9aac95a04040e368f7ebd564f"
+previous_sha256 = "e60bb6b0022986f0e6382c74f742808ad5910562e6914318802881ceff705919"
+exported_at = "2026-11-30T10:15:44Z"
+
+[[rating]]
+unit = "mathregen.primes"
+id = "M003"
+verdict = "equivalent"
+reason = "For nth-prime(), all promised return values are not affected."
+shown_at = "2026-11-30T10:07:42Z"
+rated_at = "2026-11-30T10:10:26Z"
+proposal_shown = "equivalent"
+
+[[rating]]
+unit = "mathregen.primes"
+id = "M004"
+verdict = "equivalent"
+reason = "The modified branch will not be reached for k<2 from the public interface."
+shown_at = "2026-11-30T10:10:28Z"
+rated_at = "2026-11-30T10:12:25Z"
+proposal_shown = "output"
+
+[[rating]]
+unit = "mathregen.primes"
+id = "M010"
+verdict = "equivalent"
+reason = "nth_prime() uses the modified return value only in if _is_prime(candidate). Both return values (False as well as None) will return in a false condition, so that the public result is equivalent for both variants."
+shown_at = "2026-11-30T10:12:27Z"
+rated_at = "2026-11-30T10:15:35Z"
+proposal_shown = "equivalent"
