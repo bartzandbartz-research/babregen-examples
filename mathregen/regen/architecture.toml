@@ -5,7 +5,7 @@ package = "mathregen"
 source_dir = "src"
 
 # Provenance of this file: the protocol under which a unit is regenerated.
-decisions = ["regen-protocol"]
+decisions = ["regen-protocol", "study-protocol"]
 
 # Where consumers are searched: Python files below scan_dirs, text of doc_globs.
 scan_dirs = ["src", "tests", "scripts"]

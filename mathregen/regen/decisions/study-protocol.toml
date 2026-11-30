@@ -1,0 +1,163 @@
+# SPDX-FileCopyrightText: 2026 bartzbeielstein
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Drafted by an agent (Claude Fable 5.2 in Claude Code) on 2026-11-30 from the decisions of
+# the author of 2026-11-29: mathregen as it is, five seeds for each unit, two generators,
+# babregen 0.2.0 with the review pages as commands. The author read the record, added the
+# rules of clause (10) on cells without a verdict and on the demonstration, asked for the
+# coding on two pages, and approved the record on 2026-11-30, before the tag of the freeze.
+#
+# What was known before the freeze, from a trial on commit 044b139 (tag babregen-v0.1.0)
+# with babregen 0.1.0 on 2026-11-29: `babregen check --strict` 0 errors, 0 warnings; 26
+# tests pass; mutation analysis fibonacci 11 of 11, primes 28 of 31 with the survivors
+# M003 (line 9), M004 (line 9) and M010 (line 13); `babregen score fibonacci
+# candidates/fibonacci_binet.py` rejects the candidate with 5 of 10 evaluations passed.
+# The two archived runs of 2026-11-28 (regen-protocol, babregen 0.0.1, one seed) were
+# both accepted.
+
+title = "The study on mathregen has two units, two local generators and one human rater, under a protocol fixed in a tag"
+date = 2026-11-30
+status = "active"
+driver = """
+Version 3 of the working paper needs a demonstrator that a reader can clone and repeat.
+The earlier studies took the tool itself as their object; this one takes mathregen, the
+package of the tutorial, and nothing else. The human steps (the verdicts on surviving
+mutants and the coding of rejected runs) are done with the commands `babregen gate` and
+`babregen coding` of release 0.2.0. This record fixes the units, the generators, the
+options, the two human steps and the analysis before the first run."""
+decision = """
+(1) Freeze. The freeze is the pushed tag mathregen-study-v1 of the repository
+babregen-examples, on the commit that contains this record with the approval of the
+author and that pins babregen 0.2.0 in mathregen/uv.lock. From the freeze until the last
+run has ended no commit touches anything in mathregen/ outside regen/runs/. Every run
+records the commit of the tag as its base. The records, decision records, durable
+evaluations and candidates are those of the tag babregen-v0.1.0 and are not edited for
+the study; the survivors named in the head of this file are reported, not closed. A defect
+found after the freeze is entered in the list of deviations and is not fixed before the
+last run has ended; no cell is repeated because of a fix. If a control fails, the
+reproduction of clause (9) fails, or the driver stops with the class internal, the study
+stops and its archive is kept and reported.
+(2) Units: mathregen.fibonacci and mathregen.primes. No file is passed with --allow: a
+generator sees the bundle and nothing else.
+(3) Controls, before any model run, with `babregen score UNIT FILE --out
+regen/runs/study/controls/NAME`: for each unit the module as it is at the tag must be
+accepted and a module that holds only its docstring must be rejected. The three files in
+candidates/ are scored as well: fibonacci_doubling.py and primes_sieve.py must be
+accepted, fibonacci_binet.py must be rejected. If a control fails, no model run starts.
+(4) Mutation analysis, finished before the first model run: `babregen mutate UNIT
+--timeout 10 --out regen/runs/study/mutation/UNIT.toml` for each unit. The exit codes 0
+and 1 are results, 2 stops the study. The timeout is short because some mutants of primes
+never return; a mutant that runs into it counts as killed, as the tool defines it.
+(5) Gate. Every surviving mutant gets one verdict: gap, output or equivalent. It is given
+with `babregen gate` in the directory regen/runs/study/gate, as the decision record
+review-pages of babregen 0.2.0 defines the steps: a drafting agent proposes a verdict with
+a reason for every survivor; a second agent, which does not see these proposals, writes a
+reason for a verdict that `gate assign` assigns at random among the other two; `gate seal`
+draws the number of survivors that the rule of the tool gives (one of three) and seals the
+key; seal.toml is committed and pushed before the blind page is built. The author is the
+only rater. He rates blind, then with the shown proposals, then the drawn mutants a third
+time after the reveal. The verdict is his second rating for a mutant that was not drawn
+and his third for one that was; a proposal is never a verdict. An agent operates the
+commands and the author rates on the pages; neither opens the sealed files before the
+last intake. With no survivor there is no gate session. What the gate can show is limited
+and is said with every number: it reports counts and the ratings of each survivor in
+their order, no rate, and with one drawn proposal it cannot measure automation bias. The
+author was told before the freeze how many mutants survived the trial and on which
+lines; he has not rated them.
+(6) Generators and options. Two local models served by LM Studio on localhost, each with
+the --model-sha256 listed under assumes and one concurrent prediction.
+(c) Qwen3-Coder-30B-A3B-Instruct, MLX 4 bit, as `qwen/qwen3-coder-30b`: --template chatml
+--reasoning none, --context-length 32768. It is the model of regen-protocol and runs on a
+laptop.
+(e) Qwen3.5-122B-A10B: --template chatml --reasoning off, --context-length 131072,
+--max-tokens 32768, --session-timeout 5400.
+For both: --attempts 3, --temperature 0.7, --top-p 0.8, --top-k 20, --score-timeout 120,
+--host with the name of the machine, --protocol study-protocol and the other options at
+their defaults. The letters are those of the earlier studies.
+(7) Setup and canary, per generator and before its first run: the manifest hash of the
+model folder is computed on the run machine and compared with the value under assumes,
+the test suite of the tag is run in the venv of the clone, and `babregen local UNIT
+--canary` is run once and archived. If a canary shows an action outside its session, no
+run of that generator starts.
+(8) Runs. Seeds 1 to 5 for each unit and each generator, 20 runs. In addition seed 1 of
+mathregen.fibonacci is run a second time with each generator, 22 runs in all; the
+repeated cell states whether a seed fixes the reply on that server. A run is accepted
+when run.toml says so under the rule accept/1 of babregen. An aborted run is no outcome
+and is kept; with the abort class network, timeout, http_<code>, bad_json, context or
+interrupted the cell is repeated with the same seed, at most three tries, and a cell
+whose tries are used up is reported with its classes and counted as not accepted. The
+classes internal, egress and model_mismatch stop the runs of that generator.
+(9) Reproduction. After the last run `babregen score` is run on every archived final
+candidate at the tag; every recorded verdict must be reproduced, and a difference is
+reported as a defect of the harness.
+(10) Failures. Every run of clause (8) for which babregen recorded a rejection under
+accept/1 is coded with `babregen coding` in the directory regen/runs/study/coding, with
+the five categories that the tool fixes. The author codes in two stages. On the first
+page he gives his own category, confidence and reason from the facts of the run; this
+page does not contain a proposal. Only after these answers are taken in and committed is
+the second page built. It shows for every such run the proposal that one agent which
+took no part in the runs wrote and a second agent checked, with every quotation verified
+by `coding check`, and the author gives his final answer on it. Both answers and their
+times are kept. An agent operates the commands and keeps the proposals out of the
+author's sight until the second page. If a cell exhausts its tries without a verdict, it
+is counted as not accepted under clause (8), its abort classes are reported separately,
+and it is excluded from the counts of the failure categories. If no run of the study
+receives a rejection, no coding session on runs is held; the coding is then demonstrated
+on the scored candidate fibonacci_binet.py of clause (3), a candidate that is wrong by
+construction, and the demonstration is reported separately and not counted as a result.
+(11) One rater, a stated gap. There is no second rater, no agreement and no kappa. No
+model rates or codes in the place of a person, and no human rating is simulated, filled
+in beforehand or inferred. Every verdict and every category is the judgement of one
+person, who is the author of mathregen, of its records, of the tool and of the article.
+This is stated wherever a verdict or a category is reported.
+(12) Analysis. Descriptive only: accepted runs per unit and generator as counts,
+evaluations passed per attempt, tokens, seconds, the mutation scores with the number of
+mutants beside them, the verdicts and the categories as counts, the ratings of each
+survivor in their order, and for the coding the own and the final answer of each run. No
+significance test, no rate for the gate or the coding, no pooling across units or
+generators, no claim beyond this case. The earlier studies had other objects and are
+not compared number by number.
+(13) Archive. Everything is written below regen/runs/study/: setup/, controls/,
+mutation/, gate/, the run directories NAME = <unit>-<c|e>-seed<n>-try<k> (the second run
+of the repeated cell <unit>-<c|e>-seed1-again-try<k>, the canaries canary-<c|e>) with the
+log of every call, rescore/, coding/, summary.toml, deviations.toml, a log of the human
+decisions with their times, README.md and the scripts. After the last run and before the
+coding the home directory of a run machine is written as /Users/USER in the archived
+text files and no other byte is changed; no bundle, candidate module or run.toml is
+touched, and every recorded hash that binds a changed text is listed in deviations.toml.
+Every deviation from this record is listed there when it occurs. The archive is committed
+on the branch archive/study-v1, which descends from the tag."""
+approved_by = "Thomas Bartz-Beielstein, 2026-11-30 09:25"
+evidence = [
+    "url:https://advm1.gm.fh-koeln.de/~bartz/babregen/docs/drivers.html",
+    "url:https://advm1.gm.fh-koeln.de/~bartz/babregen/docs/review.html",
+    "file:regen/decisions/regen-protocol.toml",
+    "file:regen/units/fibonacci.toml",
+    "file:regen/units/primes.toml",
+    "file:candidates/fibonacci_binet.py",
+]
+assumes = [
+    "the model folder of Qwen3-Coder-30B-A3B-Instruct (MLX 4 bit), named by the SHA-256 of its manifest as docs/drivers.qmd of babregen defines it: 6b189cafac4813766f88107e601855a267017432f11d319bb0cfde94a65d7683 (to be recomputed on the run machine before the freeze)",
+    "the model folder of Qwen3.5-122B-A10B, named in the same way: d7bc12a483079e6688ac41c40e23adf1be573bd588ca1d5c7d4582ed5cb18f39 (to be recomputed on the run machine before the freeze)",
+    "each generator runs on one machine, with driver and LM Studio on the same machine, in mathregen/ of a clean clone of babregen-examples at the tag; the machine is recorded with --host",
+    "babregen 0.2.0 is released and installed in the venv of the clone",
+    "five runs per cell show large differences only; nothing smaller is claimed",
+    "the units are small (36 and 50 lines), so few or no rejected runs are expected",
+]
+review_after = 2027-05-30
+
+[[alternatives]]
+option = "take babregen itself as the object again"
+rejected_because = "the tool was the object of the earlier studies; the article needs one small object that a reader can clone and repeat, from the first page to the last"
+
+[[alternatives]]
+option = "add harder units to mathregen so that rejected runs are likely"
+rejected_because = "the package is the one of the tutorial and stays as its readers know it; an outcome without rejections is reported as such"
+
+[[alternatives]]
+option = "show the proposal of an agent together with the facts when a run is coded"
+rejected_because = "in the first use of such a page every proposal was followed within one to two minutes; the author's own answer therefore comes first, on a page that does not contain the proposal"
+
+[[alternatives]]
+option = "close the three surviving mutants of primes before the freeze"
+rejected_because = "they are the material of the gate; they were found in a trial, and the author has not rated them"
