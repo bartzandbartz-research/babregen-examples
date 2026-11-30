@@ -1,0 +1,49 @@
+# SPDX-FileCopyrightText: 2026 bartzbeielstein
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Log of the human decisions of the study, clause (13) of
+# regen/decisions/study-protocol.toml. Written by the agent that operated the commands
+# (Claude Fable 5.2 in Claude Code). Every decision is that of the author, who is the only
+# rater and coder (clause 11). Times are UTC. A time is copied from the file that the entry
+# names, where there is one; "about" marks a time that the agent did not record to the
+# second.
+
+[[decision]]
+date = "2026-11-29"
+what = "The author decided the frame of the study: mathregen as it is with its two units, five seeds for each unit, the two generators (c) and (e), and babregen 0.2.0 with the review pages as commands."
+source = "the head of regen/decisions/study-protocol.toml"
+
+[[decision]]
+date = "2026-11-30"
+what = "The author read the protocol record, added to clause (10) the rules on cells without a verdict and on the demonstration, asked for the coding on two pages, and approved the record."
+source = "approved_by of regen/decisions/study-protocol.toml: 2026-11-30 09:25 (local time, UTC+1)"
+
+[[decision]]
+time = "between 2026-11-30T09:31Z and 2026-11-30T09:34Z"
+what = "With the blind page of the gate open, the author asked the operating agent to explain the three verdicts in more detail. The agent answered with the text of explanation-of-verdicts.md."
+source = "explanation-of-verdicts.md; deviations.toml, G1"
+
+[[decision]]
+time = "2026-11-30T09:44:39Z to 2026-11-30T09:54:28Z"
+what = "Blind rating of the three survivors of mathregen.primes, on the page without a proposal: M003 equivalent, M004 equivalent, M010 equivalent. Exported at 09:54:45Z, taken in and committed."
+source = "gate/rating-blind.toml"
+
+[[decision]]
+time = "2026-11-30T09:57:03Z to 2026-11-30T10:06:26Z"
+what = "Own coding of the rejected run fibonacci-c-seed1-try1, on the page without a proposal: generator error, confidence medium, the gap report does not name the cause. Exported at 10:06:36Z, taken in and committed; the second page was built after that commit."
+source = "coding/answers-own.toml"
+
+[[decision]]
+time = "2026-11-30T10:10:26Z to 2026-11-30T10:15:35Z"
+what = "Second rating of the three survivors, on the page with one proposal each: M003 equivalent (shown: equivalent), M004 equivalent (shown: output), M010 equivalent (shown: equivalent). Exported at 10:15:44Z, taken in and committed."
+source = "gate/rating-second.toml"
+
+[[decision]]
+time = "2026-11-30T10:22:59Z"
+what = "Third rating of the one drawn survivor, M004, after the reveal of the shown proposal (output) and of the proposal of the first agent (equivalent): equivalent. Exported at 10:23:10Z; the intake wrote verdicts.toml at 10:23:51Z."
+source = "gate/rating-third.toml, gate/verdicts.toml"
+
+[[decision]]
+time = "2026-11-30T10:30:44Z to 2026-11-30T10:33:18Z"
+what = "Final coding of fibonacci-c-seed1-try1, on the page with the checked proposal: generator error, confidence medium. Exported at 10:33:26Z and taken in. It is the second entry of this answer (deviations.toml, C1)."
+source = "coding/answers-final.toml"

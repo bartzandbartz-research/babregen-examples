@@ -4,8 +4,8 @@
 # Deviations from regen/decisions/study-protocol.toml and findings of the machine part.
 # Written by the agent that operated the runs (Claude Fable 5.2 in Claude Code),
 # 2026-11-30. It states what the tool and the server put out; it gives no verdict on a
-# mutant and no category or cause of a rejected run. Entries of the human part (clauses 5
-# and 10) are added when they occur.
+# mutant and no category or cause of a rejected run. The entries G1, G2 and C1 belong to the
+# human part (clauses 5 and 10) and were added when it ended, on the same day.
 
 [[deviation]]
 id = "D1"
@@ -31,3 +31,18 @@ text = "Order of the gate and the runs. The mutation analysis ended at 09:18:32 
 id = "F3"
 clause = 7
 text = "Server. LM Studio served each model with the context length of clause (6) and one concurrent prediction; the output of `lms ps` directly after loading is in setup/lms-c.txt and setup/lms-e.txt. Both machines ran macOS 27.2.1. The command line tool of LM Studio printed no version number when asked, so none is recorded. After the runs the models were unloaded and the servers stopped."
+
+[[deviation]]
+id = "G1"
+clause = 5
+text = "Clause (5) says that the author rates blind on the first page. With the blind page open, and before he saved his first rating, the author asked the operating agent to explain the three verdicts in more detail, and the agent did: two questions that lead to a verdict, one invented example for each verdict from outside mathregen, the boundaries between the verdicts, and the remark that the vocabulary does not say whether behaviour means what a caller of the public contract can observe or what any code inside the module can observe. The agent gave no opinion on a survivor, and it had not read the sealed files. The answer is archived word for word in explanation-of-verdicts.md. What it means: the blind rating was given without a proposal on a survivor, but not without help on the vocabulary, and the help came from the agent that operated the gate. All three reasons of the blind rating argue with the public function nth_prime, which is one of the two readings that the agent had named. The explanation was added to the documentation of the tool after the study (docs/review.qmd, commit 25dc73c on main of babregen); it is not part of release 0.2.0, and the pages of the study did not show it."
+
+[[finding]]
+id = "G2"
+clause = 5
+text = "What the rater could know before the gate. Clause (5) says that the author was told before the freeze how many mutants survived the trial and on which lines, and that he had not rated them. Beyond that, the tutorial of the tool, published before the freeze (docs/tutorials/step-by-step.qmd of babregen, in releases 0.1.0 and 0.2.0, and its exercise sheet), treats the same three survivors of mathregen.primes and states a verdict for them with a reason. An agent wrote that text, and the author is the maintainer of the tutorial. Whether he remembered it when he rated cannot be shown from the archive. The verdicts of the gate are therefore not those of a rater who met the three mutants for the first time."
+
+[[deviation]]
+id = "C1"
+clause = 10
+text = "The final coding answer was entered twice. The first export held in its field reason a text that the author had pasted by mistake from another task. At his request that answer was removed from the archive and from the history of this branch, and he answered again on the same second page (saved at 10:33:18 UTC). Category (generator error) and confidence (medium) were the same in both answers. `babregen coding check` of release 0.2.0 does not notice a stage that is taken in twice."

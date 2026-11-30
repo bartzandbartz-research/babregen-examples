@@ -9,8 +9,9 @@ This directory is the run archive of `regen/decisions/study-protocol.toml`. Two 
 language models rebuild the two deleted modules of mathregen from its records, with
 babregen 0.2.0. This file describes the machine part (clauses 3, 4, 6 to 9 and the machine
 side of 13), which an agent operated. It states counts and what the tool and the servers
-put out. It gives no verdict on a mutant and no category or cause of a rejected run: those
-are the work of the author (clauses 5 and 10), who is the only rater and coder (clause 11).
+put out. The agent gives no verdict on a mutant and no category or cause of a rejected run:
+those are the work of the author (clauses 5 and 10), who is the only rater and coder (clause
+11). The last section reports them as his files record them.
 
 | | |
 |---|---|
@@ -39,13 +40,16 @@ are the work of the author (clauses 5 and 10), who is the only rater and coder (
 | `summarize.py`, `summary.toml` | per control, unit, cell and run what the tables below show, and per attempt the failing evaluations; copied, counted and summed from the files above | (12) |
 | `homepaths.py`, `homepaths.toml` | the replacement of the home directory and the list of the changed files | (13) |
 | `stage.sh`, `stages-<c|e>.log` | the order of the stages with start, end and exit code | |
-| `deviations.toml` | deviations and findings of the machine part | (13) |
+| `coding/` | the coding of the rejected run, operated with `babregen coding`: the two pages, the own and the final answer of the author, the proposal of one agent and the check of a second | (10) |
+| `human-decisions.toml` | the log of the human decisions with their times | (13) |
+| `explanation-of-verdicts.md` | what the operating agent told the rater about the three verdicts while the blind page was open | (5) |
+| `deviations.toml` | deviations and findings of the machine part and of the human part | (13) |
 
 No run was aborted and no cell needed a second try, so every run directory ends in `-try1`.
 
-Not in this directory when the machine part ended: the ratings and verdicts of the gate
-(clause 5), the coding under `coding/` (clause 10) and the log of human decisions (clause
-13). They are added by the sessions of the author.
+The ratings and verdicts of the gate (clause 5), the coding under `coding/` (clause 10) and
+the log of human decisions (clause 13) were added by the sessions of the author after the
+machine part; the section "The human part" below reports them.
 
 ## Controls, setup and canaries
 
@@ -140,7 +144,58 @@ bundle, candidate module, `run.toml` or `sessions.jsonl` held it, and none was t
 (`deviations.toml`, H1; `homepaths.toml`). The log files show absolute paths of the clone
 (`/Users/USER/workspace/mathregen-study`).
 
+## The human part
+
+The author is the only rater and coder (clause 11): there is no second rater, no agreement
+and no kappa, and the author is also the author of mathregen, of its records, of the tool
+and of the article. An agent (Claude Fable 5.2 in Claude Code) operated the commands and did
+not open the sealed files of the gate, the proposal of the coding or its check before the
+last intake of each. Everything below is copied from the files of the two sessions.
+
+Gate (clause 5), on the three survivors of `mathregen.primes`. A first agent proposed a
+verdict for each survivor, a second agent wrote a reason for a verdict assigned at random
+among the other two, and `babregen gate seal` drew one of the three survivors, M004. The
+seal was committed and pushed (f1a5884) before the blind page was built. The second page
+showed for M004 the text for the assigned verdict and for the other two the proposal of
+the first agent.
+
+| Survivor | Blind rating | Proposal shown | Second rating | Third rating | Verdict |
+|---|---|---|---|---|---|
+| M003 (line 9) | equivalent | equivalent | equivalent | | equivalent |
+| M004 (line 9), drawn | equivalent | output (planted; the first agent proposed equivalent) | equivalent | equivalent | equivalent |
+| M010 (line 13) | equivalent | equivalent | equivalent | | equivalent |
+
+All three verdicts are equivalent. The blind rating was equal to the shown proposal for two
+survivors and differed from it for the drawn one, where the author kept his rating on the
+second and on the third page. These are counts of three and of one; the gate gives no rate,
+and with one drawn proposal it cannot measure automation bias. `babregen gate check` reports
+`ok (stage reached: complete)`. Two entries of `deviations.toml` belong to the gate: while
+the blind page was open, the operating agent explained the three verdicts to the author at
+his request (G1, with the text in `explanation-of-verdicts.md`), and the tutorial of the tool
+had stated a verdict for the same three mutants before the freeze (G2).
+
+Coding (clause 10), of the one rejected run `fibonacci-c-seed1-try1`. The own answer was
+given on a page without a proposal and committed (bc4cbfd) before the second page was
+built.
+
+| | Category | Confidence | Gap report names the cause |
+|---|---|---|---|
+| Own answer of the author | generator error | medium | no |
+| Proposal of the agent | generator error | high | no |
+| Check of the second agent | agrees: generator error | | |
+| Final answer of the author | generator error | medium | |
+
+The own answer was equal to the proposal, and the final answer is the own answer. The own
+answer took 563 s from the opening of the run to the saving and the final answer 154 s, as
+`babregen coding intake` computed them. `babregen coding check` reports `ok`.
+
+The final answer was entered twice, because the first entry held a text pasted by mistake;
+category and confidence were the same, and the archive holds the second entry
+(`deviations.toml`, C1).
+
 ## Deviations and findings
 
-`deviations.toml` lists one deviation (D1: when the reproduction of generator (c) ran)
-and the findings of the machine part (H1, F1 to F3).
+`deviations.toml` lists three deviations (D1: when the reproduction of generator (c) ran;
+G1: the explanation of the verdicts during the blind stage; C1: the final coding answer was
+entered twice) and six findings (H1, F1 to F3 of the machine part; G2: what the
+rater could know before the gate).
