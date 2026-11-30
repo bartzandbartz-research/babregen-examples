@@ -1,0 +1,4 @@
+# Written by `babregen ui`; the choice is made on its start page.
+format = 1
+pilots = ["mathregen"]
+protocol = "regen-protocol"
