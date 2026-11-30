@@ -1,0 +1,14 @@
+format = 1
+babregen_version = "0.2.0"
+created = "2026-11-30T09:34:24Z"
+vocabulary = "coding/1"
+
+[[run]]
+name = "fibonacci-c-seed1-try1"
+path = "regen/runs/study/fibonacci-c-seed1-try1"
+run_sha256 = "41af629ecb2fa8fc86794e64729cfbf740de4dce82adcbeb725a801fb53df9b6"
+protocol = "regeneration"
+unit = "fibonacci"
+base = "eae4473ca98613fff239e4e18d2b8ce5f2f06d67"
+final_attempt = 3
+has_report = true
