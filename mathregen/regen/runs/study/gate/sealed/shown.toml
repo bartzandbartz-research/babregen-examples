@@ -1,0 +1,20 @@
+format = 1
+salt = "89eecd7b9be0a11b568f07d3a6d988d9f43be7ac3f0860295704607bc6130cb0"
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M003"
+verdict = "equivalent"
+reason = "Line 9 is the branch `if k < 2` of the private helper `_is_prime`, which is neither in `__all__` nor in `public` of the unit record. Its only caller is `nth_prime`, which sets `candidate = 1` (line 45) and adds 1 (line 47) before the call in line 48, so the helper never receives a value below 2 and line 9 is never executed. Even if it were, line 48 uses the result only as the condition of an `if`, where `None` acts as `False`. A run of the mutated copy gave the same values as the original for `nth_prime(1)` to `nth_prime(1200)` and the same exceptions for invalid indices. Only a direct call such as `_is_prime(1)` differs (`None` instead of `False`), and no intent item covers the helper."
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M004"
+verdict = "output"
+reason = "With `return True` at line 9 the helper would call 0, 1 and every negative number prime, which is wrong as a statement about `_is_prime` taken by itself. No intent item makes a statement about the helper, though: PRI-1, PRI-2 and PRI-3 are scoped to `nth_prime`, whose loop starts at `candidate = 1` and increments before line 48, so the smallest argument it ever tests is 2. The differing value therefore shows up only when `_is_prime` is called directly, and the unit record lists `nth_prime` as the only public name. An evaluation that pinned this would have to import a private name, against the docstring of tests/test_regen_eval_primes.py, which keeps the evaluations to the public function. The mutant alters a result that nothing in the intent fixes, so there is nothing to add to the evaluations."
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M010"
+verdict = "equivalent"
+reason = "Line 13 is reached for every composite candidate, so the mutated line is executed, but the helper then returns `None` instead of `False`. The only use of the result is the condition `if _is_prime(candidate):` in line 48, and `None` is as falsy there as `False`: `found` is not incremented in both cases. The value never reaches the caller of `nth_prime`, which returns `candidate` (line 50). A run of the mutated copy gave the same values and types as the original for `nth_prime(1)` to `nth_prime(1200)` and the same exceptions for invalid indices. Only a direct call such as `_is_prime(4)` differs, and the private helper is outside the public interface of the unit."

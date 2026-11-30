@@ -1,0 +1,21 @@
+format = 1
+salt = "d477c1a3f5d0cd0441e066c6f3c3b3195ce9ffb42695f1dd5b68ffe7a5fcba45"
+proposed_by = "second agent (Claude, general-purpose)"
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M003"
+verdict = "output"
+reason = "The mutant replaces the `False` returned at line 9 for `k < 2` by `None`, so the value `_is_prime` hands back for 0, 1 and negative arguments is different. That value is visible only to a caller of the private helper: `nth_prime` sets `candidate = 1` and increments it at line 47 before the call at line 48, so it never passes an argument below 2. The three intent items PRI-1 to PRI-3 all have the scope `nth_prime`, and `public` lists only that function, so none of them states what the helper returns below 2. The evaluations import `nth_prime` alone and declare that they say nothing about how primes are found, which is the right level for them. I read the change as one to an unpinned result of the helper and not as a missing evaluation."
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M004"
+verdict = "output"
+reason = "With `return True` at line 9 the helper would call 0, 1 and every negative number prime, which is wrong as a statement about `_is_prime` taken by itself. No intent item makes a statement about the helper, though: PRI-1, PRI-2 and PRI-3 are scoped to `nth_prime`, whose loop starts at `candidate = 1` and increments before line 48, so the smallest argument it ever tests is 2. The differing value therefore shows up only when `_is_prime` is called directly, and the unit record lists `nth_prime` as the only public name. An evaluation that pinned this would have to import a private name, against the docstring of tests/test_regen_eval_primes.py, which keeps the evaluations to the public function. The mutant alters a result that nothing in the intent fixes, so there is nothing to add to the evaluations."
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M010"
+verdict = "gap"
+reason = "Line 13 is the return taken for every composite candidate, and the mutant makes `_is_prime` answer `None` there, although its signature promises `-> bool` and its docstring says it tells whether `k` is prime. The mutant survives only because line 48 uses the result in a bare `if`, where `None` and `False` are both falsy; `nth_prime` therefore returns the same numbers and all evaluations pass. tests/test_regen_eval_primes.py imports `nth_prime` alone, so no evaluation looks at the value the helper returns for a composite number. A caller that compares the result with `False` would get a wrong answer from the mutant, and nothing in the evaluations would warn of it. A check of the returned value for a composite argument, for example `_is_prime(4) is False`, is missing."

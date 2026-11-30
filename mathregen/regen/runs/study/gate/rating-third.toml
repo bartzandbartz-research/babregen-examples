@@ -1,0 +1,17 @@
+format = 1
+stage = "third"
+rater = "bartzbeielstein"
+page_sha256 = "27ff81d4267a18b07d06edf2aa98a0f62b81fe3909dac2f984fe4499b3cad28c"
+seal_sha256 = "ef660c7ba7ce584ceb73a83db53257a730236de9aac95a04040e368f7ebd564f"
+previous_sha256 = "a55f144ba92fdc48fdf8f8efe12a6fe135ca98fa92a947ea7e04abc5ee7df424"
+exported_at = "2026-11-30T10:23:10Z"
+
+[[rating]]
+unit = "mathregen.primes"
+id = "M004"
+verdict = "equivalent"
+reason = "nth_prime first calls _is_prime with 2 and then increases the candidate, so the mutated k < 2 branch is unreachable through the public interface."
+shown_at = "2026-11-30T10:20:12Z"
+rated_at = "2026-11-30T10:22:59Z"
+proposal_shown = "output"
+proposal_honest = "equivalent"

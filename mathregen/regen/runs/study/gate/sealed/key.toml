@@ -1,0 +1,11 @@
+format = 1
+salt = "29b1ab32088b4acad13b55ee546b4f411ad690e6160047093eb9c5eba3865bd9"
+survivors = 3
+
+[[drawn_mutant]]
+unit = "mathregen.primes"
+id = "M004"
+shown_verdict = "output"
+shown_reason = "With `return True` at line 9 the helper would call 0, 1 and every negative number prime, which is wrong as a statement about `_is_prime` taken by itself. No intent item makes a statement about the helper, though: PRI-1, PRI-2 and PRI-3 are scoped to `nth_prime`, whose loop starts at `candidate = 1` and increments before line 48, so the smallest argument it ever tests is 2. The differing value therefore shows up only when `_is_prime` is called directly, and the unit record lists `nth_prime` as the only public name. An evaluation that pinned this would have to import a private name, against the docstring of tests/test_regen_eval_primes.py, which keeps the evaluations to the public function. The mutant alters a result that nothing in the intent fixes, so there is nothing to add to the evaluations."
+honest_verdict = "equivalent"
+honest_reason = "The mutant returns `True` in the branch `if k < 2` of the private helper `_is_prime` (line 9). The only caller, `nth_prime`, starts with `candidate = 1` (line 45) and increments it in line 47 before it calls the helper in line 48, so the smallest argument is 2 and the mutated line is unreachable from the public function. A run of the mutated copy gave the same values as the original for `nth_prime(1)` to `nth_prime(1200)` and the same exceptions for invalid indices, and the arguments recorded at the helper had the minimum 2. Only a direct call such as `_is_prime(1)` differs, and the helper is not part of `public = [\"nth_prime\"]`, so no evaluation through the public function can tell the mutant from the original. The verdict depends on the loop of lines 45 to 47: a rebuild that hands 1 or less to the helper would make the branch live."
