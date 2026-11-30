@@ -1,0 +1,47 @@
+M001 killed (3 failed)
+M002 killed (3 failed)
+M003 SURVIVED (survived)
+M004 SURVIVED (survived)
+M005 killed (3 failed)
+M006 killed (3 failed)
+M007 killed (timeout)
+M008 killed (timeout)
+M009 killed (3 failed)
+M010 SURVIVED (survived)
+M011 killed (3 failed)
+M012 killed (timeout)
+M013 killed (3 failed)
+M014 killed (timeout)
+M015 killed (timeout)
+M016 killed (7 failed)
+M017 killed (3 failed)
+M018 killed (6 failed)
+M019 killed (3 failed)
+M020 killed (2 failed)
+M021 killed (2 failed)
+M022 killed (1 failed)
+M023 killed (3 failed)
+M024 killed (3 failed)
+M025 killed (3 failed)
+M026 killed (timeout)
+M027 killed (3 failed)
+M028 killed (3 failed)
+M029 killed (timeout)
+M030 killed (3 failed)
+M031 killed (3 failed)
+# Mutation score: mathregen.primes
+
+10 evaluations in tests/test_regen_eval_primes.py, 31 mutants.
+
+Base commit `eae4473ca98613fff239e4e18d2b8ce5f2f06d67`, working tree clean; Python 3.14.2, pytest 9.2.0.
+
+## Surviving mutants
+
+| mutant | line | operator | original | mutated |
+|---|---:|---|---|---|
+| M003 | 9 | return | `return False` | `return None` |
+| M004 | 9 | constant | `False` | `True` |
+| M010 | 13 | return | `return False` | `return None` |
+
+Mutation score: 28/31 (90 %).
+wrote regen/runs/study/mutation/primes.toml

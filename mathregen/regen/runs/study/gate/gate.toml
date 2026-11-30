@@ -1,0 +1,57 @@
+format = 1
+babregen_version = "0.2.0"
+created = "2026-11-30T09:24:30Z"
+vocabulary = "gate/1"
+drawn_rule = "0 if n == 1 else max(1, (n + 5) // 10)"
+
+[[report]]
+path = "regen/runs/study/mutation/fibonacci.toml"
+sha256 = "3f77576f7abe5d3335ce964589e4e8e50f301efa6db890749e60776bf0f2b269"
+unit = "mathregen.fibonacci"
+base = "eae4473ca98613fff239e4e18d2b8ce5f2f06d67"
+planted = 11
+killed = 11
+
+[[report]]
+path = "regen/runs/study/mutation/primes.toml"
+sha256 = "fe02b16b6fd79522d5aab5c77f667f01b9c79e232cfa62f7f780b208add620a5"
+unit = "mathregen.primes"
+base = "eae4473ca98613fff239e4e18d2b8ce5f2f06d67"
+planted = 31
+killed = 28
+
+[[survivor]]
+unit = "mathregen.primes"
+id = "M003"
+module = "src/mathregen/primes.py"
+line = 9
+end_line = 9
+operator = "return"
+original = "return False"
+mutated = "return None"
+diff = "--- original\n+++ M003\n@@ -5,5 +5,5 @@\n     \"\"\"Whether `k` is prime, by trial division up to its square root.\"\"\"\n     if k < 2:\n-        return False\n+        return None\n     divisor = 2\n     while divisor * divisor <= k:\n"
+excerpt = "     6  def _is_prime(k: int) -> bool:\n     7      \"\"\"Whether `k` is prime, by trial division up to its square root.\"\"\"\n     8      if k < 2:\n>    9          return False\n    10      divisor = 2\n    11      while divisor * divisor <= k:\n    12          if k % divisor == 0:\n    13              return False\n    14          divisor += 1\n    15      return True"
+
+[[survivor]]
+unit = "mathregen.primes"
+id = "M004"
+module = "src/mathregen/primes.py"
+line = 9
+end_line = 9
+operator = "constant"
+original = "False"
+mutated = "True"
+diff = "--- original\n+++ M004\n@@ -5,5 +5,5 @@\n     \"\"\"Whether `k` is prime, by trial division up to its square root.\"\"\"\n     if k < 2:\n-        return False\n+        return True\n     divisor = 2\n     while divisor * divisor <= k:\n"
+excerpt = "     6  def _is_prime(k: int) -> bool:\n     7      \"\"\"Whether `k` is prime, by trial division up to its square root.\"\"\"\n     8      if k < 2:\n>    9          return False\n    10      divisor = 2\n    11      while divisor * divisor <= k:\n    12          if k % divisor == 0:\n    13              return False\n    14          divisor += 1\n    15      return True"
+
+[[survivor]]
+unit = "mathregen.primes"
+id = "M010"
+module = "src/mathregen/primes.py"
+line = 13
+end_line = 13
+operator = "return"
+original = "return False"
+mutated = "return None"
+diff = "--- original\n+++ M010\n@@ -9,5 +9,5 @@\n     while divisor * divisor <= k:\n         if k % divisor == 0:\n-            return False\n+            return None\n         divisor += 1\n     return True\n"
+excerpt = "     6  def _is_prime(k: int) -> bool:\n     7      \"\"\"Whether `k` is prime, by trial division up to its square root.\"\"\"\n     8      if k < 2:\n     9          return False\n    10      divisor = 2\n    11      while divisor * divisor <= k:\n    12          if k % divisor == 0:\n>   13              return False\n    14          divisor += 1\n    15      return True"
