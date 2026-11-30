@@ -1,0 +1,17 @@
+format = 1
+stage = "final"
+coder = "bartzbeielstein"
+page_sha256 = "84eee9803f0658c57f2907eb7b5091c735c43d4234237fe336d8beb970a1f061"
+previous_sha256 = "5767cbfbd1c36fa8ef87249f05dab8237436936cc1c6193f38275017fd6fb4de"
+exported_at = "2026-11-30T10:33:26Z"
+
+[[run]]
+name = "fibonacci-c-seed1-try1"
+run_sha256 = "41af629ecb2fa8fc86794e64729cfbf740de4dce82adcbeb725a801fb53df9b6"
+proposal_sha256 = "156ee9139d7a4fb94534bfe6bb9a06f0ef5d80b7286f9e1595603509d4b06577"
+started_at = "2026-11-30T10:30:44Z"
+saved_at = "2026-11-30T10:33:18Z"
+category = "generator error"
+confidence = "medium"
+reason = "Although line 44 in the test script uses bool, they are in Python a subclass of int, so the test fails."
+note = ""
