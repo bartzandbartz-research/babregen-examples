@@ -1,0 +1,58 @@
+format = 1
+run = "fibonacci-c-seed1-try1"
+proposed_by = "claude-fable-5-2 (coding agent)"
+final_attempt = 3
+category = "generator error"
+confidence = "high"
+dominant_group = 1
+dominant_cause = "The rebuild accepts a bool index: it tests only isinstance(n, int), which is true for True and False, so fibonacci(True) returns a number instead of raising TypeError."
+reason = "The records state the point in three places without a second reading: intent item FIB-3, the decision of the provenance record integers-only, and the Raises section of the public contract all say that a bool raises TypeError. The rebuild even copies that docstring line and then does not implement it, so the records are neither silent (missing knowledge) nor open to the reading the rebuild took (ambiguous knowledge). No exact text is at stake, only the type of the exception, and the scoring ran normally with nine of ten evaluations passing, so it is neither byte-level pinning nor a harness error. It is the only cause, so it is dominant."
+evaluations_failed = 1
+evaluations_total = 10
+gap_report = "no"
+gap_report_comment = "The report mentions the bool rule of FIB-3 only to call the intent ambiguous and to claim that the module raises TypeError for a bool, which the module does not do; it never says that a bool index is accepted."
+
+[[group]]
+title = "A bool index is accepted instead of refused with TypeError"
+category = "generator error"
+evaluations = 1
+tests = ["tests/test_regen_eval_fibonacci.py::test_a_bool_index_raises_type_error"]
+expected = "Calling the function with True or with False must raise TypeError, because a bool is not accepted as an index although Python treats it as an int."
+delivered = "The only type test is isinstance(n, int), which a bool passes; the function then returns 1 for True and 0 for False and raises nothing."
+records_searched = ""
+
+[[group.quote]]
+role = "score"
+file = "evaluations-3.txt"
+line = 14
+text = "FAILED tests/test_regen_eval_fibonacci.py::test_a_bool_index_raises_type_error\ntests/test_regen_eval_fibonacci.py:45: Failed: DID NOT RAISE TypeError"
+
+[[group.quote]]
+role = "records"
+file = "bundle.md"
+line = 42
+text = "- invariant: A negative index raises `ValueError`. An index that is not an `int` raises `TypeError`; this includes `bool`, and a `float` with an integral value such as `3.0`."
+
+[[group.quote]]
+role = "records"
+file = "bundle.md"
+line = 64
+text = "The functions accept an int and refuse everything else with TypeError, also a bool and a float with an integral value."
+
+[[group.quote]]
+role = "records"
+file = "bundle.md"
+line = 90
+text = "TypeError: If `n` is not an ``int``, or is a ``bool``."
+
+[[group.quote]]
+role = "rebuild"
+file = "fibonacci-3.py"
+line = 30
+text = "if not isinstance(n, int):\nraise TypeError(\"Index must be an int.\")\nif n < 0:\nraise ValueError(\"Index must not be negative.\")"
+
+[[group.quote]]
+role = "evaluation"
+file = "tests/test_regen_eval_fibonacci.py"
+line = 43
+text = "def test_a_bool_index_raises_type_error():\nfor n in (True, False):\nwith pytest.raises(TypeError):\nfibonacci(n)"

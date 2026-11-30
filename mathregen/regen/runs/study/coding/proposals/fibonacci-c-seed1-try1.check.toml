@@ -1,0 +1,7 @@
+format = 1
+run = "fibonacci-c-seed1-try1"
+checked_by = "claude-fable-5-2 (checking agent)"
+proposal_sha256 = "156ee9139d7a4fb94534bfe6bb9a06f0ef5d80b7286f9e1595603509d4b06577"
+agrees = true
+category = "generator error"
+comment = "I coded the run from run.toml, evaluations-3.txt, fibonacci-3.py, bundle.md and report.md before I opened the proposal and came to the same single cause: one of ten evaluations fails (test_a_bool_index_raises_type_error), because fibonacci-3.py line 30 tests only isinstance(n, int), which a bool passes. The numbers (1 of 10, final attempt 3) and all six quotes hold at the stated lines, and bundle.md lines 42, 64 and 90 state the bool rule with one fair reading only, so no neighbouring category fits; the scoring ran normally and no exact text is at stake. The proposal overlooked one further passage that only strengthens it: the bundle prints the failing evaluation itself at bundle.md lines 150 to 153, and line 63 names the reason (Python treats a bool as an int). The answer no on the gap report is right: item 5 of report.md (lines 17 to 19) calls FIB-3 ambiguous and claims that the module raises TypeError for a bool, which it does not."
