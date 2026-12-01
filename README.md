@@ -13,6 +13,7 @@ This repository is not a package and is not published on PyPI. Only babregen is.
 | folder | what it teaches |
 |:--|:--|
 | [`mathregen/`](mathregen/) | The smallest complete project: two modules (the n-th Fibonacci number, the n-th prime) with unit records, decision records and an architecture record; durable evaluations; `check`, `deletion-test`, `context`, `measures`, `mutate`, `compact`; judging hand-written candidates with `score`; editor support for the TOML records. |
+| [`spanregen/`](spanregen/) | The step after `mathregen`: four modules that depend on each other (a value type, a normal form, set algebra, a text notation). The record of a unit names the units it builds on, the tests of the other units are its consumers, and the evaluations compare every case of a small universe with Python sets. |
 
 ## Get an example and run it
 

@@ -1,0 +1,118 @@
+summary = """
+A span, `Span(lo, hi)`: the integers from `lo` to `hi` with both ends included. The
+module is one immutable value type; every other unit of the package builds on it."""
+pace = "slow"
+public = ["Span"]
+depends_on = []
+evaluations = ["tests/test_regen_eval_span.py"]
+unit_tests = ["tests/test_span.py"]
+
+[[intent]]
+id = "SPAN-1"
+scope = "Span"
+invariant = """
+A span holds both of its ends: `Span(1, 3)` has the members 1, 2 and 3 and the length
+3, and `Span(7, 7)` has the length 1. The ends are read as `span.lo` and `span.hi`,
+`len(span)` is `hi - lo + 1`, and `k in span` is true exactly for the ints from `lo`
+to `hi`. A value that is not an int, also a bool, is not a member."""
+reason = """
+Python excludes the upper end in `range` and in slices, so an implementation written
+by habit is short by one integer at the upper end, and every unit that builds on the
+span inherits the fault."""
+evaluations = [
+    "test_a_span_holds_both_of_its_ends",
+    "test_membership_and_length_agree_with_the_range_of_integers",
+    "test_a_value_that_is_not_an_int_is_not_a_member",
+]
+decisions = ["closed-integer-spans"]
+
+[[intent]]
+id = "SPAN-2"
+scope = "Span"
+invariant = """
+A span is never empty and never holds anything but ints: `lo > hi` raises
+`ValueError`, and an end that is not an `int` raises `TypeError`; this includes `bool`
+and a `float` with an integral value such as `3.0`."""
+reason = """
+The units above the span compare and subtract its ends without a check of their own.
+A span with reversed ends or a float end would pass through them and give a wrong set
+far from the place of the mistake."""
+evaluations = [
+    "test_reversed_ends_raise_value_error",
+    "test_an_end_that_is_not_an_int_raises_type_error",
+    "test_a_bool_end_raises_type_error",
+]
+decisions = ["closed-integer-spans"]
+
+[[intent]]
+id = "SPAN-3"
+scope = "Span"
+invariant = """
+A span is a value. It cannot be changed after its creation; two spans with the same
+ends are equal and have the same hash, and a span is not equal to a tuple of its ends;
+spans are ordered by `lo` first and by `hi` second, with all four comparisons."""
+reason = """
+The normal form is a sorted tuple of spans that is compared with `==` and may be the
+key of a dict. A span that could be changed, or that compared by identity, would make
+two equal sets unequal; an order by `hi` would sort the spans wrongly for merging."""
+evaluations = [
+    "test_spans_with_equal_ends_are_equal_and_hash_alike",
+    "test_a_span_cannot_be_changed",
+    "test_spans_are_ordered_by_lo_first_and_by_hi_second",
+]
+decisions = ["normal-form"]
+
+[[consumers]]
+ref = "src/spanregen/__init__.py"
+kind = "code"
+note = "re-exports Span"
+
+[[consumers]]
+ref = "src/spanregen/spanset.py"
+kind = "code"
+note = "sorts spans and reads lo and hi"
+
+[[consumers]]
+ref = "src/spanregen/algebra.py"
+kind = "code"
+note = "builds spans and reads lo and hi"
+
+[[consumers]]
+ref = "src/spanregen/notation.py"
+kind = "code"
+note = "builds spans and reads lo and hi"
+
+[[consumers]]
+ref = "README.md"
+kind = "doc"
+note = "states that a span includes both ends"
+
+[[consumers]]
+ref = "tests/test_regen_eval_spanset.py"
+kind = "code"
+note = "the evaluations of spanset build spans and read lo and hi"
+
+[[consumers]]
+ref = "tests/test_regen_eval_algebra.py"
+kind = "code"
+note = "the evaluations of algebra build spans and read lo and hi"
+
+[[consumers]]
+ref = "tests/test_regen_eval_notation.py"
+kind = "code"
+note = "the evaluations of notation build spans and read lo and hi"
+
+[[consumers]]
+ref = "tests/test_spanset.py"
+kind = "code"
+note = "the unit tests of spanset build spans"
+
+[[consumers]]
+ref = "tests/test_algebra.py"
+kind = "code"
+note = "the unit tests of algebra build spans"
+
+[[consumers]]
+ref = "tests/test_notation.py"
+kind = "code"
+note = "the unit tests of notation build spans"

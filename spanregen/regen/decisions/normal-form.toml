@@ -1,0 +1,29 @@
+title = "Every set of integers has exactly one normal form"
+date = 2026-12-01
+status = "active"
+driver = """
+The same set of integers can be written with many collections of spans. If functions
+returned any of them, two results could be the same set and compare unequal, and every
+caller would have to merge spans before a comparison."""
+decision = """
+The normal form of a set is the tuple of its spans in increasing order in which no two
+spans overlap and no two spans touch. Because the members are integers, Span(1, 3) and
+Span(4, 5) touch and are one span, Span(1, 5). Every function of the package that
+returns a set returns its normal form, and accepts its arguments in any form. Two sets
+are equal exactly if their normal forms are equal. The normal form is a tuple, so it
+is immutable and can be a key of a dict."""
+approved_by = "bartzbeielstein"
+evidence = ["file:src/spanregen/spanset.py", "file:tests/test_regen_eval_spanset.py"]
+assumes = ["the sets have few spans, so that sorting them at every call costs nothing that matters"]
+
+[[alternatives]]
+option = "merge overlapping spans only, and keep touching spans apart"
+rejected_because = "1..3,4..5 and 1..5 would be the same integers in two forms"
+
+[[alternatives]]
+option = "require arguments in normal form and reject every other collection"
+rejected_because = "every caller would call normalize first, and a forgotten call would be an error far from its cause"
+
+[[alternatives]]
+option = "a class SpanSet with operators"
+rejected_because = "it adds state and a second public type; functions on tuples keep each unit small enough for one model session"

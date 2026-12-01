@@ -1,0 +1,43 @@
+# Compilation target of spanregen: the shape every regenerated module must fit into.
+# `babregen check` enforces [allowed] on the whole src/ tree.
+
+package = "spanregen"
+source_dir = "src"
+
+# Provenance of this file: the protocol under which a unit is regenerated.
+decisions = ["regen-protocol"]
+
+# Where consumers are searched: Python files below scan_dirs, text of doc_globs.
+scan_dirs = ["src", "tests", "scripts"]
+doc_globs = ["README.md"]
+
+conventions = [
+    "Python >= 3.13, standard library only: [project].dependencies stays empty",
+    "one module per unit; the package __init__ re-exports the public names",
+    "the ends of a span are Python ints; no floating-point arithmetic",
+    "a set of integers leaves a function as a tuple of spans in normal form",
+    "Google-style docstring with a live ```{python} Examples block for every public name",
+]
+
+open_choices = [
+    "how Span is built (a dataclass, a NamedTuple subclass, a class with __slots__)",
+    "the algorithm (sorting and merging, a sweep over the ends)",
+    "how the text is read (a regular expression, a hand-written scanner)",
+    "private helpers and their names",
+    "the wording of error messages",
+]
+
+known_cycles = []
+
+[pace]
+fast = "the durable evaluations (make regen-eval) and a clean babregen check"
+slow = "the durable evaluations, a clean babregen check and a decision record"
+
+# Module -> modules of the package it may import. The order is span, spanset, and
+# then algebra and notation side by side; only the package __init__ imports all four.
+[allowed]
+"__init__" = ["span", "spanset", "algebra", "notation"]
+span = []
+spanset = ["span"]
+algebra = ["span", "spanset"]
+notation = ["span", "spanset"]

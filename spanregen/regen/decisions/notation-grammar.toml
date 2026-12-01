@@ -1,0 +1,33 @@
+title = "The text notation separates the ends of a span with two dots"
+date = 2026-12-01
+status = "active"
+driver = """
+A set of integers has to be read from and written to text, for a command line or a
+configuration file. The familiar notation of page ranges, 1-3,7, uses the hyphen for
+two things once negative integers are allowed."""
+decision = """
+(1) Grammar: a text is a list of items separated by commas; an item is an integer or
+two integers with `..` between them, the smaller one first; an integer is an optional
+`-` and one or more of the digits 0 to 9. White space around an integer is ignored.
+An empty text, or one of white space only, is the empty set.
+(2) Reading is tolerant in order: items may come in any order and may overlap, and the
+result is the normal form. Reading is strict in form: an empty item, as in `1,,2` or
+after a trailing comma, a sign `+`, an underscore, a digit outside 0 to 9, a third
+dot and reversed ends raise ValueError.
+(3) Writing is canonical: the normal form, a comma without a space between spans, a
+span of one integer as that integer. Reading the written text gives the same set."""
+approved_by = "bartzbeielstein"
+evidence = ["file:src/spanregen/notation.py"]
+assumes = ["the text is written by people or by render, and is short"]
+
+[[alternatives]]
+option = "the hyphen between the ends, as in page ranges"
+rejected_because = "-3--1 and 1--1 are hard to read, and the sign and the separator need a rule of their own"
+
+[[alternatives]]
+option = "accept every text that int() accepts as an integer"
+rejected_because = "int() accepts `+3`, `1_000` and digits of other scripts, and the written form would no longer be the only form of a number"
+
+[[alternatives]]
+option = "reversed ends as the same span"
+rejected_because = "9..1 is more likely a typing error than a span"

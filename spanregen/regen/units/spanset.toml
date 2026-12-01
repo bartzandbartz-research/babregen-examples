@@ -1,0 +1,86 @@
+summary = """
+The normal form of a set of integers, `normalize(spans)`: the spans in increasing
+order, without overlaps and without touching neighbours. The module is one public
+function without state."""
+pace = "fast"
+public = ["normalize"]
+depends_on = ["spanregen.span"]
+evaluations = ["tests/test_regen_eval_spanset.py"]
+unit_tests = ["tests/test_spanset.py"]
+
+[[intent]]
+id = "SET-1"
+scope = "normalize"
+invariant = """
+The result covers exactly the integers of the argument, its spans increase, and
+between two neighbours lies at least one integer that is not covered. Touching spans
+are one span: `normalize([Span(4, 5), Span(1, 3)]) == (Span(1, 5),)`. The empty set
+is `()`, and the normal form of a normal form is itself."""
+reason = """
+Texts on intervals of real numbers merge spans that overlap. For integers `1..3` and
+`4..5` do not overlap and still are the same set as `1..5`; an implementation that
+follows the texts leaves them apart, and equal sets compare unequal."""
+evaluations = [
+    "test_touching_spans_become_one_span",
+    "test_the_empty_set_is_the_empty_tuple",
+    "test_every_list_of_up_to_three_spans_gets_the_normal_form_of_its_members",
+    "test_the_normal_form_is_increasing_and_has_a_gap_between_neighbours",
+    "test_normalizing_a_normal_form_changes_nothing",
+]
+decisions = ["normal-form"]
+
+[[intent]]
+id = "SET-2"
+scope = "normalize"
+invariant = """
+The argument may be any iterable of spans, also an iterator that can be read once, in
+any order and with repetitions; it is not changed. The result is a `tuple`. The work
+depends on the number of spans and not on their length."""
+reason = """
+The other units pass whatever their caller gave them. An implementation that sorts the
+list of the caller in place, that reads the argument twice, or that lists the members
+of a span fails for a caller and not in a simple test."""
+evaluations = [
+    "test_the_order_and_the_repetition_of_the_spans_do_not_matter",
+    "test_any_iterable_is_accepted_and_the_result_is_a_tuple",
+    "test_the_argument_is_not_changed",
+    "test_spans_far_apart_and_long_spans_are_no_effort",
+]
+decisions = ["normal-form"]
+
+[[intent]]
+id = "SET-3"
+scope = "normalize"
+invariant = """
+An item that is not a `Span` raises `TypeError`, also a tuple of two ints and a string
+in the text notation; so does an argument that is not iterable, and a single `Span`
+in place of a collection."""
+reason = """
+A tuple `(1, 3)` sorts and unpacks like a span, so an implementation without a check
+accepts it and returns tuples among the spans; the fault appears later, in a unit
+that reads `.lo`."""
+evaluations = [
+    "test_an_item_that_is_not_a_span_raises_type_error",
+    "test_an_argument_that_is_not_an_iterable_of_spans_raises_type_error",
+]
+decisions = ["closed-integer-spans"]
+
+[[consumers]]
+ref = "src/spanregen/__init__.py"
+kind = "code"
+note = "re-exports normalize"
+
+[[consumers]]
+ref = "src/spanregen/algebra.py"
+kind = "code"
+note = "normalizes its arguments and its union"
+
+[[consumers]]
+ref = "src/spanregen/notation.py"
+kind = "code"
+note = "normalizes what it reads and what it writes"
+
+[[consumers]]
+ref = "README.md"
+kind = "doc"
+note = "states the normal form and shows that touching spans merge"

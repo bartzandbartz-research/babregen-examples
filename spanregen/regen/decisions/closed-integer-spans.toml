@@ -1,0 +1,24 @@
+title = "A span is a closed interval of Python ints"
+date = 2026-12-01
+status = "active"
+driver = """
+An interval has two conventions for its upper end, included or excluded, and Python
+uses the excluded one in range() and in slices. The package has to state one of them
+before the first caller relies on it. Python also treats a bool as an int."""
+decision = """
+A span includes both of its ends: Span(1, 3) holds 1, 2 and 3, and Span(7, 7) holds
+the single integer 7. A span is never empty, so lo <= hi always holds, and the empty
+set is a collection without spans. The ends are ints; a bool and a float, also one
+with an integral value, are refused with TypeError. The text notation 1..3 shows both
+ends as the reader sees them in the set."""
+approved_by = "bartzbeielstein"
+evidence = ["file:src/spanregen/span.py", "file:README.md"]
+assumes = ["no caller needs intervals of real numbers, where an end can be open"]
+
+[[alternatives]]
+option = "half-open spans, as range(lo, hi)"
+rejected_because = "the notation 1..3 would not show the largest member, and a span of one integer would be written 7..8"
+
+[[alternatives]]
+option = "allow lo > hi as an empty span"
+rejected_because = "the empty set would have many forms, and every function would have to filter them"
