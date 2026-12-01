@@ -1,0 +1,92 @@
+format = 1
+unit = "mathregen.fibonacci"
+module = "src/mathregen/fibonacci.py"
+module_sha256 = "6e0c1414b03418bc64d216dc5d2fe2ba381e7e164f53433aa993abaea9bd3c2b"
+babregen_version = "0.3.1"
+base = "4b5700adb0d5e7c4aebc5eed20dbfca774dba7d7"
+dirty = false
+python = "3.14.2"
+pytest = "9.2.0"
+packages_sha256 = "f9419d5572f0667a654b7f6c626c37a4d65f554d862e2d0698f0323a930d994c"
+timeout_s = 10.0
+evaluations = ["tests/test_regen_eval_fibonacci.py"]
+baseline_passed = 10
+planted = 7
+killed = 7
+
+[[mutant]]
+id = "M001"
+line = 29
+end_line = 30
+operator = "condition"
+original = "if isinstance(n, bool) or not isinstance(n, int)"
+mutated = "if not (isinstance(n, bool) or not isinstance(n, int))"
+diff = "--- original\n+++ M001\n@@ -25,5 +25,5 @@\n         ```\n     \"\"\"\n-    if isinstance(n, bool) or not isinstance(n, int):\n+    if not (isinstance(n, bool) or not isinstance(n, int)):\n         raise TypeError(f'n must be an int, not {type(n).__name__}')\n     if n < 0:\n"
+killed = true
+detail = "5 failed"
+
+[[mutant]]
+id = "M002"
+line = 29
+end_line = 29
+operator = "boolean"
+original = "isinstance(n, bool) or not isinstance(n, int)"
+mutated = "isinstance(n, bool) and (not isinstance(n, int))"
+diff = "--- original\n+++ M002\n@@ -25,5 +25,5 @@\n         ```\n     \"\"\"\n-    if isinstance(n, bool) or not isinstance(n, int):\n+    if isinstance(n, bool) and (not isinstance(n, int)):\n         raise TypeError(f'n must be an int, not {type(n).__name__}')\n     if n < 0:\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M003"
+line = 29
+end_line = 29
+operator = "negation"
+original = "not isinstance(n, int)"
+mutated = "isinstance(n, int)"
+diff = "--- original\n+++ M003\n@@ -25,5 +25,5 @@\n         ```\n     \"\"\"\n-    if isinstance(n, bool) or not isinstance(n, int):\n+    if isinstance(n, bool) or isinstance(n, int):\n         raise TypeError(f'n must be an int, not {type(n).__name__}')\n     if n < 0:\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M004"
+line = 30
+end_line = 30
+operator = "raise"
+original = "raise TypeError(f'n must be an int, not {type(n).__name__}')"
+mutated = "pass"
+diff = "--- original\n+++ M004\n@@ -26,5 +26,5 @@\n     \"\"\"\n     if isinstance(n, bool) or not isinstance(n, int):\n-        raise TypeError(f'n must be an int, not {type(n).__name__}')\n+        pass\n     if n < 0:\n         raise ValueError(f'n must not be negative, got {n}')\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M005"
+line = 31
+end_line = 31
+operator = "compare"
+original = "n < 0"
+mutated = "n <= 0"
+diff = "--- original\n+++ M005\n@@ -27,5 +27,5 @@\n     if isinstance(n, bool) or not isinstance(n, int):\n         raise TypeError(f'n must be an int, not {type(n).__name__}')\n-    if n < 0:\n+    if n <= 0:\n         raise ValueError(f'n must not be negative, got {n}')\n     previous, current = (0, 1)\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M006"
+line = 31
+end_line = 31
+operator = "constant"
+original = "0"
+mutated = "1"
+diff = "--- original\n+++ M006\n@@ -27,5 +27,5 @@\n     if isinstance(n, bool) or not isinstance(n, int):\n         raise TypeError(f'n must be an int, not {type(n).__name__}')\n-    if n < 0:\n+    if n < 1:\n         raise ValueError(f'n must not be negative, got {n}')\n     previous, current = (0, 1)\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M007"
+line = 32
+end_line = 32
+operator = "raise"
+original = "raise ValueError(f'n must not be negative, got {n}')"
+mutated = "pass"
+diff = "--- original\n+++ M007\n@@ -28,5 +28,5 @@\n         raise TypeError(f'n must be an int, not {type(n).__name__}')\n     if n < 0:\n-        raise ValueError(f'n must not be negative, got {n}')\n+        pass\n     previous, current = (0, 1)\n     for _ in range(n):\n"
+killed = true
+detail = "1 failed"
