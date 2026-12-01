@@ -1,2 +1,0 @@
-PASS import mathregen
-PASS docstring example nth_prime #1
