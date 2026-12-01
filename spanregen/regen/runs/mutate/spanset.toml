@@ -1,0 +1,169 @@
+format = 1
+unit = "spanregen.spanset"
+module = "src/spanregen/spanset.py"
+module_sha256 = "13f32129bc1bb58bfe8479052d39580d57349e9a343e99964fadd246923c95c1"
+babregen_version = "0.4.0"
+base = "2f3de921b25e9d4d2018bcc8c65ccf497032ac10"
+dirty = false
+python = "3.14.2"
+pytest = "9.2.0"
+packages_sha256 = "11dd08eeb953680d0ab44b2bc2c9a41270c5ebd4278054e9a27c9a0c647e10d2"
+timeout_s = 10.0
+evaluations = ["tests/test_regen_eval_spanset.py"]
+baseline_passed = 17
+planted = 14
+killed = 13
+
+[[mutant]]
+id = "M001"
+line = 38
+end_line = 38
+operator = "negation"
+original = "not isinstance(item, Span)"
+mutated = "isinstance(item, Span)"
+diff = "--- original\n+++ M001\n@@ -32,5 +32,5 @@\n     items = list(spans)\n     for item in items:\n-        if not isinstance(item, Span):\n+        if isinstance(item, Span):\n             raise TypeError(f'every item must be a Span, not {type(item).__name__}')\n     merged: list[Span] = []\n"
+killed = true
+detail = "12 failed"
+
+[[mutant]]
+id = "M002"
+line = 39
+end_line = 39
+operator = "raise"
+original = "raise TypeError(f'every item must be a Span, not {type(item).__name..."
+mutated = "pass"
+diff = "--- original\n+++ M002\n@@ -33,5 +33,5 @@\n     for item in items:\n         if not isinstance(item, Span):\n-            raise TypeError(f'every item must be a Span, not {type(item).__name__}')\n+            pass\n     merged: list[Span] = []\n     for span in sorted(items):\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M003"
+line = 42
+end_line = 46
+operator = "condition"
+original = "if merged and span.lo <= merged[-1].hi + 1"
+mutated = "if not (merged and span.lo <= merged[-1].hi + 1)"
+diff = "--- original\n+++ M003\n@@ -36,5 +36,5 @@\n     merged: list[Span] = []\n     for span in sorted(items):\n-        if merged and span.lo <= merged[-1].hi + 1:\n+        if not (merged and span.lo <= merged[-1].hi + 1):\n             if span.hi > merged[-1].hi:\n                 merged[-1] = Span(merged[-1].lo, span.hi)\n"
+killed = true
+detail = "8 failed"
+
+[[mutant]]
+id = "M004"
+line = 42
+end_line = 42
+operator = "boolean"
+original = "merged and span.lo <= merged[-1].hi + 1"
+mutated = "merged or span.lo <= merged[-1].hi + 1"
+diff = "--- original\n+++ M004\n@@ -36,5 +36,5 @@\n     merged: list[Span] = []\n     for span in sorted(items):\n-        if merged and span.lo <= merged[-1].hi + 1:\n+        if merged or span.lo <= merged[-1].hi + 1:\n             if span.hi > merged[-1].hi:\n                 merged[-1] = Span(merged[-1].lo, span.hi)\n"
+killed = true
+detail = "8 failed"
+
+[[mutant]]
+id = "M005"
+line = 42
+end_line = 42
+operator = "compare"
+original = "span.lo <= merged[-1].hi + 1"
+mutated = "span.lo < merged[-1].hi + 1"
+diff = "--- original\n+++ M005\n@@ -36,5 +36,5 @@\n     merged: list[Span] = []\n     for span in sorted(items):\n-        if merged and span.lo <= merged[-1].hi + 1:\n+        if merged and span.lo < merged[-1].hi + 1:\n             if span.hi > merged[-1].hi:\n                 merged[-1] = Span(merged[-1].lo, span.hi)\n"
+killed = true
+detail = "6 failed"
+
+[[mutant]]
+id = "M006"
+line = 42
+end_line = 42
+operator = "operator"
+original = "merged[-1].hi + 1"
+mutated = "merged[-1].hi - 1"
+diff = "--- original\n+++ M006\n@@ -36,5 +36,5 @@\n     merged: list[Span] = []\n     for span in sorted(items):\n-        if merged and span.lo <= merged[-1].hi + 1:\n+        if merged and span.lo <= merged[-1].hi - 1:\n             if span.hi > merged[-1].hi:\n                 merged[-1] = Span(merged[-1].lo, span.hi)\n"
+killed = true
+detail = "6 failed"
+
+[[mutant]]
+id = "M007"
+line = 42
+end_line = 42
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M007\n@@ -36,5 +36,5 @@\n     merged: list[Span] = []\n     for span in sorted(items):\n-        if merged and span.lo <= merged[-1].hi + 1:\n+        if merged and span.lo <= merged[-2].hi + 1:\n             if span.hi > merged[-1].hi:\n                 merged[-1] = Span(merged[-1].lo, span.hi)\n"
+killed = true
+detail = "8 failed"
+
+[[mutant]]
+id = "M008"
+line = 42
+end_line = 42
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M008\n@@ -36,5 +36,5 @@\n     merged: list[Span] = []\n     for span in sorted(items):\n-        if merged and span.lo <= merged[-1].hi + 1:\n+        if merged and span.lo <= merged[-1].hi + 2:\n             if span.hi > merged[-1].hi:\n                 merged[-1] = Span(merged[-1].lo, span.hi)\n"
+killed = true
+detail = "5 failed"
+
+[[mutant]]
+id = "M009"
+line = 43
+end_line = 43
+operator = "compare"
+original = "span.hi > merged[-1].hi"
+mutated = "span.hi >= merged[-1].hi"
+diff = "--- original\n+++ M009\n@@ -37,5 +37,5 @@\n     for span in sorted(items):\n         if merged and span.lo <= merged[-1].hi + 1:\n-            if span.hi > merged[-1].hi:\n+            if span.hi >= merged[-1].hi:\n                 merged[-1] = Span(merged[-1].lo, span.hi)\n         else:\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M010"
+line = 43
+end_line = 43
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M010\n@@ -37,5 +37,5 @@\n     for span in sorted(items):\n         if merged and span.lo <= merged[-1].hi + 1:\n-            if span.hi > merged[-1].hi:\n+            if span.hi > merged[-2].hi:\n                 merged[-1] = Span(merged[-1].lo, span.hi)\n         else:\n"
+killed = true
+detail = "7 failed"
+
+[[mutant]]
+id = "M011"
+line = 44
+end_line = 44
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M011\n@@ -38,5 +38,5 @@\n         if merged and span.lo <= merged[-1].hi + 1:\n             if span.hi > merged[-1].hi:\n-                merged[-1] = Span(merged[-1].lo, span.hi)\n+                merged[-2] = Span(merged[-1].lo, span.hi)\n         else:\n             merged.append(span)\n"
+killed = true
+detail = "7 failed"
+
+[[mutant]]
+id = "M012"
+line = 44
+end_line = 44
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M012\n@@ -38,5 +38,5 @@\n         if merged and span.lo <= merged[-1].hi + 1:\n             if span.hi > merged[-1].hi:\n-                merged[-1] = Span(merged[-1].lo, span.hi)\n+                merged[-1] = Span(merged[-2].lo, span.hi)\n         else:\n             merged.append(span)\n"
+killed = true
+detail = "7 failed"
+
+[[mutant]]
+id = "M013"
+line = 46
+end_line = 46
+operator = "statement"
+original = "merged.append(span)"
+mutated = "pass"
+diff = "--- original\n+++ M013\n@@ -40,4 +40,4 @@\n                 merged[-1] = Span(merged[-1].lo, span.hi)\n         else:\n-            merged.append(span)\n+            pass\n     return tuple(merged)\n"
+killed = true
+detail = "7 failed"
+
+[[mutant]]
+id = "M014"
+line = 47
+end_line = 47
+operator = "return"
+original = "return tuple(merged)"
+mutated = "return None"
+diff = "--- original\n+++ M014\n@@ -41,3 +41,3 @@\n         else:\n             merged.append(span)\n-    return tuple(merged)\n+    return None\n"
+killed = true
+detail = "8 failed"

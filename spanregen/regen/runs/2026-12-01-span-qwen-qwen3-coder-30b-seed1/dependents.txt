@@ -1,0 +1,5 @@
+PASS import spanregen
+PASS import spanregen.spanset
+PASS import spanregen.algebra
+PASS import spanregen.notation
+PASS docstring example Span #1

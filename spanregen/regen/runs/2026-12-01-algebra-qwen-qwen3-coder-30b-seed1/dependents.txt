@@ -1,0 +1,4 @@
+PASS import spanregen
+PASS docstring example union #1
+PASS docstring example intersection #1
+PASS docstring example difference #1

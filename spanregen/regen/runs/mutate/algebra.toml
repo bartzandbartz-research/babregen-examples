@@ -1,0 +1,312 @@
+format = 1
+unit = "spanregen.algebra"
+module = "src/spanregen/algebra.py"
+module_sha256 = "6ce639ae0322357f716d5c39fa19ccb00d5f717906389fd753674b9b6ec4ad24"
+babregen_version = "0.4.0"
+base = "2f3de921b25e9d4d2018bcc8c65ccf497032ac10"
+dirty = false
+python = "3.14.2"
+pytest = "9.2.0"
+packages_sha256 = "11dd08eeb953680d0ab44b2bc2c9a41270c5ebd4278054e9a27c9a0c647e10d2"
+timeout_s = 10.0
+evaluations = ["tests/test_regen_eval_algebra.py"]
+baseline_passed = 13
+planted = 27
+killed = 26
+
+[[mutant]]
+id = "M001"
+line = 32
+end_line = 32
+operator = "return"
+original = "return normalize([*a, *b])"
+mutated = "return None"
+diff = "--- original\n+++ M001\n@@ -26,5 +26,5 @@\n         ```\n     \"\"\"\n-    return normalize([*a, *b])\n+    return None\n \n def intersection(a: Iterable[Span], b: Iterable[Span]) -> tuple[Span, ...]:\n"
+killed = true
+detail = "12 failed"
+
+[[mutant]]
+id = "M002"
+line = 58
+end_line = 58
+operator = "constant"
+original = "0"
+mutated = "1"
+diff = "--- original\n+++ M002\n@@ -51,5 +51,5 @@\n     left, right = (normalize(a), normalize(b))\n     common: list[Span] = []\n-    i = j = 0\n+    i = j = 1\n     while i < len(left) and j < len(right):\n         lo = max(left[i].lo, right[j].lo)\n"
+killed = true
+detail = "5 failed"
+
+[[mutant]]
+id = "M003"
+line = 59
+end_line = 67
+operator = "condition"
+original = "while i < len(left) and j < len(right)"
+mutated = "while not (i < len(left) and j < len(right))"
+diff = "--- original\n+++ M003\n@@ -52,5 +52,5 @@\n     common: list[Span] = []\n     i = j = 0\n-    while i < len(left) and j < len(right):\n+    while not (i < len(left) and j < len(right)):\n         lo = max(left[i].lo, right[j].lo)\n         hi = min(left[i].hi, right[j].hi)\n"
+killed = true
+detail = "6 failed"
+
+[[mutant]]
+id = "M004"
+line = 59
+end_line = 59
+operator = "boolean"
+original = "i < len(left) and j < len(right)"
+mutated = "i < len(left) or j < len(right)"
+diff = "--- original\n+++ M004\n@@ -52,5 +52,5 @@\n     common: list[Span] = []\n     i = j = 0\n-    while i < len(left) and j < len(right):\n+    while i < len(left) or j < len(right):\n         lo = max(left[i].lo, right[j].lo)\n         hi = min(left[i].hi, right[j].hi)\n"
+killed = true
+detail = "7 failed"
+
+[[mutant]]
+id = "M005"
+line = 59
+end_line = 59
+operator = "compare"
+original = "i < len(left)"
+mutated = "i <= len(left)"
+diff = "--- original\n+++ M005\n@@ -52,5 +52,5 @@\n     common: list[Span] = []\n     i = j = 0\n-    while i < len(left) and j < len(right):\n+    while i <= len(left) and j < len(right):\n         lo = max(left[i].lo, right[j].lo)\n         hi = min(left[i].hi, right[j].hi)\n"
+killed = true
+detail = "6 failed"
+
+[[mutant]]
+id = "M006"
+line = 59
+end_line = 59
+operator = "compare"
+original = "j < len(right)"
+mutated = "j <= len(right)"
+diff = "--- original\n+++ M006\n@@ -52,5 +52,5 @@\n     common: list[Span] = []\n     i = j = 0\n-    while i < len(left) and j < len(right):\n+    while i < len(left) and j <= len(right):\n         lo = max(left[i].lo, right[j].lo)\n         hi = min(left[i].hi, right[j].hi)\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M007"
+line = 62
+end_line = 62
+operator = "compare"
+original = "lo <= hi"
+mutated = "lo < hi"
+diff = "--- original\n+++ M007\n@@ -55,5 +55,5 @@\n         lo = max(left[i].lo, right[j].lo)\n         hi = min(left[i].hi, right[j].hi)\n-        if lo <= hi:\n+        if lo < hi:\n             common.append(Span(lo, hi))\n         if left[i].hi < right[j].hi:\n"
+killed = true
+detail = "3 failed"
+
+[[mutant]]
+id = "M008"
+line = 63
+end_line = 63
+operator = "statement"
+original = "common.append(Span(lo, hi))"
+mutated = "pass"
+diff = "--- original\n+++ M008\n@@ -56,5 +56,5 @@\n         hi = min(left[i].hi, right[j].hi)\n         if lo <= hi:\n-            common.append(Span(lo, hi))\n+            pass\n         if left[i].hi < right[j].hi:\n             i += 1\n"
+killed = true
+detail = "5 failed"
+
+[[mutant]]
+id = "M009"
+line = 64
+end_line = 64
+operator = "compare"
+original = "left[i].hi < right[j].hi"
+mutated = "left[i].hi <= right[j].hi"
+diff = "--- original\n+++ M009\n@@ -57,5 +57,5 @@\n         if lo <= hi:\n             common.append(Span(lo, hi))\n-        if left[i].hi < right[j].hi:\n+        if left[i].hi <= right[j].hi:\n             i += 1\n         else:\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M010"
+line = 65
+end_line = 65
+operator = "operator"
+original = "i += 1"
+mutated = "i -= 1"
+diff = "--- original\n+++ M010\n@@ -58,5 +58,5 @@\n             common.append(Span(lo, hi))\n         if left[i].hi < right[j].hi:\n-            i += 1\n+            i -= 1\n         else:\n             j += 1\n"
+killed = true
+detail = "5 failed"
+
+[[mutant]]
+id = "M011"
+line = 65
+end_line = 65
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M011\n@@ -58,5 +58,5 @@\n             common.append(Span(lo, hi))\n         if left[i].hi < right[j].hi:\n-            i += 1\n+            i += 2\n         else:\n             j += 1\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M012"
+line = 67
+end_line = 67
+operator = "operator"
+original = "j += 1"
+mutated = "j -= 1"
+diff = "--- original\n+++ M012\n@@ -60,5 +60,5 @@\n             i += 1\n         else:\n-            j += 1\n+            j -= 1\n     return tuple(common)\n \n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M013"
+line = 67
+end_line = 67
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M013\n@@ -60,5 +60,5 @@\n             i += 1\n         else:\n-            j += 1\n+            j += 2\n     return tuple(common)\n \n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M014"
+line = 68
+end_line = 68
+operator = "return"
+original = "return tuple(common)"
+mutated = "return None"
+diff = "--- original\n+++ M014\n@@ -61,5 +61,5 @@\n         else:\n             j += 1\n-    return tuple(common)\n+    return None\n \n def difference(a: Iterable[Span], b: Iterable[Span]) -> tuple[Span, ...]:\n"
+killed = true
+detail = "6 failed"
+
+[[mutant]]
+id = "M015"
+line = 97
+end_line = 97
+operator = "compare"
+original = "cut.hi < lo"
+mutated = "cut.hi <= lo"
+diff = "--- original\n+++ M015\n@@ -89,5 +89,5 @@\n         lo = span.lo\n         for cut in right:\n-            if cut.hi < lo:\n+            if cut.hi <= lo:\n                 continue\n             if cut.lo > span.hi:\n"
+killed = true
+detail = "3 failed"
+
+[[mutant]]
+id = "M016"
+line = 98
+end_line = 98
+operator = "statement"
+original = "continue"
+mutated = "pass"
+diff = "--- original\n+++ M016\n@@ -90,5 +90,5 @@\n         for cut in right:\n             if cut.hi < lo:\n-                continue\n+                pass\n             if cut.lo > span.hi:\n                 break\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M017"
+line = 99
+end_line = 99
+operator = "compare"
+original = "cut.lo > span.hi"
+mutated = "cut.lo >= span.hi"
+diff = "--- original\n+++ M017\n@@ -91,5 +91,5 @@\n             if cut.hi < lo:\n                 continue\n-            if cut.lo > span.hi:\n+            if cut.lo >= span.hi:\n                 break\n             if cut.lo > lo:\n"
+killed = true
+detail = "3 failed"
+
+[[mutant]]
+id = "M018"
+line = 100
+end_line = 100
+operator = "statement"
+original = "break"
+mutated = "pass"
+diff = "--- original\n+++ M018\n@@ -92,5 +92,5 @@\n                 continue\n             if cut.lo > span.hi:\n-                break\n+                pass\n             if cut.lo > lo:\n                 rest.append(Span(lo, cut.lo - 1))\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M019"
+line = 101
+end_line = 101
+operator = "compare"
+original = "cut.lo > lo"
+mutated = "cut.lo >= lo"
+diff = "--- original\n+++ M019\n@@ -93,5 +93,5 @@\n             if cut.lo > span.hi:\n                 break\n-            if cut.lo > lo:\n+            if cut.lo >= lo:\n                 rest.append(Span(lo, cut.lo - 1))\n             lo = cut.hi + 1\n"
+killed = true
+detail = "3 failed"
+
+[[mutant]]
+id = "M020"
+line = 102
+end_line = 102
+operator = "statement"
+original = "rest.append(Span(lo, cut.lo - 1))"
+mutated = "pass"
+diff = "--- original\n+++ M020\n@@ -94,5 +94,5 @@\n                 break\n             if cut.lo > lo:\n-                rest.append(Span(lo, cut.lo - 1))\n+                pass\n             lo = cut.hi + 1\n         if lo <= span.hi:\n"
+killed = true
+detail = "5 failed"
+
+[[mutant]]
+id = "M021"
+line = 102
+end_line = 102
+operator = "operator"
+original = "cut.lo - 1"
+mutated = "cut.lo + 1"
+diff = "--- original\n+++ M021\n@@ -94,5 +94,5 @@\n                 break\n             if cut.lo > lo:\n-                rest.append(Span(lo, cut.lo - 1))\n+                rest.append(Span(lo, cut.lo + 1))\n             lo = cut.hi + 1\n         if lo <= span.hi:\n"
+killed = true
+detail = "5 failed"
+
+[[mutant]]
+id = "M022"
+line = 102
+end_line = 102
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M022\n@@ -94,5 +94,5 @@\n                 break\n             if cut.lo > lo:\n-                rest.append(Span(lo, cut.lo - 1))\n+                rest.append(Span(lo, cut.lo - 2))\n             lo = cut.hi + 1\n         if lo <= span.hi:\n"
+killed = true
+detail = "6 failed"
+
+[[mutant]]
+id = "M023"
+line = 103
+end_line = 103
+operator = "operator"
+original = "cut.hi + 1"
+mutated = "cut.hi - 1"
+diff = "--- original\n+++ M023\n@@ -95,5 +95,5 @@\n             if cut.lo > lo:\n                 rest.append(Span(lo, cut.lo - 1))\n-            lo = cut.hi + 1\n+            lo = cut.hi - 1\n         if lo <= span.hi:\n             rest.append(Span(lo, span.hi))\n"
+killed = true
+detail = "6 failed"
+
+[[mutant]]
+id = "M024"
+line = 103
+end_line = 103
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M024\n@@ -95,5 +95,5 @@\n             if cut.lo > lo:\n                 rest.append(Span(lo, cut.lo - 1))\n-            lo = cut.hi + 1\n+            lo = cut.hi + 2\n         if lo <= span.hi:\n             rest.append(Span(lo, span.hi))\n"
+killed = true
+detail = "5 failed"
+
+[[mutant]]
+id = "M025"
+line = 104
+end_line = 104
+operator = "compare"
+original = "lo <= span.hi"
+mutated = "lo < span.hi"
+diff = "--- original\n+++ M025\n@@ -96,5 +96,5 @@\n                 rest.append(Span(lo, cut.lo - 1))\n             lo = cut.hi + 1\n-        if lo <= span.hi:\n+        if lo < span.hi:\n             rest.append(Span(lo, span.hi))\n     return tuple(rest)\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M026"
+line = 105
+end_line = 105
+operator = "statement"
+original = "rest.append(Span(lo, span.hi))"
+mutated = "pass"
+diff = "--- original\n+++ M026\n@@ -97,4 +97,4 @@\n             lo = cut.hi + 1\n         if lo <= span.hi:\n-            rest.append(Span(lo, span.hi))\n+            pass\n     return tuple(rest)\n"
+killed = true
+detail = "6 failed"
+
+[[mutant]]
+id = "M027"
+line = 106
+end_line = 106
+operator = "return"
+original = "return tuple(rest)"
+mutated = "return None"
+diff = "--- original\n+++ M027\n@@ -98,3 +98,3 @@\n         if lo <= span.hi:\n             rest.append(Span(lo, span.hi))\n-    return tuple(rest)\n+    return None\n"
+killed = true
+detail = "6 failed"

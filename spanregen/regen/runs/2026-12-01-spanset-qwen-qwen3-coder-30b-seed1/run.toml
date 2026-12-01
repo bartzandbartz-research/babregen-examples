@@ -1,0 +1,109 @@
+unit = "spanset"
+protocol = "regeneration"
+protocol_record = "regen-protocol"
+babregen_version = "0.4.0"
+host = ""
+started = "2026-12-01T21:37:17Z"
+status = "completed"
+accepted = true
+rule = "accept/1"
+finished = "2026-12-01T21:37:57Z"
+
+[base]
+commit = "2f3de921b25e9d4d2018bcc8c65ccf497032ac10"
+
+[tool]
+python = "3.14.2"
+pytest = "9.2.0"
+packages_sha256 = "11dd08eeb953680d0ab44b2bc2c9a41270c5ebd4278054e9a27c9a0c647e10d2"
+scoring_timeout_s = 120.0
+
+[generator]
+model = "qwen/qwen3-coder-30b"
+model_sha256 = "6b189cafac4813766f88107e601855a267017432f11d319bb0cfde94a65d7683"
+context_length = 32768
+endpoint = "http://127.0.0.1:1234/v1/completions"
+harness = "babregen 0.4.0 local (standard-library HTTP, no tools)"
+reasoning = "none: the model has no reasoning mode"
+template = "chatml"
+max_tokens = 8192
+report_tokens = 4096
+session_timeout_s = 900.0
+temperature = 0.7
+top_p = 0.8
+top_k = 20
+seed = 1
+failure_chars = 12000
+
+[control]
+evaluations_passed = 17
+evaluations_failed = 0
+evaluations_errors = 0
+dependents_passed = 4
+dependents_failed = 0
+
+[inputs]
+bundle_sha256 = "15250190018e3c04c6c9ec0915975a6048cc75c491b6227fe03a7bc807bf9770"
+module_sha256 = "13f32129bc1bb58bfe8479052d39580d57349e9a343e99964fadd246923c95c1"
+allowed = []
+allowed_sha256 = []
+
+[final]
+attempt = 2
+sha256 = "7b97fb27efdac0c761b5d987960c843363328228cbe6759441ff1ea90f32ce79"
+unit_tests_passed = 2
+unit_tests_failed = 0
+unit_tests_errors = 0
+dependents_passed = 4
+dependents_failed = 0
+
+[egress]
+lsof_period_s = 0.25
+lsof_samples = 125
+remotes = ["127.0.0.1:1234"]
+
+[[session]]
+n = 1
+kind = "generate"
+seed = 1
+prompt_sha256 = "f5b22ea02d6269431976fe2d4b44b6dd6131e5a2f8e3f1fdd206bf0474abd847"
+prompt_tokens = 3550
+completion_tokens = 528
+finish_reason = "stop"
+seconds = 5.3
+
+[[session]]
+n = 2
+kind = "repair"
+seed = 2
+prompt_sha256 = "4dcb300a3b4092f65672c456a3f6c096a64dac66582e595a83159d2ebea9af18"
+prompt_tokens = 3617
+completion_tokens = 583
+finish_reason = "stop"
+seconds = 5.7
+
+[[session]]
+n = 3
+kind = "report"
+seed = 1
+prompt_sha256 = "a16c945c74f371a9336edb96a1891d8147b78b6fb6024292fd56493d92611555"
+prompt_tokens = 4114
+completion_tokens = 2986
+finish_reason = "stop"
+seconds = 27.8
+
+[[attempt]]
+n = 1
+session = 1
+wrote_module = false
+candidate_class = "no_module"
+candidate_error = "Model response did not contain a complete fenced Python module; this response was not evaluated."
+
+[[attempt]]
+n = 2
+session = 2
+wrote_module = true
+sha256 = "7b97fb27efdac0c761b5d987960c843363328228cbe6759441ff1ea90f32ce79"
+evaluations_passed = 17
+evaluations_failed = 0
+evaluations_errors = 0

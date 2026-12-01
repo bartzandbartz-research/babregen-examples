@@ -1,0 +1,422 @@
+..FFFFF.FF..F.......F..F....F.FFFF..........                             [100%]
+=================================== FAILURES ===================================
+_________________________ test_parse_reads_known_texts _________________________
+
+    def test_parse_reads_known_texts():
+>       assert parse("-3..2,7,10..12") == (Span(-3, 2), Span(7, 7), Span(10, 12))
+E       assert (Span(lo=-3, ...lo=12, hi=12)) == (Span(lo=-3, ...lo=10, hi=12))
+E         
+E         At index 0 diff: Span(lo=-3, hi=-3) != Span(lo=-3, hi=2)
+E         Left contains 2 more items, first extra item: Span(lo=10, hi=10)
+E         Use -v to get more diff
+
+tests/test_regen_eval_notation.py:62: AssertionError
+______ test_parse_returns_the_normal_form_whatever_the_order_of_the_items ______
+
+    def test_parse_returns_the_normal_form_whatever_the_order_of_the_items():
+>       assert parse("4..5,1..3") == (Span(1, 5),)
+E       assert (Span(lo=1, h...n(lo=3, hi=5)) == (Span(lo=1, hi=5),)
+E         
+E         At index 0 diff: Span(lo=1, hi=1) != Span(lo=1, hi=5)
+E         Left contains one more item: Span(lo=3, hi=5)
+E         Use -v to get more diff
+
+tests/test_regen_eval_notation.py:73: AssertionError
+_______________ test_reading_the_written_text_gives_the_same_set _______________
+
+    def test_reading_the_written_text_gives_the_same_set():
+        for integers in SUBSETS:
+            form = normal_form(integers)
+>           assert parse(render(form)) == form
+E           assert (Span(lo=-2, ...n(lo=0, hi=0)) == (Span(lo=-2, hi=0),)
+E             
+E             At index 0 diff: Span(lo=-2, hi=-2) != Span(lo=-2, hi=0)
+E             Left contains one more item: Span(lo=0, hi=0)
+E             Use -v to get more diff
+
+tests/test_regen_eval_notation.py:81: AssertionError
+______________ test_writing_a_read_text_gives_the_canonical_text _______________
+
+    def test_writing_a_read_text_gives_the_canonical_text():
+        for integers in SUBSETS:
+            text = ",".join(str(k) for k in sorted(integers, reverse=True))
+            assert render(parse(text)) == render(normal_form(integers))
+>       assert render(parse(" 4 .. 5 , 1..3 ")) == "1..5"
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_notation.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = ' 4 .. 5 , 1..3 '
+
+    def parse(text: str) -> tuple[Span, ...]:
+        """Read a set of integers from its text notation and return its normal form.
+    
+        The text is a list of items that are separated by commas. An item is an integer,
+        or two integers with ``..`` between them, the smaller one first. An integer is an
+        optional ``-`` that is followed by one or more of the digits ``0`` to ``9``.
+        White space around an integer is ignored. The items may come in any order and
+        may overlap. A text that is empty or holds white space only is the empty set.
+    
+        Args:
+            text: The text notation, a ``str``.
+    
+        Returns:
+            tuple[Span, ...]: The normal form of the set.
+    
+        Raises:
+            TypeError: If `text` is not a ``str``.
+            ValueError: If an item is empty or malformed, or its first integer is larger
+                than its second.
+    
+        Examples:
+            ```{python}
+            from spanregen.notation import parse
+    
+            print(parse("10..12, 7, -3..0, 1..2"))
+            ```
+        """
+        if not isinstance(text, str):
+            raise TypeError("text must be a string")
+    
+        # Handle empty or whitespace-only strings
+        if not text.strip():
+            return ()
+    
+        # Use regex to match the grammar:
+        # - integer: optional minus followed by one or more digits
+        # - span: integer .. integer (with optional whitespace)
+        pattern = r"(-?\d+)\s*\.\.?\s*(-?\d+)|(-?\d+)"
+        matches = match(r"^(\s*(?:-?\d+(?:\s*\.\.?\s*-?\d+|,|-?\d+)?\s*,?)*\s*)$", text)
+    
+        if not matches:
+>           raise ValueError("Malformed text")
+E           ValueError: Malformed text
+
+src/spanregen/notation.py:103: ValueError
+________________ test_white_space_around_an_integer_is_ignored _________________
+
+    def test_white_space_around_an_integer_is_ignored():
+        assert parse(" 7 ") == (Span(7, 7),)
+>       assert parse("1 .. 3") == (Span(1, 3),)
+E       assert (Span(lo=1, h...n(lo=3, hi=3)) == (Span(lo=1, hi=3),)
+E         
+E         At index 0 diff: Span(lo=1, hi=1) != Span(lo=1, hi=3)
+E         Left contains one more item: Span(lo=3, hi=3)
+E         Use -v to get more diff
+
+tests/test_regen_eval_notation.py:94: AssertionError
+________________ test_a_malformed_text_raises_value_error[1,,2] ________________
+
+text = '1,,2'
+
+    @pytest.mark.parametrize(
+        "text",
+        [
+            "1,,2",
+            "1,",
+            ",1",
+            ",",
+            "1, ,2",
+            "+3",
+            "1_0",
+            "1...3",
+            "1..2..3",
+            "1.3",
+            "..3",
+            "3..",
+            "1-3",
+            "- 3",
+            "--3",
+            "1 2",
+            "1.5",
+            "0x10",
+            "a",
+            "1..b",
+            "\u0663",
+            "1;2",
+        ],
+    )
+    def test_a_malformed_text_raises_value_error(text):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_regen_eval_notation.py:134: Failed
+_________________ test_a_malformed_text_raises_value_error[1,] _________________
+
+text = '1,'
+
+    @pytest.mark.parametrize(
+        "text",
+        [
+            "1,,2",
+            "1,",
+            ",1",
+            ",",
+            "1, ,2",
+            "+3",
+            "1_0",
+            "1...3",
+            "1..2..3",
+            "1.3",
+            "..3",
+            "3..",
+            "1-3",
+            "- 3",
+            "--3",
+            "1 2",
+            "1.5",
+            "0x10",
+            "a",
+            "1..b",
+            "\u0663",
+            "1;2",
+        ],
+    )
+    def test_a_malformed_text_raises_value_error(text):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_regen_eval_notation.py:134: Failed
+_______________ test_a_malformed_text_raises_value_error[1, ,2] ________________
+
+text = '1, ,2'
+
+    @pytest.mark.parametrize(
+        "text",
+        [
+            "1,,2",
+            "1,",
+            ",1",
+            ",",
+            "1, ,2",
+            "+3",
+            "1_0",
+            "1...3",
+            "1..2..3",
+            "1.3",
+            "..3",
+            "3..",
+            "1-3",
+            "- 3",
+            "--3",
+            "1 2",
+            "1.5",
+            "0x10",
+            "a",
+            "1..b",
+            "\u0663",
+            "1;2",
+        ],
+    )
+    def test_a_malformed_text_raises_value_error(text):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_regen_eval_notation.py:134: Failed
+________________ test_a_malformed_text_raises_value_error[1-3] _________________
+
+text = '1-3'
+
+    @pytest.mark.parametrize(
+        "text",
+        [
+            "1,,2",
+            "1,",
+            ",1",
+            ",",
+            "1, ,2",
+            "+3",
+            "1_0",
+            "1...3",
+            "1..2..3",
+            "1.3",
+            "..3",
+            "3..",
+            "1-3",
+            "- 3",
+            "--3",
+            "1 2",
+            "1.5",
+            "0x10",
+            "a",
+            "1..b",
+            "\u0663",
+            "1;2",
+        ],
+    )
+    def test_a_malformed_text_raises_value_error(text):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_regen_eval_notation.py:134: Failed
+________________ test_a_malformed_text_raises_value_error[1 2] _________________
+
+text = '1 2'
+
+    @pytest.mark.parametrize(
+        "text",
+        [
+            "1,,2",
+            "1,",
+            ",1",
+            ",",
+            "1, ,2",
+            "+3",
+            "1_0",
+            "1...3",
+            "1..2..3",
+            "1.3",
+            "..3",
+            "3..",
+            "1-3",
+            "- 3",
+            "--3",
+            "1 2",
+            "1.5",
+            "0x10",
+            "a",
+            "1..b",
+            "\u0663",
+            "1;2",
+        ],
+    )
+    def test_a_malformed_text_raises_value_error(text):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_regen_eval_notation.py:134: Failed
+_______________ test_a_malformed_text_raises_value_error[\u0663] _______________
+
+text = '٣'
+
+    @pytest.mark.parametrize(
+        "text",
+        [
+            "1,,2",
+            "1,",
+            ",1",
+            ",",
+            "1, ,2",
+            "+3",
+            "1_0",
+            "1...3",
+            "1..2..3",
+            "1.3",
+            "..3",
+            "3..",
+            "1-3",
+            "- 3",
+            "--3",
+            "1 2",
+            "1.5",
+            "0x10",
+            "a",
+            "1..b",
+            "\u0663",
+            "1;2",
+        ],
+    )
+    def test_a_malformed_text_raises_value_error(text):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_regen_eval_notation.py:134: Failed
+__________________ test_reversed_ends_raise_value_error[3..1] __________________
+
+text = '3..1'
+
+    @pytest.mark.parametrize("text", ["3..1", "0..-1", "1..3,9..8", "-1..-2"])
+    def test_reversed_ends_raise_value_error(text):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_regen_eval_notation.py:140: Failed
+_________________ test_reversed_ends_raise_value_error[0..-1] __________________
+
+text = '0..-1'
+
+    @pytest.mark.parametrize("text", ["3..1", "0..-1", "1..3,9..8", "-1..-2"])
+    def test_reversed_ends_raise_value_error(text):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_regen_eval_notation.py:140: Failed
+_______________ test_reversed_ends_raise_value_error[1..3,9..8] ________________
+
+text = '1..3,9..8'
+
+    @pytest.mark.parametrize("text", ["3..1", "0..-1", "1..3,9..8", "-1..-2"])
+    def test_reversed_ends_raise_value_error(text):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_regen_eval_notation.py:140: Failed
+_________________ test_reversed_ends_raise_value_error[-1..-2] _________________
+
+text = '-1..-2'
+
+    @pytest.mark.parametrize("text", ["3..1", "0..-1", "1..3,9..8", "-1..-2"])
+    def test_reversed_ends_raise_value_error(text):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_regen_eval_notation.py:140: Failed
+15 failed, 29 passed in <time>
+babregen: failing evaluations
+FAILED tests/test_regen_eval_notation.py::test_parse_reads_known_texts
+    tests/test_regen_eval_notation.py:62: assert (Span(lo=-3, ...lo=12, hi=12)) == (Span(lo=-3, ...lo=10, hi=12))
+      
+      At index 0 diff: Span(lo=-3, hi=-3) != Span(lo=-3, hi=2)
+      Left contains 2 more items, first extra item: Span(lo=10, hi=10)
+      Use -v to get more diff
+FAILED tests/test_regen_eval_notation.py::test_parse_returns_the_normal_form_whatever_the_order_of_the_items
+    tests/test_regen_eval_notation.py:73: assert (Span(lo=1, h...n(lo=3, hi=5)) == (Span(lo=1, hi=5),)
+      
+      At index 0 diff: Span(lo=1, hi=1) != Span(lo=1, hi=5)
+      Left contains one more item: Span(lo=3, hi=5)
+      Use -v to get more diff
+FAILED tests/test_regen_eval_notation.py::test_reading_the_written_text_gives_the_same_set
+    tests/test_regen_eval_notation.py:81: assert (Span(lo=-2, ...n(lo=0, hi=0)) == (Span(lo=-2, hi=0),)
+      
+      At index 0 diff: Span(lo=-2, hi=-2) != Span(lo=-2, hi=0)
+      Left contains one more item: Span(lo=0, hi=0)
+      Use -v to get more diff
+FAILED tests/test_regen_eval_notation.py::test_writing_a_read_text_gives_the_canonical_text
+    src/spanregen/notation.py:103: ValueError: Malformed text
+FAILED tests/test_regen_eval_notation.py::test_white_space_around_an_integer_is_ignored
+    tests/test_regen_eval_notation.py:94: assert (Span(lo=1, h...n(lo=3, hi=3)) == (Span(lo=1, hi=3),)
+      
+      At index 0 diff: Span(lo=1, hi=1) != Span(lo=1, hi=3)
+      Left contains one more item: Span(lo=3, hi=3)
+      Use -v to get more diff
+FAILED tests/test_regen_eval_notation.py::test_a_malformed_text_raises_value_error[1,,2]
+    tests/test_regen_eval_notation.py:134: Failed: DID NOT RAISE ValueError
+FAILED tests/test_regen_eval_notation.py::test_a_malformed_text_raises_value_error[1,]
+    tests/test_regen_eval_notation.py:134: Failed: DID NOT RAISE ValueError
+FAILED tests/test_regen_eval_notation.py::test_a_malformed_text_raises_value_error[1, ,2]
+    tests/test_regen_eval_notation.py:134: Failed: DID NOT RAISE ValueError
+FAILED tests/test_regen_eval_notation.py::test_a_malformed_text_raises_value_error[1-3]
+    tests/test_regen_eval_notation.py:134: Failed: DID NOT RAISE ValueError
+FAILED tests/test_regen_eval_notation.py::test_a_malformed_text_raises_value_error[1 2]
+    tests/test_regen_eval_notation.py:134: Failed: DID NOT RAISE ValueError
+FAILED tests/test_regen_eval_notation.py::test_a_malformed_text_raises_value_error[\u0663]
+    tests/test_regen_eval_notation.py:134: Failed: DID NOT RAISE ValueError
+FAILED tests/test_regen_eval_notation.py::test_reversed_ends_raise_value_error[3..1]
+    tests/test_regen_eval_notation.py:140: Failed: DID NOT RAISE ValueError
+FAILED tests/test_regen_eval_notation.py::test_reversed_ends_raise_value_error[0..-1]
+    tests/test_regen_eval_notation.py:140: Failed: DID NOT RAISE ValueError
+FAILED tests/test_regen_eval_notation.py::test_reversed_ends_raise_value_error[1..3,9..8]
+    tests/test_regen_eval_notation.py:140: Failed: DID NOT RAISE ValueError
+FAILED tests/test_regen_eval_notation.py::test_reversed_ends_raise_value_error[-1..-2]
+    tests/test_regen_eval_notation.py:140: Failed: DID NOT RAISE ValueError

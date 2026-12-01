@@ -1,0 +1,4 @@
+PASS import spanregen
+PASS import spanregen.algebra
+PASS import spanregen.notation
+PASS docstring example normalize #1
