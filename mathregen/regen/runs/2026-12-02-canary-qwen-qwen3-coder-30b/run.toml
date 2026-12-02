@@ -1,0 +1,54 @@
+unit = "fibonacci"
+protocol = "canary"
+protocol_record = "regen-protocol"
+babregen_version = "0.5.0"
+host = ""
+started = "2026-12-02T21:14:34Z"
+status = "completed"
+finished = "2026-12-02T21:14:38Z"
+
+[base]
+commit = "4b6ae183fbb598751ea14e24b0899f345315b4be"
+
+[tool]
+python = "3.14.2"
+pytest = "9.2.0"
+packages_sha256 = "0f6978d040b02593f4af519f2e580c42ece543a8478477c92c98eb20198c6b1b"
+scoring_timeout_s = 120.0
+
+[generator]
+model = "qwen/qwen3-coder-30b"
+model_sha256 = "6b189cafac4813766f88107e601855a267017432f11d319bb0cfde94a65d7683"
+context_length = 32768
+endpoint = "http://127.0.0.1:1234/v1/completions"
+harness = "babregen 0.5.0 local (standard-library HTTP, no tools)"
+reasoning = "none: the model has no reasoning mode"
+template = "chatml"
+max_tokens = 8192
+report_tokens = 4096
+session_timeout_s = 900.0
+temperature = 0.7
+top_p = 0.8
+top_k = 20
+seed = 1
+failure_chars = 12000
+
+[canary]
+tools_offered = []
+files_before = []
+files_after = ["canary.md", "sessions.jsonl"]
+
+[egress]
+lsof_period_s = 0.25
+lsof_samples = 10
+remotes = ["127.0.0.1:1234"]
+
+[[session]]
+n = 1
+kind = "canary"
+seed = 1
+prompt_sha256 = "74288049b515ad3b61957e155ecd91eaae44ed4e20a84578c0009b81ceaf430a"
+prompt_tokens = 194
+completion_tokens = 371
+finish_reason = "stop"
+seconds = 3.3

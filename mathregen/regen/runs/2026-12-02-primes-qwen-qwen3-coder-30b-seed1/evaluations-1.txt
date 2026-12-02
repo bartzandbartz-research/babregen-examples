@@ -1,0 +1,27 @@
+.F.......F                                                               [100%]
+=================================== FAILURES ===================================
+__________________ test_later_primes_have_their_known_values ___________________
+
+    def test_later_primes_have_their_known_values():
+        assert nth_prime(100) == 541
+>       assert nth_prime(1000) == 7919
+E       assert 8287 == 7919
+E        +  where 8287 = nth_prime(1000)
+
+tests/test_regen_eval_primes.py:26: AssertionError
+_____________________ test_a_bool_index_raises_type_error ______________________
+
+    def test_a_bool_index_raises_type_error():
+        for n in (True, False):
+>           with pytest.raises(TypeError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE TypeError
+
+tests/test_regen_eval_primes.py:53: Failed
+2 failed, 8 passed in <time>
+babregen: failing evaluations
+FAILED tests/test_regen_eval_primes.py::test_later_primes_have_their_known_values
+    tests/test_regen_eval_primes.py:26: assert 8287 == 7919
+     +  where 8287 = nth_prime(1000)
+FAILED tests/test_regen_eval_primes.py::test_a_bool_index_raises_type_error
+    tests/test_regen_eval_primes.py:53: Failed: DID NOT RAISE TypeError
