@@ -1,6 +1,6 @@
 title = "A unit of mathregen is regenerated with one local model under fixed options"
 date = 2026-11-27
-status = "active"
+status = "superseded"
 driver = """
 `babregen local` asks for an active decision record that fixes the protocol of a run
 before the first session, so that the archive says what produced a candidate and what

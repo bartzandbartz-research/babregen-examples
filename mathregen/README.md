@@ -37,7 +37,7 @@ make score    # judge the candidates in candidates/ with babregen score
 | `tests/` | unit tests, and the durable evaluations `test_regen_eval_*.py` (marker `regen`) |
 | `regen/` | the records: `architecture.toml`, `units/`, `decisions/` |
 | `regen/schemas/` | JSON Schemas of the records, the output of `babregen schema KIND`, read by the editor |
-| `regen/runs/` | the archive of model runs (`babregen local`): a canary run and one run for each unit, made with babregen 0.0.1 on 2026-11-28 under the decision record `regen-protocol`. In three files of the archive the home directory of the machine is written as `/Users/USER`; `prompt_sha256` of the canary run is the hash of the prompt before this replacement |
+| `regen/runs/` | the archive of model runs (`babregen local`): for each of two decision records a canary run and one run for each unit. The runs of 2026-12-02 were made with babregen 0.5.0 and Qwen3-Coder-30B-A3B-Instruct under the record `regen-protocol`, which is superseded. The runs with Qwen4-35B-A3B were made with babregen 0.7.0 under the record `regen-protocol-qwen4`; the name of a run directory starts with the date of the run. Where an output of pytest in the archive held the home directory of the machine, it is written as `/Users/USER` |
 | `candidates/` | hand-written candidate modules for `babregen score`: `fibonacci_doubling.py` is accepted, `fibonacci_binet.py` is rejected (floating-point error from n = 71 on), `primes_sieve.py` is a sieve for the second unit |
 | `.taplo.toml`, `.vscode/` | editor support for the TOML records: schemas, a task that runs `babregen check`, snippets |
 
