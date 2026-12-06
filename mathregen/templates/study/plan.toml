@@ -1,0 +1,60 @@
+# The plan of the study of the tutorial "The full workflow", as data. The protocol record
+# states the same plan in words and stays the authority. Write it into regen/ui.toml with
+#
+#     uv run babregen plan templates/study/plan.toml --protocol my-study --study study
+#
+# and compare the lines that the command prints with the clauses of the record.
+[plan]
+units = ["mathregen.fibonacci", "mathregen.primes"]
+seeds = [1, 2, 3, 4, 5]
+mutate_timeout = 10
+attempts = 3
+tries = 3
+setup = ["model-sha256.txt", "pytest.log"]
+
+# Clause (3): the module of the tag must be accepted and its docstring alone rejected.
+# `source` says what the candidate is made from; the page "Study" makes these four files.
+[[plan.controls]]
+name = "fibonacci-positive"
+unit = "mathregen.fibonacci"
+expected = "accepted"
+source = "module"
+
+[[plan.controls]]
+name = "fibonacci-negative"
+unit = "mathregen.fibonacci"
+expected = "rejected"
+source = "docstring"
+
+[[plan.controls]]
+name = "primes-positive"
+unit = "mathregen.primes"
+expected = "accepted"
+source = "module"
+
+[[plan.controls]]
+name = "primes-negative"
+unit = "mathregen.primes"
+expected = "rejected"
+source = "docstring"
+
+# Clause (3): the three files of candidates/.
+[[plan.controls]]
+name = "fibonacci_doubling"
+unit = "mathregen.fibonacci"
+expected = "accepted"
+
+[[plan.controls]]
+name = "primes_sieve"
+unit = "mathregen.primes"
+expected = "accepted"
+
+[[plan.controls]]
+name = "fibonacci_binet"
+unit = "mathregen.fibonacci"
+expected = "rejected"
+
+# Clause (8): seed 1 of fibonacci runs a second time.
+[[plan.repetitions]]
+unit = "mathregen.fibonacci"
+seed = 1

@@ -15,7 +15,7 @@ build-backend = "uv_build"
 dev = [
     "pytest>=9.0.2",
     "ruff>=0.3.0",
-    "babregen>=0.9.0",
+    "babregen>=0.10.0",
 ]
 
 [tool.pytest.ini_options]
