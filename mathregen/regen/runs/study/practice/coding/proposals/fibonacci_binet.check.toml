@@ -1,0 +1,7 @@
+format = 1
+run = "fibonacci_binet"
+checked_by = "qwen4-35b-a3b through propose_coding.py"
+proposal_sha256 = "86bf5b72813d572f3d66a903ffbbd08f6ab300477c1f9b2924617790fe36732c"
+agrees = true
+category = "generator error"
+comment = "The grouping and the numbers hold: evaluations-1.txt reports 5 failed of 10 collected, split 3 (no TypeError for bool/float) against 2 (double-precision closed formula), so the type-check group is indeed the largest and both groups are generator errors - FIB-3 (bundle.md line 42) states the refusal in one sentence with no second fair reading, and FIB-2 plus the integers-only decision (lines 35-36, 64, 66) state integer arithmetic explicitly while the rebuild uses PHI**n / 5**0.5 (fibonacci-1.py lines 5, 12). Every quote I checked is at the line given, and the proposal's claim that only 1.0 and 2.5 of the parametrized cases fail is consistent with `n < 0` raising TypeError for \"3\", None and [1]. Two small points: group 2 would be better anchored on FIB-2 (line 35) or the rejected entry at line 66 than only on line 64, which mixes both causes into one quote; and the run has no report.md, so the gap-report question does not arise. I agree with the category."
