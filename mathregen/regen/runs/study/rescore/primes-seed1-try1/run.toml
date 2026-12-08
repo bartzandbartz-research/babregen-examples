@@ -1,0 +1,41 @@
+unit = "primes"
+protocol = "score"
+babregen_version = "0.10.2"
+started = "2026-12-08T20:39:41Z"
+finished = "2026-12-08T20:39:41Z"
+status = "completed"
+accepted = true
+rule = "accept/1"
+
+[base]
+commit = "e2675201cd648d9f72668786bc5dbe6e548470d9"
+
+[tool]
+python = "3.14.2"
+pytest = "9.2.0"
+packages_sha256 = "71c483d15cea8bc6b88662edf1fd50d9122d5d588bc58ed5c625a45edbd78db0"
+scoring_timeout_s = 120.0
+
+[inputs]
+bundle_sha256 = "c0da11105e0eea62e543c6b16541932cc4cff44440ff84b7464d7fbd5fc0eb0e"
+module_sha256 = "0b2c5f327ab0d67aa0f496ab774f9c46c469e4eeef36743866027e823b92562c"
+allowed = []
+allowed_sha256 = []
+candidate_sha256 = "c4b4b6b243c7035bb6d70306bbd452fc97693a3f707657e5e28e2552a55a1010"
+
+[final]
+attempt = 1
+sha256 = "c4b4b6b243c7035bb6d70306bbd452fc97693a3f707657e5e28e2552a55a1010"
+unit_tests_passed = 4
+unit_tests_failed = 0
+unit_tests_errors = 0
+dependents_passed = 2
+dependents_failed = 0
+
+[[attempt]]
+n = 1
+wrote_module = true
+sha256 = "c4b4b6b243c7035bb6d70306bbd452fc97693a3f707657e5e28e2552a55a1010"
+evaluations_passed = 10
+evaluations_failed = 0
+evaluations_errors = 0

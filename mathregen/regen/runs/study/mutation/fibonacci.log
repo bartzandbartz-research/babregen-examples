@@ -1,0 +1,19 @@
+M001 killed (5 failed)
+M002 killed (1 failed)
+M003 killed (4 failed)
+M004 killed (1 failed)
+M005 killed (2 failed)
+M006 killed (2 failed)
+M007 killed (1 failed)
+M008 killed (2 failed)
+M009 killed (2 failed)
+M010 killed (3 failed)
+M011 killed (3 failed)
+# Mutation score: mathregen.fibonacci
+
+10 evaluations in tests/test_regen_eval_fibonacci.py, 11 mutants.
+
+Base commit `e2675201cd648d9f72668786bc5dbe6e548470d9`, working tree clean; Python 3.14.2, pytest 9.2.0.
+
+Mutation score: 11/11 (100 %).
+wrote regen/runs/study/mutation/fibonacci.toml

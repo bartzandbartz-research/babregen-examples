@@ -1,0 +1,98 @@
+babregen: no --host given, run.toml records host as an empty string
+session 1 generate: 2139 in, 479 out, 4.9 s, stop
+session 2 report: 2598 in, 1522 out, 16.9 s, stop
+unit = "primes"
+protocol = "regeneration"
+protocol_record = "my-study"
+babregen_version = "0.10.2"
+host = ""
+started = "2026-12-08T20:29:06Z"
+status = "completed"
+accepted = true
+rule = "accept/1"
+finished = "2026-12-08T20:29:29Z"
+
+[base]
+commit = "e2675201cd648d9f72668786bc5dbe6e548470d9"
+
+[tool]
+python = "3.14.2"
+pytest = "9.2.0"
+packages_sha256 = "71c483d15cea8bc6b88662edf1fd50d9122d5d588bc58ed5c625a45edbd78db0"
+scoring_timeout_s = 120.0
+
+[generator]
+model = "qwen4-35b-a3b"
+model_sha256 = "f471cd0986419792f35f7f8459f710490375c91eec7960a3a72bbde8fd50b88b"
+context_length = 32768
+endpoint = "http://127.0.0.1:1234/v1/completions"
+harness = "babregen 0.10.2 local (standard-library HTTP, no tools)"
+reasoning = "off: empty think block prefilled"
+template = "qwen4"
+max_tokens = 8192
+report_tokens = 4096
+session_timeout_s = 900.0
+temperature = 0.7
+top_p = 0.8
+top_k = 20
+seed = 10
+attempts = 3
+failure_chars = 12000
+
+[control]
+evaluations_passed = 10
+evaluations_failed = 0
+evaluations_errors = 0
+dependents_passed = 2
+dependents_failed = 0
+
+[inputs]
+bundle_sha256 = "c0da11105e0eea62e543c6b16541932cc4cff44440ff84b7464d7fbd5fc0eb0e"
+module_sha256 = "0b2c5f327ab0d67aa0f496ab774f9c46c469e4eeef36743866027e823b92562c"
+allowed = []
+allowed_sha256 = []
+
+[final]
+attempt = 1
+sha256 = "87ba5ebd88d4fdbe9e7456d8cf6018e174d191f09cfdcad8fde67dd983746f95"
+unit_tests_passed = 4
+unit_tests_failed = 0
+unit_tests_errors = 0
+dependents_passed = 2
+dependents_failed = 0
+
+[egress]
+lsof_period_s = 0.25
+lsof_samples = 72
+remotes = ["127.0.0.1:1234"]
+
+[[session]]
+n = 1
+kind = "generate"
+seed = 10
+prompt_sha256 = "136c4efe5134e3200956871755eaea75d0070b99cabed370d1b9f99937093b99"
+prompt_tokens = 2139
+completion_tokens = 479
+finish_reason = "stop"
+seconds = 4.9
+
+[[session]]
+n = 2
+kind = "report"
+seed = 10
+prompt_sha256 = "450b0ad1f61d2c9dafe65cc64c4bfdb4ee4a85135264a615be3080195e061871"
+prompt_tokens = 2598
+completion_tokens = 1522
+finish_reason = "stop"
+seconds = 16.9
+
+[[attempt]]
+n = 1
+session = 1
+wrote_module = true
+sha256 = "87ba5ebd88d4fdbe9e7456d8cf6018e174d191f09cfdcad8fde67dd983746f95"
+evaluations_passed = 10
+evaluations_failed = 0
+evaluations_errors = 0
+
+run directory: /Users/USER/regen-study/babregen-examples/mathregen/regen/runs/study/primes-seed10-try1
