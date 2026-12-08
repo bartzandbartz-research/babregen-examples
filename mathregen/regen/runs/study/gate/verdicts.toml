@@ -1,0 +1,24 @@
+format = 1
+rater = "bartzbeielstein"
+written_at = "2026-12-08T21:25:02Z"
+
+[[verdict]]
+unit = "mathregen.primes"
+id = "M003"
+verdict = "equivalent"
+reason = "the `k < 2` branch of `_is_prime` is never reached"
+drawn = false
+
+[[verdict]]
+unit = "mathregen.primes"
+id = "M004"
+verdict = "equivalent"
+reason = "the `k < 2` branch is never entered by `nth_prime`"
+drawn = true
+
+[[verdict]]
+unit = "mathregen.primes"
+id = "M010"
+verdict = "equivalent"
+reason = "both values, False and None, are falsy"
+drawn = false

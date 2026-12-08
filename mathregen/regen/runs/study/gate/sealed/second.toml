@@ -1,0 +1,21 @@
+format = 1
+salt = "5c796135491b1de08aa727cd32908f23a05790d93bb1fc07d8cf40e5ea743427"
+proposed_by = "qwen4-35b-a3b through propose_gate.py"
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M003"
+verdict = "gap"
+reason = "This mutant makes `_is_prime` return `None` instead of `False` on its guard branch, so the helper no longer honours its declared `-> bool` contract for arguments below 2. No durable evaluation calls the helper: they all import and exercise `nth_prime`, which starts its search at candidate 1 and increments before testing, so `_is_prime` never sees a value under 2 from that path. The change therefore goes unobserved because nothing checks the helper's return value on that branch, not because the behaviour is pinned anywhere. A direct evaluation of `_is_prime` over small arguments would notice it."
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M004"
+verdict = "output"
+reason = "The edited line sits in a branch that no caller can reach: `nth_prime` rejects indices below 1 and then increments its candidate before the first test, so `_is_prime` is only ever handed values of at least 2. Every intent item for this unit (PRI-1 to PRI-3) scopes `nth_prime` and says nothing about how the private helper answers for arguments under 2. The flip from `False` to `True` thus alters text that no pinned behaviour depends on, and the public results are identical."
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M010"
+verdict = "gap"
+reason = "Here the composite branch of `_is_prime` returns `None` where it used to return `False`. The durable evaluations only import `nth_prime`, and that caller uses the helper in a truth test, so no evaluation records what the helper itself hands back for a composite argument. That is a hole in coverage rather than a statement that the value is unimportant: the module's own signature promises a bool. An evaluation pinning `_is_prime`'s return value would close it."

@@ -1,0 +1,21 @@
+format = 1
+salt = "2d12556753d91fd8ecdb49c66aa29128e25bd6f15ed4db6f76f9ba0f79fd6549"
+proposed_by = "qwen4-35b-a3b through propose_gate.py"
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M003"
+verdict = "equivalent"
+reason = "Line 9 lies in the `k < 2` branch of `_is_prime`, which `nth_prime` never reaches: candidate starts at 1 and is incremented before the call, so the first argument ever passed is 2. Even if it were reached, the result is used only as `if _is_prime(candidate)`, where None and False are equally falsy, and nth_prime returns candidate rather than any boolean. All three intent items scope `nth_prime`, whose behaviour for every input is unchanged by this mutation. No durable evaluation can observe this line through the public interface, so no evaluation is missing."
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M004"
+verdict = "equivalent"
+reason = "Line 9 sits in the `k < 2` branch that `nth_prime` never enters: candidate begins at 1 and is incremented before `_is_prime` is called, so every call receives k >= 2. Changing False to True there alters no return value, exception, or ordering of nth_prime for any input, leaving PRI-1 through PRI-3 unaffected. No intent item scopes the private helper, and the durable evaluations exercise only the public function, so nothing observable changes."
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M010"
+verdict = "equivalent"
+reason = "Line 13 returns None where False was returned when a divisor is found; both values are falsy and `_is_prime`'s result is used only in `if _is_prime(candidate)` inside nth_prime, which returns candidate rather than any boolean. No intent item scopes the private helper, and the durable evaluations use only the public function, so no pinned behaviour changes. The mutant therefore cannot be distinguished by any implementation-independent evaluation of nth_prime."

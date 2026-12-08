@@ -1,0 +1,17 @@
+format = 1
+salt = "1f0d239d4d23fa456d3128e368790559fc960fc03c6b2fd7d5e048c352631f11"
+
+[[assignment]]
+unit = "mathregen.primes"
+id = "M003"
+verdict = "gap"
+
+[[assignment]]
+unit = "mathregen.primes"
+id = "M004"
+verdict = "output"
+
+[[assignment]]
+unit = "mathregen.primes"
+id = "M010"
+verdict = "gap"

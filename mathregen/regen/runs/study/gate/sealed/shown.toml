@@ -1,0 +1,20 @@
+format = 1
+salt = "9cf856eb72f722a440e36dc45eaaa0cdcf0ebfc198b5a89ad68bdc6bdfdbabdf"
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M003"
+verdict = "equivalent"
+reason = "Line 9 lies in the `k < 2` branch of `_is_prime`, which `nth_prime` never reaches: candidate starts at 1 and is incremented before the call, so the first argument ever passed is 2. Even if it were reached, the result is used only as `if _is_prime(candidate)`, where None and False are equally falsy, and nth_prime returns candidate rather than any boolean. All three intent items scope `nth_prime`, whose behaviour for every input is unchanged by this mutation. No durable evaluation can observe this line through the public interface, so no evaluation is missing."
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M004"
+verdict = "output"
+reason = "The edited line sits in a branch that no caller can reach: `nth_prime` rejects indices below 1 and then increments its candidate before the first test, so `_is_prime` is only ever handed values of at least 2. Every intent item for this unit (PRI-1 to PRI-3) scopes `nth_prime` and says nothing about how the private helper answers for arguments under 2. The flip from `False` to `True` thus alters text that no pinned behaviour depends on, and the public results are identical."
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M010"
+verdict = "equivalent"
+reason = "Line 13 returns None where False was returned when a divisor is found; both values are falsy and `_is_prime`'s result is used only in `if _is_prime(candidate)` inside nth_prime, which returns candidate rather than any boolean. No intent item scopes the private helper, and the durable evaluations use only the public function, so no pinned behaviour changes. The mutant therefore cannot be distinguished by any implementation-independent evaluation of nth_prime."

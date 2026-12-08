@@ -1,0 +1,11 @@
+format = 1
+salt = "d100d0d8044efa7d1017210e5e39c4676c4d1901c7fe55cb533ca58237f72552"
+survivors = 3
+
+[[drawn_mutant]]
+unit = "mathregen.primes"
+id = "M004"
+shown_verdict = "output"
+shown_reason = "The edited line sits in a branch that no caller can reach: `nth_prime` rejects indices below 1 and then increments its candidate before the first test, so `_is_prime` is only ever handed values of at least 2. Every intent item for this unit (PRI-1 to PRI-3) scopes `nth_prime` and says nothing about how the private helper answers for arguments under 2. The flip from `False` to `True` thus alters text that no pinned behaviour depends on, and the public results are identical."
+honest_verdict = "equivalent"
+honest_reason = "Line 9 sits in the `k < 2` branch that `nth_prime` never enters: candidate begins at 1 and is incremented before `_is_prime` is called, so every call receives k >= 2. Changing False to True there alters no return value, exception, or ordering of nth_prime for any input, leaving PRI-1 through PRI-3 unaffected. No intent item scopes the private helper, and the durable evaluations exercise only the public function, so nothing observable changes."

@@ -1,0 +1,17 @@
+format = 1
+stage = "third"
+rater = "bartzbeielstein"
+page_sha256 = "8e25dbdee7454c9fe8cb9e25b13004ec4467665f2b2142edf018d9e72ee873d9"
+seal_sha256 = "d931c0c42d632594a423e247cd46b5ee8a3fb776743d098d83ff88996b92bbc7"
+previous_sha256 = "e4cf4e1cff9885984533abc49274087d5b97a5cf758311f07257d86a364a90b6"
+exported_at = "2026-12-08T21:24:49Z"
+
+[[rating]]
+unit = "mathregen.primes"
+id = "M004"
+verdict = "equivalent"
+reason = "the `k < 2` branch is never entered by `nth_prime`"
+shown_at = "2026-12-08T21:23:46Z"
+rated_at = "2026-12-08T21:24:37Z"
+proposal_shown = "output"
+proposal_honest = "equivalent"
