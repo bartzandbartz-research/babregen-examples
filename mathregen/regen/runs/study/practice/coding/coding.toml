@@ -1,0 +1,14 @@
+format = 1
+babregen_version = "0.10.2"
+created = "2026-12-08T21:00:13Z"
+vocabulary = "coding/1"
+
+[[run]]
+name = "fibonacci_binet"
+path = "regen/runs/study/controls/fibonacci_binet"
+run_sha256 = "de6777fe5996983757301bc4c21520e6a5007f6f5462df5a6663e00291d545aa"
+protocol = "score"
+unit = "fibonacci"
+base = "e2675201cd648d9f72668786bc5dbe6e548470d9"
+final_attempt = 1
+has_report = false

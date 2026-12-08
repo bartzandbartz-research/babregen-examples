@@ -1,0 +1,17 @@
+format = 1
+stage = "own"
+coder = "bartzbeielstein"
+page_sha256 = "a0a81f8882b0e526671526a234425b421b3da859acd8ea5650a9450a2ec4620c"
+previous_sha256 = ""
+exported_at = "2026-12-08T21:05:24Z"
+
+[[run]]
+name = "fibonacci_binet"
+run_sha256 = "de6777fe5996983757301bc4c21520e6a5007f6f5462df5a6663e00291d545aa"
+started_at = "2026-12-08T21:00:36Z"
+saved_at = "2026-12-08T21:05:11Z"
+category = "generator error"
+confidence = "high"
+gap_report = ""
+reason = "fibonacci-1.py implements the closed formula as a shortcut, FIB-2 states that \"The closed formula with the golden ratio is the obvious shortcut, and in floating-point arithmetic it gives wrong last digits from about n = 70 on.\""
+note = ""
