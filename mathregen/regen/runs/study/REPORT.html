@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report of the study regen/runs/study</title>
+<style>
+body { font: 15px/1.5 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+       color: #111; background: #fff; max-width: 60rem; margin: 2rem auto; padding: 0 1rem; }
+h1 { font-size: 1.5rem; } h2 { font-size: 1.15rem; margin-top: 2.2rem;
+       border-bottom: 1px solid #999; padding-bottom: .2rem; }
+h3 { font-size: 1rem; margin-top: 1.6rem; }
+table { border-collapse: collapse; margin: .8rem 0; font-size: .9rem; }
+th, td { border: 1px solid #999; padding: .25rem .55rem; text-align: left;
+       vertical-align: top; }
+th { background: #eee; }
+code { font: .88em ui-monospace, Menlo, Consolas, monospace; background: #f2f2f2;
+       padding: 0 .2em; }
+figure { margin: 1rem 0; } figcaption { font-size: .88rem; color: #333; }
+svg { max-width: 100%; height: auto; border: 1px solid #ccc; }
+.model { border-left: 4px solid #666; padding-left: 1rem; }
+.note { font-size: .9rem; color: #333; }
+</style>
+</head>
+<body>
+<h1>Report of the study <code>regen/runs/study</code></h1>
+<h2>Protocol and freeze</h2>
+<table>
+<tr><th>item</th><th>value</th></tr>
+<tr><td>study directory</td><td><code>regen/runs/study</code></td></tr>
+<tr><td>protocol record</td><td><code>my-study</code></td></tr>
+<tr><td>title of the record</td><td>A study on mathregen: one local model, twenty seeds for each unit, one rater</td></tr>
+<tr><td>approved by</td><td>bartzbeielstein</td></tr>
+<tr><td>base commit</td><td><code>e2675201cd648d9f72668786bc5dbe6e548470d9</code></td></tr>
+<tr><td>tags on the base commit</td><td><code>my-study-v1</code></td></tr>
+<tr><td>babregen</td><td><code>0.10.2</code></td></tr>
+<tr><td>generator</td><td><code>qwen4-35b-a3b</code>, SHA-256 <code>f471cd0986419792f35f7f8459f710490375c91eec7960a3a72bbde8fd50b88b</code></td></tr>
+<tr><td>context length</td><td><code>32768</code></td></tr>
+<tr><td>first and last time of a run</td><td>2026-12-08T20:15:31Z to 2026-12-08T20:34:01Z</td></tr>
+</table>
+<h2>Controls</h2>
+<table>
+<tr><th>control</th><th>unit</th><th>expected</th><th>observed</th><th>as expected</th></tr>
+<tr><td>fibonacci-negative</td><td>mathregen.fibonacci</td><td>rejected</td><td>rejected</td><td>yes</td></tr>
+<tr><td>fibonacci-positive</td><td>mathregen.fibonacci</td><td>accepted</td><td>accepted</td><td>yes</td></tr>
+<tr><td>fibonacci_binet</td><td>mathregen.fibonacci</td><td>no expectation in the name</td><td>rejected</td><td>-</td></tr>
+<tr><td>fibonacci_doubling</td><td>mathregen.fibonacci</td><td>no expectation in the name</td><td>accepted</td><td>-</td></tr>
+<tr><td>primes-negative</td><td>mathregen.primes</td><td>rejected</td><td>rejected</td><td>yes</td></tr>
+<tr><td>primes-positive</td><td>mathregen.primes</td><td>accepted</td><td>accepted</td><td>yes</td></tr>
+<tr><td>primes_sieve</td><td>mathregen.primes</td><td>no expectation in the name</td><td>accepted</td><td>-</td></tr>
+</table>
+<p>A control whose name ends in <code>-positive</code> must be accepted and one whose name ends in <code>-negative</code> must be rejected. For any other control the protocol record states the expectation.</p>
+<h2>Mutation analysis</h2>
+<table>
+<tr><th>unit</th><th>mutants</th><th>killed</th><th>survived</th><th>mutation score</th><th>survivors</th></tr>
+<tr><td>mathregen.fibonacci</td><td>11</td><td>11</td><td>0</td><td>100.0%</td><td>-</td></tr>
+<tr><td>mathregen.primes</td><td>31</td><td>28</td><td>3</td><td>90.3%</td><td>M003, M004, M010</td></tr>
+</table>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="300pt" viewBox="0 0 480 300" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>Mutants by outcome</title>
+<rect width="480" height="300" fill="#ffffff"/>
+<text x="240" y="18" font-size="12" text-anchor="middle" fill="#000000">Mutants by outcome</text>
+<text x="46" y="229" font-size="9" text-anchor="end" fill="#000000">0</text>
+<line x1="52" y1="181" x2="466" y2="181" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="46" y="184" font-size="9" text-anchor="end" fill="#000000">10</text>
+<line x1="52" y1="136" x2="466" y2="136" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="46" y="139" font-size="9" text-anchor="end" fill="#000000">20</text>
+<line x1="52" y1="91" x2="466" y2="91" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="46" y="94" font-size="9" text-anchor="end" fill="#000000">30</text>
+<line x1="52" y1="46" x2="466" y2="46" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="46" y="49" font-size="9" text-anchor="end" fill="#000000">40</text>
+<line x1="52" y1="226" x2="466" y2="226" stroke="#000000" stroke-width="0.6"/>
+<line x1="52" y1="226" x2="52" y2="46" stroke="#000000" stroke-width="0.6"/>
+<text x="14" y="136" font-size="10" text-anchor="middle" fill="#000000" transform="rotate(-90 14 136)">mutants</text>
+<text x="259" y="264" font-size="10" text-anchor="middle" fill="#000000">unit</text>
+<rect x="120.5" y="176.5" width="70" height="49.5" fill="#3a3a3a" stroke="#000000" stroke-width="0.6"/>
+<text x="155.5" y="204.25" font-size="9" text-anchor="middle" fill="#ffffff">11</text>
+<text x="155.5" y="172.5" font-size="9" text-anchor="middle" fill="#000000">11</text>
+<text x="155.5" y="239" font-size="9" text-anchor="middle" fill="#000000">fibonacci</text>
+<rect x="327.5" y="100" width="70" height="126" fill="#3a3a3a" stroke="#000000" stroke-width="0.6"/>
+<text x="362.5" y="166" font-size="9" text-anchor="middle" fill="#ffffff">28</text>
+<rect x="327.5" y="86.5" width="70" height="13.5" fill="#9a9a9a" stroke="#000000" stroke-width="0.6"/>
+<text x="362.5" y="96.25" font-size="9" text-anchor="middle" fill="#000000">3</text>
+<text x="362.5" y="82.5" font-size="9" text-anchor="middle" fill="#000000">31</text>
+<text x="362.5" y="239" font-size="9" text-anchor="middle" fill="#000000">primes</text>
+<rect x="52" y="278" width="10" height="10" fill="#3a3a3a" stroke="#000000" stroke-width="0.6"/>
+<text x="66" y="286.5" font-size="9" text-anchor="start" fill="#000000">killed</text>
+<rect x="102.5" y="278" width="10" height="10" fill="#9a9a9a" stroke="#000000" stroke-width="0.6"/>
+<text x="116.5" y="286.5" font-size="9" text-anchor="start" fill="#000000">survived</text>
+</svg>
+<figcaption>Mutants of each unit, killed and surviving.</figcaption>
+</figure>
+<h2>Runs and reproduction</h2>
+<table>
+<tr><th>unit</th><th>runs</th><th>accepted</th><th>rejected</th><th>aborted or no module</th><th>accepted of completed</th></tr>
+<tr><td>mathregen.fibonacci</td><td>21</td><td>21</td><td>0</td><td>0</td><td>21 of 21</td></tr>
+<tr><td>mathregen.primes</td><td>20</td><td>20</td><td>0</td><td>0</td><td>20 of 20</td></tr>
+<tr><td>all</td><td>41</td><td>41</td><td>0</td><td>0</td><td>41 of 41</td></tr>
+</table>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="300pt" viewBox="0 0 480 300" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>Runs of the generator by verdict</title>
+<rect width="480" height="300" fill="#ffffff"/>
+<text x="240" y="18" font-size="12" text-anchor="middle" fill="#000000">Runs of the generator by verdict</text>
+<text x="46" y="229" font-size="9" text-anchor="end" fill="#000000">0</text>
+<line x1="52" y1="190" x2="466" y2="190" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="46" y="193" font-size="9" text-anchor="end" fill="#000000">5</text>
+<line x1="52" y1="154" x2="466" y2="154" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="46" y="157" font-size="9" text-anchor="end" fill="#000000">10</text>
+<line x1="52" y1="118" x2="466" y2="118" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="46" y="121" font-size="9" text-anchor="end" fill="#000000">15</text>
+<line x1="52" y1="82" x2="466" y2="82" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="46" y="85" font-size="9" text-anchor="end" fill="#000000">20</text>
+<line x1="52" y1="46" x2="466" y2="46" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="46" y="49" font-size="9" text-anchor="end" fill="#000000">25</text>
+<line x1="52" y1="226" x2="466" y2="226" stroke="#000000" stroke-width="0.6"/>
+<line x1="52" y1="226" x2="52" y2="46" stroke="#000000" stroke-width="0.6"/>
+<text x="14" y="136" font-size="10" text-anchor="middle" fill="#000000" transform="rotate(-90 14 136)">runs</text>
+<text x="259" y="264" font-size="10" text-anchor="middle" fill="#000000">unit</text>
+<rect x="120.5" y="74.8" width="70" height="151.2" fill="#3a3a3a" stroke="#000000" stroke-width="0.6"/>
+<text x="155.5" y="153.4" font-size="9" text-anchor="middle" fill="#ffffff">21</text>
+<text x="155.5" y="70.8" font-size="9" text-anchor="middle" fill="#000000">21</text>
+<text x="155.5" y="239" font-size="9" text-anchor="middle" fill="#000000">fibonacci</text>
+<rect x="327.5" y="82" width="70" height="144" fill="#3a3a3a" stroke="#000000" stroke-width="0.6"/>
+<text x="362.5" y="157" font-size="9" text-anchor="middle" fill="#ffffff">20</text>
+<text x="362.5" y="78" font-size="9" text-anchor="middle" fill="#000000">20</text>
+<text x="362.5" y="239" font-size="9" text-anchor="middle" fill="#000000">primes</text>
+<rect x="52" y="278" width="10" height="10" fill="#3a3a3a" stroke="#000000" stroke-width="0.6"/>
+<text x="66" y="286.5" font-size="9" text-anchor="start" fill="#000000">accepted</text>
+<rect x="118.52" y="278" width="10" height="10" fill="#9a9a9a" stroke="#000000" stroke-width="0.6"/>
+<text x="132.52" y="286.5" font-size="9" text-anchor="start" fill="#000000">rejected</text>
+<rect x="180.53" y="278" width="10" height="10" fill="#dcdcdc" stroke="#000000" stroke-width="0.6"/>
+<text x="194.53" y="286.5" font-size="9" text-anchor="start" fill="#000000">aborted or without a module</text>
+</svg>
+<figcaption>Runs of the generator for each unit, by verdict.</figcaption>
+</figure>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="300pt" viewBox="0 0 480 300" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>Completed runs by the attempts they made</title>
+<rect width="480" height="300" fill="#ffffff"/>
+<text x="240" y="18" font-size="12" text-anchor="middle" fill="#000000">Completed runs by the attempts they made</text>
+<text x="46" y="229" font-size="9" text-anchor="end" fill="#000000">0</text>
+<line x1="52" y1="190" x2="466" y2="190" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="46" y="193" font-size="9" text-anchor="end" fill="#000000">10</text>
+<line x1="52" y1="154" x2="466" y2="154" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="46" y="157" font-size="9" text-anchor="end" fill="#000000">20</text>
+<line x1="52" y1="118" x2="466" y2="118" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="46" y="121" font-size="9" text-anchor="end" fill="#000000">30</text>
+<line x1="52" y1="82" x2="466" y2="82" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="46" y="85" font-size="9" text-anchor="end" fill="#000000">40</text>
+<line x1="52" y1="46" x2="466" y2="46" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="46" y="49" font-size="9" text-anchor="end" fill="#000000">50</text>
+<line x1="52" y1="226" x2="466" y2="226" stroke="#000000" stroke-width="0.6"/>
+<line x1="52" y1="226" x2="52" y2="46" stroke="#000000" stroke-width="0.6"/>
+<text x="14" y="136" font-size="10" text-anchor="middle" fill="#000000" transform="rotate(-90 14 136)">runs</text>
+<text x="259" y="264" font-size="10" text-anchor="middle" fill="#000000">attempts</text>
+<rect x="224" y="78.4" width="70" height="147.6" fill="#3a3a3a" stroke="#000000" stroke-width="0.6"/>
+<text x="259" y="155.2" font-size="9" text-anchor="middle" fill="#ffffff">41</text>
+<text x="259" y="74.4" font-size="9" text-anchor="middle" fill="#000000">41</text>
+<text x="259" y="239" font-size="9" text-anchor="middle" fill="#000000">1</text>
+<rect x="52" y="278" width="10" height="10" fill="#3a3a3a" stroke="#000000" stroke-width="0.6"/>
+<text x="66" y="286.5" font-size="9" text-anchor="start" fill="#000000">accepted</text>
+<rect x="118.52" y="278" width="10" height="10" fill="#9a9a9a" stroke="#000000" stroke-width="0.6"/>
+<text x="132.52" y="286.5" font-size="9" text-anchor="start" fill="#000000">rejected</text>
+</svg>
+<figcaption>Completed runs by the number of attempts they made.</figcaption>
+</figure>
+<p>Canary: <code>canary</code> completed. Reproduction of the runs with a verdict: 41 reproduced, 0 differ, 0 not scored again.</p>
+<table>
+<tr><th>run</th><th>unit</th><th>seed</th><th>status</th><th>verdict</th><th>attempts</th><th>reproduction</th></tr>
+<tr><td>fibonacci-seed1-again-try1</td><td>mathregen.fibonacci</td><td>1</td><td>completed</td><td>accepted</td><td>1</td><td>reproduced</td></tr>
+<tr><td>fibonacci-seed1-try1</td><td>mathregen.fibonacci</td><td>1</td><td>completed</td><td>accepted</td><td>1</td><td>reproduced</td></tr>
+<tr><td>fibonacci-seed10-try1</td><td>mathregen.fibonacci</td><td>10</td><td>completed</td><td>accepted</td><td>1</td><td>reproduced</td></tr>
+<tr><td>fibonacci-seed11-try1</td><td>mathregen.fibonacci</td><td>11</td><td>completed</td><td>accepted</td><td>1</td><td>reproduced</td></tr>
+<tr><td>fibonacci-seed12-try1</td><td>mathregen.fibonacci</td><td>12</td><td>completed</td><td>accepted</td><td>1</td><td>reproduced</td></tr>
+<tr><td>fibonacci-seed13-try1</td><td>mathregen.fibonacci</td><td>13</td><td>completed</td><td>accepted</td><td>1</td><td>reproduced</td></tr>
+<tr><td>fibonacci-seed14-try1</td><td>mathregen.fibonacci</td><td>14</td><td>completed</td><td>accepted</td><td>1</td><td>reproduced</td></tr>
+<tr><td>fibonacci-seed15-try1</td><td>mathregen.fibonacci</td><td>15</td><td>completed</td><td>accepted</td><td>1</td><td>reproduced</td></tr>
+<tr><td>fibonacci-seed16-try1</td><td>mathregen.fibonacci</td><td>16</td><td>completed</td><td>accepted</td><td>1</td><td>reproduced</td></tr>
+<tr><td>fibonacci-seed17-try1</td><td>mathregen.fibonacci</td><td>17</td><td>completed</td><td>accepted</td><td>1</td><td>reproduced</td></tr>
+<tr><td>fibonacci-seed18-try1</td><td>mathregen.fibonacci</td><td>18</td><td>completed</td><td>accepted</td><td>1</td><td>reproduced</td></tr>
+<tr><td>fibonacci-seed19-try1</td><td>mathregen.fibonacci</td><td>19</td><td>completed</td><td>accepted</td><td>1</td><td>reproduced</td></tr>
+<tr><td>fibonacci-seed2-try1</td><td>mathregen.fibonacci</td><td>2</td><td>completed</td><td>accepted</td><td>1</td><td>reproduced</td></tr>
+<tr><td>fibonacci-seed20-try1</td><td>mathregen.fibonacci</td><td>20</td><td>completed</td><td>accepted</td><td>1</td><td>reproduced</td></tr>
+<tr><td>fibonacci-seed3-try1</td><td>mathregen.fibonacci</td><td>3</td><td>completed</td><td>accepted</td><td>1</td><td>reproduced</td></tr>
+<tr><td>fibonacci-seed4-try1</td><td>mathregen.fibonacci</td><td>4</td><td>completed</td><td>accepted</td><td>1</td><td>reproduced</td></tr>
+<tr><td>fibonacci-seed5-try1</td><td>mathregen.fibonacci</td><td>5</td><td>completed</td><td>accepted</td><td>1</td><td>reproduced</td></tr>
+<tr><td>fibonacci-seed6-try1</td><td>mathregen.fibonacci</td><td>6</td><td>completed</td><td>accepted</td><td>1</td><td>reproduced</td></tr>
+<tr><td>fibonacci-seed7-try1</td><td>mathregen.fibonacci</td><td>7</td><td>completed</td><td>accepted</td><td>1</td><td>reproduced</td></tr>
+<tr><td>fibonacci-seed8-try1</td><td>mathregen.fibonacci</td><td>8</td><td>completed</td><td>accepted</td><td>1</td><td>reproduced</td></tr>
+<tr><td>fibonacci-seed9-try1</td><td>mathregen.fibonacci</td><td>9</td><td>completed</td><td>accepted</td><td>1</td><td>reproduced</td></tr>
+<tr><td>primes-seed1-try1</td><td>mathregen.primes</td><td>1</td><td>completed</td><td>accepted</td><td>1</td><td>reproduced</td></tr>
+<tr><td>primes-seed10-try1</td><td>mathregen.primes</td><td>10</td><td>completed</td><td>accepted</td><td>1</td><td>reproduced</td></tr>
+<tr><td>primes-seed11-try1</td><td>mathregen.primes</td><td>11</td><td>completed</td><td>accepted</td><td>1</td><td>reproduced</td></tr>
+<tr><td>primes-seed12-try1</td><td>mathregen.primes</td><td>12</td><td>completed</td><td>accepted</td><td>1</td><td>reproduced</td></tr>
+<tr><td>primes-seed13-try1</td><td>mathregen.primes</td><td>13</td><td>completed</td><td>accepted</td><td>1</td><td>reproduced</td></tr>
+<tr><td>primes-seed14-try1</td><td>mathregen.primes</td><td>14</td><td>completed</td><td>accepted</td><td>1</td><td>reproduced</td></tr>
+<tr><td>primes-seed15-try1</td><td>mathregen.primes</td><td>15</td><td>completed</td><td>accepted</td><td>1</td><td>reproduced</td></tr>
+<tr><td>primes-seed16-try1</td><td>mathregen.primes</td><td>16</td><td>completed</td><td>accepted</td><td>1</td><td>reproduced</td></tr>
+<tr><td>primes-seed17-try1</td><td>mathregen.primes</td><td>17</td><td>completed</td><td>accepted</td><td>1</td><td>reproduced</td></tr>
+<tr><td>primes-seed18-try1</td><td>mathregen.primes</td><td>18</td><td>completed</td><td>accepted</td><td>1</td><td>reproduced</td></tr>
+<tr><td>primes-seed19-try1</td><td>mathregen.primes</td><td>19</td><td>completed</td><td>accepted</td><td>1</td><td>reproduced</td></tr>
+<tr><td>primes-seed2-try1</td><td>mathregen.primes</td><td>2</td><td>completed</td><td>accepted</td><td>1</td><td>reproduced</td></tr>
+<tr><td>primes-seed20-try1</td><td>mathregen.primes</td><td>20</td><td>completed</td><td>accepted</td><td>1</td><td>reproduced</td></tr>
+<tr><td>primes-seed3-try1</td><td>mathregen.primes</td><td>3</td><td>completed</td><td>accepted</td><td>1</td><td>reproduced</td></tr>
+<tr><td>primes-seed4-try1</td><td>mathregen.primes</td><td>4</td><td>completed</td><td>accepted</td><td>1</td><td>reproduced</td></tr>
+<tr><td>primes-seed5-try1</td><td>mathregen.primes</td><td>5</td><td>completed</td><td>accepted</td><td>1</td><td>reproduced</td></tr>
+<tr><td>primes-seed6-try1</td><td>mathregen.primes</td><td>6</td><td>completed</td><td>accepted</td><td>1</td><td>reproduced</td></tr>
+<tr><td>primes-seed7-try1</td><td>mathregen.primes</td><td>7</td><td>completed</td><td>accepted</td><td>1</td><td>reproduced</td></tr>
+<tr><td>primes-seed8-try1</td><td>mathregen.primes</td><td>8</td><td>completed</td><td>accepted</td><td>1</td><td>reproduced</td></tr>
+<tr><td>primes-seed9-try1</td><td>mathregen.primes</td><td>9</td><td>completed</td><td>accepted</td><td>1</td><td>reproduced</td></tr>
+</table>
+<h2>Gate on the surviving mutants</h2>
+<table>
+<tr><th>unit</th><th>gap</th><th>output</th><th>equivalent</th></tr>
+<tr><td>mathregen.primes</td><td>0</td><td>0</td><td>3</td></tr>
+</table>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="300pt" viewBox="0 0 480 300" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>Verdicts of the gate on the surviving mutants</title>
+<rect width="480" height="300" fill="#ffffff"/>
+<text x="240" y="18" font-size="12" text-anchor="middle" fill="#000000">Verdicts of the gate on the surviving mutants</text>
+<text x="46" y="229" font-size="9" text-anchor="end" fill="#000000">0</text>
+<line x1="52" y1="166" x2="466" y2="166" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="46" y="169" font-size="9" text-anchor="end" fill="#000000">1</text>
+<line x1="52" y1="106" x2="466" y2="106" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="46" y="109" font-size="9" text-anchor="end" fill="#000000">2</text>
+<line x1="52" y1="46" x2="466" y2="46" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="46" y="49" font-size="9" text-anchor="end" fill="#000000">3</text>
+<line x1="52" y1="226" x2="466" y2="226" stroke="#000000" stroke-width="0.6"/>
+<line x1="52" y1="226" x2="52" y2="46" stroke="#000000" stroke-width="0.6"/>
+<text x="14" y="136" font-size="10" text-anchor="middle" fill="#000000" transform="rotate(-90 14 136)">survivors</text>
+<text x="259" y="264" font-size="10" text-anchor="middle" fill="#000000">verdict</text>
+<text x="121" y="239" font-size="9" text-anchor="middle" fill="#000000">gap</text>
+<text x="259" y="239" font-size="9" text-anchor="middle" fill="#000000">output</text>
+<rect x="362" y="46" width="70" height="180" fill="#9a9a9a" stroke="#000000" stroke-width="0.6"/>
+<text x="397" y="139" font-size="9" text-anchor="middle" fill="#000000">3</text>
+<text x="397" y="42" font-size="9" text-anchor="middle" fill="#000000">3</text>
+<text x="397" y="239" font-size="9" text-anchor="middle" fill="#000000">equivalent</text>
+<rect x="52" y="278" width="10" height="10" fill="#3a3a3a" stroke="#000000" stroke-width="0.6"/>
+<text x="66" y="286.5" font-size="9" text-anchor="start" fill="#000000">fibonacci</text>
+<rect x="117.51" y="278" width="10" height="10" fill="#9a9a9a" stroke="#000000" stroke-width="0.6"/>
+<text x="131.51" y="286.5" font-size="9" text-anchor="start" fill="#000000">primes</text>
+</svg>
+<figcaption>Verdicts of the gate, by unit.</figcaption>
+</figure>
+<table>
+<tr><th>survivor</th><th>verdict</th><th>what it says</th></tr>
+<tr><td>mathregen.primes M003</td><td>equivalent</td><td>no evaluation through the public names can detect the mutant</td></tr>
+<tr><td>mathregen.primes M004</td><td>equivalent</td><td>no evaluation through the public names can detect the mutant</td></tr>
+<tr><td>mathregen.primes M010</td><td>equivalent</td><td>no evaluation through the public names can detect the mutant</td></tr>
+</table>
+<p><code>babregen gate report regen/runs/study/gate</code> prints every rating in its order, and <code>babregen gate check regen/runs/study/gate</code> verifies the files.</p>
+<h2>Coding of the rejected runs</h2>
+<p>Not done: there is no <code>regen/runs/study/coding/</code>. No run was rejected, so the study has no coding.</p>
+<h2>Deviations</h2>
+<p>The files show the following against the protocol. The report cannot know whether the protocol record allows a case; the record decides.</p>
+<ul>
+<li>mathregen.fibonacci, seed 1: 2 completed runs (fibonacci-seed1-again-try1, fibonacci-seed1-try1). A protocol that repeats only aborted runs must name this repetition</li>
+</ul>
+<h2>Recommendations</h2>
+<p>Each recommendation comes from a fixed rule and names the finding it rests on, with counts from the files. The priority is a rule too: high if the finding puts a verdict of this study in doubt, stands behind a rejected run or names a promise that no evaluation guards; medium if a step of the study is left or the finding costs attempts without a rejected run; low if nothing is required. The tool acts on none of them: every change is a decision of the maintainer. A change of the records or of the generator is tested by a new study under a new protocol record, and the runs of this study stay as they are.</p>
+<table>
+<tr><th>no.</th><th>priority</th><th>where a change is due</th><th>files or command</th></tr>
+<tr><td>R4</td><td>medium</td><td>report</td><td>the section Deviations of this report</td></tr>
+<tr><td>R1</td><td>low</td><td>specification</td><td>regen/runs/study/&lt;run&gt;/report.md, regen/units/fibonacci.toml</td></tr>
+<tr><td>R2</td><td>low</td><td>specification</td><td>regen/runs/study/&lt;run&gt;/report.md, regen/units/primes.toml</td></tr>
+<tr><td>R3</td><td>low</td><td>code</td><td>src/mathregen/primes.py</td></tr>
+</table>
+<p>The table lists the recommendations by priority, the parts below by place.</p>
+<h3>Specification: the records and the durable evaluations</h3>
+<p>R1, priority low: the gap reports of 21 runs of mathregen.fibonacci name the intent items FIB-3 (21 reports), FIB-2 (17 reports), FIB-1 (12 reports).</p>
+<ul>
+<li>Evidence: a gap report is what the generator wrote about its bundle after the run: the statement of a model, no finding of the judge.</li>
+<li>What to do: Read what the reports say about FIB-3. Decide for each entry whether the bundle is silent, ambiguous or clear, and change a record only where your own reading agrees.</li>
+<li>Files or command: regen/runs/study/&lt;run&gt;/report.md, regen/units/fibonacci.toml</li>
+</ul>
+<p>R2, priority low: the gap reports of 20 runs of mathregen.primes name the intent items PRI-3 (20 reports), PRI-2 (16 reports).</p>
+<ul>
+<li>Evidence: a gap report is what the generator wrote about its bundle after the run: the statement of a model, no finding of the judge.</li>
+<li>What to do: Read what the reports say about PRI-3. Decide for each entry whether the bundle is silent, ambiguous or clear, and change a record only where your own reading agrees.</li>
+<li>Files or command: regen/runs/study/&lt;run&gt;/report.md, regen/units/primes.toml</li>
+</ul>
+<h3>Code: the module of a unit</h3>
+<p>R3, priority low: verdict equivalent for 3 surviving mutants of mathregen.primes (M003, M004, M010), on 2 lines of src/mathregen/primes.py (9, 13).</p>
+<ul>
+<li>Evidence: M003, line 9: <code>return False</code> becomes <code>return None</code>. Reason of the rater: the <code>k &lt; 2</code> branch of <code>_is_prime</code> is never reached.</li>
+<li>Evidence: M004, line 9: <code>False</code> becomes <code>True</code>. Reason of the rater: the <code>k &lt; 2</code> branch is never entered by <code>nth_prime</code>.</li>
+<li>Evidence: M010, line 13: <code>return False</code> becomes <code>return None</code>. Reason of the rater: both values, False and None, are falsy.</li>
+<li>What to do: Nothing is required: the mutation score stays as it is. Where a reason says that a line cannot be reached through the public names, no evaluation can guard the line, and it can be removed or written so that the case cannot occur. Where the mutant only behaves like the original, leave the line.</li>
+<li>How to check: <code>babregen mutate mathregen.primes</code> again: the survivors of a changed line are gone, and the evaluations still pass.</li>
+<li>Files or command: src/mathregen/primes.py</li>
+</ul>
+<h3>Report: where the results are written up</h3>
+<p>R4, priority medium: the files show 1 deviations from the protocol.</p>
+<ul>
+<li>What to do: Name each of them where the results are written up, with its reason; do not delete a run and do not move a tag.</li>
+<li>Files or command: the section Deviations of this report</li>
+</ul>
+<p>No rule of this report names a finding for: harness, study, generator.</p>
+<h3>What the results confirm</h3>
+<p>These parts need no change. Each line is a count of this study and holds for its units, its seeds and its generator.</p>
+<ul>
+<li>The 4 controls with an expectation behave as expected: 2 accepted, 2 rejected. The evaluations and the judge tell a correct module from a faulty one.</li>
+<li>All 41 runs with a verdict are reproduced: a second scoring of the final candidate gives the same verdict and the same hash.</li>
+<li>mathregen.fibonacci: 21 of 21 completed runs were accepted. For these seeds the records and the evaluations were enough to rebuild the module with this generator.</li>
+<li>mathregen.fibonacci: every evaluation passes in all 21 scored candidates. A passing evaluation says that the generator meets its promise, not that the evaluation is strong: the mutation analysis measures that.</li>
+<li>mathregen.fibonacci: the evaluations kill 11 of 11 mutants. No mutant survives.</li>
+<li>mathregen.primes: 20 of 20 completed runs were accepted. For these seeds the records and the evaluations were enough to rebuild the module with this generator.</li>
+<li>mathregen.primes: every evaluation passes in all 20 scored candidates. A passing evaluation says that the generator meets its promise, not that the evaluation is strong: the mutation analysis measures that.</li>
+<li>mathregen.primes: the evaluations kill 28 of 31 mutants. None of the 3 survivors has the verdict gap: no survivor names a promise without an evaluation.</li>
+</ul>
+<h2>Limits</h2>
+<ul>
+<li>The study has 41 completed runs of 2 units with 1 generator. These are counts, not rates: they say nothing about another model, another unit or another setting of the generator.</li>
+<li>An accepted run passed the durable evaluations of its unit. It says that the records and the evaluations were enough for this generator and this seed, not that the module is correct beyond the evaluations.</li>
+<li>The mutation score counts the mutants that the tool planted. A survivor with the verdict <code>equivalent</code> or <code>output</code> is no gap, and a score below 100% is no defect by itself.</li>
+<li>The verdicts of the gate and the categories of the coding are the judgement of one person. The proposals of a model are proposals.</li>
+<li>This report reads the files and trusts them. <code>babregen gate check</code>, <code>babregen coding check</code> and <code>babregen rescore</code> verify them.</li>
+</ul>
+<h2>Summary written by a model</h2>
+<p class="note">This section was written by the language model <code>qwen4-35b-a3b</code> (seed 1) from the text of the report above (SHA-256 <code>566f15b5cfc1ea52c6a8c2fd785788803e63c2b4ee212467a788972d9be5f246</code>). It is not part of the deterministic report and it may be wrong: where it differs from the sections above, they hold.</p>
+<div class="model">
+<p>The study regen/runs/study ran the local generator qwen4-35b-a3b under babregen 0.10.2 on two units, mathregen.fibonacci and mathregen.primes, with twenty seeds for each unit and one rater. All seven controls behaved as their names or the protocol record state: of the four controls carrying an expectation, two were accepted and two rejected. Every run completed and was accepted: 21 for fibonacci, 20 for primes, 41 in all; reproduction scored 41 again with no difference. No run was rejected, so the study has no coding. The evaluations killed 11 of 11 mutants of fibonacci, a score of 100.0%, and 28 of 31 of primes, 90.3%; the gate rated all three survivors equivalent.</p>
+<p>Four recommendations stand. R4, medium, concerns the report: name each deviation where results are written up, with its reason; do not delete a run and do not move a tag. One deviation is recorded: mathregen.fibonacci seed 1 has two completed runs (fibonacci-seed1-again-try1, fibonacci-seed1-try1), which a protocol repeating only aborted runs must name. R1, low, asks that the gap reports of the 21 fibonacci runs be read for FIB-3 (21 reports) and FIB-2 (17 reports), changing regen/units/fibonacci.toml only where your own reading agrees; R2, low, does the same for PRI-3 (20 reports) and PRI-2 (16 reports). R3, low, requires nothing: M003, M004 and M010 on lines 9 and 13 are equivalent.</p>
+<p>The study cannot show more than these counts allow: 41 completed runs of two units with one generator say nothing about another model, unit or setting; an accepted run says only that the records and evaluations sufficed for this seed and this generator; a mutation score below 100% is no defect by itself; and the gate verdicts are the judgement of one person.</p>
+</div>
+<p class="note">Every number of this summary occurs in the report.</p>
+</body>
+</html>
