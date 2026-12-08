@@ -1,0 +1,31 @@
+format = 1
+stage = "blind"
+rater = "bartzbeielstein"
+page_sha256 = "ef749ba2ddf5f61dadc165f5d5675f3aa77af9976509ee78a74eda0744b3614a"
+seal_sha256 = "d931c0c42d632594a423e247cd46b5ee8a3fb776743d098d83ff88996b92bbc7"
+previous_sha256 = ""
+exported_at = "2026-12-08T20:55:04Z"
+
+[[rating]]
+unit = "mathregen.primes"
+id = "M003"
+verdict = "equivalent"
+reason = "condition k < 2 is never true, because helper _is_prime() is only called with k => 2. And even if it is called. Python treats False and None (as subclass of int) equally."
+shown_at = "2026-12-08T20:50:27Z"
+rated_at = "2026-12-08T20:53:16Z"
+
+[[rating]]
+unit = "mathregen.primes"
+id = "M004"
+verdict = "equivalent"
+reason = "condition k < 2 is never true, because helper _is_prime() is only called with k => 2. So the false \"True\" dies not matter."
+shown_at = "2026-12-08T20:53:18Z"
+rated_at = "2026-12-08T20:54:00Z"
+
+[[rating]]
+unit = "mathregen.primes"
+id = "M010"
+verdict = "equivalent"
+reason = "In Python, False and None (as subclasses of int) are equivalent (0)."
+shown_at = "2026-12-08T20:54:02Z"
+rated_at = "2026-12-08T20:54:51Z"
