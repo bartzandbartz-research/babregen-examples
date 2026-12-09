@@ -2,3 +2,7 @@
 id = "D1"
 clause = 8
 text = "What the clause says, what happened, and when."
+[[deviation]]
+  id = "D2"
+  clause = 13
+  text = "The block D1 is the example of the tutorial page. It was typed on 2026-12-08 before the commit of the machine part and records no deviation: the 41 runs were made as clause (8) fixes them. On the same day the practice coding of the control fibonacci_binet was made and  committed between the second and the third rating of the gate, and not after the gate as the page orders the steps. The practice coding is no  result of the study. This block was entered on 2026-12-09."
