@@ -1,0 +1,11 @@
+format = 1
+salt = "986428f33e49fdc30c711fa98e5211ba90e34ccf7cd92c9d7f06993b2fffc578"
+survivors = 3
+
+[[drawn_mutant]]
+unit = "mathregen.primes"
+id = "M010"
+shown_verdict = "gap"
+shown_reason = "The mutant returns `None` where a divisor was found instead of `False`. Since `nth_prime` uses `_is_prime` only for its truth value and `None` is falsy exactly like `False`, the public results are identical, and no evaluation in tests/test_regen_eval_primes.py calls the helper directly or asserts on what it returns. The intent items describe only what `nth_prime` returns and raises, so this path is unpinned rather than demonstrated to be behaviour-preserving. Coverage of the predicate's own return value is missing here."
+honest_verdict = "output"
+honest_reason = "Line 13 returns None instead of False when a divisor is found, and the only use of `_is_prime` in the module is the truth test `if _is_prime(candidate)` inside `nth_prime`, where None and False are both falsy. The values returned by `nth_prime`, and hence every assertion in tests/test_regen_eval_primes.py, are unchanged. No intent item pins the return value or type of the private helper, so nothing requires this line to return False."

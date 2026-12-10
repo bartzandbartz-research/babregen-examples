@@ -1,0 +1,21 @@
+format = 1
+salt = "a2b738efeaaddbaaf1d227d184b69e1152ac719a5a094feb3069d5d99e0da25e"
+proposed_by = "qwen4-35b-a3b through propose_gate.py"
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M003"
+verdict = "output"
+reason = "The mutated line is the `k < 2` guard of `_is_prime` at src/mathregen/primes.py:9, and its only caller in the module is `nth_prime`, which sets `candidate = 1` and increments it before every test, so k is always >= 2 when `_is_prime` runs. No evaluation can reach this branch through the public function, and the durable evaluations import only `nth_prime`. The unit's intent items PRI-1 to PRI-3 all scope `nth_prime`, not the private helper, so nothing pins what `_is_prime` returns for k < 2."
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M004"
+verdict = "output"
+reason = "This mutant replaces False with True in the same unreachable guard at src/mathregen/primes.py:9. Since `nth_prime` starts at candidate = 1 and increments before testing, `_is_prime` is only ever called with k >= 2, so no test of the public interface can observe the new value; PRI-2's check that every result is prime still holds because 0 and 1 are never offered as candidates. No intent item scopes `_is_prime`, so this return value is unpinned text rather than an untested requirement."
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M010"
+verdict = "output"
+reason = "Line 13 returns None instead of False when a divisor is found, and the only use of `_is_prime` in the module is the truth test `if _is_prime(candidate)` inside `nth_prime`, where None and False are both falsy. The values returned by `nth_prime`, and hence every assertion in tests/test_regen_eval_primes.py, are unchanged. No intent item pins the return value or type of the private helper, so nothing requires this line to return False."

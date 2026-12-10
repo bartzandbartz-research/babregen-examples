@@ -1,0 +1,24 @@
+format = 1
+rater = "bartzbeielstein"
+written_at = "2026-12-10T22:19:09Z"
+
+[[verdict]]
+unit = "mathregen.primes"
+id = "M003"
+verdict = "equivalent"
+reason = "False and None are equivalent in Python"
+drawn = false
+
+[[verdict]]
+unit = "mathregen.primes"
+id = "M004"
+verdict = "equivalent"
+reason = "k < 2 is never reached from nth_prime() function"
+drawn = false
+
+[[verdict]]
+unit = "mathregen.primes"
+id = "M010"
+verdict = "equivalent"
+reason = "False and None are equivalent in Python"
+drawn = true

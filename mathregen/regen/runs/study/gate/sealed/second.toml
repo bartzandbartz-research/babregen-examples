@@ -1,0 +1,21 @@
+format = 1
+salt = "0ec1fdf8bf082f8aa731685b779ab634bde73df82d0267aad36caf7b60571744"
+proposed_by = "qwen4-35b-a3b through propose_gate.py"
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M003"
+verdict = "gap"
+reason = "The change swaps a bool for `None` on the `k < 2` path of `_is_prime`. Every durable evaluation in tests/test_regen_eval_primes.py reaches the module only through `nth_prime`, which starts its candidate at 1 and increments before testing, so no evaluation ever enters this branch or looks at what the helper returns. PRI-1 to PRI-3 are all scoped to `nth_prime`'s results and exceptions; none of them pins the value `_is_prime` yields for an argument below 2. Nothing in the current set shows the behaviour is unchanged, it just is not covered: an evaluation that exercises the predicate itself would be needed."
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M004"
+verdict = "equivalent"
+reason = "Flipping the guard to `return True` changes nothing observable: `nth_prime` sets `candidate = 1` and increments before each call, so `_is_prime` is only ever asked about values of at least 2 and the `k < 2` branch cannot be reached from the public function. The module has no other caller - `src/mathregen/__init__.py` re-exports `nth_prime`, `scripts/table.py` prints its output, and the README documents it - so no accepted input reaches the changed line. Every evaluation in tests/test_regen_eval_primes.py therefore sees identical results and identical exceptions."
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M010"
+verdict = "gap"
+reason = "The mutant returns `None` where a divisor was found instead of `False`. Since `nth_prime` uses `_is_prime` only for its truth value and `None` is falsy exactly like `False`, the public results are identical, and no evaluation in tests/test_regen_eval_primes.py calls the helper directly or asserts on what it returns. The intent items describe only what `nth_prime` returns and raises, so this path is unpinned rather than demonstrated to be behaviour-preserving. Coverage of the predicate's own return value is missing here."
