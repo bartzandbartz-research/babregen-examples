@@ -1,0 +1,41 @@
+# Ambiguity, silence, and contradiction log for `fibonacci.py`
+
+Each item names the bundle section that is at fault, describes the gap or conflict, and records what the generated module chose to do about it.
+
+---
+
+1. **Public contract — error message wording vs. "open choice" on error messages**
+   The bundle declares *"open choice: the wording of error messages"* in the Architecture section, yet provides no template, constant, or convention for how errors should be phratically (e.g., prefix style, whether to include the offending value). **Module's choice:** wrote its own concise messages (`"n must be an int, not …"`, `"n must be non-negative, got {n}"`), including the offending type name and value. This is a reasonable reading of "open choice," but no other module in the package can be assumed to follow the same style without a cross-module convention that the bundle does not supply.
+
+2. **FIB-3 / integers-only — order of bool vs. int checks**
+   FIB-3 requires that `bool` raises `TypeError`. Because `isinstance(True, int)` is `True` in Python, checking only `not isinstance(n, int)` would let booleans through. The bundle states the requirement but does not prescribe the check order or a specific guard pattern. **Module's choice:** checks `isinstance(n, bool)` first, then `not isinstance(n, int)`. This is correct but fragile: if someone reorders the two guards, the behaviour silently breaks. A more defensive module could use `type(n) is not int`, which handles both problems in one check; the bundle gives no guidance on whether that idiom is acceptable.
+
+3. **Architecture — "allowed" vs. "depends_on" (both say nothing inside the package)**
+   The Architecture section lists two separate import scopes: *"`allowed`, what `fibonacci` may import: nothing inside the package"* and *"`depends_on`, what this unit may import: nothing inside the package."* Both resolve to zero imports, making the distinction between them meaningless for this module. **Module's choice:** imported nothing. The ambiguity is harmless here but would matter if either scope were later given content; the bundle does not explain when the two scopes diverge or why both are listed.
+
+4. **Architecture — algorithm left as "open choice" with no performance bound**
+   The Architecture section lists *"open choice: the algorithm (iteration or fast doubling)"* but provides no time-complexity requirement, no benchmark, and no indication of which algorithms are preferred for very large indices. FIB-2 requires exactness but says nothing about speed. **Module's choice:** used simple O(n) iteration. This is correct and passes every listed evaluation, but would be slow for the enormous indices (e.g., `fibonacci(10**7)`) that an "exact for every index" promise implicitly invites. The bundle does not clarify whether performance matters beyond passing the tests.
+
+5. **Architecture — private helpers left as "open choice"**
+   *"Open choice: private helpers and their names."* No guidance is given on when a helper is warranted, what visibility convention to use (leading underscore? double-underscore?), or whether helpers should be tested independently. **Module's choice:** wrote no helpers; the iterative loop lives entirely inside `fibonacci`. This is defensible for such a small function but means there is no reusable, testable building block if another module later needs one.
+
+6. **FIB-1 — sequence description in the "reason" field contradicts the provenance decision**
+   FIB-1's reason says *"Two conventions are in use: the sequence 1, 1, 2, … counted from index 1, and the sequence 0, 1, 1, 2, … counted from index 0."* The first convention (starting at 1) is mentioned as an alternative but the bundle never explicitly says which one to reject in FIB-1's own text; it only becomes clear after reading the Provenance section. A reader who stops at FIB-1 would not know whether 0 or 1 is index zero. **Module's choice:** followed the provenance decision (count from 0, `fibonacci(0) == 0`), which agrees with the public contract docstring and all evaluations. The bundle forces the reader to cross-reference multiple sections to resolve this.
+
+7. **Public contract — import path in the Examples block**
+   The Examples block inside the docstring reads `from mathregen.fibonacci import fibonacci`. This is a fully qualified package path, but the module file itself sits at `src/mathregen/fibonacci.py` and does not know whether it will be installed as part of a package or run standalone. **Module's choice:** kept the import exactly as given in the public contract. If someone runs this module directly (not via the package), the example would fail; the bundle is silent on whether examples must work outside an installed context.
+
+8. **FIB-3 — "a float with an integral value such as 3.0" raises TypeError, but no guidance on other numeric types**
+   FIB-3 explicitly mentions `bool` and integral floats (`3.0`) as things that must raise `TypeError`. It is silent about `complex`, `decimal.Decimal`, `fractions.Fraction`, numpy integers, or any other type that might be encountered. The module uses `isinstance(n, int)` which correctly rejects all non-int types, but the bundle does not say whether this blanket rejection is intentional or whether some numeric types should be coerced. **Module's choice:** rejected everything that is not an `int` instance (after the bool guard), which is consistent with FIB-3's stated philosophy ("a silent result … hides a mistake") but goes beyond what the bundle explicitly requires.
+
+9. **Consumers — `__init__.py` re-export, no specification of its contents**
+   The Consumers section says `src/mathregen/__init__.py` "re-exports fibonacci" but does not specify whether this means `from .fibonacci import fibonacci`, `from .fibonacci import *`, or something else. It also does not say whether other public names (e.g., from a future `primes` module) should be re-exported alongside it. **Module's choice:** the generated file is self-contained and exports only `fibonacci`; the re-export responsibility falls on `__init__.py`, which this experiment did not generate. The bundle does not make this boundary explicit enough to know whether the module itself should define an `__all__`.
+
+10. **FIB-2 — "exact for every index, however large" with no upper bound**
+    FIB-2 promises exactness for arbitrarily large indices but provides no maximum, no performance expectation, and no memory constraint. An O(n)-time iterative algorithm (like the module's) is exact but becomes impractically slow beyond ~10⁷ iterations; a fast-doubling approach would be O(log n) multiplications. **Module's choice:** used iteration. The bundle's "Pace: fast" note refers to development pace, not runtime performance, so there is no basis in the bundle for preferring one algorithm over the other on correctness grounds alone—only on asymptotic speed, which is never quantified.
+
+11. **Architecture — docstring convention says "live ```{python} Examples block"**
+    The convention states that every public function should have a *"Google-style docstring with a live ```{python} Examples block."* The word "live" implies the example should be executable (e.g., by Sphinx/Quarto/doctest). However, no test framework is specified for running these examples, and no expected output is shown in the example block. **Module's choice:** kept the example exactly as provided in the public contract (which prints a list but does not assert anything), making it "live" only if the documentation build system executes it. The module cannot control whether that happens.
+
+12. **Durable evaluations — `test_a_large_value_is_an_exact_int` checks `type(...) is int`, which rejects subclasses**
+    The evaluation asserts `type(fibonacci(200)) is int`. This would fail if the function ever returned a subclass of `int` (e.g., from a library that extends `int`). The bundle does not discuss whether returning an exact `int` subtype should be allowed. **Module's choice:** returns a plain `int` because Python's built-in arithmetic on `int` produces `int`, not a subclass. This happens to satisfy the test, but the bundle is silent on whether int-subclass tolerance is desired for interop with libraries like `gmpy2`.
