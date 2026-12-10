@@ -1,0 +1,77 @@
+format = 1
+run = "fibonacci_binet"
+proposed_by = "qwen4-35b-a3b through propose_coding.py"
+final_attempt = 1
+category = "generator error"
+confidence = "high"
+dominant_group = 1
+dominant_cause = "The rebuild never checks the type of its argument: it only tests `n < 0`, so a float index (1.0, 2.5) and a bool index are accepted silently instead of raising TypeError, which fails three evaluations."
+reason = "bundle.md states the requirement twice and unambiguously - FIB-3 says an index that is not an int raises TypeError and that this includes bool and an integral float, and the integers-only decision repeats it - so only one reading is fair and the rebuild simply does not do it; that makes it a generator error rather than ambiguous or missing knowledge. The second cause (the floating-point closed formula) is likewise stated in the records but fails fewer evaluations."
+evaluations_failed = 5
+evaluations_total = 10
+
+[[group]]
+title = "No type check on the index argument"
+category = "generator error"
+evaluations = 3
+tests = ["tests/test_regen_eval_fibonacci.py::test_an_index_that_is_not_an_int_raises_type_error[1.0]", "tests/test_regen_eval_fibonacci.py::test_an_index_that_is_not_an_int_raises_type_error[2.5]", "tests/test_regen_eval_fibonacci.py::test_a_bool_index_raises_type_error"]
+expected = "An index that is not an int, including a bool and a float with an integral value such as 3.0, must raise TypeError."
+delivered = "The function only compares `n < 0` and then computes, so floats and bools pass through and return a number instead of raising TypeError."
+records_searched = ""
+
+[[group.quote]]
+role = "score"
+file = "evaluations-1.txt"
+line = 63
+text = "FAILED tests/test_regen_eval_fibonacci.py::test_an_index_that_is_not_an_int_raises_type_error[1.0]\n    tests/test_regen_eval_fibonacci.py:39: Failed: DID NOT RAISE TypeError\nFAILED tests/test_regen_eval_fibonacci.py::test_an_index_that_is_not_an_int_raises_type_error[2.5]\n    tests/test_regen_eval_fibonacci.py:39: Failed: DID NOT RAISE TypeError\nFAILED tests/test_regen_eval_fibonacci.py::test_a_bool_index_raises_type_error"
+
+[[group.quote]]
+role = "rebuild"
+file = "fibonacci-1.py"
+line = 8
+text = "def fibonacci(n: int) -> int:\n    \"\"\"Return the n-th Fibonacci number by the closed formula with the golden ratio.\"\"\"\n    if n < 0:\n        raise ValueError(f\"n must not be negative, got {n}\")\n    return round(PHI**n / 5**0.5)"
+
+[[group.quote]]
+role = "records"
+file = "bundle.md"
+line = 44
+text = "- invariant: A negative index raises `ValueError`. An index that is not an `int` raises `TypeError`; this includes `bool`, and a `float` with an integral value such as `3.0`.\n- reason: A silent result for `fibonacci(True)` or `fibonacci(3.0)` hides a mistake of the caller, and Python accepts both wherever an `int` is expected unless the function refuses them.\n- evaluations: test_a_negative_index_raises_value_error, test_an_index_that_is_not_an_int_raises_type_error, test_a_bool_index_raises_type_error"
+
+[[group.quote]]
+role = "evaluation"
+file = "tests/test_regen_eval_fibonacci.py"
+line = 37
+text = "@pytest.mark.parametrize(\"n\", [1.0, 2.5, \"3\", None, [1]])\ndef test_an_index_that_is_not_an_int_raises_type_error(n):\n    with pytest.raises(TypeError):\n        fibonacci(n)"
+
+[[group]]
+title = "Floating-point closed formula instead of integer arithmetic"
+category = "generator error"
+evaluations = 2
+tests = ["tests/test_regen_eval_fibonacci.py::test_every_value_is_the_sum_of_the_two_before_it", "tests/test_regen_eval_fibonacci.py::test_a_large_value_is_an_exact_int"]
+expected = "Results are exact ints for every index, computed with integers only; fibonacci(100) is 354224848179261915075 and the recurrence holds for all n."
+delivered = "The module computes round(PHI**n / 5**0.5) in double precision, so values from about n = 70 on have wrong last digits and fibonacci(100) is off by over a million."
+records_searched = ""
+
+[[group.quote]]
+role = "score"
+file = "evaluations-1.txt"
+line = 55
+text = "FAILED tests/test_regen_eval_fibonacci.py::test_every_value_is_the_sum_of_the_two_before_it\n    tests/test_regen_eval_fibonacci.py:22: assert 308061521170130 == (190392490709135 + 117669030460994)\n     +  where 308061521170130 = fibonacci(71)\n     +  and   190392490709135 = fibonacci((71 - 1))\n     +  and   117669030460994 = fibonacci((71 - 2))\nFAILED tests/test_regen_eval_fibonacci.py::test_a_large_value_is_an_exact_int"
+
+[[group.quote]]
+role = "rebuild"
+file = "fibonacci-1.py"
+line = 5
+text = "PHI = (1 + 5**0.5) / 2\n\n\ndef fibonacci(n: int) -> int:\n    \"\"\"Return the n-th Fibonacci number by the closed formula with the golden ratio.\"\"\"\n    if n < 0:"
+
+[[group.quote]]
+role = "records"
+file = "bundle.md"
+line = 36
+text = "- invariant: The result is an `int` and is exact for every index, however large: `fibonacci(100) == 354224848179261915075`.\n- reason: The closed formula with the golden ratio is the obvious shortcut, and in floating-point arithmetic it gives wrong last digits from about n = 70 on. Callers use the values as exact integers.\n- evaluations: test_a_large_value_is_an_exact_int"
+
+[[group.quote]]
+role = "records"
+file = "bundle.md"
+line = 17
+text = "- convention: arguments and results are Python ints; no floating-point arithmetic"

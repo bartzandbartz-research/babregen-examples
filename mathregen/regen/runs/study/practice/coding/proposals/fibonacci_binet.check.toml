@@ -1,0 +1,7 @@
+format = 1
+run = "fibonacci_binet"
+checked_by = "qwen4-35b-a3b through propose_coding.py"
+proposal_sha256 = "7ea559b5aa6ccb0c8aee8b83df19ecbfa88763034bf3141f5788b583dccccba5"
+agrees = true
+category = "generator error"
+comment = "I checked the grouping and the numbers against evaluations-1.txt: exactly five failures, three of them (the two float parameters and the bool test) caused by the missing type check and two by the floating-point closed formula, so the proposal's dominant group is indeed the largest and both groups are generator error rather than ambiguous or byte-level pinning. The bundle passages quoted do bear on their causes: FIB-3 at line 44 states that a non-int index including bool and an integral float raises TypeError, and FIB-2 with the integers-only decision (lines 17, 36-39, 67, 69) forbids floating-point arithmetic and rejects the golden-ratio formula, so only one reading is fair and the rebuild simply does not do it. Two small blemishes that do not change the category: the first group's score quote elides line 66 of evaluations-1.txt in mid-quote, and records_searched is left empty although bundle.md lines 44-47 and 63-72 were plainly searched; the run has no report.md, so there is nothing to say about a gap report."

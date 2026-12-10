@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-sha256" content="812dfdb2a1bac4fc637e48515930539d04b36e4e723070b51bc76c2d01b6140f">
+<title>Coding of 1 rejected run, stage 2 of 2: final answers</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;color:#1a1a1a;background:#f6f6f4;margin:0}
+main{max-width:60rem;margin:0 auto;padding:1rem 1.5rem 6rem}
+h1{font-size:1.5rem;margin:.5rem 0}h2{font-size:1.2rem;margin:0 0 .3rem}
+h3{font-size:1.05rem;margin:1rem 0 .3rem}
+code,pre{font:13px/1.45 ui-monospace,Menlo,monospace}
+pre{background:#f2f2ee;border-radius:6px;padding:.5rem .7rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.top,.item{background:#fff;border:1px solid #d8d8d2;border-radius:8px;padding:1rem 1.25rem;margin:1rem 0}
+.item.done{border-color:#1d6b2f}
+.small{font-size:.85rem;color:#555}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+td,th{border-top:1px solid #e2e2dc;padding:.35rem .5rem;text-align:left;vertical-align:top}
+.bar{position:sticky;top:0;background:#1f3a5f;color:#fff;padding:.5rem 1.5rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;z-index:5}
+.bar label{display:inline-flex;gap:.4rem;align-items:center}
+.bar button{margin-left:auto}
+button{font:inherit;padding:.4rem .9rem;border-radius:6px;border:1px solid #1f3a5f;background:#1f3a5f;color:#fff;cursor:pointer}
+button[disabled]{opacity:.45;cursor:not-allowed}
+button.plain{background:#fff;color:#1f3a5f}
+details{margin:.5rem 0}summary{cursor:pointer}
+form{border-top:2px solid #1f3a5f;margin-top:1rem}
+fieldset{border:0;padding:0;margin:.7rem 0}legend{font-weight:600;padding:0}
+fieldset label{display:inline-block;margin:.2rem 1.1rem .2rem 0}
+label.text{display:block;font-weight:600;margin:.7rem 0}
+input[type=text],textarea{display:block;width:100%;box-sizing:border-box;font:inherit;margin-top:.2rem}
+.storage{margin:0;padding:.4rem 1.5rem;background:#fff3cd;color:#664d03}
+.error{color:#a01818;font-weight:600}.saved{color:#1d6b2f;font-weight:600;margin-left:.6rem}
+</style></head><body>
+<div class="bar"><strong data-progress></strong><label>Your name <input type="text" data-meta="coder"></label><button type="button" data-export disabled>Download</button></div>
+<p class="storage" data-storage hidden>Your answers are not kept across reloads: this browser does not let the page store them. Keep this page open until you have downloaded the file.</p>
+<main>
+<h1>Coding of 1 rejected run, stage 2 of 2: final answers</h1>
+<div class="top"><h2>How to code: stage 2 of 2, the final answer</h2><p>An agent proposed a coding for each run on this page. A run shows its facts, your own answer from the first page, the proposal with the quotes that babregen compared with their files, and the check of a second agent where there is one. Answer again: the final category and confidence, and a reason, which is required if the final category differs from your own. <em>Save final answer</em> locks these for good. Nothing is selected for you. A run without a proposal was finished after the first stage and is not on this page. Fill in your name above, answer every run, then download the file.</p><h3>Categories</h3><table><tr><th>Word</th><th>Meaning</th><th>Hint</th></tr><tr><th>missing knowledge</th><td>the records do not say what the evaluations demand.</td><td>The records are silent on the point. If they say something that can be read in two ways, it is ambiguous knowledge instead.</td></tr><tr><th>ambiguous knowledge</th><td>the records allow the candidate&#x27;s reading.</td><td>The records speak about the point, and the rebuild follows one fair reading of them. If only one reading is fair, it is a generator error instead.</td></tr><tr><th>byte-level pinning</th><td>an evaluation pins text that no intent item states.</td><td>The rebuild behaves as the records say, and only exact text differs (a heading, a blank, the wording of a message) that no intent item states. If an intent item states the text, it is a generator error instead.</td></tr><tr><th>generator error</th><td>the records say it, the candidate does not do it.</td><td>The records say it clearly, and the rebuild does not do it. If you cannot point to the place in the records, it is missing knowledge instead.</td></tr><tr><th>harness error</th><td>the driver or the judge failed, not the candidate.</td><td>The rebuild is not to blame: the driver or the judge failed, for instance a timeout or a broken scoring environment.</td></tr></table><h3>Confidence</h3><table><tr><th>Word</th><th>Meaning</th></tr><tr><th>high</th><td>I would defend this category against a reader who doubts it.</td></tr><tr><th>medium</th><td>another category is also defensible.</td></tr><tr><th>low</th><td>I am guessing between two or more categories.</td></tr></table><h3>Does the gap report name the dominant cause?</h3><table><tr><th>Word</th><th>Meaning</th></tr><tr><th>yes</th><td>the gap report names the dominant cause.</td></tr><tr><th>partly</th><td>the gap report names a cause that contributes, not the dominant one.</td></tr><tr><th>no</th><td>the gap report does not name the dominant cause.</td></tr></table><h3>Procedure per run</h3><ol><li>Find why the final candidate was rejected: evaluations failed or were not collected, dependents failed, or both. List the distinct causes (one cause may fail many evaluations).</li><li>For each cause, find the place in <code>bundle.md</code> that bears on it, quote it with its line number, and assign one category by the definitions above.</li><li>The category of the run is the category of its dominant cause: the cause that keeps the most evaluations from passing (a cause that prevents collection keeps all of them). If two causes are equal, take the one that comes first in the order of the list above and say so.</li><li>If the run has a <code>report.md</code> (the gap report the generator wrote), state whether it names the dominant cause: yes, partly, no.</li></ol><h3>Rules</h3><ul><li>&quot;The records&quot; are what <code>bundle.md</code> holds, and nothing else. The original module is not a source for the generator and no argument for what the records say; read it only to understand an evaluation. Failure text that a repair session received is not part of the records.</li><li>When no single cause has a majority of the evaluations, group the defects by the intent item or contract entry of the bundle that they violate; the largest group is dominant, and the reason says how the defects were grouped.</li><li>A run that wrote no module has no final candidate. Code it from its sessions (<code>sessions.jsonl</code>): it is a generator error unless the driver failed.</li></ul></div>
+<section class="item" id="run-1">
+<h2>Run 1 of 1: fibonacci_binet</h2>
+<div class="summary"><p>Unit <code>fibonacci</code> &middot; protocol score &middot; final attempt 1, <strong>5 of 10</strong> evaluations pass</p><p class="small">attempt 1: 5 of 10 passed.</p></div>
+<button type="button" data-start>Start this run</button>
+<div class="body" hidden>
+<div class="facts"><h3>Failing evaluations of attempt 1 (from evaluations-1.txt)</h3><ul><li><code>FAILED tests/test_regen_eval_fibonacci.py::test_every_value_is_the_sum_of_the_two_before_it</code><pre>tests/test_regen_eval_fibonacci.py:22: assert 308061521170130 == (190392490709135 + 117669030460994)
+ +  where 308061521170130 = fibonacci(71)
+ +  and   190392490709135 = fibonacci((71 - 1))
+ +  and   117669030460994 = fibonacci((71 - 2))</pre></li><li><code>FAILED tests/test_regen_eval_fibonacci.py::test_a_large_value_is_an_exact_int</code><pre>tests/test_regen_eval_fibonacci.py:26: assert 354224848179263111168 == 354224848179261915075
+ +  where 354224848179263111168 = fibonacci(100)</pre></li><li><code>FAILED tests/test_regen_eval_fibonacci.py::test_an_index_that_is_not_an_int_raises_type_error[1.0]</code><pre>tests/test_regen_eval_fibonacci.py:39: Failed: DID NOT RAISE TypeError</pre></li><li><code>FAILED tests/test_regen_eval_fibonacci.py::test_an_index_that_is_not_an_int_raises_type_error[2.5]</code><pre>tests/test_regen_eval_fibonacci.py:39: Failed: DID NOT RAISE TypeError</pre></li><li><code>FAILED tests/test_regen_eval_fibonacci.py::test_a_bool_index_raises_type_error</code><pre>tests/test_regen_eval_fibonacci.py:45: Failed: DID NOT RAISE TypeError</pre></li></ul><p>Dependents: 2 passed, 0 failed. Unit tests: 2 passed, 0 failed, 0 errors.</p><h3>Files, with line numbers</h3><details><summary>bundle.md (all the generator saw) (163 lines)</summary><pre>  1  # Regeneration bundle: mathregen.fibonacci
+  2  
+  3  Write `src/mathregen/fibonacci.py` from scratch. You do not get the current implementation. Keep every public name and signature of the contract below, satisfy every intent item, and import nothing outside `depends_on`.
+  4  
+  5  ## Purpose
+  6  
+  7  The n-th Fibonacci number, `fibonacci(n)`, for an index counted from 0. The module is one public function without state.
+  8  
+  9  Pace: fast (the durable evaluations (make regen-eval) and a clean babregen check).
+ 10  
+ 11  ## Architecture (compilation target)
+ 12  
+ 13  - `allowed`, what `fibonacci` may import: nothing inside the package
+ 14  - `depends_on`, what this unit may import: nothing inside the package
+ 15  - convention: Python &gt;= 3.13, standard library only: [project].dependencies stays empty
+ 16  - convention: one module per function; the package __init__ re-exports the public names
+ 17  - convention: arguments and results are Python ints; no floating-point arithmetic
+ 18  - convention: Google-style docstring with a live ```{python} Examples block for every public function
+ 19  - open choice: the algorithm (iteration or fast doubling; trial division or a sieve)
+ 20  - open choice: private helpers and their names
+ 21  - open choice: the wording of error messages
+ 22  
+ 23  ## Intent
+ 24  
+ 25  ### FIB-1
+ 26  
+ 27  - scope: fibonacci
+ 28  - invariant: `fibonacci(0) == 0`, `fibonacci(1) == 1`, and `fibonacci(n) == fibonacci(n - 1) + fibonacci(n - 2)` for every n &gt;= 2.
+ 29  - reason: Two conventions are in use: the sequence 1, 1, 2, ... counted from index 1, and the sequence 0, 1, 1, 2, ... counted from index 0. An implementation that picks the other one is off by one index for every caller.
+ 30  - evaluations: test_the_sequence_starts_at_index_zero_with_zero_and_one, test_every_value_is_the_sum_of_the_two_before_it
+ 31  - decisions: indexing-conventions
+ 32  
+ 33  ### FIB-2
+ 34  
+ 35  - scope: fibonacci
+ 36  - invariant: The result is an `int` and is exact for every index, however large: `fibonacci(100) == 354224848179261915075`.
+ 37  - reason: The closed formula with the golden ratio is the obvious shortcut, and in floating-point arithmetic it gives wrong last digits from about n = 70 on. Callers use the values as exact integers.
+ 38  - evaluations: test_a_large_value_is_an_exact_int
+ 39  - decisions: integers-only
+ 40  
+ 41  ### FIB-3
+ 42  
+ 43  - scope: fibonacci
+ 44  - invariant: A negative index raises `ValueError`. An index that is not an `int` raises `TypeError`; this includes `bool`, and a `float` with an integral value such as `3.0`.
+ 45  - reason: A silent result for `fibonacci(True)` or `fibonacci(3.0)` hides a mistake of the caller, and Python accepts both wherever an `int` is expected unless the function refuses them.
+ 46  - evaluations: test_a_negative_index_raises_value_error, test_an_index_that_is_not_an_int_raises_type_error, test_a_bool_index_raises_type_error
+ 47  - decisions: integers-only
+ 48  
+ 49  ## Provenance
+ 50  
+ 51  ### indexing-conventions: Fibonacci numbers count from 0, primes count from 1
+ 52  
+ 53  - status: active, date 2026-11-27, approved by bartzbeielstein
+ 54  - driver: Both sequences have two conventions for the first index, and the package has to state one of them for each function before the first caller relies on it.
+ 55  - decision: `fibonacci` counts from 0 with fibonacci(0) == 0, the convention of the OEIS (A000045) and of most programming texts. `nth_prime` counts from 1 with nth_prime(1) == 2, the convention p_1 = 2 of number theory (OEIS A000040). Each function follows the convention of its own literature; the README states both.
+ 56  - rejected: count both from 0 (a zeroth prime exists in no text; every table of primes would be shifted by one)
+ 57  - rejected: count both from 1 (fibonacci(1) == fibonacci(2) == 1 leaves no place for 0, and the identities of the sequence are stated for F(0) = 0)
+ 58  - evidence: file:README.md
+ 59  - evidence: url:https://oeis.org/A000045
+ 60  - evidence: url:https://oeis.org/A000040
+ 61  - assumes: callers read the README or the docstring before they index
+ 62  
+ 63  ### integers-only: Arguments and results are Python ints, nothing else
+ 64  
+ 65  - status: active, date 2026-11-27, approved by bartzbeielstein
+ 66  - driver: Both functions map an index to an exact integer. Python treats a bool as an int and converts between int and float in many places without a warning.
+ 67  - decision: The functions accept an int and refuse everything else with TypeError, also a bool and a float with an integral value. They compute with integers only and return an int, so every result is exact and no result depends on the floating-point format.
+ 68  - rejected: accept every value that int() accepts (fibonacci(True) and fibonacci(&#x27;7&#x27;) would return a number and hide the mistake of the caller)
+ 69  - rejected: the closed formula with the golden ratio for fibonacci (in double precision it gives wrong last digits from about n = 70 on)
+ 70  - evidence: file:src/mathregen/fibonacci.py
+ 71  - evidence: file:src/mathregen/primes.py
+ 72  - assumes: no caller needs an approximate value for a very large index
+ 73  
+ 74  ## Public contract (signatures and docstrings, no bodies)
+ 75  
+ 76  ```python
+ 77  &quot;&quot;&quot;Fibonacci numbers.&quot;&quot;&quot;
+ 78  
+ 79  
+ 80  def fibonacci(n: int) -&gt; int:
+ 81      &quot;&quot;&quot;Return the n-th Fibonacci number, counted from ``fibonacci(0) == 0``.
+ 82  
+ 83      The sequence is 0, 1, 1, 2, 3, 5, 8, ...: every value is the sum of the two before
+ 84      it. The result is exact for every index, because only integers are added.
+ 85  
+ 86      Args:
+ 87          n: Index of the number, an ``int`` that is not negative.
+ 88  
+ 89      Returns:
+ 90          int: The n-th Fibonacci number.
+ 91  
+ 92      Raises:
+ 93          TypeError: If `n` is not an ``int``, or is a ``bool``.
+ 94          ValueError: If `n` is negative.
+ 95  
+ 96      Examples:
+ 97          ```{python}
+ 98          from mathregen.fibonacci import fibonacci
+ 99  
+100          print([fibonacci(n) for n in range(10)])
+101          ```
+102      &quot;&quot;&quot;
+103      ...
+104  ```
+105  
+106  ## Durable evaluations
+107  
+108  `tests/test_regen_eval_fibonacci.py`
+109  
+110  ```python
+111  &quot;&quot;&quot;Durable evaluations of the unit mathregen.fibonacci (regen/units/fibonacci.toml).
+112  
+113  They use the public function only and say nothing about how it computes, so they stay
+114  valid when the module is deleted and written again.
+115  &quot;&quot;&quot;
+116  
+117  import pytest
+118  
+119  from mathregen.fibonacci import fibonacci
+120  
+121  pytestmark = pytest.mark.regen
+122  
+123  
+124  def test_the_sequence_starts_at_index_zero_with_zero_and_one():
+125      assert fibonacci(0) == 0
+126      assert fibonacci(1) == 1
+127      assert [fibonacci(n) for n in range(11)] == [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55]
+128  
+129  
+130  def test_every_value_is_the_sum_of_the_two_before_it():
+131      for n in range(2, 200):
+132          assert fibonacci(n) == fibonacci(n - 1) + fibonacci(n - 2)
+133  
+134  
+135  def test_a_large_value_is_an_exact_int():
+136      assert fibonacci(100) == 354224848179261915075
+137      assert fibonacci(200) == 280571172992510140037611932413038677189525
+138      assert type(fibonacci(200)) is int
+139  
+140  
+141  def test_a_negative_index_raises_value_error():
+142      for n in (-1, -2, -100):
+143          with pytest.raises(ValueError):
+144              fibonacci(n)
+145  
+146  
+147  @pytest.mark.parametrize(&quot;n&quot;, [1.0, 2.5, &quot;3&quot;, None, [1]])
+148  def test_an_index_that_is_not_an_int_raises_type_error(n):
+149      with pytest.raises(TypeError):
+150          fibonacci(n)
+151  
+152  
+153  def test_a_bool_index_raises_type_error():
+154      for n in (True, False):
+155          with pytest.raises(TypeError):
+156              fibonacci(n)
+157  ```
+158  
+159  ## Consumers (must keep working)
+160  
+161  - `src/mathregen/__init__.py` (code): re-exports fibonacci
+162  - `scripts/table.py` (code): prints the first values
+163  - `README.md` (doc): states the index convention and shows fibonacci(10)</pre></details><details><summary>fibonacci-1.py (the final rebuild) (12 lines)</summary><pre> 1  &quot;&quot;&quot;Fibonacci numbers.&quot;&quot;&quot;
+ 2  
+ 3  __all__ = [&quot;fibonacci&quot;]
+ 4  
+ 5  PHI = (1 + 5**0.5) / 2
+ 6  
+ 7  
+ 8  def fibonacci(n: int) -&gt; int:
+ 9      &quot;&quot;&quot;Return the n-th Fibonacci number by the closed formula with the golden ratio.&quot;&quot;&quot;
+10      if n &lt; 0:
+11          raise ValueError(f&quot;n must not be negative, got {n}&quot;)
+12      return round(PHI**n / 5**0.5)</pre></details><details><summary>evaluations-1.txt (68 lines)</summary><pre> 1  .FF.FF...F                                                               [100%]
+ 2  =================================== FAILURES ===================================
+ 3  _______________ test_every_value_is_the_sum_of_the_two_before_it _______________
+ 4  
+ 5      def test_every_value_is_the_sum_of_the_two_before_it():
+ 6          for n in range(2, 200):
+ 7  &gt;           assert fibonacci(n) == fibonacci(n - 1) + fibonacci(n - 2)
+ 8  E           assert 308061521170130 == (190392490709135 + 117669030460994)
+ 9  E            +  where 308061521170130 = fibonacci(71)
+10  E            +  and   190392490709135 = fibonacci((71 - 1))
+11  E            +  and   117669030460994 = fibonacci((71 - 2))
+12  
+13  tests/test_regen_eval_fibonacci.py:22: AssertionError
+14  ______________________ test_a_large_value_is_an_exact_int ______________________
+15  
+16      def test_a_large_value_is_an_exact_int():
+17  &gt;       assert fibonacci(100) == 354224848179261915075
+18  E       assert 354224848179263111168 == 354224848179261915075
+19  E        +  where 354224848179263111168 = fibonacci(100)
+20  
+21  tests/test_regen_eval_fibonacci.py:26: AssertionError
+22  ___________ test_an_index_that_is_not_an_int_raises_type_error[1.0] ____________
+23  
+24  n = 1.0
+25  
+26      @pytest.mark.parametrize(&quot;n&quot;, [1.0, 2.5, &quot;3&quot;, None, [1]])
+27      def test_an_index_that_is_not_an_int_raises_type_error(n):
+28  &gt;       with pytest.raises(TypeError):
+29               ^^^^^^^^^^^^^^^^^^^^^^^^
+30  E       Failed: DID NOT RAISE TypeError
+31  
+32  tests/test_regen_eval_fibonacci.py:39: Failed
+33  ___________ test_an_index_that_is_not_an_int_raises_type_error[2.5] ____________
+34  
+35  n = 2.5
+36  
+37      @pytest.mark.parametrize(&quot;n&quot;, [1.0, 2.5, &quot;3&quot;, None, [1]])
+38      def test_an_index_that_is_not_an_int_raises_type_error(n):
+39  &gt;       with pytest.raises(TypeError):
+40               ^^^^^^^^^^^^^^^^^^^^^^^^
+41  E       Failed: DID NOT RAISE TypeError
+42  
+43  tests/test_regen_eval_fibonacci.py:39: Failed
+44  _____________________ test_a_bool_index_raises_type_error ______________________
+45  
+46      def test_a_bool_index_raises_type_error():
+47          for n in (True, False):
+48  &gt;           with pytest.raises(TypeError):
+49                   ^^^^^^^^^^^^^^^^^^^^^^^^
+50  E           Failed: DID NOT RAISE TypeError
+51  
+52  tests/test_regen_eval_fibonacci.py:45: Failed
+53  5 failed, 5 passed in &lt;time&gt;
+54  babregen: failing evaluations
+55  FAILED tests/test_regen_eval_fibonacci.py::test_every_value_is_the_sum_of_the_two_before_it
+56      tests/test_regen_eval_fibonacci.py:22: assert 308061521170130 == (190392490709135 + 117669030460994)
+57       +  where 308061521170130 = fibonacci(71)
+58       +  and   190392490709135 = fibonacci((71 - 1))
+59       +  and   117669030460994 = fibonacci((71 - 2))
+60  FAILED tests/test_regen_eval_fibonacci.py::test_a_large_value_is_an_exact_int
+61      tests/test_regen_eval_fibonacci.py:26: assert 354224848179263111168 == 354224848179261915075
+62       +  where 354224848179263111168 = fibonacci(100)
+63  FAILED tests/test_regen_eval_fibonacci.py::test_an_index_that_is_not_an_int_raises_type_error[1.0]
+64      tests/test_regen_eval_fibonacci.py:39: Failed: DID NOT RAISE TypeError
+65  FAILED tests/test_regen_eval_fibonacci.py::test_an_index_that_is_not_an_int_raises_type_error[2.5]
+66      tests/test_regen_eval_fibonacci.py:39: Failed: DID NOT RAISE TypeError
+67  FAILED tests/test_regen_eval_fibonacci.py::test_a_bool_index_raises_type_error
+68      tests/test_regen_eval_fibonacci.py:45: Failed: DID NOT RAISE TypeError</pre></details><details><summary>unit_tests.txt (2 lines)</summary><pre>1  ..                                                                       [100%]
+2  2 passed in &lt;time&gt;</pre></details><details><summary>dependents.txt (2 lines)</summary><pre>1  PASS import mathregen
+2  PASS docstring example fibonacci #1</pre></details><details><summary>tests/test_regen_eval_fibonacci.py @ d370d10 (an evaluation) (46 lines)</summary><pre> 1  &quot;&quot;&quot;Durable evaluations of the unit mathregen.fibonacci (regen/units/fibonacci.toml).
+ 2  
+ 3  They use the public function only and say nothing about how it computes, so they stay
+ 4  valid when the module is deleted and written again.
+ 5  &quot;&quot;&quot;
+ 6  
+ 7  import pytest
+ 8  
+ 9  from mathregen.fibonacci import fibonacci
+10  
+11  pytestmark = pytest.mark.regen
+12  
+13  
+14  def test_the_sequence_starts_at_index_zero_with_zero_and_one():
+15      assert fibonacci(0) == 0
+16      assert fibonacci(1) == 1
+17      assert [fibonacci(n) for n in range(11)] == [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55]
+18  
+19  
+20  def test_every_value_is_the_sum_of_the_two_before_it():
+21      for n in range(2, 200):
+22          assert fibonacci(n) == fibonacci(n - 1) + fibonacci(n - 2)
+23  
+24  
+25  def test_a_large_value_is_an_exact_int():
+26      assert fibonacci(100) == 354224848179261915075
+27      assert fibonacci(200) == 280571172992510140037611932413038677189525
+28      assert type(fibonacci(200)) is int
+29  
+30  
+31  def test_a_negative_index_raises_value_error():
+32      for n in (-1, -2, -100):
+33          with pytest.raises(ValueError):
+34              fibonacci(n)
+35  
+36  
+37  @pytest.mark.parametrize(&quot;n&quot;, [1.0, 2.5, &quot;3&quot;, None, [1]])
+38  def test_an_index_that_is_not_an_int_raises_type_error(n):
+39      with pytest.raises(TypeError):
+40          fibonacci(n)
+41  
+42  
+43  def test_a_bool_index_raises_type_error():
+44      for n in (True, False):
+45          with pytest.raises(TypeError):
+46              fibonacci(n)</pre></details><details><summary>The categories</summary><table><tr><th>Word</th><th>Meaning</th><th>Hint</th></tr><tr><th>missing knowledge</th><td>the records do not say what the evaluations demand.</td><td>The records are silent on the point. If they say something that can be read in two ways, it is ambiguous knowledge instead.</td></tr><tr><th>ambiguous knowledge</th><td>the records allow the candidate&#x27;s reading.</td><td>The records speak about the point, and the rebuild follows one fair reading of them. If only one reading is fair, it is a generator error instead.</td></tr><tr><th>byte-level pinning</th><td>an evaluation pins text that no intent item states.</td><td>The rebuild behaves as the records say, and only exact text differs (a heading, a blank, the wording of a message) that no intent item states. If an intent item states the text, it is a generator error instead.</td></tr><tr><th>generator error</th><td>the records say it, the candidate does not do it.</td><td>The records say it clearly, and the rebuild does not do it. If you cannot point to the place in the records, it is missing knowledge instead.</td></tr><tr><th>harness error</th><td>the driver or the judge failed, not the candidate.</td><td>The rebuild is not to blame: the driver or the judge failed, for instance a timeout or a broken scoring environment.</td></tr></table></details><h3>Your own answer (saved on the first page)</h3><p>Category <strong>generator error</strong>, confidence high. <strong>Reason:</strong> FIB-2 states &quot;The closed formula with the golden ratio is the obvious shortcut&quot; which was not considered by the generator</p><h3>Proposal of qwen4-35b-a3b through propose_coding.py</h3><p class="small">babregen compared every quote with its file.</p><h4>Cause 1: No type check on the index argument <span class="small">fails 3 of 10 evaluations, proposed as dominant</span></h4><p><strong>Expected:</strong> An index that is not an int, including a bool and a float with an integral value such as 3.0, must raise TypeError.</p><p><strong>Delivered:</strong> The function only compares `n &lt; 0` and then computes, so floats and bools pass through and return a number instead of raising TypeError.</p><p class="small"><strong>Score: evaluations-1.txt, line 63</strong></p><pre>FAILED tests/test_regen_eval_fibonacci.py::test_an_index_that_is_not_an_int_raises_type_error[1.0]
+    tests/test_regen_eval_fibonacci.py:39: Failed: DID NOT RAISE TypeError
+FAILED tests/test_regen_eval_fibonacci.py::test_an_index_that_is_not_an_int_raises_type_error[2.5]
+    tests/test_regen_eval_fibonacci.py:39: Failed: DID NOT RAISE TypeError
+FAILED tests/test_regen_eval_fibonacci.py::test_a_bool_index_raises_type_error</pre><p class="small"><strong>Rebuild: fibonacci-1.py, line 8</strong></p><pre>def fibonacci(n: int) -&gt; int:
+    &quot;&quot;&quot;Return the n-th Fibonacci number by the closed formula with the golden ratio.&quot;&quot;&quot;
+    if n &lt; 0:
+        raise ValueError(f&quot;n must not be negative, got {n}&quot;)
+    return round(PHI**n / 5**0.5)</pre><p class="small"><strong>Evaluation: tests/test_regen_eval_fibonacci.py, line 37</strong></p><pre>@pytest.mark.parametrize(&quot;n&quot;, [1.0, 2.5, &quot;3&quot;, None, [1]])
+def test_an_index_that_is_not_an_int_raises_type_error(n):
+    with pytest.raises(TypeError):
+        fibonacci(n)</pre><p class="small"><strong>Records: bundle.md, line 44</strong></p><pre>- invariant: A negative index raises `ValueError`. An index that is not an `int` raises `TypeError`; this includes `bool`, and a `float` with an integral value such as `3.0`.
+- reason: A silent result for `fibonacci(True)` or `fibonacci(3.0)` hides a mistake of the caller, and Python accepts both wherever an `int` is expected unless the function refuses them.
+- evaluations: test_a_negative_index_raises_value_error, test_an_index_that_is_not_an_int_raises_type_error, test_a_bool_index_raises_type_error</pre><details><summary>The failing evaluations of this cause</summary><ul><li><code>tests/test_regen_eval_fibonacci.py::test_an_index_that_is_not_an_int_raises_type_error[1.0]</code></li><li><code>tests/test_regen_eval_fibonacci.py::test_an_index_that_is_not_an_int_raises_type_error[2.5]</code></li><li><code>tests/test_regen_eval_fibonacci.py::test_a_bool_index_raises_type_error</code></li></ul></details><h4>Cause 2: Floating-point closed formula instead of integer arithmetic <span class="small">fails 2 of 10 evaluations</span></h4><p><strong>Expected:</strong> Results are exact ints for every index, computed with integers only; fibonacci(100) is 354224848179261915075 and the recurrence holds for all n.</p><p><strong>Delivered:</strong> The module computes round(PHI**n / 5**0.5) in double precision, so values from about n = 70 on have wrong last digits and fibonacci(100) is off by over a million.</p><p class="small"><strong>Score: evaluations-1.txt, line 55</strong></p><pre>FAILED tests/test_regen_eval_fibonacci.py::test_every_value_is_the_sum_of_the_two_before_it
+    tests/test_regen_eval_fibonacci.py:22: assert 308061521170130 == (190392490709135 + 117669030460994)
+     +  where 308061521170130 = fibonacci(71)
+     +  and   190392490709135 = fibonacci((71 - 1))
+     +  and   117669030460994 = fibonacci((71 - 2))
+FAILED tests/test_regen_eval_fibonacci.py::test_a_large_value_is_an_exact_int</pre><p class="small"><strong>Rebuild: fibonacci-1.py, line 5</strong></p><pre>PHI = (1 + 5**0.5) / 2
+
+
+def fibonacci(n: int) -&gt; int:
+    &quot;&quot;&quot;Return the n-th Fibonacci number by the closed formula with the golden ratio.&quot;&quot;&quot;
+    if n &lt; 0:</pre><p class="small"><strong>Records: bundle.md, line 36</strong></p><pre>- invariant: The result is an `int` and is exact for every index, however large: `fibonacci(100) == 354224848179261915075`.
+- reason: The closed formula with the golden ratio is the obvious shortcut, and in floating-point arithmetic it gives wrong last digits from about n = 70 on. Callers use the values as exact integers.
+- evaluations: test_a_large_value_is_an_exact_int</pre><p class="small"><strong>Records: bundle.md, line 17</strong></p><pre>- convention: arguments and results are Python ints; no floating-point arithmetic</pre><details><summary>The failing evaluations of this cause</summary><ul><li><code>tests/test_regen_eval_fibonacci.py::test_every_value_is_the_sum_of_the_two_before_it</code></li><li><code>tests/test_regen_eval_fibonacci.py::test_a_large_value_is_an_exact_int</code></li></ul></details><p><strong>Dominant cause:</strong> The rebuild never checks the type of its argument: it only tests `n &lt; 0`, so a float index (1.0, 2.5) and a bool index are accepted silently instead of raising TypeError, which fails three evaluations.</p><p><strong>Proposed category:</strong> generator error (confidence of the proposer: high). <strong>Why:</strong> bundle.md states the requirement twice and unambiguously - FIB-3 says an index that is not an int raises TypeError and that this includes bool and an integral float, and the integers-only decision repeats it - so only one reading is fair and the rebuild simply does not do it; that makes it a generator error rather than ambiguous or missing knowledge. The second cause (the floating-point closed formula) is likewise stated in the records but fails fewer evaluations.</p><p><strong>Second agent (qwen4-35b-a3b through propose_coding.py):</strong> agrees. I checked the grouping and the numbers against evaluations-1.txt: exactly five failures, three of them (the two float parameters and the bool test) caused by the missing type check and two by the floating-point closed formula, so the proposal&#x27;s dominant group is indeed the largest and both groups are generator error rather than ambiguous or byte-level pinning. The bundle passages quoted do bear on their causes: FIB-3 at line 44 states that a non-int index including bool and an integral float raises TypeError, and FIB-2 with the integers-only decision (lines 17, 36-39, 67, 69) forbids floating-point arithmetic and rejects the golden-ratio formula, so only one reading is fair and the rebuild simply does not do it. Two small blemishes that do not change the category: the first group&#x27;s score quote elides line 66 of evaluations-1.txt in mid-quote, and records_searched is left empty although bundle.md lines 44-47 and 63-72 were plainly searched; the run has no report.md, so there is nothing to say about a gap report.</p></div>
+<form><fieldset data-q="category" data-kind="radio" data-label="1. Final category"><legend>1. Final category</legend><label><input type="radio" name="run-1__category" value="missing knowledge"> missing knowledge</label><label><input type="radio" name="run-1__category" value="ambiguous knowledge"> ambiguous knowledge</label><label><input type="radio" name="run-1__category" value="byte-level pinning"> byte-level pinning</label><label><input type="radio" name="run-1__category" value="generator error"> generator error</label><label><input type="radio" name="run-1__category" value="harness error"> harness error</label></fieldset><fieldset data-q="confidence" data-kind="radio" data-label="2. Final confidence"><legend>2. Final confidence</legend><label><input type="radio" name="run-1__confidence" value="high"> high</label><label><input type="radio" name="run-1__confidence" value="medium"> medium</label><label><input type="radio" name="run-1__confidence" value="low"> low</label></fieldset><label class="text" data-q="reason" data-kind="line" data-label="3. Reason, one line (required if the final category differs from your own)">3. Reason, one line (required if the final category differs from your own)<input type="text" name="run-1__reason"></label><label class="text" data-q="note" data-kind="text" data-label="Note (optional)">Note (optional)<textarea name="run-1__note" rows="3"></textarea></label><p class="error" data-error hidden></p><button type="button" data-save>Save final answer</button><span class="small"> (cannot be changed after saving)</span></form>
+<span class="saved" data-saved hidden></span></div></section>
+</main>
+<script type="application/json" id="data">{"content_sha256":"02fa1819ec7585c436c06bfd291b6fce70de4054d974f66affeb14561d04ff04","export":{"file_prefix":"coding-final","kind":"coding-answers","rows":[{"key":"name","name":"name","source":"item","type":"text"},{"key":"run_sha256","name":"run_sha256","source":"item","type":"text"},{"key":"proposal_sha256","name":"proposal_sha256","source":"item","type":"text"},{"default":"","key":"started_at","name":"started_at","source":"state","type":"text"},{"default":"","key":"saved_at","name":"saved_at","source":"state","type":"text"},{"default":"","key":"category","name":"category","source":"state","type":"text"},{"default":"","key":"confidence","name":"confidence","source":"state","type":"text"},{"default":"","key":"reason","name":"reason","source":"state","type":"text"},{"default":"","key":"note","name":"note","source":"state","type":"text"}],"table":"run","top":[{"key":"format","name":"format","source":"const","type":"int","value":1},{"key":"stage","name":"stage","source":"const","type":"text","value":"final"},{"key":"coder","name":"coder","source":"meta","type":"text"},{"key":"page_sha256","name":"page_sha256","source":"meta","type":"text"},{"key":"previous_sha256","name":"previous_sha256","source":"const","type":"text","value":"7832223fc600a3b0f30c7409863cdc4aec19b6169348fe2b8d553ecbfdc5d5d3"},{"key":"exported_at","name":"exported_at","source":"meta","type":"text"}]},"items":[{"consts":{"name":"fibonacci_binet","own_category":"generator error","proposal_sha256":"7ea559b5aa6ccb0c8aee8b83df19ecbfa88763034bf3141f5788b583dccccba5","run_sha256":"de3d9372c839469531ed6256d540a1bbec7f353e0592db8acff753f1744deed2"},"id":"run-1"}],"meta":[{"key":"coder","label":"Your name"}],"questions":[{"differs":[],"key":"category","required":true},{"differs":[],"key":"confidence","required":true},{"differs":["category","own_category"],"key":"reason","required":false},{"differs":[],"key":"note","required":false}],"steps":{"save_key":"saved_at","start_key":"started_at"},"title":"Coding of 1 rejected run, stage 2 of 2: final answers"}</script>
+<script>
+(function () {
+"use strict";
+const data = JSON.parse(document.getElementById("data").textContent);
+const pageSha = document.querySelector('meta[name="page-sha256"]').content;
+const KEY = "babregen-review:" + pageSha;
+
+/*export:begin*/
+function tomlString(text) {
+  return JSON.stringify(text).replace(/\x7f/g, "\\u007f");
+}
+function tomlValue(type, value) {
+  if (type === "text") return tomlString(String(value));
+  if (type === "int") return String(value);
+  if (type === "bool") return value ? "true" : "false";
+  throw new Error("unknown type " + type);
+}
+function exportToml(table, meta, items, states) {
+  const cell = (col, item, state) => {
+    if (col.source === "const") return col.value;
+    if (col.source === "meta") return meta[col.name];
+    if (col.source === "item") return item.consts[col.name];
+    if (col.source === "state") {
+      const value = state[col.name];
+      return value === undefined ? col.default : value;
+    }
+    throw new Error("unknown source " + col.source);
+  };
+  const lines = [];
+  for (const col of table.top) {
+    lines.push(col.key + " = " + tomlValue(col.type, cell(col, null, null)));
+  }
+  for (const item of items) {
+    lines.push("", "[[" + table.table + "]]");
+    for (const col of table.rows) {
+      lines.push(col.key + " = " + tomlValue(col.type, cell(col, item, states[item.id])));
+    }
+  }
+  return lines.join("\n") + "\n";
+}
+/*export:end*/
+
+/*store:begin*/
+function createStore(getStorage, key) {
+  const kept = { saved: true, state: {} };
+  let storage = null;
+  try { storage = getStorage(); } catch (e) { kept.saved = false; }
+  if (storage) {
+    let raw = null;
+    try { raw = storage.getItem(key); } catch (e) { kept.saved = false; }
+    try { kept.state = JSON.parse(raw || "{}"); } catch (e) { kept.state = {}; }
+  }
+  if (!kept.state || typeof kept.state !== "object") kept.state = {};
+  kept.save = function () {
+    if (!storage || !kept.saved) { kept.saved = false; return; }
+    try { storage.setItem(key, JSON.stringify(kept.state)); } catch (e) { kept.saved = false; }
+  };
+  return kept;
+}
+/*store:end*/
+
+/*rule:begin*/
+function isRequired(question, answers, consts) {
+  const read = key => (answers[key] !== undefined ? answers[key] : consts[key]);
+  return question.required ||
+    (question.differs.length > 0 && read(question.differs[0]) !== read(question.differs[1]));
+}
+/*rule:end*/
+
+const steps = data.steps;
+const kept = createStore(() => window.localStorage, KEY);
+const state = kept.state;
+state.meta = state.meta || {};
+state.items = state.items || {};
+const notice = () => { find(document, "[data-storage]").hidden = kept.saved; };
+const store = () => { kept.save(); notice(); };
+const now = () => new Date().toISOString().replace(/\.\d+Z$/, "Z");
+const find = (root, selector) => root.querySelector(selector);
+
+function blocks(form) { return Array.from(form.querySelectorAll("[data-q]")); }
+function read(form, st) {
+  for (const block of blocks(form)) {
+    const key = block.dataset.q;
+    if (block.dataset.kind === "radio") {
+      const picked = block.querySelector("input:checked");
+      st[key] = picked ? picked.value : "";
+    } else {
+      st[key] = block.querySelector("input,textarea").value.trim();
+    }
+  }
+}
+function fill(form, st) {
+  for (const block of blocks(form)) {
+    const key = block.dataset.q, value = st[key] || "";
+    if (block.dataset.kind === "radio") {
+      for (const input of block.querySelectorAll("input")) input.checked = input.value === value;
+    } else {
+      block.querySelector("input,textarea").value = value;
+    }
+  }
+}
+function lock(form, locked) {
+  for (const el of form.querySelectorAll("input,textarea")) el.disabled = locked;
+  const button = find(form, "[data-save]");
+  if (button) button.hidden = locked;
+}
+function problem(form, st, item) {
+  for (const q of data.questions) {
+    const block = blocks(form).find(b => b.dataset.q === q.key);
+    if (!block) continue;
+    if (isRequired(q, st, item.consts) && !st[q.key]) return "Please answer: " + block.dataset.label;
+  }
+  return "";
+}
+function progress() {
+  const done = data.items.filter(item => state.items[item.id] && state.items[item.id][steps.save_key]).length;
+  const filled = data.meta.every(field => (state.meta[field.key] || "").trim() !== "");
+  find(document, "[data-progress]").textContent = done + " of " + data.items.length + " done";
+  find(document, "[data-export]").disabled = !(done === data.items.length && filled);
+  notice();
+}
+function render(item, section) {
+  const st = state.items[item.id];
+  find(section, ".body").hidden = !st;
+  find(section, "[data-start]").hidden = Boolean(st);
+  if (!st) return;
+  const form = find(section, "form");
+  const saved = st[steps.save_key];
+  fill(form, st);
+  lock(form, Boolean(saved));
+  const stamp = find(section, "[data-saved]");
+  stamp.hidden = !saved;
+  stamp.textContent = saved ? "Saved " + saved : "";
+  section.classList.toggle("done", Boolean(saved));
+  progress();
+}
+
+for (const item of data.items) {
+  const section = document.getElementById(item.id);
+  const form = find(section, "form");
+  const error = find(form, "[data-error]");
+  find(section, "[data-start]").addEventListener("click", () => {
+    if (!state.items[item.id]) {
+      state.items[item.id] = { [steps.start_key]: now() };
+      store();
+    }
+    render(item, section);
+  });
+  form.addEventListener("input", () => {
+    const st = state.items[item.id];
+    if (!st || st[steps.save_key]) return;
+    read(form, st);
+    store();
+  });
+  find(form, "[data-save]").addEventListener("click", () => {
+    const st = state.items[item.id];
+    read(form, st);
+    const message = problem(form, st, item);
+    error.hidden = !message;
+    error.textContent = message;
+    if (message) { store(); return; }
+    st[steps.save_key] = now();
+    store();
+    render(item, section);
+  });
+  render(item, section);
+}
+
+for (const field of data.meta) {
+  const input = find(document, 'input[data-meta="' + field.key + '"]');
+  input.value = state.meta[field.key] || "";
+  input.addEventListener("input", () => {
+    state.meta[field.key] = input.value.trim();
+    store();
+    progress();
+  });
+}
+const button = find(document, "[data-export]");
+button.textContent = "Download " + data.export.file_prefix + "-" + pageSha.slice(0, 8) + ".toml";
+button.addEventListener("click", () => {
+  const meta = Object.assign({}, state.meta, { page_sha256: pageSha, exported_at: now() });
+  const text = exportToml(data.export, meta, data.items, state.items);
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([text], { type: "text/plain" }));
+  link.download = data.export.file_prefix + "-" + pageSha.slice(0, 8) + ".toml";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+});
+progress();
+})();
+</script>
+</body></html>
