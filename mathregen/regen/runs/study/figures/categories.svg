@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="300pt" viewBox="0 0 480 300" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>Categories of the coding of the rejected runs</title>
+<rect width="480" height="300" fill="#ffffff"/>
+<text x="240" y="18" font-size="12" text-anchor="middle" fill="#000000">Categories of the coding of the rejected runs</text>
+<text x="46" y="229" font-size="9" text-anchor="end" fill="#000000">0</text>
+<line x1="52" y1="46" x2="466" y2="46" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="46" y="49" font-size="9" text-anchor="end" fill="#000000">1</text>
+<line x1="52" y1="226" x2="466" y2="226" stroke="#000000" stroke-width="0.6"/>
+<line x1="52" y1="226" x2="52" y2="46" stroke="#000000" stroke-width="0.6"/>
+<text x="14" y="136" font-size="10" text-anchor="middle" fill="#000000" transform="rotate(-90 14 136)">rejected runs</text>
+<text x="259" y="264" font-size="10" text-anchor="middle" fill="#000000">category</text>
+<text x="259" y="136" font-size="11" text-anchor="middle" fill="#000000">no data</text>
+<text x="93.4" y="239" font-size="9" text-anchor="middle" fill="#000000">missing knowledge</text>
+<text x="176.2" y="239" font-size="9" text-anchor="middle" fill="#000000">ambiguous</text>
+<text x="176.2" y="249" font-size="9" text-anchor="middle" fill="#000000">knowledge</text>
+<text x="259" y="239" font-size="9" text-anchor="middle" fill="#000000">byte-level pinning</text>
+<text x="341.8" y="239" font-size="9" text-anchor="middle" fill="#000000">generator error</text>
+<text x="424.6" y="239" font-size="9" text-anchor="middle" fill="#000000">harness error</text>
+<rect x="52" y="278" width="10" height="10" fill="#3a3a3a" stroke="#000000" stroke-width="0.6"/>
+<text x="66" y="286.5" font-size="9" text-anchor="start" fill="#000000">fibonacci</text>
+<rect x="117.51" y="278" width="10" height="10" fill="#9a9a9a" stroke="#000000" stroke-width="0.6"/>
+<text x="131.51" y="286.5" font-size="9" text-anchor="start" fill="#000000">primes</text>
+</svg>

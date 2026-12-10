@@ -1,0 +1,58 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 480 300] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 1114 >>
+stream
+0.6 w
+BT /F1 12 Tf 0 0 0 rg 1 0 0 1 121.61 282 Tm (Verdicts of the gate on the surviving mutants) Tj ET
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 41 71 Tm (0) Tj ET
+0.82 0.82 0.82 RG 52 134 m 466 134 l S
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 41 131 Tm (1) Tj ET
+0.82 0.82 0.82 RG 52 194 m 466 194 l S
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 41 191 Tm (2) Tj ET
+0.82 0.82 0.82 RG 52 254 m 466 254 l S
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 41 251 Tm (3) Tj ET
+0 0 0 RG 52 74 m 466 74 l S
+0 0 0 RG 52 74 m 52 254 l S
+BT /F1 10 Tf 0 0 0 rg 0 1 -1 0 14 144 Tm (survivors) Tj ET
+BT /F1 10 Tf 0 0 0 rg 1 0 0 1 244.28 36 Tm (verdict) Tj ET
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 113.49 61 Tm (gap) Tj ET
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 246.49 61 Tm (output) Tj ET
+0.6 0.6 0.6 rg 0 0 0 RG 362 74 70 180 re B
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 394.5 161 Tm (3) Tj ET
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 394.5 258 Tm (3) Tj ET
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 376.49 61 Tm (equivalent) Tj ET
+0.23 0.23 0.23 rg 0 0 0 RG 52 12 10 10 re B
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 66 13.5 Tm (fibonacci) Tj ET
+0.6 0.6 0.6 rg 0 0 0 RG 117.51 12 10 10 re B
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 131.51 13.5 Tm (primes) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Title (Verdicts of the gate on the surviving mutants) /Producer (babregen) >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000338 00000 n 
+0000001504 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R /Info 6 0 R >>
+startxref
+1601
+%%EOF
