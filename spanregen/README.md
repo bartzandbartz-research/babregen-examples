@@ -55,7 +55,7 @@ make demo     # two sets and their union, intersection and difference
 | `tests/` | unit tests, and the durable evaluations `test_regen_eval_*.py` (marker `regen`) |
 | `regen/` | the records: `architecture.toml`, `units/`, `decisions/` |
 | `regen/schemas/` | JSON Schemas of the records, the output of `babregen schema KIND`, read by the editor |
-| `regen/runs/` | the archive: the mutation reports (`mutate/`), and the model runs (`babregen local`) of 2026-12-01 with babregen 0.4.0 under the decision record `regen-protocol`: a canary run and one run for each unit. `span` and `spanset` were accepted; `algebra` (it listed every integer, and ran into the time limit on long spans) and `notation` (it read malformed text) were rejected. In one file of the archive the home directory of the machine is written as `/Users/USER` |
+| `regen/runs/` | the archive: the mutation reports (`mutate/`), and the model runs (`babregen local`) of 2026-12-01 with babregen 0.4.0 under the decision record `regen-protocol`: a canary run and one run for each unit. `span` and `spanset` were accepted; `algebra` (it listed every integer, and ran into the time limit on long spans) and `notation` (it read malformed text) were rejected. The folder `2026-12-10-rescore/` holds no model run: the final candidates of the four runs were judged again with babregen 0.11.0 (`babregen rescore`), from the bundle of that release, and every verdict was the same. Where an output of pytest in the archive held the home directory of the machine, it is written as `/Users/USER` |
 | `.taplo.toml`, `.vscode/` | editor support for the TOML records, as in `mathregen/` |
 
 ## Commands that need git
