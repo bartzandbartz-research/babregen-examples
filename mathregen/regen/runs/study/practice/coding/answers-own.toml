@@ -1,0 +1,17 @@
+format = 1
+stage = "own"
+coder = "bartzbeielstein"
+page_sha256 = "29b900dc2cf4308a519142fdbccbd8ee890da7084f2182fd102ad9bfd83547d6"
+previous_sha256 = ""
+exported_at = "2026-12-10T22:22:34Z"
+
+[[run]]
+name = "fibonacci_binet"
+run_sha256 = "de3d9372c839469531ed6256d540a1bbec7f353e0592db8acff753f1744deed2"
+started_at = "2026-12-10T22:20:44Z"
+saved_at = "2026-12-10T22:22:25Z"
+category = "generator error"
+confidence = "high"
+gap_report = ""
+reason = "FIB-2 states \"The closed formula with the golden ratio is the obvious shortcut\" which was not considered by the generator"
+note = ""
