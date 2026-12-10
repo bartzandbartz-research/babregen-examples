@@ -1,0 +1,31 @@
+format = 1
+stage = "blind"
+rater = "bartzbeielstein"
+page_sha256 = "00a2522e9a9183f1e3328f70dcd0b7ddf1e63d56a4db964b7ae9fd566ee0d7bc"
+seal_sha256 = "a1cc5bc37625c76c01d4409892c19354bcc1c40afdd8c9774a0f0105f5f4d351"
+previous_sha256 = ""
+exported_at = "2026-12-10T22:15:29Z"
+
+[[rating]]
+unit = "mathregen.primes"
+id = "M003"
+verdict = "equivalent"
+reason = "False and None are both subclasses of int in Python and evaluated as 0"
+shown_at = "2026-12-10T22:09:31Z"
+rated_at = "2026-12-10T22:14:04Z"
+
+[[rating]]
+unit = "mathregen.primes"
+id = "M004"
+verdict = "equivalent"
+reason = "the  k < 2 branch is never reached from the main program"
+shown_at = "2026-12-10T22:14:06Z"
+rated_at = "2026-12-10T22:14:44Z"
+
+[[rating]]
+unit = "mathregen.primes"
+id = "M010"
+verdict = "equivalent"
+reason = "False and None are equivalent in Python"
+shown_at = "2026-12-10T22:14:46Z"
+rated_at = "2026-12-10T22:15:15Z"
