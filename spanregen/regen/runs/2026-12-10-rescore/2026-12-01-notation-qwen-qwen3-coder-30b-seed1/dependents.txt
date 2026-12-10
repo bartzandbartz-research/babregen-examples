@@ -1,0 +1,3 @@
+PASS import spanregen
+PASS docstring example render #1
+PASS docstring example parse #1

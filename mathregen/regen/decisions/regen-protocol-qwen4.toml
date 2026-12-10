@@ -1,6 +1,6 @@
 title = "A unit of mathregen is regenerated with Qwen4-35B-A3B under fixed options"
 date = 2026-12-04
-status = "active"
+status = "superseded"
 driver = """
 The record regen-protocol fixed Qwen3-Coder-30B-A3B-Instruct as the generator. From
 babregen 0.7.0 on, `babregen local` has the prompt template of Qwen4, and the tutorials

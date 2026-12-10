@@ -1,0 +1,41 @@
+unit = "notation"
+protocol = "score"
+babregen_version = "0.11.0"
+started = "2026-12-10T20:12:34Z"
+finished = "2026-12-10T20:12:34Z"
+status = "completed"
+accepted = false
+rule = "accept/1"
+
+[base]
+commit = "2f3de921b25e9d4d2018bcc8c65ccf497032ac10"
+
+[tool]
+python = "3.14.2"
+pytest = "9.2.0"
+packages_sha256 = "e64e607c3b6e47f800e97408e5e37c725f325db5111089fd7e27a2f32b35f514"
+scoring_timeout_s = 120.0
+
+[inputs]
+bundle_sha256 = "39474d59eb3c1eed41225b2714bdc37676c8d275b4d3429a6383b27499e1d9be"
+module_sha256 = "54ee173a2010e42c87f54b5e598f23c1e21ebb5e848a0b759de8f98134c27ab7"
+allowed = []
+allowed_sha256 = []
+candidate_sha256 = "3e53f5f94d917fb3af1c892f52b938728d1b52e7175f9bc87a77eaf5cd139819"
+
+[final]
+attempt = 1
+sha256 = "3e53f5f94d917fb3af1c892f52b938728d1b52e7175f9bc87a77eaf5cd139819"
+unit_tests_passed = 0
+unit_tests_failed = 0
+unit_tests_errors = 1
+dependents_passed = 3
+dependents_failed = 0
+
+[[attempt]]
+n = 1
+wrote_module = true
+sha256 = "3e53f5f94d917fb3af1c892f52b938728d1b52e7175f9bc87a77eaf5cd139819"
+evaluations_passed = 24
+evaluations_failed = 20
+evaluations_errors = 0

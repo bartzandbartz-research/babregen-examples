@@ -1,0 +1,41 @@
+unit = "spanset"
+protocol = "score"
+babregen_version = "0.11.0"
+started = "2026-12-10T20:12:35Z"
+finished = "2026-12-10T20:12:36Z"
+status = "completed"
+accepted = true
+rule = "accept/1"
+
+[base]
+commit = "2f3de921b25e9d4d2018bcc8c65ccf497032ac10"
+
+[tool]
+python = "3.14.2"
+pytest = "9.2.0"
+packages_sha256 = "e64e607c3b6e47f800e97408e5e37c725f325db5111089fd7e27a2f32b35f514"
+scoring_timeout_s = 120.0
+
+[inputs]
+bundle_sha256 = "b95e575399af43f5cfb6876fe07b09bcb7e62654613a744c8cf4219c94e9aaf6"
+module_sha256 = "13f32129bc1bb58bfe8479052d39580d57349e9a343e99964fadd246923c95c1"
+allowed = []
+allowed_sha256 = []
+candidate_sha256 = "7b97fb27efdac0c761b5d987960c843363328228cbe6759441ff1ea90f32ce79"
+
+[final]
+attempt = 1
+sha256 = "7b97fb27efdac0c761b5d987960c843363328228cbe6759441ff1ea90f32ce79"
+unit_tests_passed = 2
+unit_tests_failed = 0
+unit_tests_errors = 0
+dependents_passed = 4
+dependents_failed = 0
+
+[[attempt]]
+n = 1
+wrote_module = true
+sha256 = "7b97fb27efdac0c761b5d987960c843363328228cbe6759441ff1ea90f32ce79"
+evaluations_passed = 17
+evaluations_failed = 0
+evaluations_errors = 0
