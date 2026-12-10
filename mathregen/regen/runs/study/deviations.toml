@@ -1,0 +1,11 @@
+[[deviation]]
+id = "D1"
+clause = 6
+text = """
+Clause (6) names the generator "in LM Studio on localhost as" with an empty identifier, and the
+record lists the assumption "model SHA-256" without the hash. The shell variables MODEL and SHA
+were empty when the listing of the freeze was typed. The runs used qwen4-35b-a3b with the SHA-256
+f471cd0986419792f35f7f8459f710490375c91eec7960a3a72bbde8fd50b88b, as every run.toml and the cited
+record regen-protocol-qwen4-0-11 state. The record is not changed after the freeze. The defect was
+found on 2026-12-10, after the last commit of the study, when the report of the study was rendered.
+This block was entered on 2026-12-10."""
