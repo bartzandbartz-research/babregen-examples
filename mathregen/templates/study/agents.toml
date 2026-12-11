@@ -1,6 +1,6 @@
 # regen/agents.toml of the study of the tutorial "The full workflow": the commands that
-# the buttons of `babregen ui` run for the coding. Copy the file to regen/agents.toml.
-# A command runs only after you approved it once in a terminal (`babregen ui --approve`).
+# the buttons of the interface `babregen-slm web` run for the coding. Copy the file to regen/agents.toml.
+# A command runs only after you approved it once in a terminal (`babregen-slm web --approve`).
 #
 # The file holds the identifier of the proposing model as text. Write yours in both
 # places if your model server names the model differently.
