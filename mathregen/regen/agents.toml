@@ -1,0 +1,17 @@
+# regen/agents.toml of the study of the tutorial "The full workflow": the commands that
+# the buttons of the interface `babregen-slm web` run for the coding. Copy the file to regen/agents.toml.
+# A command runs only after you approved it once in a terminal (`babregen-slm web --approve`).
+#
+# The file holds the identifier of the proposing model as text. Write yours in both
+# places if your model server names the model differently.
+format = 1
+
+[[agent]]
+role = "coding-propose"
+argv = ["uv", "run", "python", "regen/runs/study/propose_coding.py", "{brief}", "--model", "qwen4-35b-a3b"]
+timeout_s = 3600
+
+[[agent]]
+role = "coding-check"
+argv = ["uv", "run", "python", "regen/runs/study/propose_coding.py", "{brief}", "--model", "qwen4-35b-a3b"]
+timeout_s = 3600
