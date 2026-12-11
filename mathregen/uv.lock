@@ -12,6 +12,14 @@ wheels = [
 ]
 
 [[package]]
+name = "babregen-slm"
+version = "0.2.0"
+source = { git = "ssh://git@maans04.gm.fh-koeln.de/bartzbeielstein/babregen-slm.git#39ee6afa1c3439c0b824de3a6ee8db09eb6bb0f8" }
+dependencies = [
+    { name = "babregen" },
+]
+
+[[package]]
 name = "colorama"
 version = "0.4.6"
 source = { registry = "https://pypi.org/simple" }
@@ -40,6 +48,7 @@ dependencies = [
 [package.dev-dependencies]
 dev = [
     { name = "babregen" },
+    { name = "babregen-slm" },
     { name = "pytest" },
     { name = "ruff" },
 ]
@@ -50,6 +59,7 @@ requires-dist = [{ name = "babregen", specifier = ">=0.12.0" }]
 [package.metadata.requires-dev]
 dev = [
     { name = "babregen", specifier = ">=0.11.0" },
+    { name = "babregen-slm", git = "ssh://git@maans04.gm.fh-koeln.de/bartzbeielstein/babregen-slm.git" },
     { name = "pytest", specifier = ">=9.0.2" },
     { name = "ruff", specifier = ">=0.3.0" },
 ]
