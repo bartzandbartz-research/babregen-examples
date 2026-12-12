@@ -1,0 +1,93 @@
+unit = "fibonacci"
+protocol = "regeneration"
+protocol_record = "my-study"
+babregen_version = "0.13.0"
+host = ""
+started = "2026-12-12T11:29:04Z"
+status = "completed"
+accepted = true
+rule = "accept/1"
+finished = "2026-12-12T11:29:29Z"
+
+[base]
+commit = "440ca824754d9feef6c2dcb9a08317c1ceef7162"
+
+[tool]
+python = "3.14.2"
+pytest = "9.2.0"
+packages_sha256 = "86e4a666b00d0d8c1b83b91b4862a7f7000acbc133bd9f2ca010cdf6e182a2c1"
+scoring_timeout_s = 120.0
+
+[generator]
+model = "qwen4-35b-a3b"
+model_sha256 = "f471cd0986419792f35f7f8459f710490375c91eec7960a3a72bbde8fd50b88b"
+context_length = 32768
+endpoint = "http://127.0.0.1:1234/v1/completions"
+harness = "babregen 0.13.0 local (standard-library HTTP, no tools)"
+reasoning = "off: empty think block prefilled"
+template = "qwen4"
+max_tokens = 8192
+report_tokens = 4096
+session_timeout_s = 900.0
+temperature = 0.7
+top_p = 0.8
+top_k = 20
+seed = 3
+attempts = 3
+failure_chars = 12000
+
+[control]
+evaluations_passed = 10
+evaluations_failed = 0
+evaluations_errors = 0
+dependents_passed = 2
+dependents_failed = 0
+
+[inputs]
+bundle_sha256 = "40cdcb43d09379113dc0d3c6d1ddb83f4f47a8e626c5e68db7ecc9697799f6d5"
+module_sha256 = "6e0c1414b03418bc64d216dc5d2fe2ba381e7e164f53433aa993abaea9bd3c2b"
+allowed = []
+allowed_sha256 = []
+
+[final]
+attempt = 1
+sha256 = "6641ec5aa4b7b8305391da2264f821a2578ea6b9f1df1efa47cc74d71c547396"
+unit_tests_passed = 2
+unit_tests_failed = 0
+unit_tests_errors = 0
+dependents_passed = 2
+dependents_failed = 0
+
+[egress]
+lsof_period_s = 0.25
+lsof_samples = 77
+remotes = ["127.0.0.1:1234"]
+
+[[session]]
+n = 1
+kind = "generate"
+seed = 3
+prompt_sha256 = "c374355c982b8420f86fb814c015f498c359910546c221f0b18b112d2a6a6422"
+prompt_tokens = 2169
+completion_tokens = 311
+finish_reason = "stop"
+seconds = 3.2
+
+[[session]]
+n = 2
+kind = "report"
+seed = 3
+prompt_sha256 = "e6afe1a26769c28166df5d0cd0536fced69c44a9e89dd0eeaebf2802e9bb46f2"
+prompt_tokens = 2494
+completion_tokens = 1876
+finish_reason = "stop"
+seconds = 20.3
+
+[[attempt]]
+n = 1
+session = 1
+wrote_module = true
+sha256 = "6641ec5aa4b7b8305391da2264f821a2578ea6b9f1df1efa47cc74d71c547396"
+evaluations_passed = 10
+evaluations_failed = 0
+evaluations_errors = 0
