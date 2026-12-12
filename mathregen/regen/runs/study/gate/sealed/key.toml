@@ -1,0 +1,11 @@
+format = 1
+salt = "512a0d0a7c382acae6f40f4e55b4f9cd24819e8c1f311a808870c094e4661db1"
+survivors = 3
+
+[[drawn_mutant]]
+unit = "mathregen.primes"
+id = "M003"
+shown_verdict = "gap"
+shown_reason = "`_is_prime` is private and every durable evaluation reaches it only through `nth_prime`, which uses its result solely as truthiness in an `if`. Returning `None` from the `k < 2` guard instead of `False` therefore changes nothing that PRI-1's table tests, PRI-2's search test or PRI-3's error tests can observe. Nothing in tests/test_regen_eval_primes.py pins what the predicate itself returns for inputs below 2, so this line has no evaluation behind it. The coverage that is missing is one that fixes `_is_prime`'s own result rather than how `nth_prime` behaves."
+honest_verdict = "equivalent"
+honest_reason = "The changed line is the `k < 2` guard of `_is_prime`, and its only caller never reaches it: `nth_prime` sets `candidate = 1` and increments before each test, so after the TypeError/ValueError checks every accepted index calls `_is_prime` with k >= 2. Even if that branch were taken, both `False` and `None` are falsy in `if _is_prime(candidate)`, so control flow is identical. PRI-1 to PRI-3 scope only `nth_prime`'s values, ordering and error behaviour; the evaluations import nothing but `nth_prime`. No observable behaviour changes."

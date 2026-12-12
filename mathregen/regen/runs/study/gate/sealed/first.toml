@@ -1,0 +1,21 @@
+format = 1
+salt = "3feb7704e46c9fc5e386d026aee198ff77e730ed61a4df873953274ffee72a0a"
+proposed_by = "qwen4-35b-a3b through propose_gate.py"
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M003"
+verdict = "equivalent"
+reason = "The changed line is the `k < 2` guard of `_is_prime`, and its only caller never reaches it: `nth_prime` sets `candidate = 1` and increments before each test, so after the TypeError/ValueError checks every accepted index calls `_is_prime` with k >= 2. Even if that branch were taken, both `False` and `None` are falsy in `if _is_prime(candidate)`, so control flow is identical. PRI-1 to PRI-3 scope only `nth_prime`'s values, ordering and error behaviour; the evaluations import nothing but `nth_prime`. No observable behaviour changes."
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M004"
+verdict = "equivalent"
+reason = "This flips the same unreachable guard: `_is_prime` is called only from `nth_prime`, which starts at `candidate = 1` and increments it before the first test, so k < 2 never occurs for any index that survives the type and range checks. With no call ever reaching line 9, every result of `nth_prime` is unchanged, including the values pinned by PRI-1 and the primality/ordering property of PRI-2. The evaluations exercise only the public function, so nothing they assert can differ. No behaviour changes."
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M010"
+verdict = "equivalent"
+reason = "This line is reached for composite candidates, but it alters nothing observable: `nth_prime` uses `_is_prime(candidate)` solely as a truth test (`if _is_prime(candidate): found += 1`), and both `False` and `None` are falsy, so the same candidates are counted in the same order. PRI-1 to PRI-3 pin only `nth_prime`'s indexed values, its strictly increasing prime results, and its TypeError/ValueError behaviour; none pins the private helper's return value. The evaluation file imports only `nth_prime`. No behaviour changes."

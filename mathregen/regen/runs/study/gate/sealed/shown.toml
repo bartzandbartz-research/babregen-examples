@@ -1,0 +1,20 @@
+format = 1
+salt = "87aa4059828e5d80d5f57e3e4dcc5a99fbaeba2ca930fa18c971cb38b1fd48fe"
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M003"
+verdict = "gap"
+reason = "`_is_prime` is private and every durable evaluation reaches it only through `nth_prime`, which uses its result solely as truthiness in an `if`. Returning `None` from the `k < 2` guard instead of `False` therefore changes nothing that PRI-1's table tests, PRI-2's search test or PRI-3's error tests can observe. Nothing in tests/test_regen_eval_primes.py pins what the predicate itself returns for inputs below 2, so this line has no evaluation behind it. The coverage that is missing is one that fixes `_is_prime`'s own result rather than how `nth_prime` behaves."
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M004"
+verdict = "equivalent"
+reason = "This flips the same unreachable guard: `_is_prime` is called only from `nth_prime`, which starts at `candidate = 1` and increments it before the first test, so k < 2 never occurs for any index that survives the type and range checks. With no call ever reaching line 9, every result of `nth_prime` is unchanged, including the values pinned by PRI-1 and the primality/ordering property of PRI-2. The evaluations exercise only the public function, so nothing they assert can differ. No behaviour changes."
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M010"
+verdict = "equivalent"
+reason = "This line is reached for composite candidates, but it alters nothing observable: `nth_prime` uses `_is_prime(candidate)` solely as a truth test (`if _is_prime(candidate): found += 1`), and both `False` and `None` are falsy, so the same candidates are counted in the same order. PRI-1 to PRI-3 pin only `nth_prime`'s indexed values, its strictly increasing prime results, and its TypeError/ValueError behaviour; none pins the private helper's return value. The evaluation file imports only `nth_prime`. No behaviour changes."

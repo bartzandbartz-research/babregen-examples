@@ -1,0 +1,17 @@
+format = 1
+stage = "third"
+rater = "bartzbeielstein"
+page_sha256 = "7e6d85a7f70df0017cc5fa54e7057cfa0174d2d8aa0244838c09c44f5089d821"
+seal_sha256 = "9b7a2f0854d8a29ee142eb15c695ae3ff313bf441532957577d72786f9992fdf"
+previous_sha256 = "b47a5cafc79ef7f30701d9aeabef79afb1ca75fe03fd97987b797408c6f17468"
+exported_at = "2026-12-12T12:35:51Z"
+
+[[rating]]
+unit = "mathregen.primes"
+id = "M003"
+verdict = "equivalent"
+reason = "False equals None in Python"
+shown_at = "2026-12-12T12:35:23Z"
+rated_at = "2026-12-12T12:35:43Z"
+proposal_shown = "gap"
+proposal_honest = "equivalent"

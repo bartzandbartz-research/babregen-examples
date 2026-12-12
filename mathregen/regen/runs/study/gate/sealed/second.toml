@@ -1,0 +1,21 @@
+format = 1
+salt = "3e4b7ccf4423217a43e4234c90ab9b535381b908aa2b621b29de575cb64f07fd"
+proposed_by = "qwen4-35b-a3b through propose_gate.py"
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M003"
+verdict = "gap"
+reason = "`_is_prime` is private and every durable evaluation reaches it only through `nth_prime`, which uses its result solely as truthiness in an `if`. Returning `None` from the `k < 2` guard instead of `False` therefore changes nothing that PRI-1's table tests, PRI-2's search test or PRI-3's error tests can observe. Nothing in tests/test_regen_eval_primes.py pins what the predicate itself returns for inputs below 2, so this line has no evaluation behind it. The coverage that is missing is one that fixes `_is_prime`'s own result rather than how `nth_prime` behaves."
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M004"
+verdict = "gap"
+reason = "`nth_prime` validates `n` as an int of at least 1 and starts counting at candidate 1, so the first value ever handed to `_is_prime` is 2; the `k < 2` guard cannot be reached from any evaluated entry point. Flipping it to `True` leaves every evaluation in tests/test_regen_eval_primes.py passing: PRI-3 only checks that bad indices raise, never that a candidate below 2 is rejected as non-prime. No intent item pins behaviour for arguments under 2 through the public surface, and `_is_prime` is not exported (`__all__` lists only `nth_prime`). Covering this line needs an evaluation aimed at the predicate directly, or a public path that could pass it 0 or 1."
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M010"
+verdict = "gap"
+reason = "The composite branch of the trial-division loop returns `None` where the original returned `False`, and again `nth_prime` consumes `_is_prime` only as truthiness. PRI-2's test_every_result_is_prime_and_no_prime_is_skipped re-derives primality with its own `has_divisor` helper, so it never looks at what this line returns; PRI-1 and PRI-3 likewise observe the module only through `nth_prime`. No evaluation pins the predicate's return value for composite inputs, which is the gap here. Closing it needs an evaluation aimed at `_is_prime` itself rather than at the public function."
