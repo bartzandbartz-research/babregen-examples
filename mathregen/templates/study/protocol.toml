@@ -1,0 +1,48 @@
+# The protocol record of the study of the tutorial "The full workflow", as a template. A tool
+# that writes the record with `babregen new-decision` takes the values from here, so that no
+# clause is typed. It fills two placeholders: {model} is the identifier under which the model
+# server serves the model, and {model_sha256} is the SHA-256 of the model file. The approver
+# is the name that git has for the person (`git config user.name`). The tool shows the whole
+# record before it writes it. The plan of the study as data is plan.toml in this directory.
+format = 1
+id = "my-study"
+tag = "my-study-v1"
+title = "A study on mathregen: one local model, twenty seeds for each unit, one rater"
+driver = "A reader repeats the study on mathregen without a hosted assistant. The protocol is fixed before the first run."
+assumes = ["model SHA-256 {model_sha256}"]
+evidence = ["file:regen/decisions/regen-protocol-qwen4-0-11.toml"]
+cite = true
+decision = """
+(1) Freeze: the tag my-study-v1, on the commit that holds this record and the file uv.lock,
+which pins the version of the tool. Until the last run has ended no commit touches the package
+outside regen/runs/. (2) Units: mathregen.fibonacci and mathregen.primes; no file is passed with
+--allow. (3) Controls: for each unit the module of the tag must be accepted and its docstring
+alone rejected; candidates/fibonacci_doubling.py and candidates/primes_sieve.py must be
+accepted, candidates/fibonacci_binet.py rejected. If a control fails, no run starts. (4)
+Mutation analysis: babregen mutate UNIT --timeout 10 for each unit. (5) Gate: every surviving
+mutant gets one verdict with babregen gate; one rater. The operator is the command babregen gate
+prepare. The two proposals are written by the model of clause (6) through
+regen/runs/study/propose_gate.py, in two requests without shared context, at most three requests
+each. (6) Generator: Qwen4-35B-A3B, the file Qwen4-35B-A3B-Q4_K_M.gguf, in LM Studio on
+localhost as {model}, context length 32768, one prediction at a time, --template qwen4
+--reasoning off --attempts 3 --temperature 0.7 --top-p 0.8 --top-k 20 --score-timeout 120. (7)
+Setup: the model hash is computed on the run machine, the test suite passes, and one canary run
+precedes the first run. (8) Runs: seeds 1 to 20 for each unit, and seed 1 of fibonacci a second
+time, 41 runs. In the tests of the tutorial, with five seeds for each unit, this generator was
+accepted in every run. Twenty seeds make a rejected run more likely. The number is fixed here,
+and no run is added after a verdict is known. An aborted run is repeated with the same seed, at
+most three tries. A completed run is never repeated. (9) Reproduction: every final candidate is
+scored again at the tag. (10) Coding: every rejected run is coded with babregen coding; one
+coder. The proposals and their checks are written by the model of clause (6) through
+regen/runs/study/propose_coding.py, at most four replies for each run. A run without a proposal
+that passes the check is coded without a proposal. If no run is rejected, the study has no
+coding. (11) Limits: the proposing agent is the model that made the runs, a local model of the
+35B class. Its proposals are proposals and never verdicts. The tutorial of the tool and earlier
+studies describe the surviving mutants of these units. A rater who has read or rated them before
+does not rate blind in the first stage of the gate, and the report of the study says so. (12)
+Analysis: counts only. (13) Deviations and archive: a deviation from this record is entered in
+regen/runs/study/deviations.toml when it occurs. A defect of the tool that is found after the
+freeze is entered there and is not fixed before the last run. If the study is published, the
+branch of the study and the tag are pushed after the freeze, and the branch again after every
+later commit.
+"""

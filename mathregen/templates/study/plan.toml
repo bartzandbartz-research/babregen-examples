@@ -12,14 +12,19 @@ attempts = 3
 tries = 3
 setup = ["model-sha256.txt", "pytest.log"]
 
-# Clause (6): the generator of the runs. A tool fills these values in and compares them
-# with the settings of the machine. `babregen local` does not read the table.
+# Clause (6): the generator of the runs, with its sampling and the time limit of a scoring
+# call. A tool that starts runs from the plan passes these values to `babregen local` and
+# compares them with the model server. `babregen local` does not read the table.
 [plan.generator]
 model = "qwen4-35b-a3b"
 model_sha256 = "f471cd0986419792f35f7f8459f710490375c91eec7960a3a72bbde8fd50b88b"
 context_length = 32768
 template = "qwen4"
 reasoning = "off"
+temperature = 0.7
+top_p = 0.8
+top_k = 20
+score_timeout = 120
 
 # Clause (3): the module of the tag must be accepted and its docstring alone rejected.
 # `source` says what the candidate is made from; the page "Study" makes these four files.
