@@ -2,3 +2,8 @@
 id = "D1"
 clause = 13
 text = "Clause 13 asks for a push after every commit that follows the freeze. The commit of the second rating of the gate, 01f1995, was not pushed on its own on 2026-12-12. It was pushed together with the next commit, 81b38c7."
+
+[[deviation]]
+id = "D2"
+clause = 13
+text = "Clause 13 asks for a push after every commit that follows the freeze. The commit of the second rating of the gate, 01f1995, was not pushed on its own on 2026-12-12. It was pushed together with the next commit, 81b38c7."
