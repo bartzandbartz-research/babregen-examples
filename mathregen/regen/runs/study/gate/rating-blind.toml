@@ -1,0 +1,31 @@
+format = 1
+stage = "blind"
+rater = "bartzbeielstein"
+page_sha256 = "da95e57c05afdd0efedf5346f339d963e46f5e789e358ffb206f2786e90f67b4"
+seal_sha256 = "9b7a2f0854d8a29ee142eb15c695ae3ff313bf441532957577d72786f9992fdf"
+previous_sha256 = ""
+exported_at = "2026-12-12T12:19:59Z"
+
+[[rating]]
+unit = "mathregen.primes"
+id = "M003"
+verdict = "equivalent"
+reason = "k < 2 is never called from the nth_prime function."
+shown_at = "2026-12-12T12:17:49Z"
+rated_at = "2026-12-12T12:18:25Z"
+
+[[rating]]
+unit = "mathregen.primes"
+id = "M004"
+verdict = "equivalent"
+reason = "k < 2 is never reached from nth_prime(), so the resuld of this branch does not matter."
+shown_at = "2026-12-12T12:18:27Z"
+rated_at = "2026-12-12T12:19:14Z"
+
+[[rating]]
+unit = "mathregen.primes"
+id = "M010"
+verdict = "equivalent"
+reason = "In Python, False and None are both subclasses of int and equivalent to 0"
+shown_at = "2026-12-12T12:19:15Z"
+rated_at = "2026-12-12T12:19:42Z"
