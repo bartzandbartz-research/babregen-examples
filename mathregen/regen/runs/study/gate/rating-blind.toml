@@ -1,0 +1,31 @@
+format = 1
+stage = "blind"
+rater = "bartzbeielstein"
+page_sha256 = "307e43199c988af2dc9c9eebfec97ef50fb3b493d58c65cf67823fd1c790fe29"
+seal_sha256 = "41831af672d303f68bf6d078489f335b4ff6a9e1cf878c073dd7baad0c466a03"
+previous_sha256 = ""
+exported_at = "2026-12-14T00:01:21Z"
+
+[[rating]]
+unit = "mathregen.primes"
+id = "M003"
+verdict = "equivalent"
+reason = "k < 2 branch is never reached. And None is equivalent to False"
+shown_at = "2026-12-13T23:53:55Z"
+rated_at = "2026-12-13T23:54:43Z"
+
+[[rating]]
+unit = "mathregen.primes"
+id = "M004"
+verdict = "equivalent"
+reason = "k < 2 is never reached"
+shown_at = "2026-12-13T23:54:45Z"
+rated_at = "2026-12-13T23:55:05Z"
+
+[[rating]]
+unit = "mathregen.primes"
+id = "M010"
+verdict = "equivalent"
+reason = "False is equivalent to None in Python (subclass of int)"
+shown_at = "2026-12-13T23:55:07Z"
+rated_at = "2026-12-13T23:55:33Z"
