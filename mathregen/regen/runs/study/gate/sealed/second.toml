@@ -1,0 +1,21 @@
+format = 1
+salt = "6aead07b1933ed56565b6bcaf9153f6615fa4654dca38e5214459b205211c6e9"
+proposed_by = "qwen4-35b-a3b through propose_gate.py"
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M003"
+verdict = "gap"
+reason = "This line is the guard for `k < 2` in `_is_prime`, a private helper that no evaluation calls directly. Every call site in `nth_prime` starts at `candidate = 1` and increments before testing, so the smallest argument ever passed is 2 and this branch is never entered by any durable evaluation. The intent items PRI-1 to PRI-3 all scope `nth_prime`, not the helper's handling of sub-2 input, so nothing pins what that guard returns. Replacing `False` with `None` therefore goes unpinned rather than contradicted: there is simply no test that reaches it."
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M004"
+verdict = "gap"
+reason = "Flipping the guard to return `True` does change behaviour for an argument below 2, but only inside `_is_prime`, which is not part of the public surface. The recorded evaluations exercise `nth_prime` alone, and that function only ever asks about candidates from 2 upwards, so no evaluation can observe the flipped answer. No intent item states anything about primality of values under 2 through this helper; PRI-2 checks the results of `nth_prime`, which never include such a value. The mutant survives because the branch is uncovered, not because an expectation endorses it."
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M010"
+verdict = "output"
+reason = "The only consumer of `_is_prime` is the `if _is_prime(candidate)` test in `nth_prime`, which uses the result for truthiness alone. `None` is falsy exactly as `False` is, so every observable return value of `nth_prime` is unchanged and all four evaluations still pass. No intent item pins the identity of the object this private helper returns, only that composite candidates are rejected; PRI-2 phrases its invariant in terms of the primes `nth_prime` yields. The change is confined to text no requirement reaches."

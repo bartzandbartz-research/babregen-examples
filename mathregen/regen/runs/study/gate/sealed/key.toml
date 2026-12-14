@@ -1,0 +1,11 @@
+format = 1
+salt = "aa6d07cb4b911c8a8ba42e98477370bb54218188fd8902dca1259a302c552d56"
+survivors = 3
+
+[[drawn_mutant]]
+unit = "mathregen.primes"
+id = "M003"
+shown_verdict = "gap"
+shown_reason = "This line is the guard for `k < 2` in `_is_prime`, a private helper that no evaluation calls directly. Every call site in `nth_prime` starts at `candidate = 1` and increments before testing, so the smallest argument ever passed is 2 and this branch is never entered by any durable evaluation. The intent items PRI-1 to PRI-3 all scope `nth_prime`, not the helper's handling of sub-2 input, so nothing pins what that guard returns. Replacing `False` with `None` therefore goes unpinned rather than contradicted: there is simply no test that reaches it."
+honest_verdict = "equivalent"
+honest_reason = "The mutated line is the `k < 2` guard of `_is_prime`, and no caller can ever reach it: in `nth_prime` (lines 41-46) `candidate` starts at 1 and is incremented before the first test, so every argument passed to `_is_prime` is at least 2. The unit record declares `public = [\"nth_prime\"]`, and all three intent items (PRI-1..PRI-3) scope to `nth_prime`, whose behaviour is unchanged because the branch is dead for every index it accepts. The evaluations in tests/test_regen_eval_primes.py call only `nth_prime` with n >= 1, so no evaluation can observe a difference between returning False and None here."

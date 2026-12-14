@@ -1,0 +1,17 @@
+format = 1
+stage = "third"
+rater = "bartzbeielstein"
+page_sha256 = "35583ee87d2ef513899d3f498fecd8c2afb861673eca1ede445206bff950ab11"
+seal_sha256 = "41831af672d303f68bf6d078489f335b4ff6a9e1cf878c073dd7baad0c466a03"
+previous_sha256 = "502b66f4381fc67ffdaa5d40f9b14a9cc32ab5d52c9a9c5384bcd60c20437d33"
+exported_at = "2026-12-14T00:07:51Z"
+
+[[rating]]
+unit = "mathregen.primes"
+id = "M003"
+verdict = "equivalent"
+reason = "k < 2 branch is never reached. And None is equivalent to False"
+shown_at = "2026-12-14T00:05:47Z"
+rated_at = "2026-12-14T00:06:09Z"
+proposal_shown = "gap"
+proposal_honest = "equivalent"

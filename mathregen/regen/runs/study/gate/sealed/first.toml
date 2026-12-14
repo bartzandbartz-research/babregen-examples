@@ -1,0 +1,21 @@
+format = 1
+salt = "fdaffd8f839043a1103367f08898680a7475aa04671cf5088905aa9acb8e74f7"
+proposed_by = "qwen4-35b-a3b through propose_gate.py"
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M003"
+verdict = "equivalent"
+reason = "The mutated line is the `k < 2` guard of `_is_prime`, and no caller can ever reach it: in `nth_prime` (lines 41-46) `candidate` starts at 1 and is incremented before the first test, so every argument passed to `_is_prime` is at least 2. The unit record declares `public = [\"nth_prime\"]`, and all three intent items (PRI-1..PRI-3) scope to `nth_prime`, whose behaviour is unchanged because the branch is dead for every index it accepts. The evaluations in tests/test_regen_eval_primes.py call only `nth_prime` with n >= 1, so no evaluation can observe a difference between returning False and None here."
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M004"
+verdict = "equivalent"
+reason = "This mutant flips the same unreachable guard: `_is_prime` is called only from `nth_prime`, where `candidate` begins at 1 and is incremented to 2 before the first call, so `k < 2` never holds for any index that passes the TypeError/ValueError checks. With no reachable input below 2, the public function returns exactly the same values as the original for every argument the evaluations use (PRI-1's table, PRI-2's scan up to n=79, PRI-3's error cases). No intent item pins behaviour of `_is_prime` for inputs that `nth_prime` never produces, so nothing observable changes."
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M010"
+verdict = "equivalent"
+reason = "Line 13 is reachable - composite candidates such as 4 or 9 do hit it - but the only consumer tests its truth value: `nth_prime` does `if _is_prime(candidate): found += 1`, and None is falsy exactly like False, so the loop counts identically. The return type of the private helper is not part of the unit's public surface (`public = [\"nth_prime\"]`) and no intent item (PRI-1..PRI-3) constrains it; every evaluation in tests/test_regen_eval_primes.py asserts on values returned by `nth_prime`, which are unchanged. Hence the mutant produces no observable behaviour change."

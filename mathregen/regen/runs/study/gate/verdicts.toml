@@ -1,0 +1,24 @@
+format = 1
+rater = "bartzbeielstein"
+written_at = "2026-12-14T00:07:51Z"
+
+[[verdict]]
+unit = "mathregen.primes"
+id = "M003"
+verdict = "equivalent"
+reason = "k < 2 branch is never reached. And None is equivalent to False"
+drawn = true
+
+[[verdict]]
+unit = "mathregen.primes"
+id = "M004"
+verdict = "equivalent"
+reason = "k < 2 is never reached"
+drawn = false
+
+[[verdict]]
+unit = "mathregen.primes"
+id = "M010"
+verdict = "equivalent"
+reason = "False equals None in Python"
+drawn = false
