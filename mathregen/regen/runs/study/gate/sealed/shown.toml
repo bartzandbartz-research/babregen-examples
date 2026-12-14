@@ -1,0 +1,20 @@
+format = 1
+salt = "dc9c04a41d89b1ce865e3b3c755c27a4e32ca1ff2fe3c711d1f2c96af0884821"
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M003"
+verdict = "gap"
+reason = "This mutant changes what `_is_prime` hands back for an argument below 2, from `False` to `None`. Nothing in tests/test_regen_eval_primes.py reaches that branch: every durable evaluation goes through `nth_prime`, which starts its candidate at 1 and only calls the helper with values of 2 and above. The three intent items (PRI-1 to PRI-3) are all scoped to `nth_prime` and say nothing about the helper's contract for small arguments, so no evaluation is in a position to notice the change. That silence is missing coverage rather than evidence that the value does not matter; an evaluation that pins `_is_prime`'s result for k < 2 would be needed before this mutant could be judged."
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M004"
+verdict = "equivalent"
+reason = "`nth_prime` starts at `candidate = 1` and increments before each `_is_prime(candidate)` call, so the tested values are always >= 2 and the mutated `return True` on line 9 is unreachable from the public function. No other caller exists in the module, and the unit record lists only `nth_prime` as public with no dependency that could feed a value below 2 into `_is_prime`. The evaluations exercise only `nth_prime`, so PRI-1's index convention, PRI-2's primality/no-skip invariant and PRI-3's error behaviour are all unaffected. No observable behaviour changes."
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M010"
+verdict = "equivalent"
+reason = "Line 13 returns from `_is_prime` when a divisor is found, and the sole use of that result in `nth_prime` is the truth test `if _is_prime(candidate)`. `None` and `False` are both falsy there, so the candidate is skipped identically and the returned prime sequence is unchanged. The helper is private (`__all__ = [\"nth_prime\"]`, unit record `public = [\"nth_prime\"]`) and no evaluation inspects its return value or type. Behaviour through every pinned intent item is therefore identical."

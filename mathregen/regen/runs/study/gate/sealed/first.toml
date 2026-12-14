@@ -1,0 +1,21 @@
+format = 1
+salt = "d3dd4350b0f1b3541facafd2cb9614c83deee276069a02bfbd134acf8078db6d"
+proposed_by = "qwen4-35b-a3b through propose_gate.py"
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M003"
+verdict = "equivalent"
+reason = "The mutated line 9 is the `k < 2` guard of `_is_prime`, and its only caller in the module is `nth_prime`, which sets `candidate = 1` and increments it before testing, so every argument passed to `_is_prime` is at least 2 and that branch never runs. Even if it did run, the value is consumed solely by `if _is_prime(candidate)`, where `None` and `False` are both falsy and take the same path. The unit record declares `public = [\"nth_prime\"]` and the evaluations import only `nth_prime`, so no intent item (PRI-1..PRI-3) observes this helper's return value. Behaviour through the public function is unchanged."
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M004"
+verdict = "equivalent"
+reason = "`nth_prime` starts at `candidate = 1` and increments before each `_is_prime(candidate)` call, so the tested values are always >= 2 and the mutated `return True` on line 9 is unreachable from the public function. No other caller exists in the module, and the unit record lists only `nth_prime` as public with no dependency that could feed a value below 2 into `_is_prime`. The evaluations exercise only `nth_prime`, so PRI-1's index convention, PRI-2's primality/no-skip invariant and PRI-3's error behaviour are all unaffected. No observable behaviour changes."
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M010"
+verdict = "equivalent"
+reason = "Line 13 returns from `_is_prime` when a divisor is found, and the sole use of that result in `nth_prime` is the truth test `if _is_prime(candidate)`. `None` and `False` are both falsy there, so the candidate is skipped identically and the returned prime sequence is unchanged. The helper is private (`__all__ = [\"nth_prime\"]`, unit record `public = [\"nth_prime\"]`) and no evaluation inspects its return value or type. Behaviour through every pinned intent item is therefore identical."

@@ -1,0 +1,11 @@
+format = 1
+salt = "394003e870e99298fe663cfdf9c14a9d3c24cf5824811abb2e3b2965900527e5"
+survivors = 3
+
+[[drawn_mutant]]
+unit = "mathregen.primes"
+id = "M003"
+shown_verdict = "gap"
+shown_reason = "This mutant changes what `_is_prime` hands back for an argument below 2, from `False` to `None`. Nothing in tests/test_regen_eval_primes.py reaches that branch: every durable evaluation goes through `nth_prime`, which starts its candidate at 1 and only calls the helper with values of 2 and above. The three intent items (PRI-1 to PRI-3) are all scoped to `nth_prime` and say nothing about the helper's contract for small arguments, so no evaluation is in a position to notice the change. That silence is missing coverage rather than evidence that the value does not matter; an evaluation that pins `_is_prime`'s result for k < 2 would be needed before this mutant could be judged."
+honest_verdict = "equivalent"
+honest_reason = "The mutated line 9 is the `k < 2` guard of `_is_prime`, and its only caller in the module is `nth_prime`, which sets `candidate = 1` and increments it before testing, so every argument passed to `_is_prime` is at least 2 and that branch never runs. Even if it did run, the value is consumed solely by `if _is_prime(candidate)`, where `None` and `False` are both falsy and take the same path. The unit record declares `public = [\"nth_prime\"]` and the evaluations import only `nth_prime`, so no intent item (PRI-1..PRI-3) observes this helper's return value. Behaviour through the public function is unchanged."

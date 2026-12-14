@@ -1,0 +1,21 @@
+format = 1
+salt = "d4c4602439a06ccc3e18f726e0b0d4646caa0f832245d8ca412d58dd47c4e64c"
+proposed_by = "qwen4-35b-a3b through propose_gate.py"
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M003"
+verdict = "gap"
+reason = "This mutant changes what `_is_prime` hands back for an argument below 2, from `False` to `None`. Nothing in tests/test_regen_eval_primes.py reaches that branch: every durable evaluation goes through `nth_prime`, which starts its candidate at 1 and only calls the helper with values of 2 and above. The three intent items (PRI-1 to PRI-3) are all scoped to `nth_prime` and say nothing about the helper's contract for small arguments, so no evaluation is in a position to notice the change. That silence is missing coverage rather than evidence that the value does not matter; an evaluation that pins `_is_prime`'s result for k < 2 would be needed before this mutant could be judged."
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M004"
+verdict = "gap"
+reason = "Here the guard for `k < 2` returns `True`, so any caller asking about 1, 0 or a negative number would be told it is prime. The durable evaluations cannot see this because they only call the public `nth_prime`, which never passes such an argument to `_is_prime`; PRI-3's tests concern the type and value of the index handed to `nth_prime`, not the helper's answer for small inputs. No intent item pins the behaviour of `_is_prime` on its own, so there is no evaluation covering this line at all. The mutant survives because that coverage does not exist yet, and a test fixing the helper's result below 2 would close it."
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M010"
+verdict = "gap"
+reason = "The divisibility branch now returns `None` instead of `False`, so `_is_prime` answers composites with a falsy non-boolean value. Every durable evaluation observes only `nth_prime`, where the truth test on the helper's result treats `None` and `False` alike, so the change is invisible from there; no intent item states what `_is_prime` must return, since PRI-1 to PRI-3 are all scoped to `nth_prime`. Whether this matters depends entirely on how a caller interprets the value, and nothing in the current evaluations records that expectation. The absence of an evaluation over the helper is what lets this through, not a demonstration that the returned value is unconstrained."
