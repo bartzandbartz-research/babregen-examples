@@ -1,0 +1,83 @@
+# The plan of a study on spanregen, as data. The protocol record states the same plan in
+# words and stays the authority. The freeze of the interface babregen-slm writes it into
+# regen/ui.toml. In a terminal the command is
+#
+#     uv run babregen plan templates/study/plan.toml --protocol my-study --study study
+#
+# Compare the lines that the command prints with the clauses of the record.
+[plan]
+units = ["spanregen.span", "spanregen.spanset", "spanregen.algebra", "spanregen.notation"]
+seeds = [1, 2, 3, 4, 5]
+mutate_timeout = 10
+attempts = 3
+tries = 3
+setup = ["model-sha256.txt", "pytest.log"]
+
+# Clause (6): the generator of the runs, with its sampling and the time limit of a scoring
+# call. A tool that starts runs from the plan passes these values to `babregen local` and
+# compares them with the model server. `babregen local` does not read the table.
+[plan.generator]
+model = "qwen4-35b-a3b"
+model_sha256 = "f471cd0986419792f35f7f8459f710490375c91eec7960a3a72bbde8fd50b88b"
+context_length = 32768
+template = "qwen4"
+reasoning = "off"
+temperature = 0.7
+top_p = 0.8
+top_k = 20
+score_timeout = 120
+
+# Clause (3): the module of the tag must be accepted and its docstring alone rejected.
+# `source` says what the candidate is made from; the page "Study" makes these eight files.
+[[plan.controls]]
+name = "span-positive"
+unit = "spanregen.span"
+expected = "accepted"
+source = "module"
+
+[[plan.controls]]
+name = "span-negative"
+unit = "spanregen.span"
+expected = "rejected"
+source = "docstring"
+
+[[plan.controls]]
+name = "spanset-positive"
+unit = "spanregen.spanset"
+expected = "accepted"
+source = "module"
+
+[[plan.controls]]
+name = "spanset-negative"
+unit = "spanregen.spanset"
+expected = "rejected"
+source = "docstring"
+
+[[plan.controls]]
+name = "algebra-positive"
+unit = "spanregen.algebra"
+expected = "accepted"
+source = "module"
+
+[[plan.controls]]
+name = "algebra-negative"
+unit = "spanregen.algebra"
+expected = "rejected"
+source = "docstring"
+
+[[plan.controls]]
+name = "notation-positive"
+unit = "spanregen.notation"
+expected = "accepted"
+source = "module"
+
+[[plan.controls]]
+name = "notation-negative"
+unit = "spanregen.notation"
+expected = "rejected"
+source = "docstring"
+
+# Clause (8): seed 1 of span runs a second time.
+[[plan.repetitions]]
+unit = "spanregen.span"
+seed = 1
