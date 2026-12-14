@@ -1,0 +1,31 @@
+format = 1
+stage = "blind"
+rater = "bartzbeielstein"
+page_sha256 = "b533e3d31052212d220d8bb096bab6f26fdca5e844389b7d4d0e630a7d124b43"
+seal_sha256 = "263dccf3ff6b1d7cccc2b7690becaad3346726a9761b13c244027245ef1af783"
+previous_sha256 = ""
+exported_at = "2026-12-14T18:10:56Z"
+
+[[rating]]
+unit = "mathregen.primes"
+id = "M003"
+verdict = "equivalent"
+reason = "False equals None in Python"
+shown_at = "2026-12-14T18:09:09Z"
+rated_at = "2026-12-14T18:09:52Z"
+
+[[rating]]
+unit = "mathregen.primes"
+id = "M004"
+verdict = "equivalent"
+reason = "k < 2 is never reached"
+shown_at = "2026-12-14T18:09:54Z"
+rated_at = "2026-12-14T18:10:21Z"
+
+[[rating]]
+unit = "mathregen.primes"
+id = "M010"
+verdict = "equivalent"
+reason = "False equals None in Python"
+shown_at = "2026-12-14T18:10:23Z"
+rated_at = "2026-12-14T18:10:47Z"
