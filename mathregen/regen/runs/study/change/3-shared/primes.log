@@ -1,0 +1,105 @@
+babregen: no --host given, run.toml records host as an empty string
+session 1 generate: 2146 in, 966 out, 11.0 s, stop
+session 2 report: 3126 in, 2353 out, 26.0 s, stop
+unit = "primes"
+protocol = "regeneration"
+protocol_record = "my-study"
+babregen_version = "0.28.1"
+host = ""
+started = "2026-12-18T11:56:08Z"
+status = "completed"
+accepted = true
+rule = "accept/2"
+finished = "2026-12-18T11:56:47Z"
+
+[base]
+commit = "1e07789209a27ccf81a8aecedacdc8bb8db65d50"
+
+[tool]
+python = "3.14.2"
+pytest = "9.2.0"
+packages_sha256 = "c8a02d139aec5fe445a2a7d3cabce19f744180557bd11942a743c9fbdad7d2f3"
+scoring_timeout_s = 120.0
+requires = []
+requires_sha256 = []
+
+[generator]
+model = "qwen4-35b-a3b"
+model_sha256 = "f471cd0986419792f35f7f8459f710490375c91eec7960a3a72bbde8fd50b88b"
+context_length = 32768
+endpoint = "http://127.0.0.1:1234/v1/completions"
+harness = "babregen 0.28.1 local (standard-library HTTP, no tools)"
+reasoning = "off: empty think block prefilled"
+template = "qwen4"
+max_tokens = 8192
+report_tokens = 4096
+session_timeout_s = 900.0
+temperature = 0.7
+top_p = 0.8
+top_k = 20
+seed = 1
+attempts = 3
+failure_chars = 12000
+
+[control]
+evaluations_passed = 10
+evaluations_failed = 0
+evaluations_errors = 0
+evaluations_skipped = 0
+dependents_passed = 2
+dependents_failed = 0
+
+[inputs]
+bundle_sha256 = "565ac5aaffd9b6030d54d07d96e825d644844ac37d254c75e8ece11ac8bcc798"
+module_sha256 = "0b2c5f327ab0d67aa0f496ab774f9c46c469e4eeef36743866027e823b92562c"
+allowed = []
+allowed_sha256 = []
+nodes = ["unit:mathregen.primes", "pace:fast", "allowed:primes", "imports:mathregen.primes", "conventions", "open-choices", "intent:mathregen.primes#PRI-1", "intent:mathregen.primes#PRI-2", "intent:mathregen.primes#PRI-3", "decision:indexing-conventions", "decision:integers-only", "contract:mathregen.primes", "evaluation:tests/test_regen_eval_primes.py", "consumers:mathregen.primes", "bundle:mathregen.primes", "module:src/mathregen/primes.py"]
+nodes_sha256 = ["c71c187d3601db06eda8d17e0aa75a23a8e829b1079df2b825f49ffeb4c2e2fb", "35ad165833613e06bc9d8d6e76765849a49358b1ef3e71dc98d0ce0f4f641f61", "4ae3380745124e77548b3d662f1d406450c070715c69f07106e9ee3fd2bdf3bd", "df23d10825807bfa2aacbe40db8c32eb06462bea1948ff95a37785e2c41ceaf3", "2a995e90be97bb88582bf1bedee091bcfc0a4fce5e4ffb541fb55e3ce3008866", "005122ad630244273e1bfffbb44bb46fa20a99f2c4b99b84c0fa83e9720dd43e", "6bf09039fb2013b92602d4566bbf41e3d5c535abe3d904750ce19c38f86536d8", "c04fbb5d9c1183be271846658dc2fcf704343608be7ce7406f717c5d44c075ee", "b0b01842fe29d1a584c4ef868363cd7c682c4c2e8e41578231a4312a5e009bcc", "b68c0771d8300f03cb83c37d78ff73f0dfb2330ecf283753f525ce97442731ad", "bb8a11d9f3fd8df513b3bc76cdd947a6813a7c685681c570db31b5630bc17876", "6e74b2800402df58b19ca4941d68e839025959f886f5a8909d684ca070898261", "eeab021611659588cf39f09992d21e47f872c4817d51200ed70b57f8df60c33e", "e0489c47b61f43efed9b4c36465a0fb82c6960217cf934d8f71588557626ef33", "565ac5aaffd9b6030d54d07d96e825d644844ac37d254c75e8ece11ac8bcc798", "0b2c5f327ab0d67aa0f496ab774f9c46c469e4eeef36743866027e823b92562c"]
+
+[final]
+attempt = 1
+sha256 = "fe3a273da7e25e6949377ec595ab8cf2963cc23ef95ef8f46084f14a6c45d1bd"
+unit_tests_passed = 4
+unit_tests_failed = 0
+unit_tests_errors = 0
+unit_tests_skipped = 0
+dependents_passed = 2
+dependents_failed = 0
+
+[egress]
+lsof_period_s = 0.25
+lsof_samples = 122
+remotes = ["127.0.0.1:1234"]
+
+[[session]]
+n = 1
+kind = "generate"
+seed = 1
+prompt_sha256 = "db8ee6285f41d6bc725f92e744dc131648839c69588ab3cbaa6ca181942c4258"
+prompt_tokens = 2146
+completion_tokens = 966
+finish_reason = "stop"
+seconds = 11.0
+
+[[session]]
+n = 2
+kind = "report"
+seed = 1
+prompt_sha256 = "c656325a76c97df150835155542d47532b4a129839bf7f13885e0b94f3bac0fd"
+prompt_tokens = 3126
+completion_tokens = 2353
+finish_reason = "stop"
+seconds = 26.0
+
+[[attempt]]
+n = 1
+session = 1
+wrote_module = true
+sha256 = "fe3a273da7e25e6949377ec595ab8cf2963cc23ef95ef8f46084f14a6c45d1bd"
+evaluations_passed = 10
+evaluations_failed = 0
+evaluations_errors = 0
+evaluations_skipped = 0
+
+run directory: /Users/bartz/regen-example/babregen-examples/mathregen/regen/runs/study/change/3-shared/primes

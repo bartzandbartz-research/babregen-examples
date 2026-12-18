@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "stale": [
+    {
+      "unit": "mathregen.fibonacci",
+      "run": "regen/runs/study/change/2-unit/fibonacci/run.toml",
+      "changes": [
+        {
+          "node": "conventions",
+          "state": "changed"
+        }
+      ]
+    },
+    {
+      "unit": "mathregen.primes",
+      "run": "regen/runs/study/rescore/primes-seed9-try1/run.toml",
+      "changes": [
+        {
+          "node": "conventions",
+          "state": "changed"
+        }
+      ]
+    }
+  ],
+  "current": [],
+  "no_run": []
+}
