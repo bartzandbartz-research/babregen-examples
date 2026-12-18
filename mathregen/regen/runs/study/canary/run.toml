@@ -1,0 +1,57 @@
+unit = "fibonacci"
+protocol = "canary"
+protocol_record = "my-study"
+babregen_version = "0.28.1"
+host = ""
+started = "2026-12-18T11:08:55Z"
+status = "completed"
+finished = "2026-12-18T11:08:58Z"
+
+[base]
+commit = "1be62215370461a7b89768ac29c1333b58c406a0"
+
+[tool]
+python = "3.14.2"
+pytest = "9.2.0"
+packages_sha256 = "c8a02d139aec5fe445a2a7d3cabce19f744180557bd11942a743c9fbdad7d2f3"
+scoring_timeout_s = 120.0
+requires = []
+requires_sha256 = []
+
+[generator]
+model = "qwen4-35b-a3b"
+model_sha256 = "f471cd0986419792f35f7f8459f710490375c91eec7960a3a72bbde8fd50b88b"
+context_length = 32768
+endpoint = "http://127.0.0.1:1234/v1/completions"
+harness = "babregen 0.28.1 local (standard-library HTTP, no tools)"
+reasoning = "off: empty think block prefilled"
+template = "qwen4"
+max_tokens = 8192
+report_tokens = 4096
+session_timeout_s = 900.0
+temperature = 0.7
+top_p = 0.8
+top_k = 20
+seed = 1
+attempts = 3
+failure_chars = 12000
+
+[canary]
+tools_offered = []
+files_before = []
+files_after = ["canary.md", "sessions.jsonl"]
+
+[egress]
+lsof_period_s = 0.25
+lsof_samples = 9
+remotes = ["127.0.0.1:1234"]
+
+[[session]]
+n = 1
+kind = "canary"
+seed = 1
+prompt_sha256 = "ca6ed6931c916a41f1da8e4d0023f2e66fe4d79ed13dae089c8d938e3d0c9b4c"
+prompt_tokens = 212
+completion_tokens = 253
+finish_reason = "stop"
+seconds = 2.9

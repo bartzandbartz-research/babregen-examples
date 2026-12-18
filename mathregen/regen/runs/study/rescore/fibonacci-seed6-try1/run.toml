@@ -1,0 +1,47 @@
+unit = "fibonacci"
+protocol = "score"
+babregen_version = "0.28.1"
+started = "2026-12-18T11:29:40Z"
+finished = "2026-12-18T11:29:40Z"
+status = "completed"
+accepted = true
+rule = "accept/2"
+
+[base]
+commit = "1be62215370461a7b89768ac29c1333b58c406a0"
+
+[tool]
+python = "3.14.2"
+pytest = "9.2.0"
+packages_sha256 = "c8a02d139aec5fe445a2a7d3cabce19f744180557bd11942a743c9fbdad7d2f3"
+scoring_timeout_s = 120.0
+requires = []
+requires_sha256 = []
+
+[inputs]
+bundle_sha256 = "40cdcb43d09379113dc0d3c6d1ddb83f4f47a8e626c5e68db7ecc9697799f6d5"
+module_sha256 = "6e0c1414b03418bc64d216dc5d2fe2ba381e7e164f53433aa993abaea9bd3c2b"
+allowed = []
+allowed_sha256 = []
+nodes = ["unit:mathregen.fibonacci", "pace:fast", "allowed:fibonacci", "imports:mathregen.fibonacci", "conventions", "open-choices", "intent:mathregen.fibonacci#FIB-1", "intent:mathregen.fibonacci#FIB-2", "intent:mathregen.fibonacci#FIB-3", "decision:indexing-conventions", "decision:integers-only", "contract:mathregen.fibonacci", "evaluation:tests/test_regen_eval_fibonacci.py", "consumers:mathregen.fibonacci", "bundle:mathregen.fibonacci", "module:src/mathregen/fibonacci.py"]
+nodes_sha256 = ["8318505c06a0eabee3432b31b0b08876137ba8d4285f07c50dae733fd2f436b1", "35ad165833613e06bc9d8d6e76765849a49358b1ef3e71dc98d0ce0f4f641f61", "37b390e355148f30b7d45a0f53e6fb6e056eba1378462b6e6816bd0e9b3262d0", "df23d10825807bfa2aacbe40db8c32eb06462bea1948ff95a37785e2c41ceaf3", "bbb376ae9bb2d8b2533b5b7fc1fea5f28c1f6ea04fc3fc337f8a607a86bd85f2", "005122ad630244273e1bfffbb44bb46fa20a99f2c4b99b84c0fa83e9720dd43e", "919ec68153c759dc29dea1b3be1e0917f688607f4b57fc0efc48d7cec9282d17", "0caa5248a88b5e5b69053867a8ad6bd2c1c373f0acbc9ad98e0716c4ee52a776", "55ae73df33fa1b16949a810949be9b0d1e48bd4de7e0b02eb32b8f4453ceb1e7", "b68c0771d8300f03cb83c37d78ff73f0dfb2330ecf283753f525ce97442731ad", "bb8a11d9f3fd8df513b3bc76cdd947a6813a7c685681c570db31b5630bc17876", "7ee73926ef79f2ae150a0a73c3ea8a41a1c79564f7521c8dffe91ec1ef66e7b9", "df595b0ce2e7ae36fbad05cd07d83e5a61d0e7daa8c58271af37d461bb5c5cd5", "25288b89dc9a81ea1e00ad2728359ce88f5103220e6b8bfde648c5887583f2cf", "40cdcb43d09379113dc0d3c6d1ddb83f4f47a8e626c5e68db7ecc9697799f6d5", "6e0c1414b03418bc64d216dc5d2fe2ba381e7e164f53433aa993abaea9bd3c2b"]
+candidate_sha256 = "fc88b2b5291fd0314e160d14cae303e25e27a78d15ae8245e50cd44727a1f045"
+
+[final]
+attempt = 1
+sha256 = "fc88b2b5291fd0314e160d14cae303e25e27a78d15ae8245e50cd44727a1f045"
+unit_tests_passed = 2
+unit_tests_failed = 0
+unit_tests_errors = 0
+unit_tests_skipped = 0
+dependents_passed = 2
+dependents_failed = 0
+
+[[attempt]]
+n = 1
+wrote_module = true
+sha256 = "fc88b2b5291fd0314e160d14cae303e25e27a78d15ae8245e50cd44727a1f045"
+evaluations_passed = 10
+evaluations_failed = 0
+evaluations_errors = 0
+evaluations_skipped = 0
