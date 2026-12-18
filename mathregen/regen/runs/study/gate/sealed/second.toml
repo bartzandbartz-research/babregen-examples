@@ -1,0 +1,21 @@
+format = 1
+salt = "2ed510e34135c313b4b3494dfe114c33b943383d24b4650ac10cc8df206e2596"
+proposed_by = "qwen4-35b-a3b through propose_gate.py"
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M003"
+verdict = "output"
+reason = "The edit sits in `_is_prime`, a private helper that is not exported (`__all__` lists only `nth_prime`), and specifically in its `k < 2` guard. The public entry point rejects any index below 1 and starts scanning at candidate 2, so every value it hands to the helper is already >= 2 and this branch is never taken from there. PRI-1 through PRI-3 pin only nth_prime's index convention, the primality of its results, and its error behaviour; none of them pins what the helper returns for an argument below 2. What changes here is therefore text that no intent item pins and no evaluation observes."
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M004"
+verdict = "output"
+reason = "Flipping the guard's return to `True` would only matter for arguments below 2, and `nth_prime` never produces such an argument: it raises TypeError or ValueError first and then counts candidates from 2 upward. The durable evaluations exercise nth_prime with valid indices only (PRI-1, PRI-2, PRI-3), so no test can reach the changed line through the public surface. Nothing in the intent items fixes the truth value this helper reports for k < 2, so the mutant alters text that is not pinned rather than any observable result."
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M010"
+verdict = "gap"
+reason = "This one does change a real return value: every composite candidate now makes `_is_prime` hand back None instead of False. No durable evaluation sees it, because they all go through `nth_prime`, whose loop only tests the helper's result for truthiness, where None behaves exactly like False. PRI-2 pins that each returned number is prime and none is skipped, but it does so through nth_prime's results, not through the value or type of the primality test itself. The mutant survives because no evaluation covers this path; that missing coverage is what lets the change through."

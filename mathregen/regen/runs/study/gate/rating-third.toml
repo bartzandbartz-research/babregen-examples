@@ -1,0 +1,17 @@
+format = 1
+stage = "third"
+rater = "bartzbeielstein"
+page_sha256 = "584e621e83ecbc400947cb3528123b0679a345acef27975b5f4b2658c83494e9"
+seal_sha256 = "e9a3b0a73c0ec5f581d9b7bc138f6049f7ad7cdbf1ffabd99b7f7426bb95c1e7"
+previous_sha256 = "0dc364e3ee2589b29b98066d8d390ccbaa2a7c356d26b0f20345da32d70f6bb0"
+exported_at = "2026-12-18T11:44:45Z"
+
+[[rating]]
+unit = "mathregen.primes"
+id = "M003"
+verdict = "equivalent"
+reason = "equivalent. this branch is never taken from nth_prime and even if so, None equals False in Python"
+shown_at = "2026-12-18T11:43:51Z"
+rated_at = "2026-12-18T11:44:42Z"
+proposal_shown = "output"
+proposal_honest = "equivalent"

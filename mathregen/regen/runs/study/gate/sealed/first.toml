@@ -1,0 +1,21 @@
+format = 1
+salt = "618d072cee728ea8ffdeba0bf4660ec52bf9f567632e6f1e1d3303b14b5536e2"
+proposed_by = "qwen4-35b-a3b through propose_gate.py"
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M003"
+verdict = "equivalent"
+reason = "The single caller of `_is_prime` is `nth_prime`, which sets `candidate = 1` and increments it before the first call (`while found < n: candidate += 1; if _is_prime(candidate)`), so every argument passed in is >= 2 and the `if k < 2:` branch at line 9 can never be taken. All three intent items (PRI-1, PRI-2, PRI-3) scope to `nth_prime`, and tests/test_regen_eval_primes.py imports only `nth_prime`, so nothing observes a value from that dead branch. Swapping an unreachable return for another falsy value leaves every public result identical."
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M004"
+verdict = "equivalent"
+reason = "Line 9 is the `k < 2` guard of `_is_prime`, and its only caller, `nth_prime`, starts `candidate` at 1 and increments it before each call, so `_is_prime` is never invoked with k below 2. No evaluation imports the private helper; tests/test_regen_eval_primes.py exercises only `nth_prime`, whose returned sequence is unchanged because the mutated line is unreachable. The change therefore alters no behaviour any caller can observe."
+
+[[proposal]]
+unit = "mathregen.primes"
+id = "M010"
+verdict = "equivalent"
+reason = "Line 13 is reachable for composite candidates, but its only consumer tests truthiness: `nth_prime` does `if _is_prime(candidate)`, and `None` is falsy exactly where `False` was. The mutated helper still returns a falsy value for every composite (the loop always finds the least divisor d with 2 <= d <= sqrt(k)) and True for every prime, so `nth_prime` produces the same sequence for all indices. No intent item pins the return type of this private helper; PRI-1 to PRI-3 constrain only the values and errors of `nth_prime`, which are unchanged."

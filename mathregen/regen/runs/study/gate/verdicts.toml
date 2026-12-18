@@ -1,0 +1,24 @@
+format = 1
+rater = "bartzbeielstein"
+written_at = "2026-12-18T11:44:45Z"
+
+[[verdict]]
+unit = "mathregen.primes"
+id = "M003"
+verdict = "equivalent"
+reason = "equivalent. this branch is never taken from nth_prime and even if so, None equals False in Python"
+drawn = true
+
+[[verdict]]
+unit = "mathregen.primes"
+id = "M004"
+verdict = "equivalent"
+reason = "The branch k<2 is never taken from nth_prime"
+drawn = false
+
+[[verdict]]
+unit = "mathregen.primes"
+id = "M010"
+verdict = "equivalent"
+reason = "False and None are equivalent in Python"
+drawn = false
