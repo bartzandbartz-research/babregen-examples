@@ -44,3 +44,7 @@ def test_a_bool_index_raises_type_error():
     for n in (True, False):
         with pytest.raises(TypeError):
             fibonacci(n)
+
+
+def test_a_large_index_needs_no_deep_recursion():
+    assert fibonacci(5000) % 1_000_000 == 863125

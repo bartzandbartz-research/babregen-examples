@@ -67,3 +67,14 @@ note = "prints the first values"
 ref = "README.md"
 kind = "doc"
 note = "states the index convention and shows fibonacci(10)"
+
+[[intent]]
+id = "FIB-4"
+scope = "fibonacci"
+invariant = """
+The function returns for a large index: `fibonacci(5000)` raises no `RecursionError`."""
+reason = """
+An implementation that calls itself once for each index exceeds the recursion limit of Python
+near index 1000. Callers ask for indices far above it."""
+evaluations = ["test_a_large_index_needs_no_deep_recursion"]
+decisions = ["integers-only"]
