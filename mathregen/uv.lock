@@ -4,11 +4,11 @@ requires-python = ">=3.13"
 
 [[package]]
 name = "babregen"
-version = "0.28.0"
+version = "0.28.1"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/79/d2/acf1314a31ad220ed81d4ddf01c2a080fd46908aa1c67edd41bd06b349bc/babregen-0.28.0.tar.gz", hash = "sha256:2abaf656c815d61ae25896fd3a7c0e788aa712454ef267e10718c5f78d75a52a", size = 341990, upload-time = "2026-12-18T09:19:57.934Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/07/fe/3868bda0f027f00c81fe3b4a97030c0765d768db3323868fb282fa7b9bb3/babregen-0.28.1.tar.gz", hash = "sha256:6545a143e316e85a96b6d13070504bad48d0181cc5e42df1130967d54030d30e", size = 342004, upload-time = "2026-12-18T10:42:58.129Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/fb/30/6eb1356a3074ffc9eea364fdcf350eaf1cd3628ab4e4bded1472a19586e8/babregen-0.28.0-py3-none-any.whl", hash = "sha256:1ce873819035a36673d67f34f494029fb2ee02c64d9d3d2495a5d7baafe4b23b", size = 381073, upload-time = "2026-12-18T09:19:56.53Z" },
+    { url = "https://files.pythonhosted.org/packages/05/1b/ed57c64bc2ae3a2929197f211a68032d0eab12f429a4317734d04ef780d0/babregen-0.28.1-py3-none-any.whl", hash = "sha256:57961bc8cf516b4c2d44a3fd6e8bf7eb0857dcead44bc575e09e3d021cb08dfc", size = 381072, upload-time = "2026-12-18T10:42:56.64Z" },
 ]
 
 [[package]]
