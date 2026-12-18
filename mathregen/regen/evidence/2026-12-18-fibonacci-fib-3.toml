@@ -1,0 +1,6 @@
+unit = "mathregen.fibonacci"
+intent = "FIB-3"
+date = 2026-12-18
+origin = "a caller, in a review of the package"
+statement = "fibonacci(numpy.int64(5)) raises TypeError, although the index is integral."
+status = "observed"
