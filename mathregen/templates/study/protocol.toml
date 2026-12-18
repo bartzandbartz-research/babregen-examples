@@ -49,5 +49,6 @@ current. The intent item FIB-4 of fibonacci is added with one evaluation, which 
 fibonacci stale and primes not. One convention is added to regen/architecture.toml, which should
 make both units stale. After each change the output of babregen stale is stored below
 regen/runs/study/change/, and every unit that it names is regenerated once with the generator of
-clause (6) and seed 1. These runs are no part of the 41 runs of clause (8).
+clause (6) and seed 1. These runs are no part of the 41 runs of clause (8). After the third change
+the report of the study is written once more, so that it states what babregen stale named.
 """

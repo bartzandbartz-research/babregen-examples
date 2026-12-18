@@ -72,3 +72,17 @@ expected = "rejected"
 [[plan.repetitions]]
 unit = "mathregen.fibonacci"
 seed = 1
+
+# Clause (14): the three changes after the report, each with the units that it should make
+# stale. `babregen report` compares them with what `babregen stale` named after the change.
+[[plan.changes]]
+name = "1-outside"
+stale = []
+
+[[plan.changes]]
+name = "2-unit"
+stale = ["mathregen.fibonacci"]
+
+[[plan.changes]]
+name = "3-shared"
+stale = ["mathregen.fibonacci", "mathregen.primes"]
