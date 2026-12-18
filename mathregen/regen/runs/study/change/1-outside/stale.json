@@ -1,0 +1,9 @@
+{
+  "format": 1,
+  "stale": [],
+  "current": [
+    "mathregen.fibonacci",
+    "mathregen.primes"
+  ],
+  "no_run": []
+}
