@@ -31,8 +31,8 @@ Install babregen and run the commands in the example folder:
 ```bash
 pip install babregen            # or: uv tool install babregen
 babregen check --strict
-babregen context fibonacci
-babregen measures
+babregen why --bundle fibonacci
+babregen check --measures
 ```
 
 Or let uv do it: `uv sync` in the example folder installs babregen as a development
@@ -58,7 +58,7 @@ make check BABREGEN=/path/to/babregen       # a local checkout
 ```
 
 For every folder with a `pyproject.toml`, `make check` runs `babregen check --strict`,
-compares `regen/schemas/*.schema.json` with the output of `babregen schema KIND`, and
+compares `regen/schemas/*.schema.json` with the output of `babregen help schema KIND`, and
 runs `pytest`. It needs [uv](https://docs.astral.sh/uv/) and git.
 
 ## Add an example
@@ -68,7 +68,7 @@ An example is a complete project in a folder of its own:
 - `pyproject.toml`, `src/`, `tests/`, and a `README.md` that says what the example teaches
   and how to run it;
 - `regen/` with `architecture.toml`, `units/` and `decisions/` in the format of babregen,
-  and `regen/schemas/` with the output of `babregen schema architecture|unit|decision`;
+  and `regen/schemas/` with the output of `babregen help schema architecture|unit|decision`;
 - `.taplo.toml` and `.vscode/` for the editor, as in `mathregen/`;
 - a `uv.lock` resolved from PyPI (`uv lock`) and no path override of babregen in
   `pyproject.toml`;

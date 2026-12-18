@@ -36,15 +36,15 @@ make score    # judge the candidates in candidates/ with babregen score
 | `src/mathregen/` | the two modules and the package `__init__` |
 | `tests/` | unit tests, and the durable evaluations `test_regen_eval_*.py` (marker `regen`) |
 | `regen/` | the records: `architecture.toml`, `units/`, `decisions/` |
-| `regen/schemas/` | JSON Schemas of the records, the output of `babregen schema KIND`, read by the editor |
-| `regen/runs/` | the archive of model runs (`babregen local`): for each of three decision records a canary run and one run for each unit. The runs of 2026-12-02 were made with babregen 0.5.0 and Qwen3-Coder-30B-A3B-Instruct under the record `regen-protocol`, which is superseded. The runs of 2026-12-04 were made with babregen 0.7.0 and Qwen4-35B-A3B under the record `regen-protocol-qwen4`, which is superseded as well. The runs of 2026-12-10 were made with babregen 0.11.0 and the same model under the active record `regen-protocol-qwen4-0-11`, from the bundle of that release. The name of a run directory starts with the date of the run. Where an output of pytest in the archive held the home directory of the machine, it is written as `/Users/USER` |
+| `regen/schemas/` | JSON Schemas of the records, the output of `babregen help schema KIND`, read by the editor |
+| `regen/runs/` | the archive of model runs (`babregen run`): for each of three decision records a canary run and one run for each unit. The runs of 2026-12-02 were made with babregen 0.5.0 and Qwen3-Coder-30B-A3B-Instruct under the record `regen-protocol`, which is superseded. The runs of 2026-12-04 were made with babregen 0.7.0 and Qwen4-35B-A3B under the record `regen-protocol-qwen4`, which is superseded as well. The runs of 2026-12-10 were made with babregen 0.11.0 and the same model under the active record `regen-protocol-qwen4-0-11`, from the bundle of that release. The name of a run directory starts with the date of the run. Where an output of pytest in the archive held the home directory of the machine, it is written as `/Users/USER` |
 | `candidates/` | hand-written candidate modules for `babregen score`: `fibonacci_doubling.py` is accepted, `fibonacci_binet.py` is rejected (floating-point error from n = 71 on), `primes_sieve.py` is a sieve for the second unit |
 | `templates/study/` | the files of a study as the tutorial [The full workflow](https://advm1.gm.fh-koeln.de/~bartz/babregen/docs/tutorials/full-workflow-setup.html) uses them: three helper scripts for the gate and the coding, `agents.toml` for the buttons of `babregen ui`, and `plan.toml`, the plan of the study as data, which `babregen plan` writes into `regen/ui.toml`. They are templates: the tutorial copies them, and nothing in this folder is read by a command until then. They need babregen 0.10.0 |
 | `.taplo.toml`, `.vscode/` | editor support for the TOML records: schemas, a task that runs `babregen check`, snippets |
 
 ## Commands that need git
 
-`babregen score` and `babregen local` judge against the last commit, so the project must
+`babregen score` and `babregen run` judge against the last commit, so the project must
 be in a git repository; a subfolder of one, as here, is fine. `score` does not look at
 the working tree: it judges the last commit and the candidate file you name, so an
 uncommitted edit of a record, a test or another module is not part of the verdict. Only

@@ -14,8 +14,8 @@ tries = 3
 setup = ["model-sha256.txt", "pytest.log"]
 
 # Clause (6): the generator of the runs, with its sampling and the time limit of a scoring
-# call. A tool that starts runs from the plan passes these values to `babregen local` and
-# compares them with the model server. `babregen local` does not read the table.
+# call. A tool that starts runs from the plan passes these values to `babregen run` and
+# compares them with the model server. `babregen run` does not read the table.
 [plan.generator]
 model = "qwen4-35b-a3b"
 model_sha256 = "f471cd0986419792f35f7f8459f710490375c91eec7960a3a72bbde8fd50b88b"

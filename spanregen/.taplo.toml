@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 # Taplo (Even Better TOML in VS Code) reads this file. The schemas are the output of
-# `babregen schema KIND`; `make check` in the parent directory compares them with it.
+# `babregen help schema KIND`; `make check` in the parent directory compares them with it.
 
 [[rule]]
 include = ["regen/architecture.toml"]

@@ -31,7 +31,7 @@ check:  ## Check every example: babregen check --strict, schema files, pytest
 	  (cd $$d && \
 	    $(UVRUN) babregen check --strict && \
 	    for k in $(KINDS); do \
-	      $(UVRUN) babregen schema $$k | diff - regen/schemas/$$k.schema.json || exit 1; \
+	      $(UVRUN) babregen help schema $$k | diff - regen/schemas/$$k.schema.json || exit 1; \
 	    done && \
 	    $(UVRUN) pytest -q -p no:cacheprovider) || exit 1; \
 	done

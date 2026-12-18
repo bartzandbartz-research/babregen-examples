@@ -1,5 +1,5 @@
 # The protocol record of a study on spanregen, as a template. A tool that writes the record
-# with `babregen new-decision` takes the values from here, so that no clause is typed. It
+# with `babregen add decision` takes the values from here, so that no clause is typed. It
 # fills two placeholders: {model} is the identifier under which the model server serves the
 # model, and {model_sha256} is the SHA-256 of the model file. The approver is the name that
 # git has for the person (`git config user.name`). The tool shows the whole record before
