@@ -1,2 +1,67 @@
+# Written by `babregen plan` and by `babregen-slm start`; no line is typed by hand.
 format = 1
-protocol = "regen-protocol-qwen4-0-11"
+protocol = "my-study"
+study = "study"
+
+# The plan of the study as data. The protocol record states it in words.
+[plan]
+units = ["mathregen.fibonacci", "mathregen.primes"]
+seeds = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+mutate_timeout = 10
+attempts = 3
+tries = 3
+setup = ["model-sha256.txt", "pytest.log"]
+
+[plan.generator]
+model = "qwen4-35b-a3b"
+model_sha256 = "f471cd0986419792f35f7f8459f710490375c91eec7960a3a72bbde8fd50b88b"
+context_length = 32768
+template = "qwen4"
+reasoning = "off"
+score_timeout = 120
+temperature = 0.7
+top_p = 0.8
+top_k = 20
+
+[[plan.controls]]
+name = "fibonacci-positive"
+unit = "mathregen.fibonacci"
+expected = "accepted"
+source = "module"
+
+[[plan.controls]]
+name = "fibonacci-negative"
+unit = "mathregen.fibonacci"
+expected = "rejected"
+source = "docstring"
+
+[[plan.controls]]
+name = "primes-positive"
+unit = "mathregen.primes"
+expected = "accepted"
+source = "module"
+
+[[plan.controls]]
+name = "primes-negative"
+unit = "mathregen.primes"
+expected = "rejected"
+source = "docstring"
+
+[[plan.controls]]
+name = "fibonacci_doubling"
+unit = "mathregen.fibonacci"
+expected = "accepted"
+
+[[plan.controls]]
+name = "primes_sieve"
+unit = "mathregen.primes"
+expected = "accepted"
+
+[[plan.controls]]
+name = "fibonacci_binet"
+unit = "mathregen.fibonacci"
+expected = "rejected"
+
+[[plan.repetitions]]
+unit = "mathregen.fibonacci"
+seed = 1
