@@ -1,0 +1,66 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 480 300] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 1526 >>
+stream
+0.6 w
+BT /F1 12 Tf 0 0 0 rg 1 0 0 1 154.63 282 Tm (Runs of the generator by verdict) Tj ET
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 41 71 Tm (0) Tj ET
+0.82 0.82 0.82 RG 52 110 m 466 110 l S
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 41 107 Tm (5) Tj ET
+0.82 0.82 0.82 RG 52 146 m 466 146 l S
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 35.99 143 Tm (10) Tj ET
+0.82 0.82 0.82 RG 52 182 m 466 182 l S
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 35.99 179 Tm (15) Tj ET
+0.82 0.82 0.82 RG 52 218 m 466 218 l S
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 35.99 215 Tm (20) Tj ET
+0.82 0.82 0.82 RG 52 254 m 466 254 l S
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 35.99 251 Tm (25) Tj ET
+0 0 0 RG 52 74 m 466 74 l S
+0 0 0 RG 52 74 m 52 254 l S
+BT /F1 10 Tf 0 0 0 rg 0 1 -1 0 14 154.28 Tm (runs) Tj ET
+BT /F1 10 Tf 0 0 0 rg 1 0 0 1 250.94 36 Tm (unit) Tj ET
+0.23 0.23 0.23 rg 0 0 0 RG 120.5 74 70 151.2 re B
+BT /F1 9 Tf 1 1 1 rg 1 0 0 1 150.5 146.6 Tm (21) Tj ET
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 150.5 229.2 Tm (21) Tj ET
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 137.74 61 Tm (fibonacci) Tj ET
+0.23 0.23 0.23 rg 0 0 0 RG 327.5 74 70 144 re B
+BT /F1 9 Tf 1 1 1 rg 1 0 0 1 357.5 143 Tm (20) Tj ET
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 357.5 222 Tm (20) Tj ET
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 349 61 Tm (primes) Tj ET
+0.23 0.23 0.23 rg 0 0 0 RG 52 12 10 10 re B
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 66 13.5 Tm (accepted) Tj ET
+0.6 0.6 0.6 rg 0 0 0 RG 118.52 12 10 10 re B
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 132.52 13.5 Tm (rejected) Tj ET
+0.86 0.86 0.86 rg 0 0 0 RG 180.53 12 10 10 re B
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 194.53 13.5 Tm (aborted or without a module) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Title (Runs of the generator by verdict) /Producer (babregen) >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000338 00000 n 
+0000001916 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R /Info 6 0 R >>
+startxref
+2000
+%%EOF
