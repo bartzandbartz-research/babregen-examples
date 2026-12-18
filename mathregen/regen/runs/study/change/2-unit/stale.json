@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "stale": [
+    {
+      "unit": "mathregen.fibonacci",
+      "run": "regen/runs/study/rescore/fibonacci-seed9-try1/run.toml",
+      "changes": [
+        {
+          "node": "evaluation:tests/test_regen_eval_fibonacci.py",
+          "state": "changed"
+        },
+        {
+          "node": "intent:mathregen.fibonacci#FIB-4",
+          "state": "added"
+        }
+      ]
+    }
+  ],
+  "current": [
+    "mathregen.primes"
+  ],
+  "no_run": []
+}

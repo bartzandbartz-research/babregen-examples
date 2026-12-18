@@ -1,0 +1,105 @@
+babregen: no --host given, run.toml records host as an empty string
+session 1 generate: 2306 in, 306 out, 4.4 s, stop
+session 2 report: 2626 in, 2109 out, 23.1 s, stop
+unit = "fibonacci"
+protocol = "regeneration"
+protocol_record = "my-study"
+babregen_version = "0.28.1"
+host = ""
+started = "2026-12-18T11:55:18Z"
+status = "completed"
+accepted = true
+rule = "accept/2"
+finished = "2026-12-18T11:55:47Z"
+
+[base]
+commit = "5ed5bfe10aaf50eafd364852427329f57907fe09"
+
+[tool]
+python = "3.14.2"
+pytest = "9.2.0"
+packages_sha256 = "c8a02d139aec5fe445a2a7d3cabce19f744180557bd11942a743c9fbdad7d2f3"
+scoring_timeout_s = 120.0
+requires = []
+requires_sha256 = []
+
+[generator]
+model = "qwen4-35b-a3b"
+model_sha256 = "f471cd0986419792f35f7f8459f710490375c91eec7960a3a72bbde8fd50b88b"
+context_length = 32768
+endpoint = "http://127.0.0.1:1234/v1/completions"
+harness = "babregen 0.28.1 local (standard-library HTTP, no tools)"
+reasoning = "off: empty think block prefilled"
+template = "qwen4"
+max_tokens = 8192
+report_tokens = 4096
+session_timeout_s = 900.0
+temperature = 0.7
+top_p = 0.8
+top_k = 20
+seed = 1
+attempts = 3
+failure_chars = 12000
+
+[control]
+evaluations_passed = 11
+evaluations_failed = 0
+evaluations_errors = 0
+evaluations_skipped = 0
+dependents_passed = 2
+dependents_failed = 0
+
+[inputs]
+bundle_sha256 = "88556c0a40333145fae25526bad3fd5a625ccf5dbe61e8cb7302e3a2566d951b"
+module_sha256 = "6e0c1414b03418bc64d216dc5d2fe2ba381e7e164f53433aa993abaea9bd3c2b"
+allowed = []
+allowed_sha256 = []
+nodes = ["unit:mathregen.fibonacci", "pace:fast", "allowed:fibonacci", "imports:mathregen.fibonacci", "conventions", "open-choices", "intent:mathregen.fibonacci#FIB-1", "intent:mathregen.fibonacci#FIB-2", "intent:mathregen.fibonacci#FIB-3", "intent:mathregen.fibonacci#FIB-4", "decision:indexing-conventions", "decision:integers-only", "contract:mathregen.fibonacci", "evaluation:tests/test_regen_eval_fibonacci.py", "consumers:mathregen.fibonacci", "bundle:mathregen.fibonacci", "module:src/mathregen/fibonacci.py"]
+nodes_sha256 = ["8318505c06a0eabee3432b31b0b08876137ba8d4285f07c50dae733fd2f436b1", "35ad165833613e06bc9d8d6e76765849a49358b1ef3e71dc98d0ce0f4f641f61", "37b390e355148f30b7d45a0f53e6fb6e056eba1378462b6e6816bd0e9b3262d0", "df23d10825807bfa2aacbe40db8c32eb06462bea1948ff95a37785e2c41ceaf3", "bbb376ae9bb2d8b2533b5b7fc1fea5f28c1f6ea04fc3fc337f8a607a86bd85f2", "005122ad630244273e1bfffbb44bb46fa20a99f2c4b99b84c0fa83e9720dd43e", "919ec68153c759dc29dea1b3be1e0917f688607f4b57fc0efc48d7cec9282d17", "0caa5248a88b5e5b69053867a8ad6bd2c1c373f0acbc9ad98e0716c4ee52a776", "55ae73df33fa1b16949a810949be9b0d1e48bd4de7e0b02eb32b8f4453ceb1e7", "478fec5e4c80d4b52a1f0763b72038dd9de122efc9a25a145f81dc818f361023", "b68c0771d8300f03cb83c37d78ff73f0dfb2330ecf283753f525ce97442731ad", "bb8a11d9f3fd8df513b3bc76cdd947a6813a7c685681c570db31b5630bc17876", "7ee73926ef79f2ae150a0a73c3ea8a41a1c79564f7521c8dffe91ec1ef66e7b9", "769ff494c275ca8b12035be3dc7d4ad97966f4d17fa94156116120652cbfc175", "25288b89dc9a81ea1e00ad2728359ce88f5103220e6b8bfde648c5887583f2cf", "88556c0a40333145fae25526bad3fd5a625ccf5dbe61e8cb7302e3a2566d951b", "6e0c1414b03418bc64d216dc5d2fe2ba381e7e164f53433aa993abaea9bd3c2b"]
+
+[final]
+attempt = 1
+sha256 = "fc88b2b5291fd0314e160d14cae303e25e27a78d15ae8245e50cd44727a1f045"
+unit_tests_passed = 2
+unit_tests_failed = 0
+unit_tests_errors = 0
+unit_tests_skipped = 0
+dependents_passed = 2
+dependents_failed = 0
+
+[egress]
+lsof_period_s = 0.25
+lsof_samples = 92
+remotes = ["127.0.0.1:1234"]
+
+[[session]]
+n = 1
+kind = "generate"
+seed = 1
+prompt_sha256 = "a94b89c94c32101962bce2248062d23f1b79b696780e51dd9213ce8fa4f3e965"
+prompt_tokens = 2306
+completion_tokens = 306
+finish_reason = "stop"
+seconds = 4.4
+
+[[session]]
+n = 2
+kind = "report"
+seed = 1
+prompt_sha256 = "d172b945c542fec5b96ce70f250faa655da04e07f458565314b00dc81d13c5af"
+prompt_tokens = 2626
+completion_tokens = 2109
+finish_reason = "stop"
+seconds = 23.1
+
+[[attempt]]
+n = 1
+session = 1
+wrote_module = true
+sha256 = "fc88b2b5291fd0314e160d14cae303e25e27a78d15ae8245e50cd44727a1f045"
+evaluations_passed = 11
+evaluations_failed = 0
+evaluations_errors = 0
+evaluations_skipped = 0
+
+run directory: /Users/bartz/regen-example/babregen-examples/mathregen/regen/runs/study/change/2-unit/fibonacci
