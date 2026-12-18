@@ -1,0 +1,31 @@
+format = 1
+stage = "blind"
+rater = "bartzbeielstein"
+page_sha256 = "be9a0a75a7f86c5301c32cfb1637d9a17e0b14d5993a15cf3eb1f8129217d202"
+seal_sha256 = "e9a3b0a73c0ec5f581d9b7bc138f6049f7ad7cdbf1ffabd99b7f7426bb95c1e7"
+previous_sha256 = ""
+exported_at = "2026-12-18T11:40:29Z"
+
+[[rating]]
+unit = "mathregen.primes"
+id = "M003"
+verdict = "equivalent"
+reason = "In Python, None and Flase are subclasses of int and therefore equivalent. And: k < 2 is never reached from nth_prime()."
+shown_at = "2026-12-18T11:37:31Z"
+rated_at = "2026-12-18T11:38:47Z"
+
+[[rating]]
+unit = "mathregen.primes"
+id = "M004"
+verdict = "equivalent"
+reason = "False and None are equivalent"
+shown_at = "2026-12-18T11:38:50Z"
+rated_at = "2026-12-18T11:39:37Z"
+
+[[rating]]
+unit = "mathregen.primes"
+id = "M010"
+verdict = "equivalent"
+reason = "In Python, False and None are equivalent as subclasses of int"
+shown_at = "2026-12-18T11:39:46Z"
+rated_at = "2026-12-18T11:40:27Z"
