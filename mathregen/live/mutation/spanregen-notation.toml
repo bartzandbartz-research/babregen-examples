@@ -1,0 +1,169 @@
+format = 1
+unit = "spanregen.notation"
+module = "src/spanregen/notation.py"
+module_sha256 = "54ee173a2010e42c87f54b5e598f23c1e21ebb5e848a0b759de8f98134c27ab7"
+babregen_version = "0.29.0"
+base = "687466f0e47a0c3c502f7133f8e414fa8b088d7f"
+dirty = false
+python = "3.14.2"
+pytest = "9.2.0"
+packages_sha256 = "961821929d880a1cf4b3d876eaf80fb1a9f710f31879e28423bbf6e12a4a0b19"
+timeout_s = 30.0
+evaluations = ["tests/test_regen_eval_notation.py"]
+baseline_passed = 44
+planted = 14
+killed = 14
+
+[[mutant]]
+id = "M001"
+line = 40
+end_line = 43
+operator = "return"
+original = "return ','.join((str(span.lo) if span.lo == span.hi else f'{span.lo..."
+mutated = "return None"
+diff = "--- original\n+++ M001\n@@ -33,5 +33,5 @@\n         ```\n     \"\"\"\n-    return ','.join((str(span.lo) if span.lo == span.hi else f'{span.lo}..{span.hi}' for span in normalize(spans)))\n+    return None\n \n def parse(text: str) -> tuple[Span, ...]:\n"
+killed = true
+detail = "9 failed"
+
+[[mutant]]
+id = "M002"
+line = 41
+end_line = 41
+operator = "compare"
+original = "span.lo == span.hi"
+mutated = "span.lo != span.hi"
+diff = "--- original\n+++ M002\n@@ -33,5 +33,5 @@\n         ```\n     \"\"\"\n-    return ','.join((str(span.lo) if span.lo == span.hi else f'{span.lo}..{span.hi}' for span in normalize(spans)))\n+    return ','.join((str(span.lo) if span.lo != span.hi else f'{span.lo}..{span.hi}' for span in normalize(spans)))\n \n def parse(text: str) -> tuple[Span, ...]:\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M003"
+line = 73
+end_line = 73
+operator = "negation"
+original = "not isinstance(text, str)"
+mutated = "isinstance(text, str)"
+diff = "--- original\n+++ M003\n@@ -62,5 +62,5 @@\n         ```\n     \"\"\"\n-    if not isinstance(text, str):\n+    if isinstance(text, str):\n         raise TypeError(f'text must be a str, not {type(text).__name__}')\n     if not text.strip():\n"
+killed = true
+detail = "36 failed"
+
+[[mutant]]
+id = "M004"
+line = 74
+end_line = 74
+operator = "raise"
+original = "raise TypeError(f'text must be a str, not {type(text).__name__}')"
+mutated = "pass"
+diff = "--- original\n+++ M004\n@@ -63,5 +63,5 @@\n     \"\"\"\n     if not isinstance(text, str):\n-        raise TypeError(f'text must be a str, not {type(text).__name__}')\n+        pass\n     if not text.strip():\n         return ()\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M005"
+line = 75
+end_line = 75
+operator = "negation"
+original = "not text.strip()"
+mutated = "text.strip()"
+diff = "--- original\n+++ M005\n@@ -64,5 +64,5 @@\n     if not isinstance(text, str):\n         raise TypeError(f'text must be a str, not {type(text).__name__}')\n-    if not text.strip():\n+    if text.strip():\n         return ()\n     spans: list[Span] = []\n"
+killed = true
+detail = "32 failed"
+
+[[mutant]]
+id = "M006"
+line = 76
+end_line = 76
+operator = "return"
+original = "return ()"
+mutated = "return None"
+diff = "--- original\n+++ M006\n@@ -65,5 +65,5 @@\n         raise TypeError(f'text must be a str, not {type(text).__name__}')\n     if not text.strip():\n-        return ()\n+        return None\n     spans: list[Span] = []\n     for item in text.split(','):\n"
+killed = true
+detail = "3 failed"
+
+[[mutant]]
+id = "M007"
+line = 80
+end_line = 80
+operator = "compare"
+original = "match is None"
+mutated = "match is not None"
+diff = "--- original\n+++ M007\n@@ -69,5 +69,5 @@\n     for item in text.split(','):\n         match = _ITEM.fullmatch(item)\n-        if match is None:\n+        if match is not None:\n             raise ValueError(f'not an integer or lo..hi: {item!r}')\n         lo = int(match[1])\n"
+killed = true
+detail = "24 failed"
+
+[[mutant]]
+id = "M008"
+line = 81
+end_line = 81
+operator = "raise"
+original = "raise ValueError(f'not an integer or lo..hi: {item!r}')"
+mutated = "pass"
+diff = "--- original\n+++ M008\n@@ -70,5 +70,5 @@\n         match = _ITEM.fullmatch(item)\n         if match is None:\n-            raise ValueError(f'not an integer or lo..hi: {item!r}')\n+            pass\n         lo = int(match[1])\n         hi = lo if match[2] is None else int(match[2])\n"
+killed = true
+detail = "22 failed"
+
+[[mutant]]
+id = "M009"
+line = 82
+end_line = 82
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M009\n@@ -71,5 +71,5 @@\n         if match is None:\n             raise ValueError(f'not an integer or lo..hi: {item!r}')\n-        lo = int(match[1])\n+        lo = int(match[2])\n         hi = lo if match[2] is None else int(match[2])\n         spans.append(Span(lo, hi))\n"
+killed = true
+detail = "12 failed"
+
+[[mutant]]
+id = "M010"
+line = 83
+end_line = 83
+operator = "compare"
+original = "match[2] is None"
+mutated = "match[2] is not None"
+diff = "--- original\n+++ M010\n@@ -72,5 +72,5 @@\n             raise ValueError(f'not an integer or lo..hi: {item!r}')\n         lo = int(match[1])\n-        hi = lo if match[2] is None else int(match[2])\n+        hi = lo if match[2] is not None else int(match[2])\n         spans.append(Span(lo, hi))\n     return normalize(spans)\n"
+killed = true
+detail = "12 failed"
+
+[[mutant]]
+id = "M011"
+line = 83
+end_line = 83
+operator = "constant"
+original = "2"
+mutated = "3"
+diff = "--- original\n+++ M011\n@@ -72,5 +72,5 @@\n             raise ValueError(f'not an integer or lo..hi: {item!r}')\n         lo = int(match[1])\n-        hi = lo if match[2] is None else int(match[2])\n+        hi = lo if match[3] is None else int(match[2])\n         spans.append(Span(lo, hi))\n     return normalize(spans)\n"
+killed = true
+detail = "12 failed"
+
+[[mutant]]
+id = "M012"
+line = 83
+end_line = 83
+operator = "constant"
+original = "2"
+mutated = "3"
+diff = "--- original\n+++ M012\n@@ -72,5 +72,5 @@\n             raise ValueError(f'not an integer or lo..hi: {item!r}')\n         lo = int(match[1])\n-        hi = lo if match[2] is None else int(match[2])\n+        hi = lo if match[2] is None else int(match[3])\n         spans.append(Span(lo, hi))\n     return normalize(spans)\n"
+killed = true
+detail = "9 failed"
+
+[[mutant]]
+id = "M013"
+line = 84
+end_line = 84
+operator = "statement"
+original = "spans.append(Span(lo, hi))"
+mutated = "pass"
+diff = "--- original\n+++ M013\n@@ -73,4 +73,4 @@\n         lo = int(match[1])\n         hi = lo if match[2] is None else int(match[2])\n-        spans.append(Span(lo, hi))\n+        pass\n     return normalize(spans)\n"
+killed = true
+detail = "9 failed"
+
+[[mutant]]
+id = "M014"
+line = 85
+end_line = 85
+operator = "return"
+original = "return normalize(spans)"
+mutated = "return None"
+diff = "--- original\n+++ M014\n@@ -74,3 +74,3 @@\n         hi = lo if match[2] is None else int(match[2])\n         spans.append(Span(lo, hi))\n-    return normalize(spans)\n+    return None\n"
+killed = true
+detail = "5 failed"

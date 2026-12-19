@@ -12,6 +12,8 @@ This directory holds what the experiment ran and what it produced.
 | `score.py` | scores `results.jsonl` against the ground truth |
 | `results.jsonl` | one line for each signal: 153 of the experiment and 12 of the masking control |
 | `traces/` | the spans of the last run of each fault, as the file exporter wrote them |
+| `mutation/` | the mutation analysis of the six units of mathregen and spanregen (`babregen mutate --out`), for section 10 of the ADR |
+| `compare_regenerated_*.py` | compare the archived regenerated modules with the original on many calls; run from the root of babregen-examples |
 
 The runs need babregen-slm with the module `babregen_slm.live` (branch `feat/live-reader`)
 and a model server on this machine:

@@ -1,0 +1,235 @@
+format = 1
+unit = "spanregen.span"
+module = "src/spanregen/span.py"
+module_sha256 = "5f46919e0955a6bf91dbdab2ecf8349b22477fe0e34ee5df4f52caf9f9931e65"
+babregen_version = "0.29.0"
+base = "687466f0e47a0c3c502f7133f8e414fa8b088d7f"
+dirty = false
+python = "3.14.2"
+pytest = "9.2.0"
+packages_sha256 = "961821929d880a1cf4b3d876eaf80fb1a9f710f31879e28423bbf6e12a4a0b19"
+timeout_s = 30.0
+evaluations = ["tests/test_regen_eval_span.py"]
+baseline_passed = 13
+planted = 20
+killed = 19
+
+[[mutant]]
+id = "M001"
+line = 39
+end_line = 40
+operator = "condition"
+original = "if isinstance(value, bool) or not isinstance(value, int)"
+mutated = "if not (isinstance(value, bool) or not isinstance(value, int))"
+diff = "--- original\n+++ M001\n@@ -33,5 +33,5 @@\n     def __post_init__(self) -> None:\n         for name, value in (('lo', self.lo), ('hi', self.hi)):\n-            if isinstance(value, bool) or not isinstance(value, int):\n+            if not (isinstance(value, bool) or not isinstance(value, int)):\n                 raise TypeError(f'{name} must be an int, not {type(value).__name__}')\n         if self.lo > self.hi:\n"
+killed = true
+detail = "error"
+
+[[mutant]]
+id = "M002"
+line = 39
+end_line = 39
+operator = "boolean"
+original = "isinstance(value, bool) or not isinstance(value, int)"
+mutated = "isinstance(value, bool) and (not isinstance(value, int))"
+diff = "--- original\n+++ M002\n@@ -33,5 +33,5 @@\n     def __post_init__(self) -> None:\n         for name, value in (('lo', self.lo), ('hi', self.hi)):\n-            if isinstance(value, bool) or not isinstance(value, int):\n+            if isinstance(value, bool) and (not isinstance(value, int)):\n                 raise TypeError(f'{name} must be an int, not {type(value).__name__}')\n         if self.lo > self.hi:\n"
+killed = true
+detail = "3 failed"
+
+[[mutant]]
+id = "M003"
+line = 39
+end_line = 39
+operator = "negation"
+original = "not isinstance(value, int)"
+mutated = "isinstance(value, int)"
+diff = "--- original\n+++ M003\n@@ -33,5 +33,5 @@\n     def __post_init__(self) -> None:\n         for name, value in (('lo', self.lo), ('hi', self.hi)):\n-            if isinstance(value, bool) or not isinstance(value, int):\n+            if isinstance(value, bool) or isinstance(value, int):\n                 raise TypeError(f'{name} must be an int, not {type(value).__name__}')\n         if self.lo > self.hi:\n"
+killed = true
+detail = "error"
+
+[[mutant]]
+id = "M004"
+line = 40
+end_line = 40
+operator = "raise"
+original = "raise TypeError(f'{name} must be an int, not {type(value).__name__}')"
+mutated = "pass"
+diff = "--- original\n+++ M004\n@@ -34,5 +34,5 @@\n         for name, value in (('lo', self.lo), ('hi', self.hi)):\n             if isinstance(value, bool) or not isinstance(value, int):\n-                raise TypeError(f'{name} must be an int, not {type(value).__name__}')\n+                pass\n         if self.lo > self.hi:\n             raise ValueError(f'lo must not be larger than hi, got {self.lo}..{self.hi}')\n"
+killed = true
+detail = "3 failed"
+
+[[mutant]]
+id = "M005"
+line = 41
+end_line = 41
+operator = "compare"
+original = "self.lo > self.hi"
+mutated = "self.lo >= self.hi"
+diff = "--- original\n+++ M005\n@@ -35,5 +35,5 @@\n             if isinstance(value, bool) or not isinstance(value, int):\n                 raise TypeError(f'{name} must be an int, not {type(value).__name__}')\n-        if self.lo > self.hi:\n+        if self.lo >= self.hi:\n             raise ValueError(f'lo must not be larger than hi, got {self.lo}..{self.hi}')\n \n"
+killed = true
+detail = "error"
+
+[[mutant]]
+id = "M006"
+line = 42
+end_line = 42
+operator = "raise"
+original = "raise ValueError(f'lo must not be larger than hi, got {self.lo}..{s..."
+mutated = "pass"
+diff = "--- original\n+++ M006\n@@ -36,5 +36,5 @@\n                 raise TypeError(f'{name} must be an int, not {type(value).__name__}')\n         if self.lo > self.hi:\n-            raise ValueError(f'lo must not be larger than hi, got {self.lo}..{self.hi}')\n+            pass\n \n     def __len__(self) -> int:\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M007"
+line = 46
+end_line = 46
+operator = "return"
+original = "return self.hi - self.lo + 1"
+mutated = "return None"
+diff = "--- original\n+++ M007\n@@ -40,5 +40,5 @@\n     def __len__(self) -> int:\n         \"\"\"The number of integers in the span, at least 1.\"\"\"\n-        return self.hi - self.lo + 1\n+        return None\n \n     def __contains__(self, value: object) -> bool:\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M008"
+line = 46
+end_line = 46
+operator = "operator"
+original = "self.hi - self.lo + 1"
+mutated = "self.hi - self.lo - 1"
+diff = "--- original\n+++ M008\n@@ -40,5 +40,5 @@\n     def __len__(self) -> int:\n         \"\"\"The number of integers in the span, at least 1.\"\"\"\n-        return self.hi - self.lo + 1\n+        return self.hi - self.lo - 1\n \n     def __contains__(self, value: object) -> bool:\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M009"
+line = 46
+end_line = 46
+operator = "operator"
+original = "self.hi - self.lo"
+mutated = "self.hi + self.lo"
+diff = "--- original\n+++ M009\n@@ -40,5 +40,5 @@\n     def __len__(self) -> int:\n         \"\"\"The number of integers in the span, at least 1.\"\"\"\n-        return self.hi - self.lo + 1\n+        return self.hi + self.lo + 1\n \n     def __contains__(self, value: object) -> bool:\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M010"
+line = 46
+end_line = 46
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M010\n@@ -40,5 +40,5 @@\n     def __len__(self) -> int:\n         \"\"\"The number of integers in the span, at least 1.\"\"\"\n-        return self.hi - self.lo + 1\n+        return self.hi - self.lo + 2\n \n     def __contains__(self, value: object) -> bool:\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M011"
+line = 50
+end_line = 51
+operator = "condition"
+original = "if isinstance(value, bool) or not isinstance(value, int)"
+mutated = "if not (isinstance(value, bool) or not isinstance(value, int))"
+diff = "--- original\n+++ M011\n@@ -44,5 +44,5 @@\n     def __contains__(self, value: object) -> bool:\n         \"\"\"Whether `value` is an ``int`` (not a ``bool``) between `lo` and `hi`.\"\"\"\n-        if isinstance(value, bool) or not isinstance(value, int):\n+        if not (isinstance(value, bool) or not isinstance(value, int)):\n             return False\n         return self.lo <= value <= self.hi\n"
+killed = true
+detail = "3 failed"
+
+[[mutant]]
+id = "M012"
+line = 50
+end_line = 50
+operator = "boolean"
+original = "isinstance(value, bool) or not isinstance(value, int)"
+mutated = "isinstance(value, bool) and (not isinstance(value, int))"
+diff = "--- original\n+++ M012\n@@ -44,5 +44,5 @@\n     def __contains__(self, value: object) -> bool:\n         \"\"\"Whether `value` is an ``int`` (not a ``bool``) between `lo` and `hi`.\"\"\"\n-        if isinstance(value, bool) or not isinstance(value, int):\n+        if isinstance(value, bool) and (not isinstance(value, int)):\n             return False\n         return self.lo <= value <= self.hi\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M013"
+line = 50
+end_line = 50
+operator = "negation"
+original = "not isinstance(value, int)"
+mutated = "isinstance(value, int)"
+diff = "--- original\n+++ M013\n@@ -44,5 +44,5 @@\n     def __contains__(self, value: object) -> bool:\n         \"\"\"Whether `value` is an ``int`` (not a ``bool``) between `lo` and `hi`.\"\"\"\n-        if isinstance(value, bool) or not isinstance(value, int):\n+        if isinstance(value, bool) or isinstance(value, int):\n             return False\n         return self.lo <= value <= self.hi\n"
+killed = true
+detail = "3 failed"
+
+[[mutant]]
+id = "M014"
+line = 51
+end_line = 51
+operator = "return"
+original = "return False"
+mutated = "return None"
+diff = "--- original\n+++ M014\n@@ -45,4 +45,4 @@\n         \"\"\"Whether `value` is an ``int`` (not a ``bool``) between `lo` and `hi`.\"\"\"\n         if isinstance(value, bool) or not isinstance(value, int):\n-            return False\n+            return None\n         return self.lo <= value <= self.hi\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M015"
+line = 51
+end_line = 51
+operator = "constant"
+original = "False"
+mutated = "True"
+diff = "--- original\n+++ M015\n@@ -45,4 +45,4 @@\n         \"\"\"Whether `value` is an ``int`` (not a ``bool``) between `lo` and `hi`.\"\"\"\n         if isinstance(value, bool) or not isinstance(value, int):\n-            return False\n+            return True\n         return self.lo <= value <= self.hi\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M016"
+line = 52
+end_line = 52
+operator = "return"
+original = "return self.lo <= value <= self.hi"
+mutated = "return None"
+diff = "--- original\n+++ M016\n@@ -46,3 +46,3 @@\n         if isinstance(value, bool) or not isinstance(value, int):\n             return False\n-        return self.lo <= value <= self.hi\n+        return None\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M017"
+line = 52
+end_line = 52
+operator = "compare"
+original = "self.lo <= value <= self.hi"
+mutated = "self.lo < value <= self.hi"
+diff = "--- original\n+++ M017\n@@ -46,3 +46,3 @@\n         if isinstance(value, bool) or not isinstance(value, int):\n             return False\n-        return self.lo <= value <= self.hi\n+        return self.lo < value <= self.hi\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M018"
+line = 52
+end_line = 52
+operator = "compare"
+original = "self.lo <= value <= self.hi"
+mutated = "self.lo <= value < self.hi"
+diff = "--- original\n+++ M018\n@@ -46,3 +46,3 @@\n         if isinstance(value, bool) or not isinstance(value, int):\n             return False\n-        return self.lo <= value <= self.hi\n+        return self.lo <= value < self.hi\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M019"
+line = 8
+end_line = 8
+operator = "constant"
+original = "True"
+mutated = "False"
+diff = "--- original\n+++ M019\n@@ -3,5 +3,5 @@\n __all__ = ['Span']\n \n-@dataclass(frozen=True, order=True)\n+@dataclass(frozen=False, order=True)\n class Span:\n     \"\"\"The integers from `lo` to `hi`, both ends included.\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M020"
+line = 8
+end_line = 8
+operator = "constant"
+original = "True"
+mutated = "False"
+diff = "--- original\n+++ M020\n@@ -3,5 +3,5 @@\n __all__ = ['Span']\n \n-@dataclass(frozen=True, order=True)\n+@dataclass(frozen=True, order=False)\n class Span:\n     \"\"\"The integers from `lo` to `hi`, both ends included.\n"
+killed = true
+detail = "1 failed"
