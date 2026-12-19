@@ -15,7 +15,7 @@ This directory holds what the experiment ran and what it produced.
 | `mutation/` | the mutation analysis of the six units of mathregen and spanregen (`babregen mutate --out`), for section 10 of the ADR |
 | `compare_regenerated_*.py` | compare the archived regenerated modules with the original on many calls; run from the root of babregen-examples |
 
-The runs need babregen-slm with the module `babregen_slm.live` (branch `feat/live-reader`)
+The runs need babregen-slm with the module `babregen_slm.live` (babregen-slm 0.14.0 or newer)
 and a model server on this machine:
 
 ```bash
