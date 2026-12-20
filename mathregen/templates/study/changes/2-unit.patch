@@ -1,0 +1,31 @@
+diff --git a/regen/units/fibonacci.toml b/regen/units/fibonacci.toml
+index b433ae9..badcbf2 100644
+--- a/regen/units/fibonacci.toml
++++ b/regen/units/fibonacci.toml
+@@ -67,3 +67,14 @@ note = "prints the first values"
+ ref = "README.md"
+ kind = "doc"
+ note = "states the index convention and shows fibonacci(10)"
++
++[[intent]]
++id = "FIB-4"
++scope = "fibonacci"
++invariant = """
++The function returns for a large index: `fibonacci(5000)` raises no `RecursionError`."""
++reason = """
++An implementation that calls itself once for each index exceeds the recursion limit of Python
++near index 1000. Callers ask for indices far above it."""
++evaluations = ["test_a_large_index_needs_no_deep_recursion"]
++decisions = ["integers-only"]
+diff --git a/tests/test_regen_eval_fibonacci.py b/tests/test_regen_eval_fibonacci.py
+index 970f8ae..7e356ed 100644
+--- a/tests/test_regen_eval_fibonacci.py
++++ b/tests/test_regen_eval_fibonacci.py
+@@ -44,3 +44,7 @@ def test_a_bool_index_raises_type_error():
+     for n in (True, False):
+         with pytest.raises(TypeError):
+             fibonacci(n)
++
++
++def test_a_large_index_needs_no_deep_recursion():
++    assert fibonacci(5000) % 1_000_000 == 863125

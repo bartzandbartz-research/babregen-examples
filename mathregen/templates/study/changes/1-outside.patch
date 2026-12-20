@@ -1,0 +1,11 @@
+diff --git a/regen/evidence/2026-12-20-fibonacci-fib-3.toml b/regen/evidence/2026-12-20-fibonacci-fib-3.toml
+new file mode 100644
+index 0000000..6d43489
+--- /dev/null
++++ b/regen/evidence/2026-12-20-fibonacci-fib-3.toml
+@@ -0,0 +1,5 @@
++unit = "mathregen.fibonacci"
++intent = "FIB-3"
++date = 2026-12-20
++origin = "a caller, in a review of the package"
++statement = "fibonacci(numpy.int64(5)) raises TypeError, although the index is integral."

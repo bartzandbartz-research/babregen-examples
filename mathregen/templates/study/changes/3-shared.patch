@@ -1,0 +1,12 @@
+diff --git a/regen/architecture.toml b/regen/architecture.toml
+index 5ffed25..9dea93d 100644
+--- a/regen/architecture.toml
++++ b/regen/architecture.toml
+@@ -15,6 +15,7 @@ conventions = [
+     "Python >= 3.13, standard library only: [project].dependencies stays empty",
+     "one module per function; the package __init__ re-exports the public names",
+     "arguments and results are Python ints; no floating-point arithmetic",
++    "every public function has type hints for its arguments and for its result",
+     "Google-style docstring with a live ```{python} Examples block for every public function",
+ ]
+ 
