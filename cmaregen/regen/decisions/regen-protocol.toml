@@ -1,0 +1,29 @@
+title = "A unit of cmaregen is regenerated with Qwen4-35B-A3B from the bundle of babregen 1.0.1"
+date = 2026-12-22
+status = "active"
+driver = """
+`babregen run` asks for an active decision record that fixes the protocol of a run before
+the first session, so that the archive says what produced a candidate and what counts as
+accepted. cmaregen is the first example with floating-point arithmetic, and the question
+is whether the local model of the other examples regenerates its units."""
+decision = """
+(1) Generator: Qwen4-35B-A3B, the GGUF build Q4_K_M in the one file
+Qwen4-35B-A3B-Q4_K_M.gguf, served by LM Studio with its llama.cpp engine on localhost as
+qwen4-35b-a3b, with the --model-sha256 listed under assumes, loaded with a context length
+of 32768 and one prediction at a time. (2) Options: --template qwen4 --reasoning off,
+--attempts 3, --temperature 0.7, --top-p 0.8, --top-k 20, --score-timeout 120, a seed that
+the run names, and the other options at their defaults. No file is passed with --allow:
+the generator sees the bundle and nothing else. (3) Runs: a run that the driver aborts is
+a machine failure and is repeated. A completed run is not repeated, whatever its verdict.
+(4) Acceptance: the rule accept/1 of babregen, and nothing else. An accepted candidate is
+archived and reported. It does not replace the module in src/ without a review. (5)
+Limit: this record covers runs only. A study has a protocol record of its own."""
+approved_by = "bartzbeielstein"
+evidence = ["url:https://github.com/bartzandbartz-research/babregen"]
+assumes = [
+    """
+    model SHA-256 f471cd0986419792f35f7f8459f710490375c91eec7960a3a72bbde8fd50b88b (the hash of
+    the one file Qwen4-35B-A3B-Q4_K_M.gguf, 36078191840 bytes)""",
+    "babregen 1.0.1 or later",
+    "the runs are made in cmaregen/ of a clean clone of babregen-examples, on the machine that run.toml names under host",
+]

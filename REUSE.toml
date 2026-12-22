@@ -8,3 +8,17 @@ path = "**"
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 bartzbeielstein"
 SPDX-License-Identifier = "AGPL-3.0-or-later"
+
+# cmaregen follows the CMA-ES of pycma (cma/more_algorithms/purecma.py): the formulas of
+# these modules and the reference values of the evaluations are those of that module.
+[[annotations]]
+path = [
+    "cmaregen/src/cmaregen/parameters.py",
+    "cmaregen/src/cmaregen/update.py",
+    "cmaregen/src/cmaregen/strategy.py",
+    "cmaregen/tests/test_regen_eval_parameters.py",
+    "cmaregen/tests/test_regen_eval_update.py",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = ["2026 bartzbeielstein", "2014 Inria"]
+SPDX-License-Identifier = "AGPL-3.0-or-later AND BSD-3-Clause"
