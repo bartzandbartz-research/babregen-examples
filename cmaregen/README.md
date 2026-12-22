@@ -54,6 +54,7 @@ make sync     # environment
 make test     # unit tests and durable evaluations
 make guard    # babregen check --strict and ruff
 make demo     # minimise the Rosenbrock function
+make score    # judge the candidates in candidates/
 uv run --with cma python scripts/reference.py reference.json   # compare with pycma
 ```
 
@@ -64,4 +65,6 @@ uv run --with cma python scripts/reference.py reference.json   # compare with py
 | `tests/test_*.py` | the unit tests of the project |
 | `regen/` | the records: `architecture.toml`, `units/`, `decisions/` |
 | `regen/schemas/` | JSON Schemas of the records, the output of `babregen help schema KIND`, read by the editor |
+| `candidates/` | hand-written candidate modules for `babregen score`: `recombination_pairs.py` is accepted, `recombination_maximise.py` (the largest fitness first) and `update_centred.py` (the rank-mu term measured from the new mean) are rejected |
+| `templates/study/` | the files of a study on the units `recombination` and `update`: `plan.toml` and `protocol.toml`, the helper scripts for the gate and the coding, `agents.toml`, and four changes as patches below `changes/`. They are templates: nothing in this folder is read by a command until a study copies them |
 | `scripts/` | `demo.py`, and `reference.py` for the comparison with pycma |

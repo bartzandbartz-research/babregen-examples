@@ -18,16 +18,18 @@ index cd9198b..3b79cfa 100644
 +evaluations = ["test_the_mean_of_integer_points_holds_floats"]
 +decisions = ["floats-with-tolerance"]
 diff --git a/tests/test_regen_eval_recombination.py b/tests/test_regen_eval_recombination.py
-index 84ff5e0..86cbd45 100644
+index 84ff5e0..231311b 100644
 --- a/tests/test_regen_eval_recombination.py
 +++ b/tests/test_regen_eval_recombination.py
-@@ -150,3 +150,9 @@ def test_numbers_that_do_not_fit_raise_value_error():
+@@ -150,3 +150,11 @@ def test_numbers_that_do_not_fit_raise_value_error():
          new_mean([[4.0, 0.0], [0.0, 8.0], [9.0, 9.0], [2.0]], VALUES, parameters)
      with pytest.raises(ValueError):
          new_mean([[9.0, 9.0, 9.0]] + POINTS[1:], [9.0] + VALUES[1:], parameters)
 +
 +
 +def test_the_mean_of_integer_points_holds_floats():
-+    result = new_mean([[4, 0], [0, 8], [9, 9], [2, 2]], [3, 1, 9, 2], made(2, 4, [0.75, 0.25]))
++    result = new_mean(
++        [[4, 0], [0, 8], [9, 9], [2, 2]], [3, 1, 9, 2], made(2, 4, [0.75, 0.25])
++    )
 +    assert result == [0.5, 6.5]
 +    assert all(type(value) is float for value in result)

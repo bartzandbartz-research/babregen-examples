@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help sync test regen-check regen-eval lint demo guard
+.PHONY: help sync test regen-check regen-eval lint demo score guard
 
 # `uv run` starts a command in the environment of this project. Set RUN= (empty) to use
 # the babregen and pytest on the PATH.
@@ -26,5 +26,10 @@ lint:  ## ruff check and format check
 
 demo: sync  ## Minimise the Rosenbrock function and print the result
 	$(RUN) python scripts/demo.py
+
+score: sync  ## Judge the candidates in candidates/ against the last commit
+	$(RUN) babregen score recombination candidates/recombination_pairs.py
+	$(RUN) babregen score recombination candidates/recombination_maximise.py; test $$? -eq 1
+	$(RUN) babregen score update candidates/update_centred.py; test $$? -eq 1
 
 guard: sync regen-check lint  ## Compliance checks before a push: regen spec and lint
