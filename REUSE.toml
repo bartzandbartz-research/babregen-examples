@@ -8,3 +8,12 @@ path = "**"
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 bartzbeielstein"
 SPDX-License-Identifier = "AGPL-3.0-or-later"
+
+# Run archives (*/regen/runs/**) are evidence, not source. The candidates that a model
+# wrote hold licence lines that are data and not statements about the files, so the
+# annotation overrides.
+[[annotations]]
+path = "*/regen/runs/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 bartzbeielstein"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
