@@ -3,7 +3,7 @@
 Math functions that are kept regenerable with
 [babregen](https://advm1.gm.fh-koeln.de/~bartz/babregen/): each module can be deleted and
 written again from the records in `regen/`. The package is an example of the repository
-[babregen-examples](https://gitlab.git.nrw/thomas.bartz-beielstein/babregen-examples).
+[babregen-examples](https://github.com/bartzandbartz-research/babregen-examples).
 
 ```python
 from mathregen import fibonacci, nth_prime

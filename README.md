@@ -18,7 +18,7 @@ This repository is not a package and is not published on PyPI. Only babregen is.
 ## Get an example and run it
 
 ```bash
-git clone https://gitlab.git.nrw/thomas.bartz-beielstein/babregen-examples.git
+git clone https://github.com/bartzandbartz-research/babregen-examples.git
 cd babregen-examples/mathregen
 ```
 
