@@ -20,10 +20,12 @@ spanregen.notation; no file is passed with --allow, so a generator sees of a uni
 builds on what the bundle holds and nothing else. (3) Controls: for each unit the module of the
 tag must be accepted and its docstring alone rejected. If a control fails, no run starts. (4)
 Mutation analysis: babregen mutate UNIT --timeout 10 for each unit. (5) Gate: every surviving
-mutant gets one verdict with babregen gate; one rater. The operator is the command babregen gate
-prepare. The two proposals are written by the model of clause (6) through
-regen/runs/study/propose_gate.py, in two requests without shared context, at most three requests
-each. (6) Generator: Qwen4-35B-A3B, the file Qwen4-35B-A3B-Q4_K_M.gguf, in LM Studio on
+mutant gets one rating with babregen gate, a verdict or unknown; one rater. The operator is the
+command babregen gate prepare. The proposals are written by the model of clause (6) through
+regen/runs/study/propose_gate.py: one request for the proposals of all survivors and, if a
+survivor was drawn, a second request without shared context for the planted proposals, at most
+three tries each. A proposal is planted with probability 0.1. A rating that follows a planted
+proposal stands, and the report names it. (6) Generator: Qwen4-35B-A3B, the file Qwen4-35B-A3B-Q4_K_M.gguf, in LM Studio on
 localhost as {model}, context length 32768, one prediction at a time, --template qwen4
 --reasoning off --attempts 3 --temperature 0.7 --top-p 0.8 --top-k 20 --score-timeout 120. (7)
 Setup: the model hash is computed on the run machine, the test suite passes, and one canary run
@@ -39,8 +41,8 @@ that passes the check is coded without a proposal. If no run is rejected, the st
 coding. (11) Limits: the proposing agent is the model that made the runs, a local model of the
 35B class. Its proposals are proposals and never verdicts. The archive of the package holds
 mutation reports of an earlier release of the tool, which name the surviving mutants of these
-units. A rater who has read or rated them before does not rate blind in the first stage of the
-gate, and the report of the study says so. (12) Analysis: counts only. (13) Deviations and
+units. A rater who has read or rated them before knows these
+verdicts when the page of the gate asks, and the report of the study says so. (12) Analysis: counts only. (13) Deviations and
 archive: a deviation from this record is entered in regen/runs/study/deviations.toml when it
 occurs. A defect of the tool that is found after the freeze is entered there and is not fixed
 before the last run. If the study is published, the branch of the study and the tag are pushed
