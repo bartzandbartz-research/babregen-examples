@@ -1,0 +1,11 @@
+diff --git a/regen/evidence/2026-12-22-recombination-rec-1.toml b/regen/evidence/2026-12-22-recombination-rec-1.toml
+new file mode 100644
+index 0000000..73227e4
+--- /dev/null
++++ b/regen/evidence/2026-12-22-recombination-rec-1.toml
+@@ -0,0 +1,5 @@
++unit = "cmaregen.recombination"
++intent = "REC-1"
++date = 2026-12-22
++origin = "a caller, in a review of the package"
++statement = "ranked puts a solution with the fitness nan where it stood, and the solutions after it are not in order."

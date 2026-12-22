@@ -1,0 +1,33 @@
+diff --git a/regen/units/recombination.toml b/regen/units/recombination.toml
+index cd9198b..3b79cfa 100644
+--- a/regen/units/recombination.toml
++++ b/regen/units/recombination.toml
+@@ -91,3 +91,14 @@ note = "takes the new mean and the best points from here"
+ ref = "README.md"
+ kind = "doc"
+ note = "names the unit in the table"
++
++[[intent]]
++id = "REC-5"
++scope = "new_mean"
++invariant = """
++The coordinates of `new_mean` are floats also when every solution holds ints."""
++reason = """
++The state keeps the mean as floats, and a caller compares the type. A mean that is built
++with integer arithmetic for integer points would return ints for weights such as 1."""
++evaluations = ["test_the_mean_of_integer_points_holds_floats"]
++decisions = ["floats-with-tolerance"]
+diff --git a/tests/test_regen_eval_recombination.py b/tests/test_regen_eval_recombination.py
+index 84ff5e0..86cbd45 100644
+--- a/tests/test_regen_eval_recombination.py
++++ b/tests/test_regen_eval_recombination.py
+@@ -150,3 +150,9 @@ def test_numbers_that_do_not_fit_raise_value_error():
+         new_mean([[4.0, 0.0], [0.0, 8.0], [9.0, 9.0], [2.0]], VALUES, parameters)
+     with pytest.raises(ValueError):
+         new_mean([[9.0, 9.0, 9.0]] + POINTS[1:], [9.0] + VALUES[1:], parameters)
++
++
++def test_the_mean_of_integer_points_holds_floats():
++    result = new_mean([[4, 0], [0, 8], [9, 9], [2, 2]], [3, 1, 9, 2], made(2, 4, [0.75, 0.25]))
++    assert result == [0.5, 6.5]
++    assert all(type(value) is float for value in result)
