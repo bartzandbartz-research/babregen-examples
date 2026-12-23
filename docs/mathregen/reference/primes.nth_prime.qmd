@@ -1,0 +1,36 @@
+# primes.nth_prime { #mathregen.primes.nth_prime }
+
+```python
+primes.nth_prime(n)
+```
+
+Return the n-th prime number, counted from ``nth_prime(1) == 2``.
+
+The sequence is 2, 3, 5, 7, 11, ...: no prime is skipped.
+
+## Parameters {.doc-section .doc-section-parameters}
+
+| Name   | Type         | Description                                   | Default    |
+|--------|--------------|-----------------------------------------------|------------|
+| n      | [int](`int`) | Index of the prime, an ``int`` of at least 1. | _required_ |
+
+## Returns {.doc-section .doc-section-returns}
+
+| Name   | Type         | Description            |
+|--------|--------------|------------------------|
+| int    | [int](`int`) | The n-th prime number. |
+
+## Raises {.doc-section .doc-section-raises}
+
+| Name   | Type                       | Description                                 |
+|--------|----------------------------|---------------------------------------------|
+|        | [TypeError](`TypeError`)   | If `n` is not an ``int``, or is a ``bool``. |
+|        | [ValueError](`ValueError`) | If `n` is smaller than 1.                   |
+
+## Examples {.doc-section .doc-section-examples}
+
+```{python}
+from mathregen.primes import nth_prime
+
+print([nth_prime(n) for n in range(1, 11)])
+```

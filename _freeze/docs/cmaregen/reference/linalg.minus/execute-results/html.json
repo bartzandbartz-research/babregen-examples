@@ -1,0 +1,12 @@
+{
+  "hash": "24f7dbeef25204526b236686feb0c4f9",
+  "result": {
+    "engine": "jupyter",
+    "markdown": "---\ntitle: linalg.minus\n---\n\n\n\n```python\nlinalg.minus(a, b)\n```\n\nReturn the vector ``a - b``.\n\n## Parameters {.doc-section .doc-section-parameters}\n\n| Name   | Type                                                       | Description                  | Default    |\n|--------|------------------------------------------------------------|------------------------------|------------|\n| a      | [Sequence](`collections.abc.Sequence`)\\[[float](`float`)\\] | A vector.                    | _required_ |\n| b      | [Sequence](`collections.abc.Sequence`)\\[[float](`float`)\\] | A vector of the same length. | _required_ |\n\n## Returns {.doc-section .doc-section-returns}\n\n| Name   | Type                               | Description                                      |\n|--------|------------------------------------|--------------------------------------------------|\n|        | [list](`list`)\\[[float](`float`)\\] | list[float]: The differences of the coordinates. |\n\n## Raises {.doc-section .doc-section-raises}\n\n| Name   | Type                       | Description            |\n|--------|----------------------------|------------------------|\n|        | [ValueError](`ValueError`) | If the lengths differ. |\n\n## Examples {.doc-section .doc-section-examples}\n\n\n::: {#bf737d17 .cell execution_count=1}\n``` {.python .cell-code}\nfrom cmaregen.linalg import minus\n\nprint(minus([10, 20], [1, 2]))\n```\n\n::: {.cell-output .cell-output-stdout}\n```\n[9, 18]\n```\n:::\n:::\n\n\n",
+    "supporting": [
+      "linalg.minus_files"
+    ],
+    "filters": [],
+    "includes": {}
+  }
+}

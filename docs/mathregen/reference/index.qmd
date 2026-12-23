@@ -1,0 +1,19 @@
+# mathregen API reference {.doc .doc-index}
+
+## Fibonacci numbers
+
+Exact integer Fibonacci numbers (`mathregen.fibonacci`).
+
+
+| | |
+| --- | --- |
+| [fibonacci.fibonacci](fibonacci.fibonacci.qmd#mathregen.fibonacci.fibonacci) | Return the n-th Fibonacci number, counted from ``fibonacci(0) == 0``. |
+
+## Prime numbers
+
+Exact integer prime numbers (`mathregen.primes`).
+
+
+| | |
+| --- | --- |
+| [primes.nth_prime](primes.nth_prime.qmd#mathregen.primes.nth_prime) | Return the n-th prime number, counted from ``nth_prime(1) == 2``. |

@@ -1,0 +1,12 @@
+{
+  "hash": "1db2471dfc24322ca3eda5edccd51d55",
+  "result": {
+    "engine": "jupyter",
+    "markdown": "---\ntitle: objectives.sphere\n---\n\n\n\n```python\nobjectives.sphere(x)\n```\n\nReturn the sum of the squares of the coordinates of `x`.\n\nThe minimum is 0 at the origin.\n\n## Parameters {.doc-section .doc-section-parameters}\n\n| Name   | Type                                                       | Description                                   | Default    |\n|--------|------------------------------------------------------------|-----------------------------------------------|------------|\n| x      | [Sequence](`collections.abc.Sequence`)\\[[float](`float`)\\] | The point, a sequence of at least one number. | _required_ |\n\n## Returns {.doc-section .doc-section-returns}\n\n| Name   | Type             | Description                  |\n|--------|------------------|------------------------------|\n| float  | [float](`float`) | ``x[0]**2 + x[1]**2 + ...``. |\n\n## Raises {.doc-section .doc-section-raises}\n\n| Name   | Type                       | Description      |\n|--------|----------------------------|------------------|\n|        | [ValueError](`ValueError`) | If `x` is empty. |\n\n## Examples {.doc-section .doc-section-examples}\n\n\n::: {#98ce7f31 .cell execution_count=1}\n``` {.python .cell-code}\nfrom cmaregen.objectives import sphere\n\nprint(sphere([3, 4]))\n```\n\n::: {.cell-output .cell-output-stdout}\n```\n25\n```\n:::\n:::\n\n\n",
+    "supporting": [
+      "objectives.sphere_files"
+    ],
+    "filters": [],
+    "includes": {}
+  }
+}

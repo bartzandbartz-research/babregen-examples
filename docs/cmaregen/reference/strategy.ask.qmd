@@ -1,0 +1,41 @@
+# strategy.ask { #cmaregen.strategy.ask }
+
+```python
+strategy.ask(state, parameters, rng)
+```
+
+Sample the points of one step from the distribution of `state`.
+
+A point is ``mean + sigma * B * (sqrt(d) * z)``: ``d`` are the eigenvalues and ``B``
+is the basis of the covariance matrix as `cmaregen.linalg.eigh` returns them, the
+product of ``sqrt(d)`` and ``z`` is taken coordinate by coordinate, and ``z`` holds N
+standard normal numbers. Every such number is one call ``rng.normalvariate(0, 1)``,
+and `rng` is used for nothing else: N calls for each point, the points one after the
+other.
+
+## Parameters {.doc-section .doc-section-parameters}
+
+| Name       | Type                                                           | Description                                                         | Default    |
+|------------|----------------------------------------------------------------|---------------------------------------------------------------------|------------|
+| state      | [State](`cmaregen.update.State`)                               | The current state.                                                  | _required_ |
+| parameters | [StrategyParameters](`cmaregen.parameters.StrategyParameters`) | The strategy parameters; `popsize` is read.                         | _required_ |
+| rng        | [random](`random`).[Random](`random.Random`)                   | The source of the random numbers, for example ``random.Random(1)``. | _required_ |
+
+## Returns {.doc-section .doc-section-returns}
+
+| Name   | Type                                                 | Description                                                   |
+|--------|------------------------------------------------------|---------------------------------------------------------------|
+|        | [list](`list`)\[[list](`list`)\[[float](`float`)\]\] | list[list[float]]: ``parameters.popsize`` points of N floats. |
+
+## Examples {.doc-section .doc-section-examples}
+
+```{python}
+import random
+
+from cmaregen.parameters import strategy_parameters
+from cmaregen.strategy import ask
+from cmaregen.update import initial_state
+
+points = ask(initial_state([0, 0], 1), strategy_parameters(2), random.Random(1))
+print(len(points), len(points[0]))
+```

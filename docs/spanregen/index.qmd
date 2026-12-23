@@ -1,0 +1,86 @@
+---
+title: "spanregen"
+subtitle: "Sets of integers stored as canonical spans — version {{< var spanregen_version >}}"
+---
+
+`spanregen` is the second example after [`mathregen`](../mathregen/index.qmd). It
+models sets of integers as tuples of closed intervals (`Span`) in canonical normal form,
+spread across **four modules with an explicit dependency order**.
+
+## Quickstart
+
+```{python}
+from spanregen import Span, difference, intersection, normalize, parse, render, union
+
+# Touching and overlapping spans collapse into a single canonical tuple
+print("normalize   :", normalize([Span(4, 5), Span(1, 3), Span(8, 8)]))
+
+a = parse("1..6, 10..12")
+b = parse("3..4, 11")
+print("a           :", render(a))
+print("b           :", render(b))
+print("union       :", render(union(a, b)))
+print("intersection:", render(intersection(a, b)))
+print("difference  :", render(difference(a, b)))
+```
+
+## Normal form and text notation
+
+- Every `Span(lo, hi)` represents the closed integer interval $\{k \in \mathbb{Z} : \text{lo} \le k \le \text{hi}\}$ with $\text{lo} \le \text{hi}$.
+- The **normal form** is a `tuple[Span, ...]` in strictly increasing order where no two
+  spans overlap or touch (`s1.hi + 1 < s2.lo`). Every finite set of integers has a
+  unique normal form; the empty set is `()`.
+- The **text notation** formats each span as `lo..hi` (or a single integer `k` when
+  `lo == hi`), joined by commas without spaces: e.g. `-3..2,7,10..12`.
+
+```{python}
+raw = "10..12, 7, -3..0, 1..2"
+normal = parse(raw)
+canonical = render(normal)
+print("parsed   :", normal)
+print("rendered :", canonical)
+print("roundtrip:", parse(canonical) == normal)
+```
+
+## Module dependency graph
+
+Unlike `mathregen`, `spanregen` has layered dependencies enforced by
+`spanregen/regen/architecture.toml`. When a generator regenerates `algebra` or
+`notation`, its bundle includes the public contracts (signatures and docstrings) of
+`span` and `spanset`, not their source code.
+
+```{mermaid}
+flowchart LR
+  span["spanregen.span<br/>Span"]
+  spanset["spanregen.spanset<br/>normalize"]
+  algebra["spanregen.algebra<br/>union, intersection, difference"]
+  notation["spanregen.notation<br/>parse, render"]
+
+  span --> spanset
+  span --> algebra
+  spanset --> algebra
+  span --> notation
+  spanset --> notation
+```
+
+| Module | Public names | Builds on |
+|:--|:--|:--|
+| `spanregen.span` | [`Span`](reference/span.Span.qmd) | — |
+| `spanregen.spanset` | [`normalize`](reference/spanset.normalize.qmd) | `span` |
+| `spanregen.algebra` | [`union`](reference/algebra.union.qmd), [`intersection`](reference/algebra.intersection.qmd), [`difference`](reference/algebra.difference.qmd) | `span`, `spanset` |
+| `spanregen.notation` | [`parse`](reference/notation.parse.qmd), [`render`](reference/notation.render.qmd) | `span`, `spanset` |
+
+## What is harder than in `mathregen`
+
+| Dimension | `mathregen` | `spanregen` |
+|:--|:--|:--|
+| Units | 2, independent | 4, in dependency order (`span` has `pace = "slow"`) |
+| Public API | 2 functions | 1 frozen class and 6 functions |
+| Values | `int` | Value type with invariant, tuples of spans, text grammar |
+| Evaluation oracle | Tables of known values | Exhaustive comparison against Python `set[int]` over a small universe |
+
+## Next steps
+
+- Explore the `babregen` checks, regeneration bundle, and archived run verdicts in the
+  [Walkthrough & records](walkthrough.qmd).
+- Browse the generated [API Reference](reference/index.qmd).

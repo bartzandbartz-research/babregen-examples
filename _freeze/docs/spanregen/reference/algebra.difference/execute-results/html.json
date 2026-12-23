@@ -1,0 +1,12 @@
+{
+  "hash": "550448c3f37e149dfb32e6191f3a01c4",
+  "result": {
+    "engine": "jupyter",
+    "markdown": "---\ntitle: algebra.difference\n---\n\n\n\n```python\nalgebra.difference(a, b)\n```\n\nReturn the integers that lie in `a` and not in `b`, in normal form.\n\n## Parameters {.doc-section .doc-section-parameters}\n\n| Name   | Type                                                                    | Description                                           | Default    |\n|--------|-------------------------------------------------------------------------|-------------------------------------------------------|------------|\n| a      | [Iterable](`collections.abc.Iterable`)\\[[Span](`spanregen.span.Span`)\\] | Any iterable of spans; it need not be in normal form. | _required_ |\n| b      | [Iterable](`collections.abc.Iterable`)\\[[Span](`spanregen.span.Span`)\\] | Any iterable of spans; it need not be in normal form. | _required_ |\n\n## Returns {.doc-section .doc-section-returns}\n\n| Name   | Type                                                   | Description                                          |\n|--------|--------------------------------------------------------|------------------------------------------------------|\n|        | [tuple](`tuple`)\\[[Span](`spanregen.span.Span`), ...\\] | tuple[Span, ...]: The normal form of the difference. |\n\n## Raises {.doc-section .doc-section-raises}\n\n| Name   | Type                     | Description                                                 |\n|--------|--------------------------|-------------------------------------------------------------|\n|        | [TypeError](`TypeError`) | If an argument is not iterable, or an item is not a `Span`. |\n\n## Examples {.doc-section .doc-section-examples}\n\n\n::: {#b4530178 .cell execution_count=1}\n``` {.python .cell-code}\nfrom spanregen.algebra import difference\nfrom spanregen.span import Span\n\nprint(difference([Span(1, 9)], [Span(3, 4), Span(9, 12)]))\n```\n\n::: {.cell-output .cell-output-stdout}\n```\n(Span(lo=1, hi=2), Span(lo=5, hi=8))\n```\n:::\n:::\n\n\n",
+    "supporting": [
+      "algebra.difference_files"
+    ],
+    "filters": [],
+    "includes": {}
+  }
+}

@@ -1,0 +1,100 @@
+---
+title: "spanregen: walkthrough & records"
+subtitle: "Dependency contracts, small-universe oracles, and archived run outcomes"
+---
+
+This page executes real `babregen` commands and scripts against `spanregen/` and reads
+its archived run records without invoking any language model.
+
+```{python}
+#| echo: false
+import subprocess
+import sys
+import tomllib
+from pathlib import Path
+
+PKG_ROOT = Path("../..").resolve() / "spanregen"
+
+
+def run_babregen(*args: str) -> None:
+    done = subprocess.run(
+        [sys.executable, "-m", "babregen", *args],
+        cwd=PKG_ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    print("$ babregen", *args)
+    output = done.stdout + done.stderr
+    if output:
+        print(output, end="" if output.endswith("\n") else "\n")
+    print(f"[exit {done.returncode}]")
+```
+
+## Static check and measures
+
+```{python}
+run_babregen("check", "--strict")
+```
+
+```{python}
+run_babregen("check", "--measures")
+```
+
+## Running the package demo
+
+`spanregen/scripts/demo.py` exercises `parse`, `render`, `union`, `intersection`, and
+`difference` together:
+
+```{python}
+done = subprocess.run(
+    [sys.executable, "scripts/demo.py"],
+    cwd=PKG_ROOT,
+    capture_output=True,
+    text=True,
+    check=True,
+)
+print(done.stdout, end="")
+```
+
+## Deletion test on the foundational unit
+
+Because every other unit builds on `spanregen.span`, `babregen deletion-test span`
+reports all downstream units and test suites that act as consumers of `span`:
+
+```{python}
+run_babregen("deletion-test", "span")
+```
+
+## Regeneration bundle with dependency contracts
+
+When rebuilding `spanregen.algebra`, `babregen why --bundle algebra` includes the public
+contracts of `spanregen.span` and `spanregen.spanset` (signatures and docstrings only,
+never their implementations):
+
+```{python}
+run_babregen("why", "--bundle", "algebra")
+```
+
+## Archived runs and rescore verdicts
+
+In `spanregen/regen/runs/`, the runs from `2026-12-01` (Qwen3-Coder-30B-A3B) show an
+instructive contrast: `span` and `spanset` were accepted, while `algebra` (which
+enumerated every integer and timed out on long spans) and `notation` (which accepted
+malformed text) were rejected. Re-scoring the same final candidates later under
+`2026-12-10-rescore/` reproduced every verdict.
+
+```{python}
+runs_dir = PKG_ROOT / "regen" / "runs"
+print(f"{'Run directory':50s} {'Unit':10s} {'Protocol':13s} {'Verdict'}")
+print("-" * 86)
+for run_toml in sorted(runs_dir.glob("*/run.toml")):
+    rec = tomllib.loads(run_toml.read_text(encoding="utf-8"))
+    verdict = rec.get("final", {}).get("verdict", rec.get("verdict", "-"))
+    print(
+        f"{run_toml.parent.name:50s} "
+        f"{rec.get('unit', '-'):10s} "
+        f"{rec.get('protocol', '-'):13s} "
+        f"{verdict}"
+    )
+```

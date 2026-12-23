@@ -1,0 +1,39 @@
+# linalg.eigh { #cmaregen.linalg.eigh }
+
+```python
+linalg.eigh(matrix)
+```
+
+Return the eigenvalues and an orthonormal basis of eigenvectors of a symmetric matrix.
+
+The eigenvalues come in increasing order. Column ``k`` of the basis is the eigenvector
+of eigenvalue ``k``: with ``basis[i][k]`` as its coordinate ``i``, the matrix equals
+``basis * diag(eigenvalues) * basis^T``, and ``basis^T * basis`` is the identity. Of
+``matrix[i][j]`` and ``matrix[j][i]`` the mean is used. The argument is not changed.
+
+## Parameters {.doc-section .doc-section-parameters}
+
+| Name   | Type                               | Description                            | Default    |
+|--------|------------------------------------|----------------------------------------|------------|
+| matrix | [Matrix](`cmaregen.linalg.Matrix`) | A square matrix as a sequence of rows. | _required_ |
+
+## Returns {.doc-section .doc-section-returns}
+
+| Name   | Type                                                                                                         | Description                                                  |
+|--------|--------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------|
+| tuple  | [tuple](`tuple`)\[[list](`list`)\[[float](`float`)\], [list](`list`)\[[list](`list`)\[[float](`float`)\]\]\] | The list of the eigenvalues and the basis as a list of rows. |
+
+## Raises {.doc-section .doc-section-raises}
+
+| Name   | Type                       | Description                           |
+|--------|----------------------------|---------------------------------------|
+|        | [ValueError](`ValueError`) | If the matrix is empty or not square. |
+
+## Examples {.doc-section .doc-section-examples}
+
+```{python}
+from cmaregen.linalg import eigh
+
+eigenvalues, basis = eigh([[2, 1], [1, 2]])
+print([round(value, 6) for value in eigenvalues])
+```

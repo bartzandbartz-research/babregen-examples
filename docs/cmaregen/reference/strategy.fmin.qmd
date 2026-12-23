@@ -1,0 +1,63 @@
+# strategy.fmin { #cmaregen.strategy.fmin }
+
+```python
+strategy.fmin(
+    objective,
+    start,
+    sigma,
+    *,
+    seed=1,
+    popsize=None,
+    ftarget=None,
+    maxfevals=None,
+)
+```
+
+Minimise `objective` with the CMA-ES, from `start` with the step size `sigma`.
+
+Each step samples ``popsize`` points with `ask` from ``random.Random(seed)``, calls
+`objective` once for each point in their order, and updates the state with
+`cmaregen.update.tell`. After a step the loop ends with the first reason of this list
+that holds:
+
+- ``"ftarget"``: `ftarget` is given and the best value of the step is at most it;
+- ``"maxfevals"``: at least `maxfevals` points were evaluated;
+- ``"condition"``: the largest eigenvalue of the covariance matrix is more than 1e14
+  times the smallest;
+- ``"tolfun"``: the worst and the best value of the step differ by less than 1e-12;
+- ``"tolx"``: ``sigma * sqrt(largest eigenvalue)`` is smaller than 1e-11.
+
+## Parameters {.doc-section .doc-section-parameters}
+
+| Name      | Type                                                                                               | Description                                                                                               | Default    |
+|-----------|----------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------|------------|
+| objective | [Callable](`collections.abc.Callable`)\[\[[list](`list`)\[[float](`float`)\]\], [float](`float`)\] | The function to minimise; it gets a point as a list of floats.                                            | _required_ |
+| start     | [Sequence](`collections.abc.Sequence`)\[[float](`float`)\]                                         | The first mean, a sequence of at least one number.                                                        | _required_ |
+| sigma     | [float](`float`)                                                                                   | The first step size, a positive number.                                                                   | _required_ |
+| seed      | [int](`int`)                                                                                       | The seed of the random numbers. Equal arguments give an equal result.                                     | `1`        |
+| popsize   | [int](`int`) \| None                                                                               | Number of points for each step, or ``None`` for the default of `cmaregen.parameters.strategy_parameters`. | `None`     |
+| ftarget   | [float](`float`) \| None                                                                           | A value of the objective that is good enough, or ``None``.                                                | `None`     |
+| maxfevals | [int](`int`) \| None                                                                               | The budget of evaluations, or ``None`` for ``int(100 * popsize + 150 * (N + 3)**2 * popsize**0.5)``.      | `None`     |
+
+## Returns {.doc-section .doc-section-returns}
+
+| Name   | Type                                 | Description                                                        |
+|--------|--------------------------------------|--------------------------------------------------------------------|
+| Result | [Result](`cmaregen.strategy.Result`) | The best point of all steps, its value, the counts and the reason. |
+
+## Raises {.doc-section .doc-section-raises}
+
+| Name   | Type                       | Description                                                                  |
+|--------|----------------------------|------------------------------------------------------------------------------|
+|        | [TypeError](`TypeError`)   | As `cmaregen.parameters.strategy_parameters` for `popsize`.                  |
+|        | [ValueError](`ValueError`) | If `start` is empty, `sigma` is not positive or `popsize` is smaller than 2. |
+
+## Examples {.doc-section .doc-section-examples}
+
+```{python}
+from cmaregen.objectives import rosenbrock
+from cmaregen.strategy import fmin
+
+result = fmin(rosenbrock, [0.0, 0.0], 0.5, seed=1)
+print([round(value, 4) for value in result.x], result.stop)
+```

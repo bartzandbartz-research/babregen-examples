@@ -1,0 +1,12 @@
+{
+  "hash": "bf1513a8dd360cbfb195607ec9eb3cd8",
+  "result": {
+    "engine": "jupyter",
+    "markdown": "---\ntitle: strategy.Result\n---\n\n\n\n```python\nstrategy.Result(x, f, evaluations, iterations, stop)\n```\n\nThe outcome of `fmin`.\n\n## Parameters {.doc-section .doc-section-parameters}\n\n| Name        | Type                                      | Description                                                                                      | Default    |\n|-------------|-------------------------------------------|--------------------------------------------------------------------------------------------------|------------|\n| x           | [tuple](`tuple`)\\[[float](`float`), ...\\] | The best point that was evaluated, a ``tuple`` of floats.                                        | _required_ |\n| f           | [float](`float`)                          | Its value of the objective function.                                                             | _required_ |\n| evaluations | [int](`int`)                              | Number of calls of the objective function.                                                       | _required_ |\n| iterations  | [int](`int`)                              | Number of steps.                                                                                 | _required_ |\n| stop        | [str](`str`)                              | Why the loop ended: ``\"ftarget\"``, ``\"maxfevals\"``, ``\"tolfun\"``, ``\"tolx\"`` or ``\"condition\"``. | _required_ |\n\n## Examples {.doc-section .doc-section-examples}\n\n\n::: {#179d1d09 .cell execution_count=1}\n``` {.python .cell-code}\nfrom cmaregen.objectives import sphere\nfrom cmaregen.strategy import fmin\n\nresult = fmin(sphere, [1.0, 1.0], 0.5, seed=1, ftarget=1e-6)\nprint(result.stop, result.f <= 1e-6)\n```\n\n::: {.cell-output .cell-output-stdout}\n```\nftarget True\n```\n:::\n:::\n\n\n",
+    "supporting": [
+      "strategy.Result_files"
+    ],
+    "filters": [],
+    "includes": {}
+  }
+}

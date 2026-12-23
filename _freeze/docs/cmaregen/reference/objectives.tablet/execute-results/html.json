@@ -1,0 +1,12 @@
+{
+  "hash": "a21b15ab793cf0ab600db3f55fc9c6fb",
+  "result": {
+    "engine": "jupyter",
+    "markdown": "---\ntitle: objectives.tablet\n---\n\n\n\n```python\nobjectives.tablet(x)\n```\n\nReturn the value of the tablet function at `x`.\n\nThe first coordinate has the weight 1e6 and every other coordinate the weight 1; the\nvalue is the sum of ``weight * x[i]**2``. The minimum is 0 at the origin.\n\n## Parameters {.doc-section .doc-section-parameters}\n\n| Name   | Type                                                       | Description                                   | Default    |\n|--------|------------------------------------------------------------|-----------------------------------------------|------------|\n| x      | [Sequence](`collections.abc.Sequence`)\\[[float](`float`)\\] | The point, a sequence of at least one number. | _required_ |\n\n## Returns {.doc-section .doc-section-returns}\n\n| Name   | Type             | Description                        |\n|--------|------------------|------------------------------------|\n| float  | [float](`float`) | ``1e6 * x[0]**2 + x[1]**2 + ...``. |\n\n## Raises {.doc-section .doc-section-raises}\n\n| Name   | Type                       | Description      |\n|--------|----------------------------|------------------|\n|        | [ValueError](`ValueError`) | If `x` is empty. |\n\n## Examples {.doc-section .doc-section-examples}\n\n\n::: {#65fe2e22 .cell execution_count=1}\n``` {.python .cell-code}\nfrom cmaregen.objectives import tablet\n\nprint(tablet([1, 2]))\n```\n\n::: {.cell-output .cell-output-stdout}\n```\n1000004.0\n```\n:::\n:::\n\n\n",
+    "supporting": [
+      "objectives.tablet_files"
+    ],
+    "filters": [],
+    "includes": {}
+  }
+}

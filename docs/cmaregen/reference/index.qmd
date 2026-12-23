@@ -1,0 +1,68 @@
+# cmaregen API reference {.doc .doc-index}
+
+## Test functions
+
+Benchmark objective functions to minimise (`cmaregen.objectives`).
+
+
+| | |
+| --- | --- |
+| [objectives.sphere](objectives.sphere.qmd#cmaregen.objectives.sphere) | Return the sum of the squares of the coordinates of `x`. |
+| [objectives.elli](objectives.elli.qmd#cmaregen.objectives.elli) | Return the value of the ellipsoid function at `x`. |
+| [objectives.tablet](objectives.tablet.qmd#cmaregen.objectives.tablet) | Return the value of the tablet function at `x`. |
+| [objectives.rosenbrock](objectives.rosenbrock.qmd#cmaregen.objectives.rosenbrock) | Return the value of the Rosenbrock function at `x`. |
+
+## Strategy parameters
+
+Default CMA-ES strategy parameters after purecma (`cmaregen.parameters`).
+
+
+| | |
+| --- | --- |
+| [parameters.StrategyParameters](parameters.StrategyParameters.qmd#cmaregen.parameters.StrategyParameters) | The fixed numbers of one CMA-ES for a search space of `dimension` coordinates. |
+| [parameters.strategy_parameters](parameters.strategy_parameters.qmd#cmaregen.parameters.strategy_parameters) | Return the default strategy parameters for a search space of `dimension` coordinates. |
+
+## Linear algebra
+
+Pure-Python vector/matrix helpers and cyclic Jacobi eigendecomposition (`cmaregen.linalg`).
+
+
+| | |
+| --- | --- |
+| [linalg.plus](linalg.plus.qmd#cmaregen.linalg.plus) | Return the vector ``a + b``. |
+| [linalg.minus](linalg.minus.qmd#cmaregen.linalg.minus) | Return the vector ``a - b``. |
+| [linalg.eye](linalg.eye.qmd#cmaregen.linalg.eye) | Return the identity matrix with `dimension` rows. |
+| [linalg.dot](linalg.dot.qmd#cmaregen.linalg.dot) | Return the product of `matrix` with `vector`. |
+| [linalg.eigh](linalg.eigh.qmd#cmaregen.linalg.eigh) | Return the eigenvalues and an orthonormal basis of eigenvectors of a symmetric matrix. |
+
+## Selection and recombination
+
+Ranking solutions and computing the weighted mean (`cmaregen.recombination`).
+
+
+| | |
+| --- | --- |
+| [recombination.ranked](recombination.ranked.qmd#cmaregen.recombination.ranked) | Return the solutions in the order of their fitness, the smallest fitness first. |
+| [recombination.new_mean](recombination.new_mean.qmd#cmaregen.recombination.new_mean) | Return the weighted mean of the `mu` best solutions of one step. |
+
+## State update
+
+Frozen CMA-ES state and one-step distribution update (`cmaregen.update`).
+
+
+| | |
+| --- | --- |
+| [update.State](update.State.qmd#cmaregen.update.State) | What a CMA-ES knows between two steps: a normal distribution and two paths. |
+| [update.initial_state](update.initial_state.qmd#cmaregen.update.initial_state) | Return the state before the first step. |
+| [update.tell](update.tell.qmd#cmaregen.update.tell) | Return the state after one step: the points were sampled from `state` and evaluated. |
+
+## Sampling and loop
+
+Sampling candidate points and running the CMA-ES loop (`cmaregen.strategy`).
+
+
+| | |
+| --- | --- |
+| [strategy.Result](strategy.Result.qmd#cmaregen.strategy.Result) | The outcome of `fmin`. |
+| [strategy.ask](strategy.ask.qmd#cmaregen.strategy.ask) | Sample the points of one step from the distribution of `state`. |
+| [strategy.fmin](strategy.fmin.qmd#cmaregen.strategy.fmin) | Minimise `objective` with the CMA-ES, from `start` with the step size `sigma`. |

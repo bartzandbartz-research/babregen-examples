@@ -1,0 +1,12 @@
+{
+  "hash": "2ebd2de2c13d5713c0bba52d08196fcb",
+  "result": {
+    "engine": "jupyter",
+    "markdown": "---\ntitle: linalg.eigh\n---\n\n\n\n```python\nlinalg.eigh(matrix)\n```\n\nReturn the eigenvalues and an orthonormal basis of eigenvectors of a symmetric matrix.\n\nThe eigenvalues come in increasing order. Column ``k`` of the basis is the eigenvector\nof eigenvalue ``k``: with ``basis[i][k]`` as its coordinate ``i``, the matrix equals\n``basis * diag(eigenvalues) * basis^T``, and ``basis^T * basis`` is the identity. Of\n``matrix[i][j]`` and ``matrix[j][i]`` the mean is used. The argument is not changed.\n\n## Parameters {.doc-section .doc-section-parameters}\n\n| Name   | Type                               | Description                            | Default    |\n|--------|------------------------------------|----------------------------------------|------------|\n| matrix | [Matrix](`cmaregen.linalg.Matrix`) | A square matrix as a sequence of rows. | _required_ |\n\n## Returns {.doc-section .doc-section-returns}\n\n| Name   | Type                                                                                                         | Description                                                  |\n|--------|--------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------|\n| tuple  | [tuple](`tuple`)\\[[list](`list`)\\[[float](`float`)\\], [list](`list`)\\[[list](`list`)\\[[float](`float`)\\]\\]\\] | The list of the eigenvalues and the basis as a list of rows. |\n\n## Raises {.doc-section .doc-section-raises}\n\n| Name   | Type                       | Description                           |\n|--------|----------------------------|---------------------------------------|\n|        | [ValueError](`ValueError`) | If the matrix is empty or not square. |\n\n## Examples {.doc-section .doc-section-examples}\n\n\n::: {#79edb5b6 .cell execution_count=1}\n``` {.python .cell-code}\nfrom cmaregen.linalg import eigh\n\neigenvalues, basis = eigh([[2, 1], [1, 2]])\nprint([round(value, 6) for value in eigenvalues])\n```\n\n::: {.cell-output .cell-output-stdout}\n```\n[1.0, 3.0]\n```\n:::\n:::\n\n\n",
+    "supporting": [
+      "linalg.eigh_files"
+    ],
+    "filters": [],
+    "includes": {}
+  }
+}

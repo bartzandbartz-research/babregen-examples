@@ -1,0 +1,27 @@
+# strategy.Result { #cmaregen.strategy.Result }
+
+```python
+strategy.Result(x, f, evaluations, iterations, stop)
+```
+
+The outcome of `fmin`.
+
+## Parameters {.doc-section .doc-section-parameters}
+
+| Name        | Type                                      | Description                                                                                      | Default    |
+|-------------|-------------------------------------------|--------------------------------------------------------------------------------------------------|------------|
+| x           | [tuple](`tuple`)\[[float](`float`), ...\] | The best point that was evaluated, a ``tuple`` of floats.                                        | _required_ |
+| f           | [float](`float`)                          | Its value of the objective function.                                                             | _required_ |
+| evaluations | [int](`int`)                              | Number of calls of the objective function.                                                       | _required_ |
+| iterations  | [int](`int`)                              | Number of steps.                                                                                 | _required_ |
+| stop        | [str](`str`)                              | Why the loop ended: ``"ftarget"``, ``"maxfevals"``, ``"tolfun"``, ``"tolx"`` or ``"condition"``. | _required_ |
+
+## Examples {.doc-section .doc-section-examples}
+
+```{python}
+from cmaregen.objectives import sphere
+from cmaregen.strategy import fmin
+
+result = fmin(sphere, [1.0, 1.0], 0.5, seed=1, ftarget=1e-6)
+print(result.stop, result.f <= 1e-6)
+```

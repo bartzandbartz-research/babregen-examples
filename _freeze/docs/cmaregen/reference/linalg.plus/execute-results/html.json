@@ -1,0 +1,12 @@
+{
+  "hash": "04d1808afc3921a5062b8aef114efc3e",
+  "result": {
+    "engine": "jupyter",
+    "markdown": "---\ntitle: linalg.plus\n---\n\n\n\n```python\nlinalg.plus(a, b)\n```\n\nReturn the vector ``a + b``.\n\n## Parameters {.doc-section .doc-section-parameters}\n\n| Name   | Type                                                       | Description                  | Default    |\n|--------|------------------------------------------------------------|------------------------------|------------|\n| a      | [Sequence](`collections.abc.Sequence`)\\[[float](`float`)\\] | A vector.                    | _required_ |\n| b      | [Sequence](`collections.abc.Sequence`)\\[[float](`float`)\\] | A vector of the same length. | _required_ |\n\n## Returns {.doc-section .doc-section-returns}\n\n| Name   | Type                               | Description                               |\n|--------|------------------------------------|-------------------------------------------|\n|        | [list](`list`)\\[[float](`float`)\\] | list[float]: The sums of the coordinates. |\n\n## Raises {.doc-section .doc-section-raises}\n\n| Name   | Type                       | Description            |\n|--------|----------------------------|------------------------|\n|        | [ValueError](`ValueError`) | If the lengths differ. |\n\n## Examples {.doc-section .doc-section-examples}\n\n\n::: {#64035dd5 .cell execution_count=1}\n``` {.python .cell-code}\nfrom cmaregen.linalg import plus\n\nprint(plus([1, 2], [10, 20]))\n```\n\n::: {.cell-output .cell-output-stdout}\n```\n[11, 22]\n```\n:::\n:::\n\n\n",
+    "supporting": [
+      "linalg.plus_files"
+    ],
+    "filters": [],
+    "includes": {}
+  }
+}

@@ -1,0 +1,722 @@
+---
+title: "Reproducing pycma examples with cmaregen"
+subtitle: "Direct comparison of optimisation results, numerical fidelity, and performance against pycma"
+number-sections: true
+---
+
+This tutorial shows how to reproduce standard optimisation runs from
+[pycma](https://github.com/CMA-ES/pycma) using `cmaregen`, and compares `cmaregen`
+directly against both:
+
+- **`cma.purecma`**: the minimal, pure-Python CMA-ES module shipped inside `pycma` whose
+  exact strategy parameters, positive recombination weights, update order, and stopping
+  criteria `cmaregen` implements.
+- **`cma` (`CMAEvolutionStrategy` / `fmin2`)**: the full NumPy-backed solver in `pycma`,
+  which adds active CMA (negative recombination weights), delayed eigendecomposition,
+  and additional heuristics.
+
+Every table and figure on this page is generated live by running `cmaregen` and `pycma`
+side by side.
+
+```{python}
+#| echo: false
+import importlib.metadata
+import math
+import random
+import time
+import warnings
+
+import cma
+import matplotlib.pyplot as plt
+import numpy as np
+from cma import purecma
+from matplotlib.patches import Ellipse
+
+import cmaregen
+
+warnings.filterwarnings("ignore", category=UserWarning, module="cma")
+
+plt.rcParams.update(
+    {
+        "figure.dpi": 130,
+        "axes.spines.top": False,
+        "axes.spines.right": False,
+        "axes.grid": True,
+        "grid.alpha": 0.25,
+        "font.size": 10,
+    }
+)
+
+COLORS = {
+    "cmaregen": "#1f77b4",
+    "purecma": "#ff7f0e",
+    "pycma": "#2ca02c",
+}
+LABELS = {
+    "cmaregen": "cmaregen (pure Python)",
+    "purecma": "cma.purecma (pure Python)",
+    "pycma": "cma.CMAEvolutionStrategy (NumPy)",
+}
+
+cmaregen_ver = importlib.metadata.version("cmaregen")
+print(f"Environment: cmaregen {cmaregen_ver} vs pycma {cma.__version__} (NumPy {np.__version__})")
+```
+
+## API mapping and scope differences
+
+The table below maps the main `pycma` entry points to their `cmaregen` counterparts:
+
+| Task | Full `pycma` (`cma`) | `cma.purecma` | `cmaregen` |
+|:--|:--|:--|:--|
+| One-line optimisation | `cma.fmin2(fn, x0, sigma)` | `purecma.fmin(fn, x0, sigma)` | `cmaregen.fmin(fn, x0, sigma)` |
+| Stateful / functional loop | `es = cma.CMAEvolutionStrategy(...)`<br>`es.ask()` / `es.tell(X, f)` | `es = purecma.CMAES(...)`<br>`es.ask()` / `es.tell(X, f)` | `state = initial_state(x0, sigma)`<br>`ask(state, p, rng)` / `tell(state, X, f, p)` |
+| Strategy parameters | `es.sp` | `purecma.CMAESParameters(N)` | `strategy_parameters(N)` |
+| Test functions | `cma.ff.{sphere,elli,tablet,rosen}` | `purecma.ff.{sphere,elli,rosenbrock}` | `cmaregen.{sphere,elli,tablet,rosenbrock}` |
+| Dependencies | NumPy | Standard library | Standard library |
+| Negative weights (active CMA) | Yes | No | No |
+| Eigendecomposition | LAPACK (`numpy.linalg.eigh`), delayed | Tridiagonal QL, delayed | Cyclic Jacobi (`cmaregen.eigh`), every step |
+
+::: {.callout-note}
+## Why identical seeds still follow different paths
+Even when `cmaregen` and `cma.purecma` are given the same random seed, individual
+stochastic runs will take different trajectories for two reasons:
+
+1. **Eigenvector sign ambiguity**: Any unit eigenvector $v$ of a symmetric covariance
+   matrix $C$ is equally valid as $-v$. Because `cmaregen` uses cyclic Jacobi rotations
+   and `purecma` uses tridiagonal QL, an eigenvector can flip sign; for a symmetric
+   standard normal draw $z$, $v z$ and $(-v) z$ have the exact same distribution, but
+   produce different sample points on a given draw.
+2. **Delayed updates & different RNGs**: `purecma` delays eigendecompositions by default
+   (`lazy_gap_evals > 0`), and full `pycma` samples with NumPy's RNG rather than
+   Python's `random.Random.normalvariate`.
+
+For that reason, this comparison separates **deterministic step-by-step parity** (feeding
+identical candidate points into `tell`) from **multi-seed statistical benchmarks**
+(comparing convergence distributions and wall-clock runtimes across seeds).
+:::
+
+## Reproducing classic `pycma` examples
+
+### One-line optimisation (`fmin` / `fmin2`)
+
+The canonical `pycma` README example minimises the Rosenbrock function from an initial
+mean and step size. Below we run the same 4-dimensional Rosenbrock problem with all
+three interfaces:
+
+```{python}
+x0 = [0.0, 0.0, 0.0, 0.0]
+sigma0 = 0.5
+ftarget = 1e-10
+
+# 1. cmaregen
+res_cma = cmaregen.fmin(cmaregen.rosenbrock, x0, sigma0, seed=1, ftarget=ftarget)
+
+# 2. cma.purecma (using the same ftarget and silent output)
+es_pure = purecma.CMAES(x0, sigma0, ftarget=ftarget, randn=random.Random(1).normalvariate)
+while not es_pure.stop():
+    xs = es_pure.ask()
+    es_pure.tell(xs, [cmaregen.rosenbrock(x) for x in xs])
+
+# 3. Full pycma (cma.fmin2)
+x_full, es_full = cma.fmin2(
+    cmaregen.rosenbrock,
+    x0,
+    sigma0,
+    options={"ftarget": ftarget, "seed": 1, "verbose": -9, "verb_log": 0},
+)
+
+print(
+    f"cmaregen : f={res_cma.f:.2e}, evals={res_cma.evaluations:4d}, "
+    f"stop={res_cma.stop!r}, x={[round(v, 5) for v in res_cma.x]}"
+)
+print(
+    f"purecma  : f={es_pure.best.f:.2e}, evals={es_pure.counteval:4d}, "
+    f"stop={list(es_pure.stop().keys())}, x={[round(v, 5) for v in es_pure.best.x]}"
+)
+print(
+    f"pycma    : f={es_full.result.fbest:.2e}, evals={es_full.result.evaluations:4d}, "
+    f"stop={list(es_full.stop().keys())}, x={[round(float(v), 5) for v in x_full]}"
+)
+```
+
+### The `ask`-and-`tell` loop
+
+When you need custom stopping logic, logging, or batch evaluation, `pycma` provides the
+object-oriented `ask()` / `tell()` interface. In `cmaregen`, the same loop operates on
+immutable [`State`](reference/update.State.qmd) values:
+
+```{python}
+dim = 5
+start = [1.5] * dim
+sigma = 0.8
+steps = 60
+
+# cmaregen functional ask/tell loop
+params = cmaregen.strategy_parameters(dim)
+state = cmaregen.initial_state(start, sigma)
+rng = random.Random(7)
+best_cmaregen = float("inf")
+for _ in range(steps):
+    pts = cmaregen.ask(state, params, rng)
+    vals = [cmaregen.elli(p) for p in pts]
+    best_cmaregen = min(best_cmaregen, min(vals))
+    state = cmaregen.tell(state, pts, vals, params)
+
+# full pycma stateful ask/tell loop
+es = cma.CMAEvolutionStrategy(start, sigma, {"seed": 7, "verbose": -9, "verb_log": 0})
+for _ in range(steps):
+    pts = es.ask()
+    es.tell(pts, [cmaregen.elli(p) for p in pts])
+
+print(
+    f"After {steps} steps on 5D elli:\n"
+    f"  cmaregen : evals={state.evaluations:4d}, best f={best_cmaregen:.3e}, sigma={state.sigma:.3e}\n"
+    f"  pycma    : evals={es.countevals:4d}, best f={es.result.fbest:.3e}, sigma={es.sigma:.3e}"
+)
+```
+
+## Deterministic numerical parity (`cmaregen` vs `cma.purecma`)
+
+To compare the mathematical core without RNG or eigenvector-sign noise, we check:
+
+1. **Strategy parameters** across nine `(dimension, popsize)` configurations.
+2. **State trajectories** when identical deterministic candidate points are passed to
+   both `cmaregen.tell` and `purecma.CMAES.tell` (with `lazy_gap_evals = 0` so both
+   update the eigensystem at every step).
+
+```{python}
+def rel_diff(a: float, b: float) -> float:
+    return abs(a - b) / max(abs(a), abs(b), 1e-300)
+
+
+param_cases = [
+    (1, None), (2, None), (5, None), (10, None), (40, None),
+    (3, 12), (4, 7), (6, 2), (1, 100),
+]
+param_labels = []
+param_errors = []
+for n, pop in param_cases:
+    ref = purecma.CMAESParameters(n, pop)
+    mine = cmaregen.strategy_parameters(n, pop)
+    assert (ref.lam, ref.mu) == (mine.popsize, mine.mu)
+    pairs = [
+        (ref.mueff, mine.mueff),
+        (ref.cc, mine.cc),
+        (ref.cs, mine.cs),
+        (ref.c1, mine.c1),
+        (ref.cmu, mine.cmu),
+        (ref.damps, mine.damps),
+        *zip(ref.weights[: ref.mu], mine.weights),
+    ]
+    param_labels.append(f"N={n}" if pop is None else f"N={n}, λ={pop}")
+    param_errors.append(max(rel_diff(a, b) for a, b in pairs))
+
+
+def deterministic_points(mean, sigma, popsize, step_idx):
+    return [
+        [
+            mean[i] + sigma * math.sin(1 + 3 * k + 7 * i + 11 * step_idx)
+            for i in range(len(mean))
+        ]
+        for k in range(popsize)
+    ]
+
+
+traj_errors = {}
+n_steps = 15
+for dim, start in [
+    (2, [0.5, -0.5]),
+    (3, [0.0, 0.0, 0.0]),
+    (5, [1.0, 0.0, -1.0, 0.5, 2.0]),
+]:
+    es = purecma.CMAES(start, 0.3)
+    es.params.lazy_gap_evals = 0
+    par = cmaregen.strategy_parameters(dim)
+    state = cmaregen.initial_state(start, 0.3)
+    step_errs = []
+    for t in range(n_steps):
+        es.C.update_eigensystem(es.counteval, 0)
+        xs = deterministic_points(es.xmean, es.sigma, es.params.lam, t)
+        fs = [cmaregen.rosenbrock(x) for x in xs]
+        state = cmaregen.tell(state, xs, fs, par)
+        es.tell(xs, fs)
+        pairs = (
+            list(zip(es.xmean, state.mean))
+            + [(es.sigma, state.sigma)]
+            + list(zip(es.ps, state.path_sigma))
+            + list(zip(es.pc, state.path_c))
+            + [(es.C[i][j], state.covariance[i][j]) for i in range(dim) for j in range(dim)]
+        )
+        step_errs.append(max(abs(a - b) / max(1.0, abs(a)) for a, b in pairs))
+    traj_errors[f"{dim}D"] = step_errs
+
+print(f"Max parameter relative difference (9 cases): {max(param_errors):.2e}")
+for label, errs in traj_errors.items():
+    print(f"Max state difference over {n_steps} steps ({label}): {max(errs):.2e}")
+```
+
+```{python}
+#| label: fig-parity
+#| fig-cap: "Deterministic numerical parity between `cmaregen` and `cma.purecma`. Left: worst relative difference across all strategy parameters for nine `(N, popsize)` configurations. Right: worst relative difference across `mean`, `sigma`, `path_sigma`, `path_c`, and `covariance` over 15 identical-input steps on Rosenbrock."
+#| echo: false
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 3.8))
+
+eps = np.finfo(float).eps
+y_pos = np.arange(len(param_labels))
+plot_param_widths = [max(e - 1e-17, 0.0) for e in param_errors]
+ax1.barh(y_pos, plot_param_widths, left=1e-17, color=COLORS["cmaregen"], alpha=0.85)
+for y, err in zip(y_pos, param_errors):
+    if err == 0.0:
+        ax1.text(1.4e-17, y, "0.0 (exact)", va="center", ha="left", fontsize=8, color="#444444")
+    else:
+        ax1.text(err * 1.25, y, f"{err:.2e}", va="center", ha="left", fontsize=8, color="#222222")
+ax1.axvline(eps, color="#444444", linestyle="--", linewidth=1.0, label=f"float64 ε ≈ {eps:.1e}")
+ax1.set_xscale("log")
+ax1.set_xlim(1e-17, 1e-13)
+ax1.set_yticks(y_pos, param_labels)
+ax1.invert_yaxis()
+ax1.set_xlabel("Max relative difference")
+ax1.set_title("Strategy parameters")
+ax1.legend(loc="lower right", fontsize=8.5)
+
+steps_axis = np.arange(1, n_steps + 1)
+for label, errs in traj_errors.items():
+    ax2.semilogy(steps_axis, [max(e, 1e-17) for e in errs], marker="o", markersize=4, label=label)
+ax2.axhline(eps, color="#444444", linestyle="--", linewidth=1.0, label="float64 ε")
+ax2.set_ylim(1e-17, 1e-12)
+ax2.set_xlabel("Step")
+ax2.set_ylabel("Max state difference")
+ax2.set_title("Multi-step state parity (Rosenbrock)")
+ax2.legend(loc="lower right", fontsize=8.5)
+
+fig.tight_layout()
+plt.show()
+```
+
+All strategy parameters agree to within a few units in the last place ($\le 10^{-15}$),
+and the full state (`mean`, `sigma`, both evolution paths, and every entry of the
+covariance matrix) stays within $\sim 10^{-15}$–$10^{-14}$ across 15 coupled steps.
+
+## Multi-seed convergence on standard benchmarks
+
+Next we compare full end-to-end optimisation across **12 seeds** on four 5-dimensional
+benchmarks (`sphere`, `tablet`, `elli`, and `rosenbrock`), targeting
+$f_{\text{target}} = 10^{-8}$.
+
+```{python}
+def run_trace(solver: str, fn, x0, sigma0: float, seed: int, ftarget: float, maxfevals: int):
+    """Run one solver and return (evals_trace, best_f_trace, elapsed_sec, final_evals, best_f)."""
+    t0 = time.perf_counter()
+    evals_trace: list[int] = []
+    f_trace: list[float] = []
+    best_f = float("inf")
+
+    if solver == "cmaregen":
+        dim = len(x0)
+        params = cmaregen.strategy_parameters(dim)
+        state = cmaregen.initial_state(x0, sigma0)
+        rng = random.Random(seed)
+        while True:
+            pts = cmaregen.ask(state, params, rng)
+            vals = [fn(p) for p in pts]
+            state = cmaregen.tell(state, pts, vals, params)
+            lowest = min(vals)
+            if lowest < best_f:
+                best_f = lowest
+            evals_trace.append(state.evaluations)
+            f_trace.append(best_f)
+            eigs, _ = cmaregen.eigh(state.covariance)
+            if (
+                best_f <= ftarget
+                or state.evaluations >= maxfevals
+                or eigs[-1] > 1e14 * eigs[0]
+                or max(vals) - lowest < 1e-12
+                or state.sigma * eigs[-1] ** 0.5 < 1e-11
+            ):
+                break
+        final_evals = state.evaluations
+
+    elif solver == "purecma":
+        es = purecma.CMAES(
+            list(x0),
+            sigma0,
+            ftarget=ftarget,
+            maxfevals=maxfevals,
+            randn=random.Random(seed).normalvariate,
+        )
+        while not es.stop():
+            pts = es.ask()
+            vals = [fn(p) for p in pts]
+            es.tell(pts, vals)
+            lowest = min(vals)
+            if lowest < best_f:
+                best_f = lowest
+            evals_trace.append(es.counteval)
+            f_trace.append(best_f)
+        final_evals = es.counteval
+
+    elif solver == "pycma":
+        es = cma.CMAEvolutionStrategy(
+            list(x0),
+            sigma0,
+            {
+                "seed": seed,
+                "ftarget": ftarget,
+                "maxfevals": maxfevals,
+                "verbose": -9,
+                "verb_log": 0,
+            },
+        )
+        while not es.stop():
+            pts = es.ask()
+            vals = [fn(p) for p in pts]
+            es.tell(pts, vals)
+            best_f = min(best_f, float(min(vals)))
+            evals_trace.append(es.countevals)
+            f_trace.append(best_f)
+        final_evals = es.countevals
+
+    else:
+        raise ValueError(solver)
+
+    elapsed = time.perf_counter() - t0
+    return evals_trace, f_trace, elapsed, final_evals, best_f
+
+
+BENCHMARKS = [
+    ("sphere (5D)", cmaregen.sphere, [2.0, -1.5, 1.0, -2.5, 0.5], 0.8, 4000),
+    ("tablet (5D)", cmaregen.tablet, [1.5, -1.0, 2.0, -0.5, 1.0], 0.8, 6000),
+    ("elli (5D)", cmaregen.elli, [1.0, 1.0, 1.0, 1.0, 1.0], 0.8, 8000),
+    ("rosenbrock (5D)", cmaregen.rosenbrock, [0.0, 0.0, 0.0, 0.0, 0.0], 0.5, 8000),
+]
+SEEDS = list(range(1, 13))
+FTARGET = 1e-8
+
+results_5d = {}
+for name, fn, x0, sigma0, maxfevals in BENCHMARKS:
+    results_5d[name] = {}
+    for solver in ("cmaregen", "purecma", "pycma"):
+        runs = [run_trace(solver, fn, x0, sigma0, s, FTARGET, maxfevals) for s in SEEDS]
+        results_5d[name][solver] = runs
+
+print(f"{'Problem':16s} {'Solver':10s} {'Success':>8s} {'Med evals (IQR)':>18s} {'Med final f':>12s} {'Med ms':>8s}")
+print("-" * 78)
+for name, *_ in BENCHMARKS:
+    for solver in ("cmaregen", "purecma", "pycma"):
+        runs = results_5d[name][solver]
+        succ = sum(1 for r in runs if r[4] <= FTARGET)
+        evals = np.array([r[3] for r in runs])
+        finals = np.array([r[4] for r in runs])
+        ms = np.array([r[2] * 1e3 for r in runs])
+        q25, q50, q75 = np.percentile(evals, [25, 50, 75])
+        print(
+            f"{name:16s} {solver:10s} {succ:2d}/{len(SEEDS):<5d} "
+            f"{q50:6.0f} ({q25:4.0f}-{q75:4.0f})  {np.median(finals):12.2e} {np.median(ms):8.1f}"
+        )
+```
+
+```{python}
+#| label: fig-convergence
+#| fig-cap: "Convergence curves across 12 seeds on four 5D benchmark functions (target $f = 10^{-8}$). Solid lines show the median best-so-far objective value; shaded bands span the 25th to 75th percentiles."
+#| echo: false
+fig, axes = plt.subplots(2, 2, figsize=(10.5, 7.2))
+
+for ax, (name, _fn, _x0, _s0, _maxf) in zip(axes.flat, BENCHMARKS):
+    max_e = max(
+        max(r[0][-1] for r in results_5d[name][s])
+        for s in ("cmaregen", "purecma", "pycma")
+    )
+    grid = np.linspace(1, max_e, 250)
+    for solver in ("cmaregen", "purecma", "pycma"):
+        curves = []
+        for ev, fv, *_ in results_5d[name][solver]:
+            # Carry the final achieved best f forward once a run hits ftarget early.
+            interp = np.interp(grid, ev, fv, left=fv[0], right=fv[-1])
+            curves.append(np.maximum(interp, 1e-12))
+        arr = np.vstack(curves)
+        q25, q50, q75 = np.percentile(arr, [25, 50, 75], axis=0)
+        ax.semilogy(grid, q50, color=COLORS[solver], label=LABELS[solver], linewidth=1.8)
+        ax.fill_between(grid, q25, q75, color=COLORS[solver], alpha=0.16)
+    ax.axhline(FTARGET, color="#666666", linestyle=":", linewidth=1.0)
+    ax.set_title(name)
+    ax.set_xlabel("Function evaluations")
+    ax.set_ylabel("Best f(x)")
+    ax.set_ylim(1e-9, None)
+
+handles, labels = axes[0, 0].get_legend_handles_labels()
+fig.legend(handles, labels, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 1.01))
+fig.tight_layout(rect=(0, 0, 1, 0.95))
+plt.show()
+```
+
+Across all four 5D benchmarks, `cmaregen` and `cma.purecma` have nearly overlapping
+convergence curves and evaluation budgets, confirming that `cmaregen` reproduces
+`purecma`'s optimisation behaviour faithfully. Full `pycma` typically reaches the target
+in fewer evaluations on ill-conditioned problems (`tablet`, `elli`, `rosenbrock`) thanks
+to its active (negative-weight) covariance updates.
+
+## Geometry and internal adaptation
+
+### 2D Rosenbrock trajectory and covariance ellipses
+
+Visualising a 2D Rosenbrock run shows how CMA-ES elongates and rotates its sampling
+distribution to follow the narrow curved valley toward $(1, 1)$:
+
+```{python}
+#| label: fig-rosenbrock-2d
+#| fig-cap: "2D Rosenbrock trajectories starting from $(-1.5, 1.5)$ with $\\sigma_0 = 0.5$. The contours show $\\log_{10}(f(x) + 10^{-3})$; ellipses show $1\\sigma$ level sets of $\\sigma^2 C$ sampled along the `cmaregen` trajectory."
+def trace_2d(solver: str, x0, sigma0: float, seed: int = 3, ftarget: float = 1e-8):
+    means = [tuple(x0)]
+    ellipses = []
+    if solver == "cmaregen":
+        params = cmaregen.strategy_parameters(2)
+        state = cmaregen.initial_state(x0, sigma0)
+        rng = random.Random(seed)
+        ellipses.append((state.mean, state.sigma, state.covariance))
+        step = 0
+        while state.evaluations < 2000:
+            pts = cmaregen.ask(state, params, rng)
+            vals = [cmaregen.rosenbrock(p) for p in pts]
+            state = cmaregen.tell(state, pts, vals, params)
+            means.append(state.mean)
+            step += 1
+            if step in (1, 8, 18, 32, 55):
+                ellipses.append((state.mean, state.sigma, state.covariance))
+            if min(vals) <= ftarget:
+                break
+    elif solver == "purecma":
+        es = purecma.CMAES(list(x0), sigma0, ftarget=ftarget, maxfevals=2000,
+                           randn=random.Random(seed).normalvariate)
+        while not es.stop():
+            pts = es.ask()
+            es.tell(pts, [cmaregen.rosenbrock(p) for p in pts])
+            means.append(tuple(es.xmean))
+    elif solver == "pycma":
+        es = cma.CMAEvolutionStrategy(
+            list(x0), sigma0,
+            {"seed": seed, "ftarget": ftarget, "maxfevals": 2000, "verbose": -9, "verb_log": 0},
+        )
+        while not es.stop():
+            pts = es.ask()
+            es.tell(pts, [cmaregen.rosenbrock(p) for p in pts])
+            means.append(tuple(float(v) for v in es.mean))
+    return np.array(means), ellipses
+
+
+start_2d = [-1.5, 1.5]
+m_cma, ell_cma = trace_2d("cmaregen", start_2d, 0.5, seed=3)
+m_pure, _ = trace_2d("purecma", start_2d, 0.5, seed=3)
+m_full, _ = trace_2d("pycma", start_2d, 0.5, seed=3)
+
+gx = np.linspace(-2.0, 2.0, 220)
+gy = np.linspace(-0.5, 2.5, 220)
+XX, YY = np.meshgrid(gx, gy)
+ZZ = 100.0 * (XX**2 - YY) ** 2 + (XX - 1.0) ** 2
+
+fig, ax = plt.subplots(figsize=(7.6, 5.2))
+ax.contourf(XX, YY, np.log10(ZZ + 1e-3), levels=24, cmap="Greys", alpha=0.45)
+ax.contour(XX, YY, np.log10(ZZ + 1e-3), levels=12, colors="#999999", linewidths=0.5, alpha=0.6)
+
+for solver, path in [("cmaregen", m_cma), ("purecma", m_pure), ("pycma", m_full)]:
+    ax.plot(path[:, 0], path[:, 1], color=COLORS[solver], label=LABELS[solver], linewidth=1.8)
+
+for mean, sig, cov in ell_cma:
+    eigs, basis = cmaregen.eigh(cov)
+    # Major axis is eigenvector 1 (largest eigenvalue).
+    angle = math.degrees(math.atan2(basis[1][1], basis[0][1]))
+    width = 2.0 * sig * math.sqrt(max(eigs[1], 1e-30))
+    height = 2.0 * sig * math.sqrt(max(eigs[0], 1e-30))
+    patch = Ellipse(
+        xy=mean,
+        width=width,
+        height=height,
+        angle=angle,
+        facecolor="none",
+        edgecolor=COLORS["cmaregen"],
+        linewidth=1.2,
+        linestyle="--",
+        alpha=0.85,
+    )
+    ax.add_patch(patch)
+
+ax.scatter([start_2d[0]], [start_2d[1]], color="black", s=55, zorder=5, label="Start (-1.5, 1.5)")
+ax.scatter([1.0], [1.0], color="#d62728", marker="*", s=140, zorder=6, label="Optimum (1, 1)")
+ax.set_xlim(-2.0, 2.0)
+ax.set_ylim(-0.5, 2.5)
+ax.set_xlabel("$x_1$")
+ax.set_ylabel("$x_2$")
+ax.set_title("2D Rosenbrock trajectories & cmaregen 1σ covariance ellipses")
+ax.legend(loc="lower left", fontsize=8.5, framealpha=0.9)
+fig.tight_layout()
+plt.show()
+```
+
+### Step-size ($\sigma$) and covariance axis-ratio adaptation
+
+On the 5D ellipsoid function (`elli`), coordinate weights span six orders of magnitude
+($1$ to $10^6$), so an ideal inverse-Hessian covariance matrix has an axis ratio
+$\sqrt{\lambda_{\max}/\lambda_{\min}} \approx 10^3$. Plotting $\sigma$ and the axis
+ratio over evaluations shows `cmaregen` learning that exact curvature:
+
+```{python}
+#| label: fig-dynamics
+#| fig-cap: "Internal adaptation on 5D `elli` (condition number $10^6$, true axis ratio $10^3$). Left: global step size $\\sigma$. Right: covariance axis ratio $\\sqrt{\\lambda_{\\max}/\\lambda_{\\min}}$, climbing to $\\approx 10^3$ before converging."
+def trace_dynamics(solver: str, seed: int = 2):
+    x0 = [1.0] * 5
+    sigma0 = 0.8
+    ftarget = 1e-8
+    evals, sigmas, ratios = [], [], []
+    if solver == "cmaregen":
+        params = cmaregen.strategy_parameters(5)
+        state = cmaregen.initial_state(x0, sigma0)
+        rng = random.Random(seed)
+        while state.evaluations < 6000:
+            pts = cmaregen.ask(state, params, rng)
+            vals = [cmaregen.elli(p) for p in pts]
+            state = cmaregen.tell(state, pts, vals, params)
+            eigs, _ = cmaregen.eigh(state.covariance)
+            evals.append(state.evaluations)
+            sigmas.append(state.sigma)
+            ratios.append(math.sqrt(eigs[-1] / eigs[0]))
+            if min(vals) <= ftarget:
+                break
+    elif solver == "purecma":
+        es = purecma.CMAES(x0, sigma0, ftarget=ftarget, maxfevals=6000,
+                           randn=random.Random(seed).normalvariate)
+        while not es.stop():
+            pts = es.ask()
+            es.tell(pts, [cmaregen.elli(p) for p in pts])
+            es.C.update_eigensystem(es.counteval, 0)
+            eigs = sorted(es.C.eigenvalues)
+            evals.append(es.counteval)
+            sigmas.append(es.sigma)
+            ratios.append(math.sqrt(eigs[-1] / eigs[0]))
+    elif solver == "pycma":
+        es = cma.CMAEvolutionStrategy(
+            x0, sigma0,
+            {"seed": seed, "ftarget": ftarget, "maxfevals": 6000, "verbose": -9, "verb_log": 0},
+        )
+        while not es.stop():
+            pts = es.ask()
+            es.tell(pts, [cmaregen.elli(p) for p in pts])
+            evals.append(es.countevals)
+            sigmas.append(es.sigma)
+            ratios.append(float(es.D.max() / es.D.min()))
+    return evals, sigmas, ratios
+
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 3.9))
+for solver in ("cmaregen", "purecma", "pycma"):
+    ev, sig, ar = trace_dynamics(solver, seed=2)
+    ax1.semilogy(ev, sig, color=COLORS[solver], label=LABELS[solver], linewidth=1.7)
+    ax2.semilogy(ev, ar, color=COLORS[solver], label=LABELS[solver], linewidth=1.7)
+
+ax2.axhline(1e3, color="#555555", linestyle="--", linewidth=1.0, label="True axis ratio ($10^3$)")
+ax1.set_title("Step-size adaptation on 5D elli")
+ax1.set_xlabel("Function evaluations")
+ax1.set_ylabel("Step size σ")
+ax1.legend(loc="lower left", fontsize=8.5)
+
+ax2.set_title("Covariance axis-ratio adaptation on 5D elli")
+ax2.set_xlabel("Function evaluations")
+ax2.set_ylabel(r"Axis ratio $\sqrt{\lambda_{\max}/\lambda_{\min}}$")
+ax2.legend(loc="lower right", fontsize=8.5)
+
+fig.tight_layout()
+plt.show()
+```
+
+## Dimension scaling: evaluations and wall-clock runtime
+
+Finally, we benchmark `sphere` and `rosenbrock` across dimensions $N \in \{2, 5, 10\}$
+(8 seeds each, $f_{\text{target}} = 10^{-8}$) to compare both sample efficiency
+(evaluations to target) and wall-clock cost:
+
+```{python}
+dims = [2, 5, 10]
+scale_seeds = list(range(1, 9))
+scaling = {"sphere": {}, "rosenbrock": {}}
+
+for fname, fn, x0_fn, s0, budget_fn in [
+    ("sphere", cmaregen.sphere, lambda n: [1.0] * n, 0.8, lambda n: 2000 * n),
+    ("rosenbrock", cmaregen.rosenbrock, lambda n: [0.0] * n, 0.5, lambda n: 3000 * n),
+]:
+    for solver in ("cmaregen", "purecma", "pycma"):
+        med_evals, med_ms = [], []
+        for n in dims:
+            runs = [
+                run_trace(solver, fn, x0_fn(n), s0, s, 1e-8, budget_fn(n))
+                for s in scale_seeds
+            ]
+            med_evals.append(float(np.median([r[3] for r in runs])))
+            med_ms.append(float(np.median([r[2] * 1e3 for r in runs])))
+        scaling[fname][solver] = (med_evals, med_ms)
+
+print(f"{'Problem':11s} {'Dim':>3s} {'cmaregen evals/ms':>20s} {'purecma evals/ms':>20s} {'pycma evals/ms':>20s}")
+print("-" * 78)
+for fname in ("sphere", "rosenbrock"):
+    for idx, n in enumerate(dims):
+        row = []
+        for solver in ("cmaregen", "purecma", "pycma"):
+            e, ms = scaling[fname][solver]
+            row.append(f"{e[idx]:6.0f} / {ms[idx]:6.1f}ms")
+        print(f"{fname:11s} {n:3d} {row[0]:>20s} {row[1]:>20s} {row[2]:>20s}")
+```
+
+```{python}
+#| label: fig-scaling
+#| fig-cap: "Dimension scaling across $N \\in \\{2, 5, 10\\}$ (median of 8 seeds, target $f = 10^{-8}$). Top row: median function evaluations to target. Bottom row: median wall-clock runtime in milliseconds (log scale)."
+#| echo: false
+fig, axes = plt.subplots(2, 2, figsize=(10.5, 6.8), sharex=True)
+x_pos = np.arange(len(dims))
+width = 0.25
+offsets = {"cmaregen": -width, "purecma": 0.0, "pycma": width}
+
+for col, fname in enumerate(("sphere", "rosenbrock")):
+    ax_eval = axes[0, col]
+    ax_time = axes[1, col]
+    for solver in ("cmaregen", "purecma", "pycma"):
+        med_evals, med_ms = scaling[fname][solver]
+        ax_eval.bar(
+            x_pos + offsets[solver],
+            med_evals,
+            width=width,
+            color=COLORS[solver],
+            label=LABELS[solver],
+            alpha=0.9,
+        )
+        ax_time.bar(
+            x_pos + offsets[solver],
+            med_ms,
+            width=width,
+            color=COLORS[solver],
+            label=LABELS[solver],
+            alpha=0.9,
+        )
+    ax_eval.set_title(f"{fname}: evaluations to $10^{{-8}}$")
+    ax_eval.set_ylabel("Median evaluations")
+    ax_time.set_title(f"{fname}: wall-clock runtime")
+    ax_time.set_ylabel("Median runtime (ms)")
+    ax_time.set_yscale("log")
+    ax_time.set_xticks(x_pos, [f"N = {n}" for n in dims])
+
+handles, labels = axes[0, 0].get_legend_handles_labels()
+fig.legend(handles, labels, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 1.01))
+fig.tight_layout(rect=(0, 0, 1, 0.95))
+plt.show()
+```
+
+## Takeaways
+
+- **Numerical fidelity**: Given identical candidate points, `cmaregen` reproduces
+  `cma.purecma` strategy parameters and multi-step state updates to machine precision
+  ($\sim 10^{-15}$).
+- **Sample efficiency**: End-to-end evaluation counts of `cmaregen` match `cma.purecma`
+  across `sphere`, `tablet`, `elli`, and `rosenbrock`. Full `pycma` saves evaluations on
+  harder / higher-dimensional problems because it uses active (negative-weight)
+  covariance updates.
+- **Runtime trade-off**: Because `cmaregen` runs a pure-Python cyclic Jacobi
+  eigendecomposition on every step (both in `ask` and in `tell`) with zero external
+  dependencies, it is fast and self-contained for small-to-moderate dimensions
+  ($N \lesssim 10$), whereas `purecma`'s delayed eigendecomposition and full `pycma`'s
+  NumPy/LAPACK backend pull ahead in wall-clock time as $N$ grows.

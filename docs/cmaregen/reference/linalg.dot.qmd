@@ -1,0 +1,39 @@
+# linalg.dot { #cmaregen.linalg.dot }
+
+```python
+linalg.dot(matrix, vector, transpose=False)
+```
+
+Return the product of `matrix` with `vector`.
+
+``matrix[i]`` is row ``i``. With ``transpose=True`` the transposed matrix is used, so
+that the result is the sum of ``vector[i]`` times row ``i``.
+
+## Parameters {.doc-section .doc-section-parameters}
+
+| Name      | Type                                                       | Description                                                                                         | Default    |
+|-----------|------------------------------------------------------------|-----------------------------------------------------------------------------------------------------|------------|
+| matrix    | [Matrix](`cmaregen.linalg.Matrix`)                         | A matrix as a sequence of rows of equal length.                                                     | _required_ |
+| vector    | [Sequence](`collections.abc.Sequence`)\[[float](`float`)\] | A vector with one coordinate for each column of the matrix, or for each row if `transpose` is true. | _required_ |
+| transpose | [bool](`bool`)                                             | Whether the transposed matrix is multiplied.                                                        | `False`    |
+
+## Returns {.doc-section .doc-section-returns}
+
+| Name   | Type                               | Description                         |
+|--------|------------------------------------|-------------------------------------|
+|        | [list](`list`)\[[float](`float`)\] | list[float]: The product, a vector. |
+
+## Raises {.doc-section .doc-section-raises}
+
+| Name   | Type                       | Description                                        |
+|--------|----------------------------|----------------------------------------------------|
+|        | [ValueError](`ValueError`) | If the length of `vector` does not fit the matrix. |
+
+## Examples {.doc-section .doc-section-examples}
+
+```{python}
+from cmaregen.linalg import dot
+
+matrix = [[1, 2, 3], [4, 5, 6]]
+print(dot(matrix, [1, 0, 1]), dot(matrix, [1, 1], transpose=True))
+```

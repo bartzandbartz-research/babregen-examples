@@ -1,0 +1,36 @@
+# objectives.tablet { #cmaregen.objectives.tablet }
+
+```python
+objectives.tablet(x)
+```
+
+Return the value of the tablet function at `x`.
+
+The first coordinate has the weight 1e6 and every other coordinate the weight 1; the
+value is the sum of ``weight * x[i]**2``. The minimum is 0 at the origin.
+
+## Parameters {.doc-section .doc-section-parameters}
+
+| Name   | Type                                                       | Description                                   | Default    |
+|--------|------------------------------------------------------------|-----------------------------------------------|------------|
+| x      | [Sequence](`collections.abc.Sequence`)\[[float](`float`)\] | The point, a sequence of at least one number. | _required_ |
+
+## Returns {.doc-section .doc-section-returns}
+
+| Name   | Type             | Description                        |
+|--------|------------------|------------------------------------|
+| float  | [float](`float`) | ``1e6 * x[0]**2 + x[1]**2 + ...``. |
+
+## Raises {.doc-section .doc-section-raises}
+
+| Name   | Type                       | Description      |
+|--------|----------------------------|------------------|
+|        | [ValueError](`ValueError`) | If `x` is empty. |
+
+## Examples {.doc-section .doc-section-examples}
+
+```{python}
+from cmaregen.objectives import tablet
+
+print(tablet([1, 2]))
+```

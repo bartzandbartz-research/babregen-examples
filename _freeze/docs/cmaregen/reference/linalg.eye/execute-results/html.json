@@ -1,0 +1,12 @@
+{
+  "hash": "6cd1a79312434f7831b42e2367f7f689",
+  "result": {
+    "engine": "jupyter",
+    "markdown": "---\ntitle: linalg.eye\n---\n\n\n\n```python\nlinalg.eye(dimension)\n```\n\nReturn the identity matrix with `dimension` rows.\n\nEvery row is a list of its own, so a change of one row leaves the others as they are.\n\n## Parameters {.doc-section .doc-section-parameters}\n\n| Name      | Type         | Description                                | Default    |\n|-----------|--------------|--------------------------------------------|------------|\n| dimension | [int](`int`) | Number of rows and of columns, at least 1. | _required_ |\n\n## Returns {.doc-section .doc-section-returns}\n\n| Name   | Type                                                 | Description                                                               |\n|--------|------------------------------------------------------|---------------------------------------------------------------------------|\n|        | [list](`list`)\\[[list](`list`)\\[[float](`float`)\\]\\] | list[list[float]]: The matrix with 1.0 on the diagonal and 0.0 elsewhere. |\n\n## Raises {.doc-section .doc-section-raises}\n\n| Name   | Type                       | Description                       |\n|--------|----------------------------|-----------------------------------|\n|        | [ValueError](`ValueError`) | If `dimension` is smaller than 1. |\n\n## Examples {.doc-section .doc-section-examples}\n\n\n::: {#ed7be06f .cell execution_count=1}\n``` {.python .cell-code}\nfrom cmaregen.linalg import eye\n\nprint(eye(2))\n```\n\n::: {.cell-output .cell-output-stdout}\n```\n[[1.0, 0.0], [0.0, 1.0]]\n```\n:::\n:::\n\n\n",
+    "supporting": [
+      "linalg.eye_files"
+    ],
+    "filters": [],
+    "includes": {}
+  }
+}

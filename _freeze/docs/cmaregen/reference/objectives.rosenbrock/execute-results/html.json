@@ -1,0 +1,12 @@
+{
+  "hash": "3f50c3d426f59b1618a658df7bf86bf4",
+  "result": {
+    "engine": "jupyter",
+    "markdown": "---\ntitle: objectives.rosenbrock\n---\n\n\n\n```python\nobjectives.rosenbrock(x)\n```\n\nReturn the value of the Rosenbrock function at `x`.\n\nThe value is the sum over ``i`` from 0 to ``n - 2`` of\n``100 * (x[i]**2 - x[i + 1])**2 + (x[i] - 1)**2``. The minimum is 0 at the point whose\ncoordinates are all 1.\n\n## Parameters {.doc-section .doc-section-parameters}\n\n| Name   | Type                                                       | Description                                    | Default    |\n|--------|------------------------------------------------------------|------------------------------------------------|------------|\n| x      | [Sequence](`collections.abc.Sequence`)\\[[float](`float`)\\] | The point, a sequence of at least two numbers. | _required_ |\n\n## Returns {.doc-section .doc-section-returns}\n\n| Name   | Type             | Description                |\n|--------|------------------|----------------------------|\n| float  | [float](`float`) | The value of the function. |\n\n## Raises {.doc-section .doc-section-raises}\n\n| Name   | Type                       | Description                            |\n|--------|----------------------------|----------------------------------------|\n|        | [ValueError](`ValueError`) | If `x` has fewer than two coordinates. |\n\n## Examples {.doc-section .doc-section-examples}\n\n\n::: {#9676f219 .cell execution_count=1}\n``` {.python .cell-code}\nfrom cmaregen.objectives import rosenbrock\n\nprint(rosenbrock([1, 1, 1]), rosenbrock([0, 0]))\n```\n\n::: {.cell-output .cell-output-stdout}\n```\n0 1\n```\n:::\n:::\n\n\n",
+    "supporting": [
+      "objectives.rosenbrock_files"
+    ],
+    "filters": [],
+    "includes": {}
+  }
+}

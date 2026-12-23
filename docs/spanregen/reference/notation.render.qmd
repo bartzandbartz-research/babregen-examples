@@ -1,0 +1,39 @@
+# notation.render { #spanregen.notation.render }
+
+```python
+notation.render(spans)
+```
+
+Return the canonical text of the set of integers that `spans` cover.
+
+The text lists the spans of the normal form in increasing order, separated by a
+comma without a space. A span of one integer is written as that integer, every
+other span as ``lo..hi``. The empty set is the empty string.
+
+## Parameters {.doc-section .doc-section-parameters}
+
+| Name   | Type                                                                    | Description                                           | Default    |
+|--------|-------------------------------------------------------------------------|-------------------------------------------------------|------------|
+| spans  | [Iterable](`collections.abc.Iterable`)\[[Span](`spanregen.span.Span`)\] | Any iterable of spans; it need not be in normal form. | _required_ |
+
+## Returns {.doc-section .doc-section-returns}
+
+| Name   | Type         | Description                                                          |
+|--------|--------------|----------------------------------------------------------------------|
+| str    | [str](`str`) | The canonical text, for which ``parse(render(spans))`` is the normal |
+|        | [str](`str`) | form of `spans`.                                                     |
+
+## Raises {.doc-section .doc-section-raises}
+
+| Name   | Type                     | Description                                                   |
+|--------|--------------------------|---------------------------------------------------------------|
+|        | [TypeError](`TypeError`) | If `spans` is not iterable, or an item of it is not a `Span`. |
+
+## Examples {.doc-section .doc-section-examples}
+
+```{python}
+from spanregen.notation import render
+from spanregen.span import Span
+
+print(render([Span(10, 12), Span(7, 7), Span(-3, 0), Span(1, 2)]))
+```

@@ -1,0 +1,12 @@
+{
+  "hash": "69337a996b735df0ab68ec929fcca939",
+  "result": {
+    "engine": "jupyter",
+    "markdown": "---\ntitle: primes.nth_prime\n---\n\n\n\n```python\nprimes.nth_prime(n)\n```\n\nReturn the n-th prime number, counted from ``nth_prime(1) == 2``.\n\nThe sequence is 2, 3, 5, 7, 11, ...: no prime is skipped.\n\n## Parameters {.doc-section .doc-section-parameters}\n\n| Name   | Type         | Description                                   | Default    |\n|--------|--------------|-----------------------------------------------|------------|\n| n      | [int](`int`) | Index of the prime, an ``int`` of at least 1. | _required_ |\n\n## Returns {.doc-section .doc-section-returns}\n\n| Name   | Type         | Description            |\n|--------|--------------|------------------------|\n| int    | [int](`int`) | The n-th prime number. |\n\n## Raises {.doc-section .doc-section-raises}\n\n| Name   | Type                       | Description                                 |\n|--------|----------------------------|---------------------------------------------|\n|        | [TypeError](`TypeError`)   | If `n` is not an ``int``, or is a ``bool``. |\n|        | [ValueError](`ValueError`) | If `n` is smaller than 1.                   |\n\n## Examples {.doc-section .doc-section-examples}\n\n\n::: {#150ef997 .cell execution_count=1}\n``` {.python .cell-code}\nfrom mathregen.primes import nth_prime\n\nprint([nth_prime(n) for n in range(1, 11)])\n```\n\n::: {.cell-output .cell-output-stdout}\n```\n[2, 3, 5, 7, 11, 13, 17, 19, 23, 29]\n```\n:::\n:::\n\n\n",
+    "supporting": [
+      "primes.nth_prime_files"
+    ],
+    "filters": [],
+    "includes": {}
+  }
+}

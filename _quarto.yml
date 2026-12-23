@@ -1,0 +1,172 @@
+# SPDX-FileCopyrightText: 2026 bartzbeielstein
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Unified Quarto documentation for babregen-examples (mathregen, spanregen, cmaregen),
+# published locally to GitHub Pages (gh-pages branch) via `make docs` / `make docs-publish`.
+#
+# Build pipeline (`make docs`):
+#   1. docs/quartodoc_build.py  -> docs/<pkg>/reference/*.qmd + merged objects.json
+#   2. quartodoc interlinks     -> _inv/ (external Python stdlib inventory, when online)
+#   3. docs/pre-render.py       -> _variables.yml (package versions from pyproject.toml)
+#   4. quarto render            -> _site/
+#   5. docs/check_api_coverage.py & docs/check_site.py
+
+project:
+  type: website
+  output-dir: _site
+  # Explicit allowlist so Quarto never renders README.md, LICENSE, or package files.
+  render:
+    - "index.qmd"
+    - "docs/mathregen/*.qmd"
+    - "docs/mathregen/reference/*.qmd"
+    - "docs/spanregen/*.qmd"
+    - "docs/spanregen/reference/*.qmd"
+    - "docs/cmaregen/*.qmd"
+    - "docs/cmaregen/reference/*.qmd"
+  pre-render: python3 docs/pre-render.py
+
+filters:
+  - docs/interlinks.lua
+
+interlinks:
+  sources:
+    python:
+      url: "https://docs.python.org/3/"
+
+# `freeze: auto` re-executes a page only when its own source changes; the executed
+# output is committed in _freeze/ so a render is reproducible and fast.
+execute:
+  freeze: auto
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    code-copy: true
+
+website:
+  title: "babregen-examples"
+  description: "Complete, runnable example projects for babregen: mathregen, spanregen, and cmaregen"
+  site-url: "https://bartzandbartz-research.github.io/babregen-examples/"
+  repo-url: "https://github.com/bartzandbartz-research/babregen-examples"
+  navbar:
+    background: primary
+    search: true
+    right:
+      - text: "babregen docs"
+        href: "https://advm1.gm.fh-koeln.de/~bartz/babregen/"
+      - icon: github
+        href: "https://github.com/bartzandbartz-research/babregen-examples"
+        aria-label: "GitHub repository"
+  sidebar:
+    style: "docked"
+    search: false
+    collapse-level: 2
+    contents:
+      - text: "Home"
+        file: index.qmd
+      - section: "mathregen"
+        contents:
+          - text: "Overview"
+            file: docs/mathregen/index.qmd
+          - text: "Walkthrough & records"
+            file: docs/mathregen/walkthrough.qmd
+          - section: "API Reference"
+            contents:
+              - text: "Overview"
+                file: docs/mathregen/reference/index.qmd
+              - text: "fibonacci"
+                file: docs/mathregen/reference/fibonacci.fibonacci.qmd
+              - text: "nth_prime"
+                file: docs/mathregen/reference/primes.nth_prime.qmd
+      - section: "spanregen"
+        contents:
+          - text: "Overview"
+            file: docs/spanregen/index.qmd
+          - text: "Walkthrough & records"
+            file: docs/spanregen/walkthrough.qmd
+          - section: "API Reference"
+            contents:
+              - text: "Overview"
+                file: docs/spanregen/reference/index.qmd
+              - text: "Span"
+                file: docs/spanregen/reference/span.Span.qmd
+              - text: "normalize"
+                file: docs/spanregen/reference/spanset.normalize.qmd
+              - text: "union"
+                file: docs/spanregen/reference/algebra.union.qmd
+              - text: "intersection"
+                file: docs/spanregen/reference/algebra.intersection.qmd
+              - text: "difference"
+                file: docs/spanregen/reference/algebra.difference.qmd
+              - text: "parse"
+                file: docs/spanregen/reference/notation.parse.qmd
+              - text: "render"
+                file: docs/spanregen/reference/notation.render.qmd
+      - section: "cmaregen"
+        contents:
+          - text: "Overview"
+            file: docs/cmaregen/index.qmd
+          - text: "Beginner's guide to cmaregen"
+            file: docs/cmaregen/beginner-guide.qmd
+          - text: "Tutorial: reproducing pycma"
+            file: docs/cmaregen/pycma-comparison.qmd
+          - text: "Walkthrough & records"
+            file: docs/cmaregen/walkthrough.qmd
+          - section: "API Reference"
+            contents:
+              - text: "Overview"
+                file: docs/cmaregen/reference/index.qmd
+              - section: "Test functions"
+                contents:
+                  - text: "sphere"
+                    file: docs/cmaregen/reference/objectives.sphere.qmd
+                  - text: "elli"
+                    file: docs/cmaregen/reference/objectives.elli.qmd
+                  - text: "tablet"
+                    file: docs/cmaregen/reference/objectives.tablet.qmd
+                  - text: "rosenbrock"
+                    file: docs/cmaregen/reference/objectives.rosenbrock.qmd
+              - section: "Strategy parameters"
+                contents:
+                  - text: "StrategyParameters"
+                    file: docs/cmaregen/reference/parameters.StrategyParameters.qmd
+                  - text: "strategy_parameters"
+                    file: docs/cmaregen/reference/parameters.strategy_parameters.qmd
+              - section: "Linear algebra"
+                contents:
+                  - text: "plus"
+                    file: docs/cmaregen/reference/linalg.plus.qmd
+                  - text: "minus"
+                    file: docs/cmaregen/reference/linalg.minus.qmd
+                  - text: "eye"
+                    file: docs/cmaregen/reference/linalg.eye.qmd
+                  - text: "dot"
+                    file: docs/cmaregen/reference/linalg.dot.qmd
+                  - text: "eigh"
+                    file: docs/cmaregen/reference/linalg.eigh.qmd
+              - section: "Selection and recombination"
+                contents:
+                  - text: "ranked"
+                    file: docs/cmaregen/reference/recombination.ranked.qmd
+                  - text: "new_mean"
+                    file: docs/cmaregen/reference/recombination.new_mean.qmd
+              - section: "State update"
+                contents:
+                  - text: "State"
+                    file: docs/cmaregen/reference/update.State.qmd
+                  - text: "initial_state"
+                    file: docs/cmaregen/reference/update.initial_state.qmd
+                  - text: "tell"
+                    file: docs/cmaregen/reference/update.tell.qmd
+              - section: "Sampling and loop"
+                contents:
+                  - text: "Result"
+                    file: docs/cmaregen/reference/strategy.Result.qmd
+                  - text: "ask"
+                    file: docs/cmaregen/reference/strategy.ask.qmd
+                  - text: "fmin"
+                    file: docs/cmaregen/reference/strategy.fmin.qmd
+  page-footer:
+    left: "babregen-examples · mathregen v{{< var mathregen_version >}} · spanregen v{{< var spanregen_version >}} · cmaregen v{{< var cmaregen_version >}} (AGPL-3.0-or-later)"
+    right: "Example projects for [babregen](https://advm1.gm.fh-koeln.de/~bartz/babregen/)"

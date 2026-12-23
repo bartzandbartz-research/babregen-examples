@@ -1,0 +1,49 @@
+# parameters.strategy_parameters { #cmaregen.parameters.strategy_parameters }
+
+```python
+parameters.strategy_parameters(dimension, popsize=None)
+```
+
+Return the default strategy parameters for a search space of `dimension` coordinates.
+
+With N for `dimension` and ``log`` for the natural logarithm, the fields are:
+
+- ``popsize``: the argument, or ``4 + int(3 * log(N))`` if it is ``None``;
+- ``mu = popsize // 2``;
+- ``weights``: weight ``k`` (from 0 to ``mu - 1``) is
+  ``log(popsize / 2 + 0.5) - log(k + 1)``, divided by the sum of these `mu` numbers;
+- ``mueff = 1 / sum(w**2 for w in weights)``;
+- ``cc = (4 + mueff / N) / (N + 4 + 2 * mueff / N)``;
+- ``cs = (mueff + 2) / (N + mueff + 5)``;
+- ``c1 = 2 / ((N + 1.3)**2 + mueff)``;
+- ``cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((N + 2)**2 + mueff))``;
+- ``damps = 2 * mueff / popsize + 0.3 + cs``.
+
+## Parameters {.doc-section .doc-section-parameters}
+
+| Name      | Type                 | Description                                                                                  | Default    |
+|-----------|----------------------|----------------------------------------------------------------------------------------------|------------|
+| dimension | [int](`int`)         | Number of coordinates of a point, an ``int`` of at least 1.                                  | _required_ |
+| popsize   | [int](`int`) \| None | Number of points sampled in one step, an ``int`` of at least 2, or ``None`` for the default. | `None`     |
+
+## Returns {.doc-section .doc-section-returns}
+
+| Name               | Type                                                           | Description                                                   |
+|--------------------|----------------------------------------------------------------|---------------------------------------------------------------|
+| StrategyParameters | [StrategyParameters](`cmaregen.parameters.StrategyParameters`) | The parameters, with `weights` as a ``tuple`` of `mu` floats. |
+
+## Raises {.doc-section .doc-section-raises}
+
+| Name   | Type                       | Description                                                                                                              |
+|--------|----------------------------|--------------------------------------------------------------------------------------------------------------------------|
+|        | [TypeError](`TypeError`)   | If `dimension` is not an ``int``, or if `popsize` is neither ``None`` nor an ``int``. A ``bool`` is not an ``int`` here. |
+|        | [ValueError](`ValueError`) | If `dimension` is smaller than 1 or `popsize` is smaller than 2.                                                         |
+
+## Examples {.doc-section .doc-section-examples}
+
+```{python}
+from cmaregen.parameters import strategy_parameters
+
+parameters = strategy_parameters(2)
+print(parameters.popsize, [round(w, 4) for w in parameters.weights])
+```

@@ -1,0 +1,12 @@
+{
+  "hash": "8117c52f285e7a2254ba5e86c8b48664",
+  "result": {
+    "engine": "jupyter",
+    "markdown": "---\ntitle: fibonacci.fibonacci\n---\n\n\n\n```python\nfibonacci.fibonacci(n)\n```\n\nReturn the n-th Fibonacci number, counted from ``fibonacci(0) == 0``.\n\nThe sequence is 0, 1, 1, 2, 3, 5, 8, ...: every value is the sum of the two before\nit. The result is exact for every index, because only integers are added.\n\n## Parameters {.doc-section .doc-section-parameters}\n\n| Name   | Type         | Description                                           | Default    |\n|--------|--------------|-------------------------------------------------------|------------|\n| n      | [int](`int`) | Index of the number, an ``int`` that is not negative. | _required_ |\n\n## Returns {.doc-section .doc-section-returns}\n\n| Name   | Type         | Description                |\n|--------|--------------|----------------------------|\n| int    | [int](`int`) | The n-th Fibonacci number. |\n\n## Raises {.doc-section .doc-section-raises}\n\n| Name   | Type                       | Description                                 |\n|--------|----------------------------|---------------------------------------------|\n|        | [TypeError](`TypeError`)   | If `n` is not an ``int``, or is a ``bool``. |\n|        | [ValueError](`ValueError`) | If `n` is negative.                         |\n\n## Examples {.doc-section .doc-section-examples}\n\n\n::: {#796253ac .cell execution_count=1}\n``` {.python .cell-code}\nfrom mathregen.fibonacci import fibonacci\n\nprint([fibonacci(n) for n in range(10)])\n```\n\n::: {.cell-output .cell-output-stdout}\n```\n[0, 1, 1, 2, 3, 5, 8, 13, 21, 34]\n```\n:::\n:::\n\n\n",
+    "supporting": [
+      "fibonacci.fibonacci_files"
+    ],
+    "filters": [],
+    "includes": {}
+  }
+}

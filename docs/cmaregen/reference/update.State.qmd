@@ -1,0 +1,29 @@
+# update.State { #cmaregen.update.State }
+
+```python
+update.State(mean, sigma, covariance, path_sigma, path_c, evaluations)
+```
+
+What a CMA-ES knows between two steps: a normal distribution and two paths.
+
+The object is a value: it cannot be changed, and `tell` returns a new one.
+
+## Parameters {.doc-section .doc-section-parameters}
+
+| Name        | Type                                                               | Description                                                                                  | Default    |
+|-------------|--------------------------------------------------------------------|----------------------------------------------------------------------------------------------|------------|
+| mean        | [tuple](`tuple`)\[[float](`float`), ...\]                          | The mean of the distribution, a ``tuple`` of N floats.                                       | _required_ |
+| sigma       | [float](`float`)                                                   | The step size, a positive ``float``.                                                         | _required_ |
+| covariance  | [tuple](`tuple`)\[[tuple](`tuple`)\[[float](`float`), ...\], ...\] | The covariance matrix C, a ``tuple`` of N rows that are tuples of N floats. It is symmetric. | _required_ |
+| path_sigma  | [tuple](`tuple`)\[[float](`float`), ...\]                          | The evolution path of the step size, a ``tuple`` of N floats.                                | _required_ |
+| path_c      | [tuple](`tuple`)\[[float](`float`), ...\]                          | The evolution path of the covariance matrix, a ``tuple`` of N floats.                        | _required_ |
+| evaluations | [int](`int`)                                                       | Number of points that were evaluated so far.                                                 | _required_ |
+
+## Examples {.doc-section .doc-section-examples}
+
+```{python}
+from cmaregen.update import initial_state
+
+state = initial_state([1.0, 2.0], 0.5)
+print(state.mean, state.sigma, state.covariance, state.evaluations)
+```

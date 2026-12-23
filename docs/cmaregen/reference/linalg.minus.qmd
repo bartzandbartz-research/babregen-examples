@@ -1,0 +1,34 @@
+# linalg.minus { #cmaregen.linalg.minus }
+
+```python
+linalg.minus(a, b)
+```
+
+Return the vector ``a - b``.
+
+## Parameters {.doc-section .doc-section-parameters}
+
+| Name   | Type                                                       | Description                  | Default    |
+|--------|------------------------------------------------------------|------------------------------|------------|
+| a      | [Sequence](`collections.abc.Sequence`)\[[float](`float`)\] | A vector.                    | _required_ |
+| b      | [Sequence](`collections.abc.Sequence`)\[[float](`float`)\] | A vector of the same length. | _required_ |
+
+## Returns {.doc-section .doc-section-returns}
+
+| Name   | Type                               | Description                                      |
+|--------|------------------------------------|--------------------------------------------------|
+|        | [list](`list`)\[[float](`float`)\] | list[float]: The differences of the coordinates. |
+
+## Raises {.doc-section .doc-section-raises}
+
+| Name   | Type                       | Description            |
+|--------|----------------------------|------------------------|
+|        | [ValueError](`ValueError`) | If the lengths differ. |
+
+## Examples {.doc-section .doc-section-examples}
+
+```{python}
+from cmaregen.linalg import minus
+
+print(minus([10, 20], [1, 2]))
+```

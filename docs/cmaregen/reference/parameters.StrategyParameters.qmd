@@ -1,0 +1,45 @@
+# parameters.StrategyParameters { #cmaregen.parameters.StrategyParameters }
+
+```python
+parameters.StrategyParameters(
+    dimension,
+    popsize,
+    mu,
+    weights,
+    mueff,
+    cc,
+    cs,
+    c1,
+    cmu,
+    damps,
+)
+```
+
+The fixed numbers of one CMA-ES for a search space of `dimension` coordinates.
+
+The object is a value: it cannot be changed, and two objects with equal fields are
+equal. `strategy_parameters` computes it; the class itself checks nothing.
+
+## Parameters {.doc-section .doc-section-parameters}
+
+| Name      | Type                                      | Description                                                                                       | Default    |
+|-----------|-------------------------------------------|---------------------------------------------------------------------------------------------------|------------|
+| dimension | [int](`int`)                              | Number of coordinates of a point, called N below.                                                 | _required_ |
+| popsize   | [int](`int`)                              | Number of points that are sampled in one step.                                                    | _required_ |
+| mu        | [int](`int`)                              | Number of the best points that form the new mean, ``popsize // 2``.                               | _required_ |
+| weights   | [tuple](`tuple`)\[[float](`float`), ...\] | The `mu` recombination weights as a ``tuple``, the largest first. They are positive and sum to 1. | _required_ |
+| mueff     | [float](`float`)                          | The variance effective selection mass, ``1 / sum(w**2 for w in weights)``.                        | _required_ |
+| cc        | [float](`float`)                          | Learning rate of the evolution path of the covariance matrix.                                     | _required_ |
+| cs        | [float](`float`)                          | Learning rate of the evolution path of the step size.                                             | _required_ |
+| c1        | [float](`float`)                          | Learning rate of the rank-one update of the covariance matrix.                                    | _required_ |
+| cmu       | [float](`float`)                          | Learning rate of the rank-mu update of the covariance matrix.                                     | _required_ |
+| damps     | [float](`float`)                          | Damping of the step size.                                                                         | _required_ |
+
+## Examples {.doc-section .doc-section-examples}
+
+```{python}
+from cmaregen.parameters import strategy_parameters
+
+parameters = strategy_parameters(10)
+print(parameters.popsize, parameters.mu, round(parameters.mueff, 3))
+```

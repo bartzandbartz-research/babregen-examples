@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 bartzbeielstein
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+quartodoc:
+  package: spanregen
+  source_dir: spanregen/src
+  dir: docs/spanregen/reference
+  title: "spanregen API reference"
+  parser: google
+  render_interlinks: true
+  options:
+    include_inherited: true
+  sections:
+    - title: "Value type"
+      desc: |
+        Closed intervals of integers (`spanregen.span`).
+      contents:
+        - span.Span
+    - title: "Normal form"
+      desc: |
+        Canonical tuple of disjoint, non-touching spans (`spanregen.spanset`).
+      contents:
+        - spanset.normalize
+    - title: "Set algebra"
+      desc: |
+        Union, intersection, and difference in normal form (`spanregen.algebra`).
+      contents:
+        - algebra.union
+        - algebra.intersection
+        - algebra.difference
+    - title: "Text notation"
+      desc: |
+        Parsing and canonical rendering of span sets (`spanregen.notation`).
+      contents:
+        - notation.parse
+        - notation.render

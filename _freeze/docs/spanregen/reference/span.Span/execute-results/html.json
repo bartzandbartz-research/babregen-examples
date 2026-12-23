@@ -1,0 +1,12 @@
+{
+  "hash": "5c47fb2162b9c03a2e033a8fad84c6f7",
+  "result": {
+    "engine": "jupyter",
+    "markdown": "---\ntitle: span.Span\n---\n\n\n\n```python\nspan.Span(lo, hi)\n```\n\nThe integers from `lo` to `hi`, both ends included.\n\nA span is a value: it cannot be changed, two spans with the same ends are equal\nand have the same hash, and spans are ordered by `lo` first and by `hi` second.\n`len(span)` is the number of integers in the span, and `k in span` says whether\nthe integer `k` lies in it.\n\n## Parameters {.doc-section .doc-section-parameters}\n\n| Name   | Type         | Description                                                   | Default    |\n|--------|--------------|---------------------------------------------------------------|------------|\n| lo     | [int](`int`) | The smallest integer of the span, an ``int``.                 | _required_ |\n| hi     | [int](`int`) | The largest integer of the span, an ``int`` of at least `lo`. | _required_ |\n\n## Raises {.doc-section .doc-section-raises}\n\n| Name   | Type                       | Description                                          |\n|--------|----------------------------|------------------------------------------------------|\n|        | [TypeError](`TypeError`)   | If `lo` or `hi` is not an ``int``, or is a ``bool``. |\n|        | [ValueError](`ValueError`) | If `lo` is larger than `hi`.                         |\n\n## Examples {.doc-section .doc-section-examples}\n\n\n::: {#36f390f3 .cell execution_count=1}\n``` {.python .cell-code}\nfrom spanregen.span import Span\n\nspan = Span(-3, 2)\nprint(len(span), 0 in span, 3 in span, Span(7, 7) < Span(7, 9))\n```\n\n::: {.cell-output .cell-output-stdout}\n```\n6 True False True\n```\n:::\n:::\n\n\n",
+    "supporting": [
+      "span.Span_files"
+    ],
+    "filters": [],
+    "includes": {}
+  }
+}

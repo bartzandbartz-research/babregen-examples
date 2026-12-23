@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 bartzbeielstein
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+quartodoc:
+  package: mathregen
+  source_dir: mathregen/src
+  dir: docs/mathregen/reference
+  title: "mathregen API reference"
+  parser: google
+  render_interlinks: true
+  options:
+    include_inherited: true
+  sections:
+    - title: "Fibonacci numbers"
+      desc: |
+        Exact integer Fibonacci numbers (`mathregen.fibonacci`).
+      contents:
+        - fibonacci.fibonacci
+    - title: "Prime numbers"
+      desc: |
+        Exact integer prime numbers (`mathregen.primes`).
+      contents:
+        - primes.nth_prime

@@ -1,0 +1,12 @@
+{
+  "hash": "883e77eaa4fd01097557faa614f2caf2",
+  "result": {
+    "engine": "jupyter",
+    "markdown": "---\ntitle: update.initial_state\n---\n\n\n\n```python\nupdate.initial_state(start, sigma)\n```\n\nReturn the state before the first step.\n\nThe mean is `start`, the covariance matrix is the identity, both paths are zero and\nno point was evaluated.\n\n## Parameters {.doc-section .doc-section-parameters}\n\n| Name   | Type                                                       | Description                                        | Default    |\n|--------|------------------------------------------------------------|----------------------------------------------------|------------|\n| start  | [Sequence](`collections.abc.Sequence`)\\[[float](`float`)\\] | The first mean, a sequence of at least one number. | _required_ |\n| sigma  | [float](`float`)                                           | The first step size, a positive number.            | _required_ |\n\n## Returns {.doc-section .doc-section-returns}\n\n| Name   | Type                             | Description                                                      |\n|--------|----------------------------------|------------------------------------------------------------------|\n| State  | [State](`cmaregen.update.State`) | The initial state, with floats in every field but `evaluations`. |\n\n## Raises {.doc-section .doc-section-raises}\n\n| Name   | Type                       | Description                                     |\n|--------|----------------------------|-------------------------------------------------|\n|        | [ValueError](`ValueError`) | If `start` is empty or `sigma` is not positive. |\n\n## Examples {.doc-section .doc-section-examples}\n\n\n::: {#74112e11 .cell execution_count=1}\n``` {.python .cell-code}\nfrom cmaregen.update import initial_state\n\nprint(initial_state([3, 4], 2).path_sigma)\n```\n\n::: {.cell-output .cell-output-stdout}\n```\n(0.0, 0.0)\n```\n:::\n:::\n\n\n",
+    "supporting": [
+      "update.initial_state_files"
+    ],
+    "filters": [],
+    "includes": {}
+  }
+}

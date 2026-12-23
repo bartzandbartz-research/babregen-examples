@@ -1,0 +1,12 @@
+{
+  "hash": "3a08d6e276c35723f301e1d7f5e7aba1",
+  "result": {
+    "engine": "jupyter",
+    "markdown": "---\ntitle: notation.parse\n---\n\n\n\n```python\nnotation.parse(text)\n```\n\nRead a set of integers from its text notation and return its normal form.\n\nThe text is a list of items that are separated by commas. An item is an integer,\nor two integers with ``..`` between them, the smaller one first. An integer is an\noptional ``-`` that is followed by one or more of the digits ``0`` to ``9``.\nWhite space around an integer is ignored. The items may come in any order and\nmay overlap. A text that is empty or holds white space only is the empty set.\n\n## Parameters {.doc-section .doc-section-parameters}\n\n| Name   | Type         | Description                   | Default    |\n|--------|--------------|-------------------------------|------------|\n| text   | [str](`str`) | The text notation, a ``str``. | _required_ |\n\n## Returns {.doc-section .doc-section-returns}\n\n| Name   | Type                                                   | Description                                   |\n|--------|--------------------------------------------------------|-----------------------------------------------|\n|        | [tuple](`tuple`)\\[[Span](`spanregen.span.Span`), ...\\] | tuple[Span, ...]: The normal form of the set. |\n\n## Raises {.doc-section .doc-section-raises}\n\n| Name   | Type                       | Description                                                                       |\n|--------|----------------------------|-----------------------------------------------------------------------------------|\n|        | [TypeError](`TypeError`)   | If `text` is not a ``str``.                                                       |\n|        | [ValueError](`ValueError`) | If an item is empty or malformed, or its first integer is larger than its second. |\n\n## Examples {.doc-section .doc-section-examples}\n\n\n::: {#de52135a .cell execution_count=1}\n``` {.python .cell-code}\nfrom spanregen.notation import parse\n\nprint(parse(\"10..12, 7, -3..0, 1..2\"))\n```\n\n::: {.cell-output .cell-output-stdout}\n```\n(Span(lo=-3, hi=2), Span(lo=7, hi=7), Span(lo=10, hi=12))\n```\n:::\n:::\n\n\n",
+    "supporting": [
+      "notation.parse_files"
+    ],
+    "filters": [],
+    "includes": {}
+  }
+}

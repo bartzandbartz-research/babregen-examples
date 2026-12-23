@@ -1,0 +1,56 @@
+# SPDX-FileCopyrightText: 2026 bartzbeielstein
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+quartodoc:
+  package: cmaregen
+  source_dir: cmaregen/src
+  dir: docs/cmaregen/reference
+  title: "cmaregen API reference"
+  parser: google
+  render_interlinks: true
+  options:
+    include_inherited: true
+  sections:
+    - title: "Test functions"
+      desc: |
+        Benchmark objective functions to minimise (`cmaregen.objectives`).
+      contents:
+        - objectives.sphere
+        - objectives.elli
+        - objectives.tablet
+        - objectives.rosenbrock
+    - title: "Strategy parameters"
+      desc: |
+        Default CMA-ES strategy parameters after purecma (`cmaregen.parameters`).
+      contents:
+        - parameters.StrategyParameters
+        - parameters.strategy_parameters
+    - title: "Linear algebra"
+      desc: |
+        Pure-Python vector/matrix helpers and cyclic Jacobi eigendecomposition (`cmaregen.linalg`).
+      contents:
+        - linalg.plus
+        - linalg.minus
+        - linalg.eye
+        - linalg.dot
+        - linalg.eigh
+    - title: "Selection and recombination"
+      desc: |
+        Ranking solutions and computing the weighted mean (`cmaregen.recombination`).
+      contents:
+        - recombination.ranked
+        - recombination.new_mean
+    - title: "State update"
+      desc: |
+        Frozen CMA-ES state and one-step distribution update (`cmaregen.update`).
+      contents:
+        - update.State
+        - update.initial_state
+        - update.tell
+    - title: "Sampling and loop"
+      desc: |
+        Sampling candidate points and running the CMA-ES loop (`cmaregen.strategy`).
+      contents:
+        - strategy.Result
+        - strategy.ask
+        - strategy.fmin

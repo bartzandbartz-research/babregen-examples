@@ -1,0 +1,12 @@
+{
+  "hash": "2f2db1202f2cf324a926765d719ab14e",
+  "result": {
+    "engine": "jupyter",
+    "markdown": "---\ntitle: notation.render\n---\n\n\n\n```python\nnotation.render(spans)\n```\n\nReturn the canonical text of the set of integers that `spans` cover.\n\nThe text lists the spans of the normal form in increasing order, separated by a\ncomma without a space. A span of one integer is written as that integer, every\nother span as ``lo..hi``. The empty set is the empty string.\n\n## Parameters {.doc-section .doc-section-parameters}\n\n| Name   | Type                                                                    | Description                                           | Default    |\n|--------|-------------------------------------------------------------------------|-------------------------------------------------------|------------|\n| spans  | [Iterable](`collections.abc.Iterable`)\\[[Span](`spanregen.span.Span`)\\] | Any iterable of spans; it need not be in normal form. | _required_ |\n\n## Returns {.doc-section .doc-section-returns}\n\n| Name   | Type         | Description                                                          |\n|--------|--------------|----------------------------------------------------------------------|\n| str    | [str](`str`) | The canonical text, for which ``parse(render(spans))`` is the normal |\n|        | [str](`str`) | form of `spans`.                                                     |\n\n## Raises {.doc-section .doc-section-raises}\n\n| Name   | Type                     | Description                                                   |\n|--------|--------------------------|---------------------------------------------------------------|\n|        | [TypeError](`TypeError`) | If `spans` is not iterable, or an item of it is not a `Span`. |\n\n## Examples {.doc-section .doc-section-examples}\n\n\n::: {#f9a7e8ca .cell execution_count=1}\n``` {.python .cell-code}\nfrom spanregen.notation import render\nfrom spanregen.span import Span\n\nprint(render([Span(10, 12), Span(7, 7), Span(-3, 0), Span(1, 2)]))\n```\n\n::: {.cell-output .cell-output-stdout}\n```\n-3..2,7,10..12\n```\n:::\n:::\n\n\n",
+    "supporting": [
+      "notation.render_files"
+    ],
+    "filters": [],
+    "includes": {}
+  }
+}

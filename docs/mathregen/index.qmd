@@ -1,0 +1,71 @@
+---
+title: "mathregen"
+subtitle: "Exact Fibonacci numbers and primes — version {{< var mathregen_version >}}"
+---
+
+`mathregen` is the smallest complete example project for
+[babregen](https://advm1.gm.fh-koeln.de/~bartz/babregen/). It has two independent
+modules, two public functions, exact integer arithmetic, and no external runtime
+dependencies beyond standard library Python.
+
+## Quickstart
+
+```{python}
+from mathregen import fibonacci, nth_prime
+
+print("First 10 Fibonacci numbers:", [fibonacci(n) for n in range(10)])
+print("First 10 primes           :", [nth_prime(n) for n in range(1, 11)])
+print("fibonacci(100)            :", fibonacci(100))
+```
+
+Both functions enforce strict input contracts: `bool` is explicitly rejected even though
+it is a subclass of `int` in Python, and indices below the starting index raise
+`ValueError`.
+
+```{python}
+for label, call in [
+    ("fibonacci(True)", lambda: fibonacci(True)),
+    ("fibonacci(-1)", lambda: fibonacci(-1)),
+    ("nth_prime(0)", lambda: nth_prime(0)),
+    ("nth_prime(1.5)", lambda: nth_prime(1.5)),
+]:
+    try:
+        call()
+    except (TypeError, ValueError) as exc:
+        print(f"{label:16s} -> {type(exc).__name__}: {exc}")
+```
+
+## Units and architecture
+
+| Module | Public symbol | Starting index | Depends on |
+|:--|:--|:-:|:-|
+| `mathregen.fibonacci` | [`fibonacci`](reference/fibonacci.fibonacci.qmd) | 0 (`fibonacci(0) == 0`) | — |
+| `mathregen.primes` | [`nth_prime`](reference/primes.nth_prime.qmd) | 1 (`nth_prime(1) == 2`) | — |
+
+The architecture record `mathregen/regen/architecture.toml` fixes the invariants that
+every regenerated module must satisfy:
+
+- Python >= 3.13, standard library only in the modules themselves.
+- One module per function; `mathregen/__init__.py` re-exports both names.
+- Exact Python `int` arguments and results—no floating-point arithmetic.
+- Google-style docstrings with a live ```` ```{python} ```` `Examples:` block on every
+  public function.
+
+What stays **open** to a generator is the implementation algorithm (iteration vs. fast
+doubling; trial division vs. sieve), private helpers, and error message wording.
+
+## Repository layout
+
+| Path | Content |
+|:--|:--|
+| `mathregen/src/mathregen/` | `fibonacci.py`, `primes.py`, and `__init__.py` |
+| `mathregen/tests/` | Unit tests and durable evaluations (`test_regen_eval_*.py`, marker `regen`) |
+| `mathregen/regen/` | `architecture.toml`, `units/`, `decisions/`, JSON Schemas, and archived `runs/` |
+| `mathregen/candidates/` | Hand-written candidates for `babregen score` (`fibonacci_doubling.py`, `fibonacci_binet.py`, `primes_sieve.py`) |
+| `mathregen/templates/study/` | Study templates for the `babregen` full-workflow tutorial |
+
+## Next steps
+
+- Follow the live CLI commands and archived runs in the
+  [Walkthrough & records](walkthrough.qmd).
+- Browse the generated [API Reference](reference/index.qmd).

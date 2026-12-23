@@ -1,0 +1,12 @@
+{
+  "hash": "d7a6b46c0312ca82a98e27df88b62620",
+  "result": {
+    "engine": "jupyter",
+    "markdown": "---\ntitle: objectives.elli\n---\n\n\n\n```python\nobjectives.elli(x)\n```\n\nReturn the value of the ellipsoid function at `x`.\n\nCoordinate ``i`` of ``n`` has the weight ``1e6 ** (i / (n - 1))``: the first weight is\n1, the last is 1e6, and the value is the sum of ``weight * x[i]**2``. The minimum is 0\nat the origin.\n\n## Parameters {.doc-section .doc-section-parameters}\n\n| Name   | Type                                                       | Description                                    | Default    |\n|--------|------------------------------------------------------------|------------------------------------------------|------------|\n| x      | [Sequence](`collections.abc.Sequence`)\\[[float](`float`)\\] | The point, a sequence of at least two numbers. | _required_ |\n\n## Returns {.doc-section .doc-section-returns}\n\n| Name   | Type             | Description                      |\n|--------|------------------|----------------------------------|\n| float  | [float](`float`) | The weighted sum of the squares. |\n\n## Raises {.doc-section .doc-section-raises}\n\n| Name   | Type                       | Description                            |\n|--------|----------------------------|----------------------------------------|\n|        | [ValueError](`ValueError`) | If `x` has fewer than two coordinates. |\n\n## Examples {.doc-section .doc-section-examples}\n\n\n::: {#d3e920cb .cell execution_count=1}\n``` {.python .cell-code}\nfrom cmaregen.objectives import elli\n\nprint(elli([1, 1, 1]))\n```\n\n::: {.cell-output .cell-output-stdout}\n```\n1001001.0\n```\n:::\n:::\n\n\n",
+    "supporting": [
+      "objectives.elli_files"
+    ],
+    "filters": [],
+    "includes": {}
+  }
+}

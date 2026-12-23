@@ -1,0 +1,12 @@
+{
+  "hash": "c61e2539d1809cb8845e5c701a484390",
+  "result": {
+    "engine": "jupyter",
+    "markdown": "---\ntitle: algebra.intersection\n---\n\n\n\n```python\nalgebra.intersection(a, b)\n```\n\nReturn the integers that lie in `a` and in `b`, in normal form.\n\n## Parameters {.doc-section .doc-section-parameters}\n\n| Name   | Type                                                                    | Description                                           | Default    |\n|--------|-------------------------------------------------------------------------|-------------------------------------------------------|------------|\n| a      | [Iterable](`collections.abc.Iterable`)\\[[Span](`spanregen.span.Span`)\\] | Any iterable of spans; it need not be in normal form. | _required_ |\n| b      | [Iterable](`collections.abc.Iterable`)\\[[Span](`spanregen.span.Span`)\\] | Any iterable of spans; it need not be in normal form. | _required_ |\n\n## Returns {.doc-section .doc-section-returns}\n\n| Name   | Type                                                   | Description                                            |\n|--------|--------------------------------------------------------|--------------------------------------------------------|\n|        | [tuple](`tuple`)\\[[Span](`spanregen.span.Span`), ...\\] | tuple[Span, ...]: The normal form of the intersection. |\n\n## Raises {.doc-section .doc-section-raises}\n\n| Name   | Type                     | Description                                                 |\n|--------|--------------------------|-------------------------------------------------------------|\n|        | [TypeError](`TypeError`) | If an argument is not iterable, or an item is not a `Span`. |\n\n## Examples {.doc-section .doc-section-examples}\n\n\n::: {#ea3e70ca .cell execution_count=1}\n``` {.python .cell-code}\nfrom spanregen.algebra import intersection\nfrom spanregen.span import Span\n\nprint(intersection([Span(1, 6)], [Span(0, 2), Span(5, 9)]))\n```\n\n::: {.cell-output .cell-output-stdout}\n```\n(Span(lo=1, hi=2), Span(lo=5, hi=6))\n```\n:::\n:::\n\n\n",
+    "supporting": [
+      "algebra.intersection_files"
+    ],
+    "filters": [],
+    "includes": {}
+  }
+}

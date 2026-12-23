@@ -1,0 +1,40 @@
+# notation.parse { #spanregen.notation.parse }
+
+```python
+notation.parse(text)
+```
+
+Read a set of integers from its text notation and return its normal form.
+
+The text is a list of items that are separated by commas. An item is an integer,
+or two integers with ``..`` between them, the smaller one first. An integer is an
+optional ``-`` that is followed by one or more of the digits ``0`` to ``9``.
+White space around an integer is ignored. The items may come in any order and
+may overlap. A text that is empty or holds white space only is the empty set.
+
+## Parameters {.doc-section .doc-section-parameters}
+
+| Name   | Type         | Description                   | Default    |
+|--------|--------------|-------------------------------|------------|
+| text   | [str](`str`) | The text notation, a ``str``. | _required_ |
+
+## Returns {.doc-section .doc-section-returns}
+
+| Name   | Type                                                   | Description                                   |
+|--------|--------------------------------------------------------|-----------------------------------------------|
+|        | [tuple](`tuple`)\[[Span](`spanregen.span.Span`), ...\] | tuple[Span, ...]: The normal form of the set. |
+
+## Raises {.doc-section .doc-section-raises}
+
+| Name   | Type                       | Description                                                                       |
+|--------|----------------------------|-----------------------------------------------------------------------------------|
+|        | [TypeError](`TypeError`)   | If `text` is not a ``str``.                                                       |
+|        | [ValueError](`ValueError`) | If an item is empty or malformed, or its first integer is larger than its second. |
+
+## Examples {.doc-section .doc-section-examples}
+
+```{python}
+from spanregen.notation import parse
+
+print(parse("10..12, 7, -3..0, 1..2"))
+```

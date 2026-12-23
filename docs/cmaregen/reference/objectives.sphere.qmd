@@ -1,0 +1,35 @@
+# objectives.sphere { #cmaregen.objectives.sphere }
+
+```python
+objectives.sphere(x)
+```
+
+Return the sum of the squares of the coordinates of `x`.
+
+The minimum is 0 at the origin.
+
+## Parameters {.doc-section .doc-section-parameters}
+
+| Name   | Type                                                       | Description                                   | Default    |
+|--------|------------------------------------------------------------|-----------------------------------------------|------------|
+| x      | [Sequence](`collections.abc.Sequence`)\[[float](`float`)\] | The point, a sequence of at least one number. | _required_ |
+
+## Returns {.doc-section .doc-section-returns}
+
+| Name   | Type             | Description                  |
+|--------|------------------|------------------------------|
+| float  | [float](`float`) | ``x[0]**2 + x[1]**2 + ...``. |
+
+## Raises {.doc-section .doc-section-raises}
+
+| Name   | Type                       | Description      |
+|--------|----------------------------|------------------|
+|        | [ValueError](`ValueError`) | If `x` is empty. |
+
+## Examples {.doc-section .doc-section-examples}
+
+```{python}
+from cmaregen.objectives import sphere
+
+print(sphere([3, 4]))
+```

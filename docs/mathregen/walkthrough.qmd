@@ -1,0 +1,110 @@
+---
+title: "mathregen: walkthrough & records"
+subtitle: "Running babregen checks, measures, bundles, and reading archived runs"
+---
+
+This page runs real `babregen` commands against `mathregen/` and inspects its tracked
+`regen/` records and run archive. No language model is invoked during rendering.
+
+```{python}
+#| echo: false
+import subprocess
+import sys
+import tomllib
+from pathlib import Path
+
+PKG_ROOT = Path("../..").resolve() / "mathregen"
+
+
+def run_babregen(*args: str) -> None:
+    done = subprocess.run(
+        [sys.executable, "-m", "babregen", *args],
+        cwd=PKG_ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    print("$ babregen", *args)
+    output = done.stdout + done.stderr
+    if output:
+        print(output, end="" if output.endswith("\n") else "\n")
+    print(f"[exit {done.returncode}]")
+```
+
+## Static check and measures
+
+`babregen check --strict` verifies that the `regen/` records, imports, evaluations,
+consumers, and archived runs agree with the source tree:
+
+```{python}
+run_babregen("check", "--strict")
+```
+
+`babregen check --measures` summarises intent coverage and specification size for each
+unit:
+
+```{python}
+run_babregen("check", "--measures")
+```
+
+## Deletion test
+
+The deletion test shows which consumers and evaluations would be affected if a unit were
+deleted and rebuilt from its records:
+
+```{python}
+run_babregen("deletion-test", "fibonacci")
+```
+
+## Regeneration bundle
+
+`babregen why --bundle fibonacci` prints the exact context a generator receives to
+rebuild `mathregen.fibonacci` without seeing its current implementation:
+
+```{python}
+run_babregen("why", "--bundle", "fibonacci")
+```
+
+## Hand-written candidates
+
+`mathregen/candidates/` holds three hand-written replacement modules for trying
+`babregen score` in a committed git checkout:
+
+| Candidate | Unit | Expected verdict | Why |
+|:--|:--|:--|:--|
+| `candidates/fibonacci_doubling.py` | `fibonacci` | Accepted (exit 0) | Exact fast-doubling integer implementation |
+| `candidates/fibonacci_binet.py` | `fibonacci` | Rejected (exit 1) | Uses floating-point Binet formula; loses precision from $n = 71$ |
+| `candidates/primes_sieve.py` | `primes` | Accepted (exit 0) | Sieve implementation satisfying all durable evaluations |
+
+Run them inside `mathregen/`:
+
+```bash
+cd mathregen
+make score
+```
+
+## Archived model runs
+
+`mathregen/regen/runs/` archives earlier regeneration experiments across three protocol
+records (without re-running models during documentation builds):
+
+```{python}
+runs_dir = PKG_ROOT / "regen" / "runs"
+rows = []
+for run_toml in sorted(runs_dir.glob("*/run.toml")):
+    rec = tomllib.loads(run_toml.read_text(encoding="utf-8"))
+    rows.append(
+        (
+            run_toml.parent.name,
+            rec.get("unit", "-"),
+            rec.get("protocol", "-"),
+            rec.get("protocol_record", "-"),
+            rec.get("final", {}).get("verdict", rec.get("verdict", "-")),
+        )
+    )
+
+print(f"{'Run directory':48s} {'Unit':11s} {'Protocol':13s} {'Verdict'}")
+print("-" * 86)
+for name, unit, proto, _prec, verdict in rows:
+    print(f"{name:48s} {unit:11s} {proto:13s} {verdict}")
+```

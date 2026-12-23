@@ -1,0 +1,42 @@
+# recombination.new_mean { #cmaregen.recombination.new_mean }
+
+```python
+recombination.new_mean(solutions, fitnesses, parameters)
+```
+
+Return the weighted mean of the `mu` best solutions of one step.
+
+The solutions are ranked as `ranked` does. Coordinate ``i`` of the result is the sum
+over ``k`` from 0 to ``parameters.mu - 1`` of ``parameters.weights[k]`` times
+coordinate ``i`` of the solution of rank ``k``. The other solutions do not count.
+
+## Parameters {.doc-section .doc-section-parameters}
+
+| Name       | Type                                                                                                 | Description                                                                                   | Default    |
+|------------|------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------|------------|
+| solutions  | [Sequence](`collections.abc.Sequence`)\[[Sequence](`collections.abc.Sequence`)\[[float](`float`)\]\] | The points of one step, ``parameters.popsize`` sequences of ``parameters.dimension`` numbers. | _required_ |
+| fitnesses  | [Sequence](`collections.abc.Sequence`)\[[float](`float`)\]                                           | The value of the objective function for each point, in the same order.                        | _required_ |
+| parameters | [StrategyParameters](`cmaregen.parameters.StrategyParameters`)                                       | The strategy parameters; `mu`, `weights`, `popsize` and `dimension` are read.                 | _required_ |
+
+## Returns {.doc-section .doc-section-returns}
+
+| Name   | Type                               | Description                                                  |
+|--------|------------------------------------|--------------------------------------------------------------|
+|        | [list](`list`)\[[float](`float`)\] | list[float]: The new mean, ``parameters.dimension`` numbers. |
+
+## Raises {.doc-section .doc-section-raises}
+
+| Name   | Type                       | Description                                                                                                                                                          |
+|--------|----------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|        | [ValueError](`ValueError`) | If `solutions` and `fitnesses` differ in length, if their number is not ``parameters.popsize``, or if a solution does not have ``parameters.dimension`` coordinates. |
+
+## Examples {.doc-section .doc-section-examples}
+
+```{python}
+from cmaregen.parameters import strategy_parameters
+from cmaregen.recombination import new_mean
+
+parameters = strategy_parameters(2, popsize=4)
+points = [[4, 0], [0, 0], [9, 9], [2, 2]]
+print(new_mean(points, [3.0, 1.0, 9.0, 2.0], parameters))
+```

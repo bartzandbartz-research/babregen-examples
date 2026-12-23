@@ -1,0 +1,80 @@
+---
+title: "babregen-examples"
+subtitle: "Complete, runnable example projects for babregen"
+---
+
+This site documents the three example projects in
+[babregen-examples](https://github.com/bartzandbartz-research/babregen-examples).
+Each example is a self-contained Python package with its source code, tests, durable
+evaluations, and `regen/` records for
+[babregen](https://advm1.gm.fh-koeln.de/~bartz/babregen/): every module can be deleted
+and written again from its records and judged by its durable evaluations.
+
+::: {.callout-note}
+## Three examples in order of complexity
+
+| Package | Version | Units | What it teaches | Docs |
+|:--|:--|:-:|:--|:--|
+| `mathregen` | {{< var mathregen_version >}} | 2 | The smallest complete project: independent functions on exact `int`s, durable evaluations, `score` on hand-written candidates, and archived runs. | [Overview](docs/mathregen/index.qmd) · [API](docs/mathregen/reference/index.qmd) |
+| `spanregen` | {{< var spanregen_version >}} | 4 | Four modules with a dependency order, an immutable value type (`Span`), canonical normal form, text notation, and exhaustive small-universe oracle evaluations. | [Overview](docs/spanregen/index.qmd) · [API](docs/spanregen/reference/index.qmd) |
+| `cmaregen` | {{< var cmaregen_version >}} | 6 | A numerical algorithm (CMA-ES after `purecma`): floating-point tolerances, non-derivable strategy constants, frozen states, and multi-layer dependencies. | [Overview](docs/cmaregen/index.qmd) · [API](docs/cmaregen/reference/index.qmd) |
+:::
+
+## Live tour of all three packages
+
+Every code block in these docs—including the `Examples:` sections in every API reference
+page—is executed directly by Quarto against the packages in this repository:
+
+```{python}
+from cmaregen import fmin, rosenbrock
+from mathregen import fibonacci, nth_prime
+from spanregen import difference, parse, render
+
+print("mathregen :", f"fibonacci(10) = {fibonacci(10)}, nth_prime(10) = {nth_prime(10)}")
+
+a = parse("1..6, 10..12")
+b = parse("3..4, 11")
+print("spanregen :", f"difference = {render(difference(a, b))!r}")
+
+res = fmin(rosenbrock, [0.0, 0.0], 0.5, seed=1)
+print(
+    "cmaregen  :",
+    f"x = {[round(v, 5) for v in res.x]}, f = {res.f:.2e}, stop = {res.stop!r}",
+)
+```
+
+## Get an example and run it
+
+Clone the repository and work inside any example folder:
+
+```bash
+git clone https://github.com/bartzandbartz-research/babregen-examples.git
+cd babregen-examples/mathregen
+uv sync
+uv run babregen check --strict
+uv run pytest
+```
+
+To verify all three examples together from the repository root:
+
+```bash
+make check                                  # babregen from PyPI
+make check BABREGEN=/path/to/babregen       # a local checkout
+```
+
+## Building this documentation
+
+The site is built locally from the root `Makefile` (no CI workflow required) and
+published to GitHub Pages on the `gh-pages` branch:
+
+```bash
+make docs                  # build quartodoc stubs, render _site/, verify coverage & links
+make docs-preview          # serve locally with live reload
+make docs-publish DRY_RUN=1  # preview GitHub Pages publish without pushing
+make docs-publish          # push _site/ to origin/gh-pages
+```
+
+## Licence
+
+AGPL-3.0-or-later (with BSD-3-Clause attribution on the `cmaregen` formulas adapted from
+`pycma`), verified by `REUSE.toml`.

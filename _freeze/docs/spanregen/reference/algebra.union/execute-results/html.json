@@ -1,0 +1,12 @@
+{
+  "hash": "837bef3068ed836d9869ab942584ab9c",
+  "result": {
+    "engine": "jupyter",
+    "markdown": "---\ntitle: algebra.union\n---\n\n\n\n```python\nalgebra.union(a, b)\n```\n\nReturn the integers that lie in `a` or in `b`, in normal form.\n\n## Parameters {.doc-section .doc-section-parameters}\n\n| Name   | Type                                                                    | Description                                           | Default    |\n|--------|-------------------------------------------------------------------------|-------------------------------------------------------|------------|\n| a      | [Iterable](`collections.abc.Iterable`)\\[[Span](`spanregen.span.Span`)\\] | Any iterable of spans; it need not be in normal form. | _required_ |\n| b      | [Iterable](`collections.abc.Iterable`)\\[[Span](`spanregen.span.Span`)\\] | Any iterable of spans; it need not be in normal form. | _required_ |\n\n## Returns {.doc-section .doc-section-returns}\n\n| Name   | Type                                                   | Description                                     |\n|--------|--------------------------------------------------------|-------------------------------------------------|\n|        | [tuple](`tuple`)\\[[Span](`spanregen.span.Span`), ...\\] | tuple[Span, ...]: The normal form of the union. |\n\n## Raises {.doc-section .doc-section-raises}\n\n| Name   | Type                     | Description                                                 |\n|--------|--------------------------|-------------------------------------------------------------|\n|        | [TypeError](`TypeError`) | If an argument is not iterable, or an item is not a `Span`. |\n\n## Examples {.doc-section .doc-section-examples}\n\n\n::: {#d331a764 .cell execution_count=1}\n``` {.python .cell-code}\nfrom spanregen.algebra import union\nfrom spanregen.span import Span\n\nprint(union([Span(1, 3)], [Span(4, 5), Span(9, 9)]))\n```\n\n::: {.cell-output .cell-output-stdout}\n```\n(Span(lo=1, hi=5), Span(lo=9, hi=9))\n```\n:::\n:::\n\n\n",
+    "supporting": [
+      "algebra.union_files"
+    ],
+    "filters": [],
+    "includes": {}
+  }
+}

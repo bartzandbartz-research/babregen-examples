@@ -1,0 +1,12 @@
+{
+  "hash": "de7f2e02859b942e0911d4bec66bd428",
+  "result": {
+    "engine": "jupyter",
+    "markdown": "---\ntitle: linalg.dot\n---\n\n\n\n```python\nlinalg.dot(matrix, vector, transpose=False)\n```\n\nReturn the product of `matrix` with `vector`.\n\n``matrix[i]`` is row ``i``. With ``transpose=True`` the transposed matrix is used, so\nthat the result is the sum of ``vector[i]`` times row ``i``.\n\n## Parameters {.doc-section .doc-section-parameters}\n\n| Name      | Type                                                       | Description                                                                                         | Default    |\n|-----------|------------------------------------------------------------|-----------------------------------------------------------------------------------------------------|------------|\n| matrix    | [Matrix](`cmaregen.linalg.Matrix`)                         | A matrix as a sequence of rows of equal length.                                                     | _required_ |\n| vector    | [Sequence](`collections.abc.Sequence`)\\[[float](`float`)\\] | A vector with one coordinate for each column of the matrix, or for each row if `transpose` is true. | _required_ |\n| transpose | [bool](`bool`)                                             | Whether the transposed matrix is multiplied.                                                        | `False`    |\n\n## Returns {.doc-section .doc-section-returns}\n\n| Name   | Type                               | Description                         |\n|--------|------------------------------------|-------------------------------------|\n|        | [list](`list`)\\[[float](`float`)\\] | list[float]: The product, a vector. |\n\n## Raises {.doc-section .doc-section-raises}\n\n| Name   | Type                       | Description                                        |\n|--------|----------------------------|----------------------------------------------------|\n|        | [ValueError](`ValueError`) | If the length of `vector` does not fit the matrix. |\n\n## Examples {.doc-section .doc-section-examples}\n\n\n::: {#567f21ac .cell execution_count=1}\n``` {.python .cell-code}\nfrom cmaregen.linalg import dot\n\nmatrix = [[1, 2, 3], [4, 5, 6]]\nprint(dot(matrix, [1, 0, 1]), dot(matrix, [1, 1], transpose=True))\n```\n\n::: {.cell-output .cell-output-stdout}\n```\n[4, 10] [5, 7, 9]\n```\n:::\n:::\n\n\n",
+    "supporting": [
+      "linalg.dot_files"
+    ],
+    "filters": [],
+    "includes": {}
+  }
+}

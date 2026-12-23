@@ -1,0 +1,12 @@
+{
+  "hash": "e7d0342365b5b0d799e5a25b22f551ad",
+  "result": {
+    "engine": "jupyter",
+    "markdown": "---\ntitle: spanset.normalize\n---\n\n\n\n```python\nspanset.normalize(spans)\n```\n\nReturn the normal form of the set of integers that `spans` cover.\n\nThe normal form is a tuple of spans in increasing order in which no two spans\noverlap and no two spans touch: between two neighbours lies at least one integer\nthat the set does not contain. ``Span(1, 3)`` and ``Span(4, 5)`` touch and become\n``Span(1, 5)``. Two collections of spans cover the same integers exactly if their\nnormal forms are equal. The empty set is the empty tuple.\n\n## Parameters {.doc-section .doc-section-parameters}\n\n| Name   | Type                                                                    | Description                                                         | Default    |\n|--------|-------------------------------------------------------------------------|---------------------------------------------------------------------|------------|\n| spans  | [Iterable](`collections.abc.Iterable`)\\[[Span](`spanregen.span.Span`)\\] | Any iterable of spans, in any order, with overlaps and repetitions. | _required_ |\n\n## Returns {.doc-section .doc-section-returns}\n\n| Name   | Type                                                   | Description                        |\n|--------|--------------------------------------------------------|------------------------------------|\n|        | [tuple](`tuple`)\\[[Span](`spanregen.span.Span`), ...\\] | tuple[Span, ...]: The normal form. |\n\n## Raises {.doc-section .doc-section-raises}\n\n| Name   | Type                     | Description                                                   |\n|--------|--------------------------|---------------------------------------------------------------|\n|        | [TypeError](`TypeError`) | If `spans` is not iterable, or an item of it is not a `Span`. |\n\n## Examples {.doc-section .doc-section-examples}\n\n\n::: {#322c70da .cell execution_count=1}\n``` {.python .cell-code}\nfrom spanregen.span import Span\nfrom spanregen.spanset import normalize\n\nprint(normalize([Span(7, 9), Span(1, 3), Span(4, 5), Span(8, 8)]))\n```\n\n::: {.cell-output .cell-output-stdout}\n```\n(Span(lo=1, hi=5), Span(lo=7, hi=9))\n```\n:::\n:::\n\n\n",
+    "supporting": [
+      "spanset.normalize_files"
+    ],
+    "filters": [],
+    "includes": {}
+  }
+}

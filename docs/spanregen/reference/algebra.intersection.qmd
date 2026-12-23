@@ -1,0 +1,35 @@
+# algebra.intersection { #spanregen.algebra.intersection }
+
+```python
+algebra.intersection(a, b)
+```
+
+Return the integers that lie in `a` and in `b`, in normal form.
+
+## Parameters {.doc-section .doc-section-parameters}
+
+| Name   | Type                                                                    | Description                                           | Default    |
+|--------|-------------------------------------------------------------------------|-------------------------------------------------------|------------|
+| a      | [Iterable](`collections.abc.Iterable`)\[[Span](`spanregen.span.Span`)\] | Any iterable of spans; it need not be in normal form. | _required_ |
+| b      | [Iterable](`collections.abc.Iterable`)\[[Span](`spanregen.span.Span`)\] | Any iterable of spans; it need not be in normal form. | _required_ |
+
+## Returns {.doc-section .doc-section-returns}
+
+| Name   | Type                                                   | Description                                            |
+|--------|--------------------------------------------------------|--------------------------------------------------------|
+|        | [tuple](`tuple`)\[[Span](`spanregen.span.Span`), ...\] | tuple[Span, ...]: The normal form of the intersection. |
+
+## Raises {.doc-section .doc-section-raises}
+
+| Name   | Type                     | Description                                                 |
+|--------|--------------------------|-------------------------------------------------------------|
+|        | [TypeError](`TypeError`) | If an argument is not iterable, or an item is not a `Span`. |
+
+## Examples {.doc-section .doc-section-examples}
+
+```{python}
+from spanregen.algebra import intersection
+from spanregen.span import Span
+
+print(intersection([Span(1, 6)], [Span(0, 2), Span(5, 9)]))
+```

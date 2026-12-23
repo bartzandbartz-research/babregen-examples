@@ -1,0 +1,35 @@
+# algebra.union { #spanregen.algebra.union }
+
+```python
+algebra.union(a, b)
+```
+
+Return the integers that lie in `a` or in `b`, in normal form.
+
+## Parameters {.doc-section .doc-section-parameters}
+
+| Name   | Type                                                                    | Description                                           | Default    |
+|--------|-------------------------------------------------------------------------|-------------------------------------------------------|------------|
+| a      | [Iterable](`collections.abc.Iterable`)\[[Span](`spanregen.span.Span`)\] | Any iterable of spans; it need not be in normal form. | _required_ |
+| b      | [Iterable](`collections.abc.Iterable`)\[[Span](`spanregen.span.Span`)\] | Any iterable of spans; it need not be in normal form. | _required_ |
+
+## Returns {.doc-section .doc-section-returns}
+
+| Name   | Type                                                   | Description                                     |
+|--------|--------------------------------------------------------|-------------------------------------------------|
+|        | [tuple](`tuple`)\[[Span](`spanregen.span.Span`), ...\] | tuple[Span, ...]: The normal form of the union. |
+
+## Raises {.doc-section .doc-section-raises}
+
+| Name   | Type                     | Description                                                 |
+|--------|--------------------------|-------------------------------------------------------------|
+|        | [TypeError](`TypeError`) | If an argument is not iterable, or an item is not a `Span`. |
+
+## Examples {.doc-section .doc-section-examples}
+
+```{python}
+from spanregen.algebra import union
+from spanregen.span import Span
+
+print(union([Span(1, 3)], [Span(4, 5), Span(9, 9)]))
+```

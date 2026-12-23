@@ -1,0 +1,37 @@
+# update.initial_state { #cmaregen.update.initial_state }
+
+```python
+update.initial_state(start, sigma)
+```
+
+Return the state before the first step.
+
+The mean is `start`, the covariance matrix is the identity, both paths are zero and
+no point was evaluated.
+
+## Parameters {.doc-section .doc-section-parameters}
+
+| Name   | Type                                                       | Description                                        | Default    |
+|--------|------------------------------------------------------------|----------------------------------------------------|------------|
+| start  | [Sequence](`collections.abc.Sequence`)\[[float](`float`)\] | The first mean, a sequence of at least one number. | _required_ |
+| sigma  | [float](`float`)                                           | The first step size, a positive number.            | _required_ |
+
+## Returns {.doc-section .doc-section-returns}
+
+| Name   | Type                             | Description                                                      |
+|--------|----------------------------------|------------------------------------------------------------------|
+| State  | [State](`cmaregen.update.State`) | The initial state, with floats in every field but `evaluations`. |
+
+## Raises {.doc-section .doc-section-raises}
+
+| Name   | Type                       | Description                                     |
+|--------|----------------------------|-------------------------------------------------|
+|        | [ValueError](`ValueError`) | If `start` is empty or `sigma` is not positive. |
+
+## Examples {.doc-section .doc-section-examples}
+
+```{python}
+from cmaregen.update import initial_state
+
+print(initial_state([3, 4], 2).path_sigma)
+```

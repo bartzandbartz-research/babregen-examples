@@ -1,0 +1,40 @@
+# spanregen API reference {.doc .doc-index}
+
+## Value type
+
+Closed intervals of integers (`spanregen.span`).
+
+
+| | |
+| --- | --- |
+| [span.Span](span.Span.qmd#spanregen.span.Span) | The integers from `lo` to `hi`, both ends included. |
+
+## Normal form
+
+Canonical tuple of disjoint, non-touching spans (`spanregen.spanset`).
+
+
+| | |
+| --- | --- |
+| [spanset.normalize](spanset.normalize.qmd#spanregen.spanset.normalize) | Return the normal form of the set of integers that `spans` cover. |
+
+## Set algebra
+
+Union, intersection, and difference in normal form (`spanregen.algebra`).
+
+
+| | |
+| --- | --- |
+| [algebra.union](algebra.union.qmd#spanregen.algebra.union) | Return the integers that lie in `a` or in `b`, in normal form. |
+| [algebra.intersection](algebra.intersection.qmd#spanregen.algebra.intersection) | Return the integers that lie in `a` and in `b`, in normal form. |
+| [algebra.difference](algebra.difference.qmd#spanregen.algebra.difference) | Return the integers that lie in `a` and not in `b`, in normal form. |
+
+## Text notation
+
+Parsing and canonical rendering of span sets (`spanregen.notation`).
+
+
+| | |
+| --- | --- |
+| [notation.parse](notation.parse.qmd#spanregen.notation.parse) | Read a set of integers from its text notation and return its normal form. |
+| [notation.render](notation.render.qmd#spanregen.notation.render) | Return the canonical text of the set of integers that `spans` cover. |

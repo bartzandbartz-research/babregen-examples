@@ -1,0 +1,35 @@
+# span.Span { #spanregen.span.Span }
+
+```python
+span.Span(lo, hi)
+```
+
+The integers from `lo` to `hi`, both ends included.
+
+A span is a value: it cannot be changed, two spans with the same ends are equal
+and have the same hash, and spans are ordered by `lo` first and by `hi` second.
+`len(span)` is the number of integers in the span, and `k in span` says whether
+the integer `k` lies in it.
+
+## Parameters {.doc-section .doc-section-parameters}
+
+| Name   | Type         | Description                                                   | Default    |
+|--------|--------------|---------------------------------------------------------------|------------|
+| lo     | [int](`int`) | The smallest integer of the span, an ``int``.                 | _required_ |
+| hi     | [int](`int`) | The largest integer of the span, an ``int`` of at least `lo`. | _required_ |
+
+## Raises {.doc-section .doc-section-raises}
+
+| Name   | Type                       | Description                                          |
+|--------|----------------------------|------------------------------------------------------|
+|        | [TypeError](`TypeError`)   | If `lo` or `hi` is not an ``int``, or is a ``bool``. |
+|        | [ValueError](`ValueError`) | If `lo` is larger than `hi`.                         |
+
+## Examples {.doc-section .doc-section-examples}
+
+```{python}
+from spanregen.span import Span
+
+span = Span(-3, 2)
+print(len(span), 0 in span, 3 in span, Span(7, 7) < Span(7, 9))
+```

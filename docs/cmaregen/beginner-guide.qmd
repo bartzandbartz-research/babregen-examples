@@ -1,0 +1,506 @@
+---
+title: "Beginner's guide to cmaregen"
+subtitle: "Understanding CMA-ES and every module and function in call order on 2D Rosenbrock"
+number-sections: true
+---
+
+This tutorial introduces **CMA-ES** (Covariance Matrix Adaptation Evolution Strategy)
+and walks through every module, class, and function of `cmaregen` from scratch. You only
+need basic Python and introductory vector/matrix intuition—no prior optimisation
+background is assumed.
+
+Instead of reading modules in alphabetical order, we will follow one concrete run—minimising
+the 2-dimensional Rosenbrock function from `(0.0, 0.0)`—in the **exact order functions are
+called**.
+
+## The big idea of CMA-ES
+
+Suppose you want to find the lowest point of a function $f(x)$ when you **cannot compute
+derivatives** (or the landscape is curved and badly scaled). CMA-ES maintains a
+multivariate normal search distribution—think of it as a **search ellipse** in the
+input space—defined by three things:
+
+1. **Mean $m$**: where the ellipse is centred (our current best guess).
+2. **Step size $\sigma$**: how wide the ellipse is overall.
+3. **Covariance matrix $C$**: the *shape and orientation* of the ellipse (which directions
+   to stretch along and which directions to shrink).
+
+At every iteration (generation), CMA-ES repeats four simple moves:
+
+1. **Sample** $\lambda$ candidate points from the current ellipse.
+2. **Evaluate** the objective function $f(x)$ at each point.
+3. **Select & recombine** the best $\mu$ points to form the new centre $m$.
+4. **Adapt** the ellipse's shape $C$ and size $\sigma$ using the steps that worked—stretching
+   along promising directions and shrinking as we zero in on the minimum.
+
+## The six modules of `cmaregen`
+
+`cmaregen` splits CMA-ES into six small, pure-Python modules (standard library only,
+immutable data values):
+
+| Module | Role in CMA-ES | Public symbols |
+|:--|:--|:--|
+| `cmaregen.objectives` | Functions we want to minimise | `sphere`, `elli`, `tablet`, `rosenbrock` |
+| `cmaregen.parameters` | Fixed tuning constants computed once from dimension $N$ | `StrategyParameters`, `strategy_parameters` |
+| `cmaregen.linalg` | Pure-Python vector/matrix operations & eigendecomposition | `plus`, `minus`, `eye`, `dot`, `eigh` |
+| `cmaregen.recombination` | Sorting candidates by fitness and computing the new mean | `ranked`, `new_mean` |
+| `cmaregen.update` | Holding the search distribution and advancing it by one step | `State`, `initial_state`, `tell` |
+| `cmaregen.strategy` | Sampling candidates and running the full optimisation loop | `Result`, `ask`, `fmin` |
+
+## Flowchart of CMA-ES in `cmaregen`
+
+The diagram below shows the complete execution flow when you call `cmaregen.fmin(...)`,
+annotated with the exact `cmaregen` modules and functions invoked at each stage:
+
+```{mermaid}
+flowchart TD
+    Start(["fmin(rosenbrock, start, sigma, seed)"])
+    InitState["1. Initialise search distribution\nupdate.initial_state -> State\n(uses identity covariance)"]
+    InitParams["2. Compute fixed strategy parameters\nparameters.strategy_parameters -> StrategyParameters\n(popsize, mu, weights, learning rates)"]
+    Ask["3. Sample popsize candidate points\nstrategy.ask(state, parameters, rng)\nuses linalg.eigh (via linalg.eye), linalg.dot, linalg.plus"]
+    Eval["4. Evaluate objective function\nobjectives.rosenbrock(point) for each point"]
+    Recomb["5a. Rank & compute new mean\nrecombination.ranked & recombination.new_mean"]
+    Adapt["5b. Adapt evolution paths, covariance & sigma\nupdate.tell(state, points, values, parameters)\nuses linalg.minus, linalg.eigh, linalg.dot -> new State"]
+    Stop{"6. Stopping criterion met?\nftarget | maxfevals | condition\ntolfun | tolx\n(uses linalg.eigh)"}
+    Done(["Return strategy.Result(x, f, evaluations, iterations, stop)"])
+
+    Start --> InitState --> InitParams --> Ask --> Eval --> Recomb --> Adapt --> Stop
+    Stop -- "No: next generation" --> Ask
+    Stop -- "Yes" --> Done
+```
+
+## Step-by-step walkthrough on 2D Rosenbrock
+
+Let's start by running the complete one-line optimisation so we know the destination:
+
+```{python}
+from cmaregen import fmin, rosenbrock
+
+final = fmin(rosenbrock, [0.0, 0.0], 0.5, seed=1)
+print(final)
+```
+
+In 124 iterations (744 function evaluations), [`fmin`](reference/strategy.fmin.qmd)
+starts at `(0.0, 0.0)` with step size `0.5` and lands right on the true minimum
+`(1.0, 1.0)` where `rosenbrock([1.0, 1.0]) == 0.0`.
+
+Now let's open the hood and execute every single function that `fmin` calls, in the exact
+order it calls them.
+
+### Step 1: Initialise the state (`initial_state`, `State`, `eye`)
+
+The very first thing [`fmin`](reference/strategy.fmin.qmd) does is build the initial
+[`State`](reference/update.State.qmd) by calling
+[`initial_state`](reference/update.initial_state.qmd):
+
+```{python}
+from cmaregen.linalg import eye
+from cmaregen.update import initial_state
+
+start = [0.0, 0.0]
+sigma = 0.5
+state = initial_state(start, sigma)
+
+print("mean       :", state.mean)
+print("sigma      :", state.sigma)
+print("covariance :", state.covariance)
+print("path_sigma :", state.path_sigma)
+print("path_c     :", state.path_c)
+print("evaluations:", state.evaluations)
+print("eye(2)     :", eye(2))
+```
+
+What each field of [`State`](reference/update.State.qmd) means:
+
+- `mean`: centre of the search ellipse—starts at `(0.0, 0.0)`.
+- `sigma`: overall step size—starts at `0.5`.
+- `covariance`: starts as the $2 \times 2$ identity matrix (a perfect circle: no
+  preferred direction yet). The helper [`eye`](reference/linalg.eye.qmd) builds this same
+  identity matrix as mutable lists (and is also used internally by `eigh` below).
+- `path_sigma` and `path_c`: the two **evolution paths**—exponentially smoothed memories
+  of recent mean movements, both starting at `(0.0, 0.0)`.
+- `evaluations`: how many times the objective function has been called so far (`0`).
+
+Because `State` is a frozen dataclass (`@dataclass(frozen=True)`), it is never mutated in
+place; each step returns a brand-new `State`.
+
+### Step 2: Compute strategy parameters (`strategy_parameters`, `StrategyParameters`)
+
+Next, `fmin` calls [`strategy_parameters`](reference/parameters.strategy_parameters.qmd)
+once for the problem dimension ($N = 2$). It returns a frozen
+[`StrategyParameters`](reference/parameters.StrategyParameters.qmd) object holding all
+numbers that stay fixed for the entire run:
+
+```{python}
+from cmaregen.parameters import strategy_parameters
+
+parameters = strategy_parameters(dimension=2)
+print(f"dimension = {parameters.dimension}")
+print(f"popsize   = {parameters.popsize}   (candidate points per step)")
+print(f"mu        = {parameters.mu}   (top points kept for recombination)")
+print(f"weights   = {[round(w, 4) for w in parameters.weights]}")
+print(f"mueff     = {parameters.mueff:.4f}   (effective sample size of the weights)")
+print(f"cc        = {parameters.cc:.4f}   (learning rate for path_c)")
+print(f"cs        = {parameters.cs:.4f}   (learning rate for path_sigma)")
+print(f"c1        = {parameters.c1:.4f}   (rank-one covariance learning rate)")
+print(f"cmu       = {parameters.cmu:.4f}   (rank-mu covariance learning rate)")
+print(f"damps     = {parameters.damps:.4f}   (step-size damping)")
+```
+
+For $N = 2$, CMA-ES automatically picks:
+
+- `popsize` ($\lambda = 4 + \lfloor 3 \ln 2 \rfloor = 6$): six trial points per generation.
+- `mu` ($\mu = \lfloor 6 / 2 \rfloor = 3$): only the best three points influence the next
+  mean.
+- `weights`: positive log-linear weights summing to 1—the #1 point gets `~0.64`, the #2
+  gets `~0.28`, and the #3 gets `~0.08`.
+- Learning rates (`cc`, `cs`, `c1`, `cmu`, `damps`): carefully balanced constants from
+  `purecma` so adaptation is neither too noisy nor too sluggish.
+
+### Step 3: Sample candidate points (`ask`, `eigh`, `dot`, `plus`)
+
+Now the loop begins. `fmin` creates `rng = random.Random(seed=1)` and calls
+[`ask`](reference/strategy.ask.qmd) to draw $\lambda = 6$ points from
+$\mathcal{N}(\text{mean}, \sigma^2 C)$.
+
+How do you sample from a tilted ellipse $\mathcal{N}(m, \sigma^2 C)$ using only 1D
+standard-normal numbers? `ask` uses three functions from `cmaregen.linalg`:
+
+1. [`eigh`](reference/linalg.eigh.qmd)`(state.covariance)` factors the symmetric matrix
+   $C = B \, \operatorname{diag}(d) \, B^\top$ using cyclic Jacobi rotations (starting
+   the basis $B$ from [`eye`](reference/linalg.eye.qmd)`(2)`). The eigenvalues `d` give
+   the squared lengths of the ellipse's axes, and the columns of `B` give their
+   directions.
+2. For each of the 6 points, draw $N$ standard-normal numbers $z_k \sim \mathcal{N}(0, 1)$,
+   scale each coordinate by $\sigma \sqrt{d_k}$, and rotate it into input coordinates
+   with [`dot`](reference/linalg.dot.qmd)`(basis, scaled_z)`.
+3. Shift the point to the ellipse's centre with [`plus`](reference/linalg.plus.qmd)`(mean, offset)`.
+
+Let's trace the first candidate point manually with `eigh`, `dot`, and `plus`, and confirm
+it matches [`ask`](reference/strategy.ask.qmd) bit for bit:
+
+```{python}
+import random
+
+from cmaregen.linalg import dot, eigh, plus
+from cmaregen.strategy import ask
+
+# Manual trace of the very first point inside ask()
+eigenvalues, basis = eigh(state.covariance)
+rng_manual = random.Random(1)
+z_scaled = [
+    state.sigma * (ev**0.5) * rng_manual.normalvariate(0, 1) for ev in eigenvalues
+]
+first_point_manual = plus(state.mean, dot(basis, z_scaled))
+
+# Full call to ask() with the same seed=1
+rng = random.Random(1)
+points = ask(state, parameters, rng)
+
+print("eigenvalues       :", eigenvalues)
+print("basis             :", basis)
+print("manual 1st point  :", [round(v, 6) for v in first_point_manual])
+print("ask()[0]          :", [round(v, 6) for v in points[0]])
+print("identical?        :", first_point_manual == points[0])
+print("\nAll 6 sampled points in generation 1:")
+for idx, pt in enumerate(points):
+    print(f"  point {idx}: ({pt[0]:+.4f}, {pt[1]:+.4f})")
+```
+
+### Step 4: Evaluate the objective (`rosenbrock` and sibling objectives)
+
+Next, `fmin` scores every sampled point with the objective function. Here that is
+[`rosenbrock`](reference/objectives.rosenbrock.qmd), the classic curved "banana valley":
+$$f(x_1, x_2) = 100 (x_1^2 - x_2)^2 + (x_1 - 1)^2,$$
+whose global minimum is $f(1, 1) = 0$.
+
+```{python}
+from cmaregen.objectives import elli, rosenbrock, sphere, tablet
+
+values = [rosenbrock(pt) for pt in points]
+for idx, (pt, val) in enumerate(zip(points, values)):
+    print(f"  point {idx}: ({pt[0]:+.4f}, {pt[1]:+.4f})  ->  f = {val:8.4f}")
+```
+
+`cmaregen.objectives` also provides three sibling test functions with the exact same
+`Sequence[float] -> float` interface, representing progressively harder geometries:
+
+- [`sphere`](reference/objectives.sphere.qmd): isotropic bowl $\sum x_i^2$ (minimum 0 at origin)—easiest sanity check.
+- [`tablet`](reference/objectives.tablet.qmd): $10^6 x_0^2 + \sum_{i \ge 1} x_i^2$—one sharply curved direction, all others flat.
+- [`elli`](reference/objectives.elli.qmd): ellipsoid with weights spaced exponentially from $1$ to $10^6$—tests full covariance adaptation.
+
+```{python}
+sample = [1.0, 2.0]
+print("sphere([1, 2])    =", sphere(sample))
+print("tablet([1, 2])    =", tablet(sample))
+print("elli([1, 2])      =", elli(sample))
+print("rosenbrock([1, 2])=", rosenbrock(sample))
+```
+
+### Step 5: Select and recombine (`ranked`, `new_mean`)
+
+Now `fmin` hands the points and their fitness values to
+[`tell`](reference/update.tell.qmd). The first thing `tell` does is call
+`cmaregen.recombination`:
+
+1. [`ranked`](reference/recombination.ranked.qmd)`(points, values)` sorts the points from
+   **lowest** (best) to highest fitness without modifying the inputs.
+2. [`new_mean`](reference/recombination.new_mean.qmd)`(points, values, parameters)` takes
+   the top `mu = 3` points and combines them with `parameters.weights` to form the new
+   centre $m_{\text{new}}$.
+
+```{python}
+from cmaregen.recombination import new_mean, ranked
+
+ordered = ranked(points, values)
+ordered_vals = sorted(values)
+print("Ranked points (best first; top mu=3 are selected):")
+for rank, (pt, val) in enumerate(zip(ordered, ordered_vals)):
+    tag = f"weight={parameters.weights[rank]:.3f}" if rank < parameters.mu else "discarded"
+    print(f"  rank {rank + 1}: ({pt[0]:+.4f}, {pt[1]:+.4f})  f={val:8.4f}  [{tag}]")
+
+m_new = new_mean(points, values, parameters)
+print("\nOld mean :", list(state.mean))
+print("New mean :", [round(v, 4) for v in m_new])
+```
+
+### Step 6: Update evolution paths, covariance, and step size (`tell`, `minus`, `eigh`, `dot`)
+
+With the new mean computed, [`tell`](reference/update.tell.qmd) updates the remaining
+fields of [`State`](reference/update.State.qmd) in five stages:
+
+1. **Mean displacement**: computes $y = m_{\text{new}} - m_{\text{old}}$ using
+   [`minus`](reference/linalg.minus.qmd).
+2. **Whitening ($C^{-1/2} y$)**: calls [`eigh`](reference/linalg.eigh.qmd)`(state.covariance)`
+   and [`dot`](reference/linalg.dot.qmd) twice (`transpose=True` to project into the
+   eigenvector basis, divide by $\sqrt{d_k}$, then rotate back) to measure the step in
+   the *isotropic* coordinates of the current ellipse.
+3. **Step-size path (`path_sigma`) & step size (`sigma`)**: accumulates the whitened step
+   into `path_sigma`.
+   - If consecutive steps point in the **same** direction, `path_sigma` grows longer than
+     a random walk would → `sigma` **increases** (take bigger strides!).
+   - If consecutive steps **zig-zag** back and forth, they cancel out → `path_sigma`
+     shrinks → `sigma` **decreases** (zoom in!).
+4. **Covariance path (`path_c`) & covariance matrix (`covariance`)**:
+   - **Rank-one update** (`c1 * path_c * path_c^T`): stretches the ellipse along the
+     correlated direction of recent mean progress.
+   - **Rank-$\mu$ update** (`cmu * sum(w_k * d_k * d_k^T) / sigma^2`, where each
+     $d_k = \text{minus}(\text{best}_k, m_{\text{old}})$): shapes the ellipse to match the
+     spread of this generation's top $\mu$ points.
+5. **Return a new frozen `State`** with `evaluations = state.evaluations + popsize`.
+
+```{python}
+from cmaregen.linalg import minus
+from cmaregen.update import tell
+
+y = minus(m_new, state.mean)
+next_state = tell(state, points, values, parameters)
+
+print("Mean step y       :", [round(v, 4) for v in y])
+print("New mean          :", [round(v, 4) for v in next_state.mean])
+print("New sigma         :", round(next_state.sigma, 5), f"(was {state.sigma})")
+print("New path_sigma    :", [round(v, 4) for v in next_state.path_sigma])
+print("New path_c        :", [round(v, 4) for v in next_state.path_c])
+print("New covariance    :", [[round(x, 4) for x in row] for row in next_state.covariance])
+print("Evaluations       :", next_state.evaluations)
+```
+
+### Visualising one complete CMA-ES generation
+
+The figure below shows what `ask` → `rosenbrock` → `ranked`/`new_mean` → `tell` looks
+like geometrically on 2D Rosenbrock—both on **Generation 1** (starting from a circle at
+`(0, 0)`) and on **Generation 15** (once the ellipse has already rotated and stretched
+along the valley):
+
+```{python}
+#| label: fig-single-step
+#| fig-cap: "One complete CMA-ES generation on 2D Rosenbrock contours at Generation 1 (left) and Generation 15 (right). Dashed blue: current $1\\sigma$ ellipse used by `ask`; circles: the $\\lambda=6$ sampled points (filled green = top $\\mu=3$ selected by `ranked`, hollow grey = discarded); black arrow: move from old `mean` to `new_mean`; solid red: updated $1\\sigma$ ellipse returned by `tell`."
+#| echo: false
+import math
+
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.patches import Ellipse
+
+plt.rcParams.update(
+    {
+        "figure.dpi": 130,
+        "axes.spines.top": False,
+        "axes.spines.right": False,
+        "font.size": 9.5,
+    }
+)
+
+
+def make_ellipse(mean, sigma_val, cov, **kwargs):
+    eigs, basis = eigh(cov)
+    angle = math.degrees(math.atan2(basis[1][1], basis[0][1]))
+    width = 2.0 * sigma_val * math.sqrt(max(eigs[1], 1e-30))
+    height = 2.0 * sigma_val * math.sqrt(max(eigs[0], 1e-30))
+    return Ellipse(xy=mean, width=width, height=height, angle=angle, **kwargs)
+
+
+# Advance cleanly to capture Generation 1 and Generation 15 snapshots
+params_vis = strategy_parameters(2)
+st = initial_state([0.0, 0.0], 0.5)
+rng_vis = random.Random(1)
+snapshots = {}
+for gen in range(1, 16):
+    pts = ask(st, params_vis, rng_vis)
+    vals = [rosenbrock(p) for p in pts]
+    nxt = tell(st, pts, vals, params_vis)
+    if gen in (1, 15):
+        snapshots[gen] = (st, pts, vals, nxt)
+    st = nxt
+
+fig, axes = plt.subplots(1, 2, figsize=(10.6, 4.4))
+
+for ax, gen in zip(axes, (1, 15)):
+    st_old, pts, vals, st_new = snapshots[gen]
+    xs_all = [p[0] for p in pts] + [st_old.mean[0], st_new.mean[0]]
+    ys_all = [p[1] for p in pts] + [st_old.mean[1], st_new.mean[1]]
+    cx, cy = np.mean(xs_all), np.mean(ys_all)
+    half = max(max(abs(x - cx) for x in xs_all), max(abs(y - cy) for y in ys_all), st_old.sigma * 1.4) * 1.35
+
+    gx = np.linspace(cx - half, cx + half, 180)
+    gy = np.linspace(cy - half, cy + half, 180)
+    XX, YY = np.meshgrid(gx, gy)
+    ZZ = 100.0 * (XX**2 - YY) ** 2 + (XX - 1.0) ** 2
+    ax.contourf(XX, YY, np.log10(ZZ + 1e-3), levels=22, cmap="Greys", alpha=0.38)
+    ax.contour(XX, YY, np.log10(ZZ + 1e-3), levels=12, colors="#888888", linewidths=0.5, alpha=0.55)
+
+    ax.add_patch(
+        make_ellipse(
+            st_old.mean, st_old.sigma, st_old.covariance,
+            facecolor="none", edgecolor="#1f77b4", linestyle="--", linewidth=1.6,
+            label="Old 1σ ellipse (before tell)",
+        )
+    )
+    ax.add_patch(
+        make_ellipse(
+            st_new.mean, st_new.sigma, st_new.covariance,
+            facecolor="none", edgecolor="#d62728", linestyle="-", linewidth=1.8,
+            label="New 1σ ellipse (after tell)",
+        )
+    )
+
+    order = sorted(range(len(vals)), key=lambda k: vals[k])
+    top_set = set(order[: params_vis.mu])
+    for rank, idx in enumerate(order):
+        px, py = pts[idx]
+        if idx in top_set:
+            ax.scatter(
+                [px], [py], color="#2ca02c", edgecolor="black", s=65, zorder=5,
+                label="Selected (top μ=3)" if rank == 0 else None,
+            )
+            ax.annotate(
+                f"#{rank + 1}", (px, py), xytext=(5, 4),
+                textcoords="offset points", fontsize=8.5, fontweight="bold", color="#145a14",
+            )
+        else:
+            ax.scatter(
+                [px], [py], facecolor="white", edgecolor="#555555", s=50, zorder=4,
+                label="Discarded" if rank == params_vis.mu else None,
+            )
+
+    ax.scatter([st_old.mean[0]], [st_old.mean[1]], color="#1f77b4", marker="x", s=70, zorder=6, label="Old mean")
+    ax.scatter([st_new.mean[0]], [st_new.mean[1]], color="#d62728", marker="D", s=45, zorder=6, label="New mean")
+    ax.annotate(
+        "", xy=st_new.mean, xytext=st_old.mean,
+        arrowprops={"arrowstyle": "->", "color": "black", "lw": 1.6}, zorder=7,
+    )
+
+    ax.set_xlim(cx - half, cx + half)
+    ax.set_ylim(cy - half, cy + half)
+    ax.set_aspect("equal", adjustable="box")
+    ax.set_xlabel("$x_1$")
+    ax.set_ylabel("$x_2$")
+    ax.set_title(f"Generation {gen} (σ: {st_old.sigma:.3f} → {st_new.sigma:.3f})")
+
+handles, labels = axes[0].get_legend_handles_labels()
+fig.legend(handles, labels, loc="upper center", ncol=3, frameon=False, fontsize=8.5, bbox_to_anchor=(0.5, 1.03))
+fig.tight_layout(rect=(0, 0, 1, 0.91))
+plt.show()
+```
+
+### Step 7: Stopping criteria and returning `Result` (`fmin`, `Result`)
+
+After every call to `tell`, [`fmin`](reference/strategy.fmin.qmd) computes
+`eigenvalues, _ = eigh(state.covariance)` and checks five stopping conditions in order:
+
+1. **`"ftarget"`**: `ftarget` was set and the generation's best value is $\le$ `ftarget`.
+2. **`"maxfevals"`**: `state.evaluations >= maxfevals`.
+3. **`"condition"`**: covariance matrix became ill-conditioned ($\lambda_{\max} > 10^{14} \lambda_{\min}$).
+4. **`"tolfun"`**: fitness spread in the generation is tiny ($\max(f) - \min(f) < 10^{-12}$).
+5. **`"tolx"`**: largest standard deviation along any axis is tiny ($\sigma \sqrt{\lambda_{\max}} < 10^{-11}$).
+
+Once any condition holds, `fmin` returns a frozen [`Result`](reference/strategy.Result.qmd)
+containing the best point seen across all steps, its objective value, total evaluations,
+total iterations, and the stopping reason.
+
+Let's print snapshots from our 2D Rosenbrock run all the way to convergence:
+
+```{python}
+from cmaregen.strategy import Result
+
+params = strategy_parameters(2)
+st = initial_state([0.0, 0.0], 0.5)
+rng = random.Random(1)
+best_x, best_f = list(st.mean), float("inf")
+
+print(f"{'Iter':>4s} {'Evals':>6s} {'Best f':>12s} {'Sigma':>10s} {'Mean'}")
+for it in range(1, 500):
+    pts = ask(st, params, rng)
+    vals = [rosenbrock(p) for p in pts]
+    st = tell(st, pts, vals, params)
+    lo = min(vals)
+    if lo < best_f:
+        best_f, best_x = lo, pts[vals.index(lo)]
+    eigs, _ = eigh(st.covariance)
+    stop = None
+    if max(vals) - lo < 1e-12:
+        stop = "tolfun"
+    elif st.sigma * eigs[-1] ** 0.5 < 1e-11:
+        stop = "tolx"
+    if it in (1, 5, 15, 30, 60, 90) or stop is not None:
+        m_fmt = f"({st.mean[0]:.5f}, {st.mean[1]:.5f})"
+        print(f"{it:4d} {st.evaluations:6d} {best_f:12.3e} {st.sigma:10.4e} {m_fmt}")
+    if stop is not None:
+        result = Result(tuple(best_x), best_f, st.evaluations, it, stop)
+        break
+
+print("\nReturned Result matches fmin():", result == final)
+```
+
+## Complete cheat sheet (all 19 public symbols)
+
+| Call order | Module | Symbol | One-line role |
+|:-:|:--|:--|:--|
+| 1 | `cmaregen.strategy` | [`fmin`](reference/strategy.fmin.qmd) | Top-level optimisation loop from start to stopping criterion |
+| 2 | `cmaregen.update` | [`initial_state`](reference/update.initial_state.qmd) | Create the starting `State` (mean, `sigma`, identity covariance, zero paths) |
+| 2 | `cmaregen.update` | [`State`](reference/update.State.qmd) | Frozen dataclass holding the search distribution and evolution paths |
+| 3 | `cmaregen.parameters` | [`strategy_parameters`](reference/parameters.strategy_parameters.qmd) | Compute default `popsize`, `mu`, weights, and learning rates for dimension $N$ |
+| 3 | `cmaregen.parameters` | [`StrategyParameters`](reference/parameters.StrategyParameters.qmd) | Frozen dataclass holding all fixed CMA-ES parameters |
+| 4 | `cmaregen.strategy` | [`ask`](reference/strategy.ask.qmd) | Sample `popsize` candidate points from the current `State` |
+| 4 | `cmaregen.linalg` | [`eigh`](reference/linalg.eigh.qmd) | Eigenvalues and orthonormal basis of a symmetric matrix (cyclic Jacobi) |
+| 4 | `cmaregen.linalg` | [`eye`](reference/linalg.eye.qmd) | Build an $N \times N$ identity matrix (used inside `eigh`) |
+| 4 | `cmaregen.linalg` | [`dot`](reference/linalg.dot.qmd) | Matrix-vector product (with optional `transpose=True`) |
+| 4 | `cmaregen.linalg` | [`plus`](reference/linalg.plus.qmd) | Vector addition `a + b` (shifts sampled offsets by `mean`) |
+| 5 | `cmaregen.objectives` | [`rosenbrock`](reference/objectives.rosenbrock.qmd) | Curved valley test function (minimum 0 at `(1, ..., 1)`) |
+| 5* | `cmaregen.objectives` | [`sphere`](reference/objectives.sphere.qmd) | Isotropic quadratic bowl (minimum 0 at origin) |
+| 5* | `cmaregen.objectives` | [`tablet`](reference/objectives.tablet.qmd) | One-axis ill-conditioned quadratic (weight $10^6$ on $x_0$) |
+| 5* | `cmaregen.objectives` | [`elli`](reference/objectives.elli.qmd) | Full ellipsoid with weights from $1$ to $10^6$ |
+| 6 | `cmaregen.recombination` | [`ranked`](reference/recombination.ranked.qmd) | Sort candidate points by ascending fitness (best first) |
+| 6 | `cmaregen.recombination` | [`new_mean`](reference/recombination.new_mean.qmd) | Weighted average of the best `mu` candidate points |
+| 7 | `cmaregen.update` | [`tell`](reference/update.tell.qmd) | Advance `State` by one generation (paths, covariance, `sigma`) |
+| 7 | `cmaregen.linalg` | [`minus`](reference/linalg.minus.qmd) | Vector subtraction `a - b` (computes mean and candidate steps) |
+| 8 | `cmaregen.strategy` | [`Result`](reference/strategy.Result.qmd) | Frozen dataclass returned by `fmin` (`x`, `f`, counts, `stop`) |
+
+*Items marked `5*` are sibling benchmark functions in `cmaregen.objectives` that can be
+passed to `fmin` in place of `rosenbrock`.*
+
+## Where to go next
+
+- Compare `cmaregen` directly against `pycma` (numerical parity, multi-seed convergence,
+  and runtime scaling) in [Tutorial: reproducing `pycma`](pycma-comparison.qmd).
+- Browse full docstrings and signatures in the [API Reference](reference/index.qmd).

@@ -1,0 +1,121 @@
+---
+title: "cmaregen: walkthrough & records"
+subtitle: "Checking multi-layer dependencies, stepping ask/tell, and judging candidates"
+---
+
+This page runs real `babregen` commands against `cmaregen/`, steps through the
+`ask`/`tell` loop directly in Python, and summarises the candidate modules and `pycma`
+reference comparison.
+
+```{python}
+#| echo: false
+import subprocess
+import sys
+from pathlib import Path
+
+PKG_ROOT = Path("../..").resolve() / "cmaregen"
+
+
+def run_babregen(*args: str) -> None:
+    done = subprocess.run(
+        [sys.executable, "-m", "babregen", *args],
+        cwd=PKG_ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    print("$ babregen", *args)
+    output = done.stdout + done.stderr
+    if output:
+        print(output, end="" if output.endswith("\n") else "\n")
+    print(f"[exit {done.returncode}]")
+```
+
+## Static check and measures
+
+```{python}
+run_babregen("check", "--strict")
+```
+
+```{python}
+run_babregen("check", "--measures")
+```
+
+## Running the package demo
+
+`cmaregen/scripts/demo.py` minimises the 4-dimensional Rosenbrock function:
+
+```{python}
+done = subprocess.run(
+    [sys.executable, "scripts/demo.py"],
+    cwd=PKG_ROOT,
+    capture_output=True,
+    text=True,
+    check=True,
+)
+print(done.stdout, end="")
+```
+
+## Stepping through `ask` and `tell`
+
+Because [`State`](reference/update.State.qmd) is a frozen dataclass, you can observe
+each iteration of the CMA-ES cleanly without mutating earlier states:
+
+```{python}
+import random
+
+from cmaregen import ask, initial_state, sphere, strategy_parameters, tell
+
+params = strategy_parameters(dimension=3)
+state = initial_state([2.0, -1.5, 1.0], sigma=0.8)
+rng = random.Random(42)
+
+print(f"{'Step':>4s} {'Evals':>6s} {'Best f':>12s} {'Sigma':>10s} {'Mean'}")
+for step in range(1, 7):
+    points = ask(state, params, rng)
+    values = [sphere(p) for p in points]
+    state = tell(state, points, values, params)
+    mean_str = [round(v, 4) for v in state.mean]
+    print(f"{step:4d} {state.evaluations:6d} {min(values):12.6f} {state.sigma:10.5f} {mean_str}")
+```
+
+## Deletion test and regeneration bundle
+
+Because `cmaregen.update` depends on `linalg`, `parameters`, and `recombination`, and
+`cmaregen.strategy` depends on `update`, the deletion test shows both upstream contracts
+and downstream dependents:
+
+```{python}
+run_babregen("deletion-test", "update")
+```
+
+`babregen why --bundle recombination` shows a compact regeneration bundle that carries
+the contract of `cmaregen.parameters`:
+
+```{python}
+run_babregen("why", "--bundle", "recombination")
+```
+
+## Hand-written candidates
+
+`cmaregen/candidates/` includes three candidates for `babregen score`:
+
+| Candidate | Unit | Expected verdict | Why |
+|:--|:--|:--|:--|
+| `candidates/recombination_pairs.py` | `recombination` | Accepted (exit 0) | Alternative valid implementation pairing solutions with fitnesses |
+| `candidates/recombination_maximise.py` | `recombination` | Rejected (exit 1) | Ranks largest fitness first instead of minimising |
+| `candidates/update_centred.py` | `update` | Rejected (exit 1) | Measures the rank-$\mu$ term from the new mean rather than the old mean |
+
+Run all candidate checks inside `cmaregen/`:
+
+```bash
+cd cmaregen
+make score
+```
+
+To reproduce the numerical comparison against `pycma` (requires `cma` on PyPI):
+
+```bash
+cd cmaregen
+uv run --with cma python scripts/reference.py reference.json
+```

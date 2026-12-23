@@ -1,0 +1,38 @@
+# recombination.ranked { #cmaregen.recombination.ranked }
+
+```python
+recombination.ranked(solutions, fitnesses)
+```
+
+Return the solutions in the order of their fitness, the smallest fitness first.
+
+The CMA-ES minimises, so the best solution is the first of the result. Solutions with
+equal fitness keep the order that they have in `solutions`. The arguments are not
+changed.
+
+## Parameters {.doc-section .doc-section-parameters}
+
+| Name      | Type                                                                                                 | Description                                                            | Default    |
+|-----------|------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------|------------|
+| solutions | [Sequence](`collections.abc.Sequence`)\[[Sequence](`collections.abc.Sequence`)\[[float](`float`)\]\] | The points of one step.                                                | _required_ |
+| fitnesses | [Sequence](`collections.abc.Sequence`)\[[float](`float`)\]                                           | The value of the objective function for each point, in the same order. | _required_ |
+
+## Returns {.doc-section .doc-section-returns}
+
+| Name   | Type                                                                         | Description                                         |
+|--------|------------------------------------------------------------------------------|-----------------------------------------------------|
+| list   | [list](`list`)\[[Sequence](`collections.abc.Sequence`)\[[float](`float`)\]\] | A new list with the same solutions, the best first. |
+
+## Raises {.doc-section .doc-section-raises}
+
+| Name   | Type                       | Description                                      |
+|--------|----------------------------|--------------------------------------------------|
+|        | [ValueError](`ValueError`) | If `solutions` and `fitnesses` differ in length. |
+
+## Examples {.doc-section .doc-section-examples}
+
+```{python}
+from cmaregen.recombination import ranked
+
+print(ranked([[0, 0], [1, 1], [2, 2]], [5.0, 0.5, 3.0]))
+```
