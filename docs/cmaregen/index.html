@@ -336,6 +336,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/beginner-guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Beginner’s guide to cmaregen</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../../docs/cmaregen/pycma-comparison.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Tutorial: reproducing pycma</span></a>
   </div>
@@ -567,7 +573,7 @@ window.Quarto = {
 <p><code>cmaregen</code> is the third example after <a href="../../docs/mathregen/index.html"><code>mathregen</code></a> and <a href="../../docs/spanregen/index.html"><code>spanregen</code></a>. It implements a minimal Covariance Matrix Adaptation Evolution Strategy (CMA-ES) in <strong>six standard-library-only modules</strong>, using floating-point arithmetic, frozen state values, and strategy constants that a generator must take directly from the contract.</p>
 <section id="quickstart" class="level2">
 <h2 class="anchored" data-anchor-id="quickstart">Quickstart</h2>
-<div id="1454ea56" class="cell" data-execution_count="1">
+<div id="b9595ec3" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cmaregen <span class="im">import</span> elli, fmin, rosenbrock, sphere, strategy_parameters</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>params <span class="op">=</span> strategy_parameters(<span class="dv">10</span>)</span>
@@ -677,6 +683,7 @@ rosenbrock (4D) : f=1.89e-14, evals=1672, stop='tolfun', x=[1.0, 1.0, 1.0, 1.0]<
 <section id="next-steps" class="level2">
 <h2 class="anchored" data-anchor-id="next-steps">Next steps</h2>
 <ul>
+<li>New to CMA-ES or <code>cmaregen</code>? Start with the <a href="../../docs/cmaregen/beginner-guide.html">Beginner’s guide to <code>cmaregen</code></a>, which walks through every module and function in call order on 2D Rosenbrock.</li>
 <li>Reproduce <code>pycma</code> examples and compare numerical accuracy, convergence, and runtime side by side in <a href="../../docs/cmaregen/pycma-comparison.html">Tutorial: reproducing <code>pycma</code></a>.</li>
 <li>Inspect the <code>babregen</code> checks, single-step state transitions, and hand-written candidates in the <a href="../../docs/cmaregen/walkthrough.html">Walkthrough &amp; records</a>.</li>
 <li>Browse the complete <a href="../../docs/cmaregen/reference/index.html">API Reference</a>.</li>

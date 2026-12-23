@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Beginner’s guide to cmaregen – babregen-examples</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-555eb0db19bfabfba005d30a72c7817a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="../../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">babregen-examples</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://advm1.gm.fh-koeln.de/~bartz/babregen/"> 
+<span class="menu-text">babregen docs</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/bartzandbartz-research/babregen-examples"> <i class="bi bi-github" role="img" aria-label="GitHub repository">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../docs/cmaregen/index.html">cmaregen</a></li><li class="breadcrumb-item"><a href="../../docs/cmaregen/beginner-guide.html">Beginner’s guide to cmaregen</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">mathregen</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/mathregen/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/mathregen/walkthrough.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Walkthrough &amp; records</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">API Reference</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/mathregen/reference/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/mathregen/reference/fibonacci.fibonacci.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">fibonacci</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/mathregen/reference/primes.nth_prime.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">nth_prime</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">spanregen</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/spanregen/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/spanregen/walkthrough.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Walkthrough &amp; records</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">API Reference</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/spanregen/reference/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/spanregen/reference/span.Span.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Span</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/spanregen/reference/spanset.normalize.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">normalize</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/spanregen/reference/algebra.union.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">union</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/spanregen/reference/algebra.intersection.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">intersection</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/spanregen/reference/algebra.difference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">difference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/spanregen/reference/notation.parse.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">parse</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/spanregen/reference/notation.render.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">render</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">cmaregen</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/beginner-guide.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Beginner’s guide to cmaregen</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/pycma-comparison.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tutorial: reproducing pycma</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/walkthrough.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Walkthrough &amp; records</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">API Reference</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Test functions</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/objectives.sphere.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">sphere</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/objectives.elli.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">elli</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/objectives.tablet.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">tablet</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/objectives.rosenbrock.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">rosenbrock</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Strategy parameters</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/parameters.StrategyParameters.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">StrategyParameters</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/parameters.strategy_parameters.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">strategy_parameters</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">Linear algebra</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/linalg.plus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">plus</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/linalg.minus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">minus</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/linalg.eye.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">eye</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/linalg.dot.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">dot</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/linalg.eigh.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">eigh</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">Selection and recombination</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/recombination.ranked.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ranked</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/recombination.new_mean.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">new_mean</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">State update</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/update.State.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">State</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/update.initial_state.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">initial_state</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/update.tell.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">tell</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Sampling and loop</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/strategy.Result.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Result</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/strategy.ask.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ask</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/strategy.fmin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">fmin</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#the-big-idea-of-cma-es" id="toc-the-big-idea-of-cma-es" class="nav-link active" data-scroll-target="#the-big-idea-of-cma-es"><span class="header-section-number">1</span> The big idea of CMA-ES</a></li>
+  <li><a href="#the-six-modules-of-cmaregen" id="toc-the-six-modules-of-cmaregen" class="nav-link" data-scroll-target="#the-six-modules-of-cmaregen"><span class="header-section-number">2</span> The six modules of <code>cmaregen</code></a></li>
+  <li><a href="#flowchart-of-cma-es-in-cmaregen" id="toc-flowchart-of-cma-es-in-cmaregen" class="nav-link" data-scroll-target="#flowchart-of-cma-es-in-cmaregen"><span class="header-section-number">3</span> Flowchart of CMA-ES in <code>cmaregen</code></a></li>
+  <li><a href="#step-by-step-walkthrough-on-2d-rosenbrock" id="toc-step-by-step-walkthrough-on-2d-rosenbrock" class="nav-link" data-scroll-target="#step-by-step-walkthrough-on-2d-rosenbrock"><span class="header-section-number">4</span> Step-by-step walkthrough on 2D Rosenbrock</a>
+  <ul class="collapse">
+  <li><a href="#step-1-initialise-the-state-initial_state-state-eye" id="toc-step-1-initialise-the-state-initial_state-state-eye" class="nav-link" data-scroll-target="#step-1-initialise-the-state-initial_state-state-eye"><span class="header-section-number">4.1</span> Step 1: Initialise the state (<code>initial_state</code>, <code>State</code>, <code>eye</code>)</a></li>
+  <li><a href="#step-2-compute-strategy-parameters-strategy_parameters-strategyparameters" id="toc-step-2-compute-strategy-parameters-strategy_parameters-strategyparameters" class="nav-link" data-scroll-target="#step-2-compute-strategy-parameters-strategy_parameters-strategyparameters"><span class="header-section-number">4.2</span> Step 2: Compute strategy parameters (<code>strategy_parameters</code>, <code>StrategyParameters</code>)</a></li>
+  <li><a href="#step-3-sample-candidate-points-ask-eigh-dot-plus" id="toc-step-3-sample-candidate-points-ask-eigh-dot-plus" class="nav-link" data-scroll-target="#step-3-sample-candidate-points-ask-eigh-dot-plus"><span class="header-section-number">4.3</span> Step 3: Sample candidate points (<code>ask</code>, <code>eigh</code>, <code>dot</code>, <code>plus</code>)</a></li>
+  <li><a href="#step-4-evaluate-the-objective-rosenbrock-and-sibling-objectives" id="toc-step-4-evaluate-the-objective-rosenbrock-and-sibling-objectives" class="nav-link" data-scroll-target="#step-4-evaluate-the-objective-rosenbrock-and-sibling-objectives"><span class="header-section-number">4.4</span> Step 4: Evaluate the objective (<code>rosenbrock</code> and sibling objectives)</a></li>
+  <li><a href="#step-5-select-and-recombine-ranked-new_mean" id="toc-step-5-select-and-recombine-ranked-new_mean" class="nav-link" data-scroll-target="#step-5-select-and-recombine-ranked-new_mean"><span class="header-section-number">4.5</span> Step 5: Select and recombine (<code>ranked</code>, <code>new_mean</code>)</a></li>
+  <li><a href="#step-6-update-evolution-paths-covariance-and-step-size-tell-minus-eigh-dot" id="toc-step-6-update-evolution-paths-covariance-and-step-size-tell-minus-eigh-dot" class="nav-link" data-scroll-target="#step-6-update-evolution-paths-covariance-and-step-size-tell-minus-eigh-dot"><span class="header-section-number">4.6</span> Step 6: Update evolution paths, covariance, and step size (<code>tell</code>, <code>minus</code>, <code>eigh</code>, <code>dot</code>)</a></li>
+  <li><a href="#visualising-one-complete-cma-es-generation" id="toc-visualising-one-complete-cma-es-generation" class="nav-link" data-scroll-target="#visualising-one-complete-cma-es-generation"><span class="header-section-number">4.7</span> Visualising one complete CMA-ES generation</a></li>
+  <li><a href="#step-7-stopping-criteria-and-returning-result-fmin-result" id="toc-step-7-stopping-criteria-and-returning-result-fmin-result" class="nav-link" data-scroll-target="#step-7-stopping-criteria-and-returning-result-fmin-result"><span class="header-section-number">4.8</span> Step 7: Stopping criteria and returning <code>Result</code> (<code>fmin</code>, <code>Result</code>)</a></li>
+  </ul></li>
+  <li><a href="#complete-cheat-sheet-all-19-public-symbols" id="toc-complete-cheat-sheet-all-19-public-symbols" class="nav-link" data-scroll-target="#complete-cheat-sheet-all-19-public-symbols"><span class="header-section-number">5</span> Complete cheat sheet (all 19 public symbols)</a></li>
+  <li><a href="#where-to-go-next" id="toc-where-to-go-next" class="nav-link" data-scroll-target="#where-to-go-next"><span class="header-section-number">6</span> Where to go next</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../docs/cmaregen/index.html">cmaregen</a></li><li class="breadcrumb-item"><a href="../../docs/cmaregen/beginner-guide.html">Beginner’s guide to cmaregen</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Beginner’s guide to cmaregen</h1>
+<p class="subtitle lead">Understanding CMA-ES and every module and function in call order on 2D Rosenbrock</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>This tutorial introduces <strong>CMA-ES</strong> (Covariance Matrix Adaptation Evolution Strategy) and walks through every module, class, and function of <code>cmaregen</code> from scratch. You only need basic Python and introductory vector/matrix intuition—no prior optimisation background is assumed.</p>
+<p>Instead of reading modules in alphabetical order, we will follow one concrete run—minimising the 2-dimensional Rosenbrock function from <code>(0.0, 0.0)</code>—in the <strong>exact order functions are called</strong>.</p>
+<section id="the-big-idea-of-cma-es" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="the-big-idea-of-cma-es"><span class="header-section-number">1</span> The big idea of CMA-ES</h2>
+<p>Suppose you want to find the lowest point of a function <span class="math inline">\(f(x)\)</span> when you <strong>cannot compute derivatives</strong> (or the landscape is curved and badly scaled). CMA-ES maintains a multivariate normal search distribution—think of it as a <strong>search ellipse</strong> in the input space—defined by three things:</p>
+<ol type="1">
+<li><strong>Mean <span class="math inline">\(m\)</span></strong>: where the ellipse is centred (our current best guess).</li>
+<li><strong>Step size <span class="math inline">\(\sigma\)</span></strong>: how wide the ellipse is overall.</li>
+<li><strong>Covariance matrix <span class="math inline">\(C\)</span></strong>: the <em>shape and orientation</em> of the ellipse (which directions to stretch along and which directions to shrink).</li>
+</ol>
+<p>At every iteration (generation), CMA-ES repeats four simple moves:</p>
+<ol type="1">
+<li><strong>Sample</strong> <span class="math inline">\(\lambda\)</span> candidate points from the current ellipse.</li>
+<li><strong>Evaluate</strong> the objective function <span class="math inline">\(f(x)\)</span> at each point.</li>
+<li><strong>Select &amp; recombine</strong> the best <span class="math inline">\(\mu\)</span> points to form the new centre <span class="math inline">\(m\)</span>.</li>
+<li><strong>Adapt</strong> the ellipse’s shape <span class="math inline">\(C\)</span> and size <span class="math inline">\(\sigma\)</span> using the steps that worked—stretching along promising directions and shrinking as we zero in on the minimum.</li>
+</ol>
+</section>
+<section id="the-six-modules-of-cmaregen" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="the-six-modules-of-cmaregen"><span class="header-section-number">2</span> The six modules of <code>cmaregen</code></h2>
+<p><code>cmaregen</code> splits CMA-ES into six small, pure-Python modules (standard library only, immutable data values):</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Module</th>
+<th style="text-align: left;">Role in CMA-ES</th>
+<th style="text-align: left;">Public symbols</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>cmaregen.objectives</code></td>
+<td style="text-align: left;">Functions we want to minimise</td>
+<td style="text-align: left;"><code>sphere</code>, <code>elli</code>, <code>tablet</code>, <code>rosenbrock</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>cmaregen.parameters</code></td>
+<td style="text-align: left;">Fixed tuning constants computed once from dimension <span class="math inline">\(N\)</span></td>
+<td style="text-align: left;"><code>StrategyParameters</code>, <code>strategy_parameters</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>cmaregen.linalg</code></td>
+<td style="text-align: left;">Pure-Python vector/matrix operations &amp; eigendecomposition</td>
+<td style="text-align: left;"><code>plus</code>, <code>minus</code>, <code>eye</code>, <code>dot</code>, <code>eigh</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>cmaregen.recombination</code></td>
+<td style="text-align: left;">Sorting candidates by fitness and computing the new mean</td>
+<td style="text-align: left;"><code>ranked</code>, <code>new_mean</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>cmaregen.update</code></td>
+<td style="text-align: left;">Holding the search distribution and advancing it by one step</td>
+<td style="text-align: left;"><code>State</code>, <code>initial_state</code>, <code>tell</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>cmaregen.strategy</code></td>
+<td style="text-align: left;">Sampling candidates and running the full optimisation loop</td>
+<td style="text-align: left;"><code>Result</code>, <code>ask</code>, <code>fmin</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="flowchart-of-cma-es-in-cmaregen" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="flowchart-of-cma-es-in-cmaregen"><span class="header-section-number">3</span> Flowchart of CMA-ES in <code>cmaregen</code></h2>
+<p>The diagram below shows the complete execution flow when you call <code>cmaregen.fmin(...)</code>, annotated with the exact <code>cmaregen</code> modules and functions invoked at each stage:</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart TD
+    Start(["fmin(rosenbrock, start, sigma, seed)"])
+    InitState["1. Initialise search distribution\nupdate.initial_state -&gt; State\n(uses identity covariance)"]
+    InitParams["2. Compute fixed strategy parameters\nparameters.strategy_parameters -&gt; StrategyParameters\n(popsize, mu, weights, learning rates)"]
+    Ask["3. Sample popsize candidate points\nstrategy.ask(state, parameters, rng)\nuses linalg.eigh (via linalg.eye), linalg.dot, linalg.plus"]
+    Eval["4. Evaluate objective function\nobjectives.rosenbrock(point) for each point"]
+    Recomb["5a. Rank &amp; compute new mean\nrecombination.ranked &amp; recombination.new_mean"]
+    Adapt["5b. Adapt evolution paths, covariance &amp; sigma\nupdate.tell(state, points, values, parameters)\nuses linalg.minus, linalg.eigh, linalg.dot -&gt; new State"]
+    Stop{"6. Stopping criterion met?\nftarget | maxfevals | condition\ntolfun | tolx\n(uses linalg.eigh)"}
+    Done(["Return strategy.Result(x, f, evaluations, iterations, stop)"])
+
+    Start --&gt; InitState --&gt; InitParams --&gt; Ask --&gt; Eval --&gt; Recomb --&gt; Adapt --&gt; Stop
+    Stop -- "No: next generation" --&gt; Ask
+    Stop -- "Yes" --&gt; Done
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+<section id="step-by-step-walkthrough-on-2d-rosenbrock" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="step-by-step-walkthrough-on-2d-rosenbrock"><span class="header-section-number">4</span> Step-by-step walkthrough on 2D Rosenbrock</h2>
+<p>Let’s start by running the complete one-line optimisation so we know the destination:</p>
+<div id="510ab30d" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cmaregen <span class="im">import</span> fmin, rosenbrock</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>final <span class="op">=</span> fmin(rosenbrock, [<span class="fl">0.0</span>, <span class="fl">0.0</span>], <span class="fl">0.5</span>, seed<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(final)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Result(x=(0.9999999459133969, 0.9999999088275996), f=3.1828090478149684e-14, evaluations=744, iterations=124, stop='tolfun')</code></pre>
+</div>
+</div>
+<p>In 124 iterations (744 function evaluations), <a href="../../docs/cmaregen/reference/strategy.fmin.html"><code>fmin</code></a> starts at <code>(0.0, 0.0)</code> with step size <code>0.5</code> and lands right on the true minimum <code>(1.0, 1.0)</code> where <code>rosenbrock([1.0, 1.0]) == 0.0</code>.</p>
+<p>Now let’s open the hood and execute every single function that <code>fmin</code> calls, in the exact order it calls them.</p>
+<section id="step-1-initialise-the-state-initial_state-state-eye" class="level3" data-number="4.1">
+<h3 data-number="4.1" class="anchored" data-anchor-id="step-1-initialise-the-state-initial_state-state-eye"><span class="header-section-number">4.1</span> Step 1: Initialise the state (<code>initial_state</code>, <code>State</code>, <code>eye</code>)</h3>
+<p>The very first thing <a href="../../docs/cmaregen/reference/strategy.fmin.html"><code>fmin</code></a> does is build the initial <a href="../../docs/cmaregen/reference/update.State.html"><code>State</code></a> by calling <a href="../../docs/cmaregen/reference/update.initial_state.html"><code>initial_state</code></a>:</p>
+<div id="167cdf65" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cmaregen.linalg <span class="im">import</span> eye</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cmaregen.update <span class="im">import</span> initial_state</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>start <span class="op">=</span> [<span class="fl">0.0</span>, <span class="fl">0.0</span>]</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>sigma <span class="op">=</span> <span class="fl">0.5</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>state <span class="op">=</span> initial_state(start, sigma)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"mean       :"</span>, state.mean)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"sigma      :"</span>, state.sigma)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"covariance :"</span>, state.covariance)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"path_sigma :"</span>, state.path_sigma)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"path_c     :"</span>, state.path_c)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"evaluations:"</span>, state.evaluations)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"eye(2)     :"</span>, eye(<span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>mean       : (0.0, 0.0)
+sigma      : 0.5
+covariance : ((1.0, 0.0), (0.0, 1.0))
+path_sigma : (0.0, 0.0)
+path_c     : (0.0, 0.0)
+evaluations: 0
+eye(2)     : [[1.0, 0.0], [0.0, 1.0]]</code></pre>
+</div>
+</div>
+<p>What each field of <a href="../../docs/cmaregen/reference/update.State.html"><code>State</code></a> means:</p>
+<ul>
+<li><code>mean</code>: centre of the search ellipse—starts at <code>(0.0, 0.0)</code>.</li>
+<li><code>sigma</code>: overall step size—starts at <code>0.5</code>.</li>
+<li><code>covariance</code>: starts as the <span class="math inline">\(2 \times 2\)</span> identity matrix (a perfect circle: no preferred direction yet). The helper <a href="../../docs/cmaregen/reference/linalg.eye.html"><code>eye</code></a> builds this same identity matrix as mutable lists (and is also used internally by <code>eigh</code> below).</li>
+<li><code>path_sigma</code> and <code>path_c</code>: the two <strong>evolution paths</strong>—exponentially smoothed memories of recent mean movements, both starting at <code>(0.0, 0.0)</code>.</li>
+<li><code>evaluations</code>: how many times the objective function has been called so far (<code>0</code>).</li>
+</ul>
+<p>Because <code>State</code> is a frozen dataclass (<code>@dataclass(frozen=True)</code>), it is never mutated in place; each step returns a brand-new <code>State</code>.</p>
+</section>
+<section id="step-2-compute-strategy-parameters-strategy_parameters-strategyparameters" class="level3" data-number="4.2">
+<h3 data-number="4.2" class="anchored" data-anchor-id="step-2-compute-strategy-parameters-strategy_parameters-strategyparameters"><span class="header-section-number">4.2</span> Step 2: Compute strategy parameters (<code>strategy_parameters</code>, <code>StrategyParameters</code>)</h3>
+<p>Next, <code>fmin</code> calls <a href="../../docs/cmaregen/reference/parameters.strategy_parameters.html"><code>strategy_parameters</code></a> once for the problem dimension (<span class="math inline">\(N = 2\)</span>). It returns a frozen <a href="../../docs/cmaregen/reference/parameters.StrategyParameters.html"><code>StrategyParameters</code></a> object holding all numbers that stay fixed for the entire run:</p>
+<div id="aa755047" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cmaregen.parameters <span class="im">import</span> strategy_parameters</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>parameters <span class="op">=</span> strategy_parameters(dimension<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"dimension = </span><span class="sc">{</span>parameters<span class="sc">.</span>dimension<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"popsize   = </span><span class="sc">{</span>parameters<span class="sc">.</span>popsize<span class="sc">}</span><span class="ss">   (candidate points per step)"</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"mu        = </span><span class="sc">{</span>parameters<span class="sc">.</span>mu<span class="sc">}</span><span class="ss">   (top points kept for recombination)"</span>)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"weights   = </span><span class="sc">{</span>[<span class="bu">round</span>(w, <span class="dv">4</span>) <span class="cf">for</span> w <span class="kw">in</span> parameters.weights]<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"mueff     = </span><span class="sc">{</span>parameters<span class="sc">.</span>mueff<span class="sc">:.4f}</span><span class="ss">   (effective sample size of the weights)"</span>)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"cc        = </span><span class="sc">{</span>parameters<span class="sc">.</span>cc<span class="sc">:.4f}</span><span class="ss">   (learning rate for path_c)"</span>)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"cs        = </span><span class="sc">{</span>parameters<span class="sc">.</span>cs<span class="sc">:.4f}</span><span class="ss">   (learning rate for path_sigma)"</span>)</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"c1        = </span><span class="sc">{</span>parameters<span class="sc">.</span>c1<span class="sc">:.4f}</span><span class="ss">   (rank-one covariance learning rate)"</span>)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"cmu       = </span><span class="sc">{</span>parameters<span class="sc">.</span>cmu<span class="sc">:.4f}</span><span class="ss">   (rank-mu covariance learning rate)"</span>)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"damps     = </span><span class="sc">{</span>parameters<span class="sc">.</span>damps<span class="sc">:.4f}</span><span class="ss">   (step-size damping)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>dimension = 2
+popsize   = 6   (candidate points per step)
+mu        = 3   (top points kept for recombination)
+weights   = [0.637, 0.2846, 0.0784]
+mueff     = 2.0286   (effective sample size of the weights)
+cc        = 0.6246   (learning rate for path_c)
+cs        = 0.4462   (learning rate for path_sigma)
+c1        = 0.1548   (rank-one covariance learning rate)
+cmu       = 0.0579   (rank-mu covariance learning rate)
+damps     = 1.4224   (step-size damping)</code></pre>
+</div>
+</div>
+<p>For <span class="math inline">\(N = 2\)</span>, CMA-ES automatically picks:</p>
+<ul>
+<li><code>popsize</code> (<span class="math inline">\(\lambda = 4 + \lfloor 3 \ln 2 \rfloor = 6\)</span>): six trial points per generation.</li>
+<li><code>mu</code> (<span class="math inline">\(\mu = \lfloor 6 / 2 \rfloor = 3\)</span>): only the best three points influence the next mean.</li>
+<li><code>weights</code>: positive log-linear weights summing to 1—the #1 point gets <code>~0.64</code>, the #2 gets <code>~0.28</code>, and the #3 gets <code>~0.08</code>.</li>
+<li>Learning rates (<code>cc</code>, <code>cs</code>, <code>c1</code>, <code>cmu</code>, <code>damps</code>): carefully balanced constants from <code>purecma</code> so adaptation is neither too noisy nor too sluggish.</li>
+</ul>
+</section>
+<section id="step-3-sample-candidate-points-ask-eigh-dot-plus" class="level3" data-number="4.3">
+<h3 data-number="4.3" class="anchored" data-anchor-id="step-3-sample-candidate-points-ask-eigh-dot-plus"><span class="header-section-number">4.3</span> Step 3: Sample candidate points (<code>ask</code>, <code>eigh</code>, <code>dot</code>, <code>plus</code>)</h3>
+<p>Now the loop begins. <code>fmin</code> creates <code>rng = random.Random(seed=1)</code> and calls <a href="../../docs/cmaregen/reference/strategy.ask.html"><code>ask</code></a> to draw <span class="math inline">\(\lambda = 6\)</span> points from <span class="math inline">\(\mathcal{N}(\text{mean}, \sigma^2 C)\)</span>.</p>
+<p>How do you sample from a tilted ellipse <span class="math inline">\(\mathcal{N}(m, \sigma^2 C)\)</span> using only 1D standard-normal numbers? <code>ask</code> uses three functions from <code>cmaregen.linalg</code>:</p>
+<ol type="1">
+<li><a href="../../docs/cmaregen/reference/linalg.eigh.html"><code>eigh</code></a><code>(state.covariance)</code> factors the symmetric matrix <span class="math inline">\(C = B \, \operatorname{diag}(d) \, B^\top\)</span> using cyclic Jacobi rotations (starting the basis <span class="math inline">\(B\)</span> from <a href="../../docs/cmaregen/reference/linalg.eye.html"><code>eye</code></a><code>(2)</code>). The eigenvalues <code>d</code> give the squared lengths of the ellipse’s axes, and the columns of <code>B</code> give their directions.</li>
+<li>For each of the 6 points, draw <span class="math inline">\(N\)</span> standard-normal numbers <span class="math inline">\(z_k \sim \mathcal{N}(0, 1)\)</span>, scale each coordinate by <span class="math inline">\(\sigma \sqrt{d_k}\)</span>, and rotate it into input coordinates with <a href="../../docs/cmaregen/reference/linalg.dot.html"><code>dot</code></a><code>(basis, scaled_z)</code>.</li>
+<li>Shift the point to the ellipse’s centre with <a href="../../docs/cmaregen/reference/linalg.plus.html"><code>plus</code></a><code>(mean, offset)</code>.</li>
+</ol>
+<p>Let’s trace the first candidate point manually with <code>eigh</code>, <code>dot</code>, and <code>plus</code>, and confirm it matches <a href="../../docs/cmaregen/reference/strategy.ask.html"><code>ask</code></a> bit for bit:</p>
+<div id="8418947b" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cmaregen.linalg <span class="im">import</span> dot, eigh, plus</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cmaregen.strategy <span class="im">import</span> ask</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Manual trace of the very first point inside ask()</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>eigenvalues, basis <span class="op">=</span> eigh(state.covariance)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>rng_manual <span class="op">=</span> random.Random(<span class="dv">1</span>)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>z_scaled <span class="op">=</span> [</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    state.sigma <span class="op">*</span> (ev<span class="op">**</span><span class="fl">0.5</span>) <span class="op">*</span> rng_manual.normalvariate(<span class="dv">0</span>, <span class="dv">1</span>) <span class="cf">for</span> ev <span class="kw">in</span> eigenvalues</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>first_point_manual <span class="op">=</span> plus(state.mean, dot(basis, z_scaled))</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Full call to ask() with the same seed=1</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> random.Random(<span class="dv">1</span>)</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>points <span class="op">=</span> ask(state, parameters, rng)</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"eigenvalues       :"</span>, eigenvalues)</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"basis             :"</span>, basis)</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"manual 1st point  :"</span>, [<span class="bu">round</span>(v, <span class="dv">6</span>) <span class="cf">for</span> v <span class="kw">in</span> first_point_manual])</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"ask()[0]          :"</span>, [<span class="bu">round</span>(v, <span class="dv">6</span>) <span class="cf">for</span> v <span class="kw">in</span> points[<span class="dv">0</span>]])</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"identical?        :"</span>, first_point_manual <span class="op">==</span> points[<span class="dv">0</span>])</span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">All 6 sampled points in generation 1:"</span>)</span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> idx, pt <span class="kw">in</span> <span class="bu">enumerate</span>(points):</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  point </span><span class="sc">{</span>idx<span class="sc">}</span><span class="ss">: (</span><span class="sc">{</span>pt[<span class="dv">0</span>]<span class="sc">:+.4f}</span><span class="ss">, </span><span class="sc">{</span>pt[<span class="dv">1</span>]<span class="sc">:+.4f}</span><span class="ss">)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>eigenvalues       : [1.0, 1.0]
+basis             : [[1.0, 0.0], [0.0, 1.0]]
+manual 1st point  : [0.303728, -0.007113]
+ask()[0]          : [0.303728, -0.007113]
+identical?        : True
+
+All 6 sampled points in generation 1:
+  point 0: (+0.3037, -0.0071)
+  point 1: (+0.6155, +0.5077)
+  point 2: (-0.1682, +0.6087)
+  point 3: (-0.4207, -0.1057)
+  point 4: (-0.2977, -0.4464)
+  point 5: (+0.6528, +0.1499)</code></pre>
+</div>
+</div>
+</section>
+<section id="step-4-evaluate-the-objective-rosenbrock-and-sibling-objectives" class="level3" data-number="4.4">
+<h3 data-number="4.4" class="anchored" data-anchor-id="step-4-evaluate-the-objective-rosenbrock-and-sibling-objectives"><span class="header-section-number">4.4</span> Step 4: Evaluate the objective (<code>rosenbrock</code> and sibling objectives)</h3>
+<p>Next, <code>fmin</code> scores every sampled point with the objective function. Here that is <a href="../../docs/cmaregen/reference/objectives.rosenbrock.html"><code>rosenbrock</code></a>, the classic curved “banana valley”: <span class="math display">\[f(x_1, x_2) = 100 (x_1^2 - x_2)^2 + (x_1 - 1)^2,\]</span> whose global minimum is <span class="math inline">\(f(1, 1) = 0\)</span>.</p>
+<div id="f5a2a487" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cmaregen.objectives <span class="im">import</span> elli, rosenbrock, sphere, tablet</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>values <span class="op">=</span> [rosenbrock(pt) <span class="cf">for</span> pt <span class="kw">in</span> points]</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> idx, (pt, val) <span class="kw">in</span> <span class="bu">enumerate</span>(<span class="bu">zip</span>(points, values)):</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  point </span><span class="sc">{</span>idx<span class="sc">}</span><span class="ss">: (</span><span class="sc">{</span>pt[<span class="dv">0</span>]<span class="sc">:+.4f}</span><span class="ss">, </span><span class="sc">{</span>pt[<span class="dv">1</span>]<span class="sc">:+.4f}</span><span class="ss">)  -&gt;  f = </span><span class="sc">{</span>val<span class="sc">:8.4f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  point 0: (+0.3037, -0.0071)  -&gt;  f =   1.4721
+  point 1: (+0.6155, +0.5077)  -&gt;  f =   1.8109
+  point 2: (-0.1682, +0.6087)  -&gt;  f =  35.0558
+  point 3: (-0.4207, -0.1057)  -&gt;  f =  10.0058
+  point 4: (-0.2977, -0.4464)  -&gt;  f =  30.3048
+  point 5: (+0.6528, +0.1499)  -&gt;  f =   7.7528</code></pre>
+</div>
+</div>
+<p><code>cmaregen.objectives</code> also provides three sibling test functions with the exact same <code>Sequence[float] -&gt; float</code> interface, representing progressively harder geometries:</p>
+<ul>
+<li><a href="../../docs/cmaregen/reference/objectives.sphere.html"><code>sphere</code></a>: isotropic bowl <span class="math inline">\(\sum x_i^2\)</span> (minimum 0 at origin)—easiest sanity check.</li>
+<li><a href="../../docs/cmaregen/reference/objectives.tablet.html"><code>tablet</code></a>: <span class="math inline">\(10^6 x_0^2 + \sum_{i \ge 1} x_i^2\)</span>—one sharply curved direction, all others flat.</li>
+<li><a href="../../docs/cmaregen/reference/objectives.elli.html"><code>elli</code></a>: ellipsoid with weights spaced exponentially from <span class="math inline">\(1\)</span> to <span class="math inline">\(10^6\)</span>—tests full covariance adaptation.</li>
+</ul>
+<div id="ff9821bd" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>sample <span class="op">=</span> [<span class="fl">1.0</span>, <span class="fl">2.0</span>]</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"sphere([1, 2])    ="</span>, sphere(sample))</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"tablet([1, 2])    ="</span>, tablet(sample))</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"elli([1, 2])      ="</span>, elli(sample))</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"rosenbrock([1, 2])="</span>, rosenbrock(sample))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>sphere([1, 2])    = 5.0
+tablet([1, 2])    = 1000004.0
+elli([1, 2])      = 4000001.0
+rosenbrock([1, 2])= 100.0</code></pre>
+</div>
+</div>
+</section>
+<section id="step-5-select-and-recombine-ranked-new_mean" class="level3" data-number="4.5">
+<h3 data-number="4.5" class="anchored" data-anchor-id="step-5-select-and-recombine-ranked-new_mean"><span class="header-section-number">4.5</span> Step 5: Select and recombine (<code>ranked</code>, <code>new_mean</code>)</h3>
+<p>Now <code>fmin</code> hands the points and their fitness values to <a href="../../docs/cmaregen/reference/update.tell.html"><code>tell</code></a>. The first thing <code>tell</code> does is call <code>cmaregen.recombination</code>:</p>
+<ol type="1">
+<li><a href="../../docs/cmaregen/reference/recombination.ranked.html"><code>ranked</code></a><code>(points, values)</code> sorts the points from <strong>lowest</strong> (best) to highest fitness without modifying the inputs.</li>
+<li><a href="../../docs/cmaregen/reference/recombination.new_mean.html"><code>new_mean</code></a><code>(points, values, parameters)</code> takes the top <code>mu = 3</code> points and combines them with <code>parameters.weights</code> to form the new centre <span class="math inline">\(m_{\text{new}}\)</span>.</li>
+</ol>
+<div id="fb05e31e" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cmaregen.recombination <span class="im">import</span> new_mean, ranked</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>ordered <span class="op">=</span> ranked(points, values)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>ordered_vals <span class="op">=</span> <span class="bu">sorted</span>(values)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Ranked points (best first; top mu=3 are selected):"</span>)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> rank, (pt, val) <span class="kw">in</span> <span class="bu">enumerate</span>(<span class="bu">zip</span>(ordered, ordered_vals)):</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    tag <span class="op">=</span> <span class="ss">f"weight=</span><span class="sc">{</span>parameters<span class="sc">.</span>weights[rank]<span class="sc">:.3f}</span><span class="ss">"</span> <span class="cf">if</span> rank <span class="op">&lt;</span> parameters.mu <span class="cf">else</span> <span class="st">"discarded"</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  rank </span><span class="sc">{</span>rank <span class="op">+</span> <span class="dv">1</span><span class="sc">}</span><span class="ss">: (</span><span class="sc">{</span>pt[<span class="dv">0</span>]<span class="sc">:+.4f}</span><span class="ss">, </span><span class="sc">{</span>pt[<span class="dv">1</span>]<span class="sc">:+.4f}</span><span class="ss">)  f=</span><span class="sc">{</span>val<span class="sc">:8.4f}</span><span class="ss">  [</span><span class="sc">{</span>tag<span class="sc">}</span><span class="ss">]"</span>)</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>m_new <span class="op">=</span> new_mean(points, values, parameters)</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Old mean :"</span>, <span class="bu">list</span>(state.mean))</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"New mean :"</span>, [<span class="bu">round</span>(v, <span class="dv">4</span>) <span class="cf">for</span> v <span class="kw">in</span> m_new])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Ranked points (best first; top mu=3 are selected):
+  rank 1: (+0.3037, -0.0071)  f=  1.4721  [weight=0.637]
+  rank 2: (+0.6155, +0.5077)  f=  1.8109  [weight=0.285]
+  rank 3: (+0.6528, +0.1499)  f=  7.7528  [weight=0.078]
+  rank 4: (-0.4207, -0.1057)  f= 10.0058  [discarded]
+  rank 5: (-0.2977, -0.4464)  f= 30.3048  [discarded]
+  rank 6: (-0.1682, +0.6087)  f= 35.0558  [discarded]
+
+Old mean : [0.0, 0.0]
+New mean : [0.4198, 0.1517]</code></pre>
+</div>
+</div>
+</section>
+<section id="step-6-update-evolution-paths-covariance-and-step-size-tell-minus-eigh-dot" class="level3" data-number="4.6">
+<h3 data-number="4.6" class="anchored" data-anchor-id="step-6-update-evolution-paths-covariance-and-step-size-tell-minus-eigh-dot"><span class="header-section-number">4.6</span> Step 6: Update evolution paths, covariance, and step size (<code>tell</code>, <code>minus</code>, <code>eigh</code>, <code>dot</code>)</h3>
+<p>With the new mean computed, <a href="../../docs/cmaregen/reference/update.tell.html"><code>tell</code></a> updates the remaining fields of <a href="../../docs/cmaregen/reference/update.State.html"><code>State</code></a> in five stages:</p>
+<ol type="1">
+<li><strong>Mean displacement</strong>: computes <span class="math inline">\(y = m_{\text{new}} - m_{\text{old}}\)</span> using <a href="../../docs/cmaregen/reference/linalg.minus.html"><code>minus</code></a>.</li>
+<li><strong>Whitening (<span class="math inline">\(C^{-1/2} y\)</span>)</strong>: calls <a href="../../docs/cmaregen/reference/linalg.eigh.html"><code>eigh</code></a><code>(state.covariance)</code> and <a href="../../docs/cmaregen/reference/linalg.dot.html"><code>dot</code></a> twice (<code>transpose=True</code> to project into the eigenvector basis, divide by <span class="math inline">\(\sqrt{d_k}\)</span>, then rotate back) to measure the step in the <em>isotropic</em> coordinates of the current ellipse.</li>
+<li><strong>Step-size path (<code>path_sigma</code>) &amp; step size (<code>sigma</code>)</strong>: accumulates the whitened step into <code>path_sigma</code>.
+<ul>
+<li>If consecutive steps point in the <strong>same</strong> direction, <code>path_sigma</code> grows longer than a random walk would → <code>sigma</code> <strong>increases</strong> (take bigger strides!).</li>
+<li>If consecutive steps <strong>zig-zag</strong> back and forth, they cancel out → <code>path_sigma</code> shrinks → <code>sigma</code> <strong>decreases</strong> (zoom in!).</li>
+</ul></li>
+<li><strong>Covariance path (<code>path_c</code>) &amp; covariance matrix (<code>covariance</code>)</strong>:
+<ul>
+<li><strong>Rank-one update</strong> (<code>c1 * path_c * path_c^T</code>): stretches the ellipse along the correlated direction of recent mean progress.</li>
+<li><strong>Rank-<span class="math inline">\(\mu\)</span> update</strong> (<code>cmu * sum(w_k * d_k * d_k^T) / sigma^2</code>, where each <span class="math inline">\(d_k = \text{minus}(\text{best}_k, m_{\text{old}})\)</span>): shapes the ellipse to match the spread of this generation’s top <span class="math inline">\(\mu\)</span> points.</li>
+</ul></li>
+<li><strong>Return a new frozen <code>State</code></strong> with <code>evaluations = state.evaluations + popsize</code>.</li>
+</ol>
+<div id="64e13288" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cmaregen.linalg <span class="im">import</span> minus</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cmaregen.update <span class="im">import</span> tell</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> minus(m_new, state.mean)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>next_state <span class="op">=</span> tell(state, points, values, parameters)</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Mean step y       :"</span>, [<span class="bu">round</span>(v, <span class="dv">4</span>) <span class="cf">for</span> v <span class="kw">in</span> y])</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"New mean          :"</span>, [<span class="bu">round</span>(v, <span class="dv">4</span>) <span class="cf">for</span> v <span class="kw">in</span> next_state.mean])</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"New sigma         :"</span>, <span class="bu">round</span>(next_state.sigma, <span class="dv">5</span>), <span class="ss">f"(was </span><span class="sc">{</span>state<span class="sc">.</span>sigma<span class="sc">}</span><span class="ss">)"</span>)</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"New path_sigma    :"</span>, [<span class="bu">round</span>(v, <span class="dv">4</span>) <span class="cf">for</span> v <span class="kw">in</span> next_state.path_sigma])</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"New path_c        :"</span>, [<span class="bu">round</span>(v, <span class="dv">4</span>) <span class="cf">for</span> v <span class="kw">in</span> next_state.path_c])</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"New covariance    :"</span>, [[<span class="bu">round</span>(x, <span class="dv">4</span>) <span class="cf">for</span> x <span class="kw">in</span> row] <span class="cf">for</span> row <span class="kw">in</span> next_state.covariance])</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Evaluations       :"</span>, next_state.evaluations)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Mean step y       : [0.4198, 0.1517]
+New mean          : [0.4198, 0.1517]
+New sigma         : 0.46669 (was 0.5)
+New path_sigma    : [0.9957, 0.3598]
+New path_c        : [1.1084, 0.4005]
+New covariance    : [[1.0238, 0.0908], [0.0908, 0.8296]]
+Evaluations       : 6</code></pre>
+</div>
+</div>
+</section>
+<section id="visualising-one-complete-cma-es-generation" class="level3" data-number="4.7">
+<h3 data-number="4.7" class="anchored" data-anchor-id="visualising-one-complete-cma-es-generation"><span class="header-section-number">4.7</span> Visualising one complete CMA-ES generation</h3>
+<p>The figure below shows what <code>ask</code> → <code>rosenbrock</code> → <code>ranked</code>/<code>new_mean</code> → <code>tell</code> looks like geometrically on 2D Rosenbrock—both on <strong>Generation 1</strong> (starting from a circle at <code>(0, 0)</code>) and on <strong>Generation 15</strong> (once the ellipse has already rotated and stretched along the valley):</p>
+<div id="cell-fig-single-step" class="cell" data-execution_count="9">
+<div class="cell-output cell-output-display">
+<div id="fig-single-step" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-single-step-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="beginner-guide_files/figure-html/fig-single-step-output-1.png" width="1193" height="588" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-single-step-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: One complete CMA-ES generation on 2D Rosenbrock contours at Generation 1 (left) and Generation 15 (right). Dashed blue: current <span class="math inline">\(1\sigma\)</span> ellipse used by <code>ask</code>; circles: the <span class="math inline">\(\lambda=6\)</span> sampled points (filled green = top <span class="math inline">\(\mu=3\)</span> selected by <code>ranked</code>, hollow grey = discarded); black arrow: move from old <code>mean</code> to <code>new_mean</code>; solid red: updated <span class="math inline">\(1\sigma\)</span> ellipse returned by <code>tell</code>.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="step-7-stopping-criteria-and-returning-result-fmin-result" class="level3" data-number="4.8">
+<h3 data-number="4.8" class="anchored" data-anchor-id="step-7-stopping-criteria-and-returning-result-fmin-result"><span class="header-section-number">4.8</span> Step 7: Stopping criteria and returning <code>Result</code> (<code>fmin</code>, <code>Result</code>)</h3>
+<p>After every call to <code>tell</code>, <a href="../../docs/cmaregen/reference/strategy.fmin.html"><code>fmin</code></a> computes <code>eigenvalues, _ = eigh(state.covariance)</code> and checks five stopping conditions in order:</p>
+<ol type="1">
+<li><strong><code>"ftarget"</code></strong>: <code>ftarget</code> was set and the generation’s best value is <span class="math inline">\(\le\)</span> <code>ftarget</code>.</li>
+<li><strong><code>"maxfevals"</code></strong>: <code>state.evaluations &gt;= maxfevals</code>.</li>
+<li><strong><code>"condition"</code></strong>: covariance matrix became ill-conditioned (<span class="math inline">\(\lambda_{\max} &gt; 10^{14} \lambda_{\min}\)</span>).</li>
+<li><strong><code>"tolfun"</code></strong>: fitness spread in the generation is tiny (<span class="math inline">\(\max(f) - \min(f) &lt; 10^{-12}\)</span>).</li>
+<li><strong><code>"tolx"</code></strong>: largest standard deviation along any axis is tiny (<span class="math inline">\(\sigma \sqrt{\lambda_{\max}} &lt; 10^{-11}\)</span>).</li>
+</ol>
+<p>Once any condition holds, <code>fmin</code> returns a frozen <a href="../../docs/cmaregen/reference/strategy.Result.html"><code>Result</code></a> containing the best point seen across all steps, its objective value, total evaluations, total iterations, and the stopping reason.</p>
+<p>Let’s print snapshots from our 2D Rosenbrock run all the way to convergence:</p>
+<div id="a97f6e8e" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cmaregen.strategy <span class="im">import</span> Result</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>params <span class="op">=</span> strategy_parameters(<span class="dv">2</span>)</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>st <span class="op">=</span> initial_state([<span class="fl">0.0</span>, <span class="fl">0.0</span>], <span class="fl">0.5</span>)</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> random.Random(<span class="dv">1</span>)</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>best_x, best_f <span class="op">=</span> <span class="bu">list</span>(st.mean), <span class="bu">float</span>(<span class="st">"inf"</span>)</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="st">'Iter'</span><span class="sc">:&gt;4s}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'Evals'</span><span class="sc">:&gt;6s}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'Best f'</span><span class="sc">:&gt;12s}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'Sigma'</span><span class="sc">:&gt;10s}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'Mean'</span><span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> it <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">500</span>):</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>    pts <span class="op">=</span> ask(st, params, rng)</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>    vals <span class="op">=</span> [rosenbrock(p) <span class="cf">for</span> p <span class="kw">in</span> pts]</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>    st <span class="op">=</span> tell(st, pts, vals, params)</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>    lo <span class="op">=</span> <span class="bu">min</span>(vals)</span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> lo <span class="op">&lt;</span> best_f:</span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>        best_f, best_x <span class="op">=</span> lo, pts[vals.index(lo)]</span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a>    eigs, _ <span class="op">=</span> eigh(st.covariance)</span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a>    stop <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">max</span>(vals) <span class="op">-</span> lo <span class="op">&lt;</span> <span class="fl">1e-12</span>:</span>
+<span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a>        stop <span class="op">=</span> <span class="st">"tolfun"</span></span>
+<span id="cb17-20"><a href="#cb17-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> st.sigma <span class="op">*</span> eigs[<span class="op">-</span><span class="dv">1</span>] <span class="op">**</span> <span class="fl">0.5</span> <span class="op">&lt;</span> <span class="fl">1e-11</span>:</span>
+<span id="cb17-21"><a href="#cb17-21" aria-hidden="true" tabindex="-1"></a>        stop <span class="op">=</span> <span class="st">"tolx"</span></span>
+<span id="cb17-22"><a href="#cb17-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> it <span class="kw">in</span> (<span class="dv">1</span>, <span class="dv">5</span>, <span class="dv">15</span>, <span class="dv">30</span>, <span class="dv">60</span>, <span class="dv">90</span>) <span class="kw">or</span> stop <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>:</span>
+<span id="cb17-23"><a href="#cb17-23" aria-hidden="true" tabindex="-1"></a>        m_fmt <span class="op">=</span> <span class="ss">f"(</span><span class="sc">{</span>st<span class="sc">.</span>mean[<span class="dv">0</span>]<span class="sc">:.5f}</span><span class="ss">, </span><span class="sc">{</span>st<span class="sc">.</span>mean[<span class="dv">1</span>]<span class="sc">:.5f}</span><span class="ss">)"</span></span>
+<span id="cb17-24"><a href="#cb17-24" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>it<span class="sc">:4d}</span><span class="ss"> </span><span class="sc">{</span>st<span class="sc">.</span>evaluations<span class="sc">:6d}</span><span class="ss"> </span><span class="sc">{</span>best_f<span class="sc">:12.3e}</span><span class="ss"> </span><span class="sc">{</span>st<span class="sc">.</span>sigma<span class="sc">:10.4e}</span><span class="ss"> </span><span class="sc">{</span>m_fmt<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb17-25"><a href="#cb17-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> stop <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>:</span>
+<span id="cb17-26"><a href="#cb17-26" aria-hidden="true" tabindex="-1"></a>        result <span class="op">=</span> Result(<span class="bu">tuple</span>(best_x), best_f, st.evaluations, it, stop)</span>
+<span id="cb17-27"><a href="#cb17-27" aria-hidden="true" tabindex="-1"></a>        <span class="cf">break</span></span>
+<span id="cb17-28"><a href="#cb17-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-29"><a href="#cb17-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Returned Result matches fmin():"</span>, result <span class="op">==</span> final)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Iter  Evals       Best f      Sigma Mean
+   1      6    1.472e+00 4.6669e-01 (0.41980, 0.15171)
+   5     30    2.387e-02 4.5199e-01 (0.54925, 0.61641)
+  15     90    2.387e-02 3.0345e-01 (0.01362, 0.00144)
+  30    180    2.387e-02 2.2705e-01 (0.80613, 0.59235)
+  60    360    5.107e-07 1.6904e-01 (0.96931, 0.93713)
+  90    540    5.803e-08 1.0941e-02 (1.00001, 1.00000)
+ 124    744    3.183e-14 1.6979e-04 (1.00000, 1.00000)
+
+Returned Result matches fmin(): True</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="complete-cheat-sheet-all-19-public-symbols" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="complete-cheat-sheet-all-19-public-symbols"><span class="header-section-number">5</span> Complete cheat sheet (all 19 public symbols)</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Call order</th>
+<th style="text-align: left;">Module</th>
+<th style="text-align: left;">Symbol</th>
+<th style="text-align: left;">One-line role</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><code>cmaregen.strategy</code></td>
+<td style="text-align: left;"><a href="../../docs/cmaregen/reference/strategy.fmin.html"><code>fmin</code></a></td>
+<td style="text-align: left;">Top-level optimisation loop from start to stopping criterion</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: left;"><code>cmaregen.update</code></td>
+<td style="text-align: left;"><a href="../../docs/cmaregen/reference/update.initial_state.html"><code>initial_state</code></a></td>
+<td style="text-align: left;">Create the starting <code>State</code> (mean, <code>sigma</code>, identity covariance, zero paths)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2</td>
+<td style="text-align: left;"><code>cmaregen.update</code></td>
+<td style="text-align: left;"><a href="../../docs/cmaregen/reference/update.State.html"><code>State</code></a></td>
+<td style="text-align: left;">Frozen dataclass holding the search distribution and evolution paths</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">3</td>
+<td style="text-align: left;"><code>cmaregen.parameters</code></td>
+<td style="text-align: left;"><a href="../../docs/cmaregen/reference/parameters.strategy_parameters.html"><code>strategy_parameters</code></a></td>
+<td style="text-align: left;">Compute default <code>popsize</code>, <code>mu</code>, weights, and learning rates for dimension <span class="math inline">\(N\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: left;"><code>cmaregen.parameters</code></td>
+<td style="text-align: left;"><a href="../../docs/cmaregen/reference/parameters.StrategyParameters.html"><code>StrategyParameters</code></a></td>
+<td style="text-align: left;">Frozen dataclass holding all fixed CMA-ES parameters</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: left;"><code>cmaregen.strategy</code></td>
+<td style="text-align: left;"><a href="../../docs/cmaregen/reference/strategy.ask.html"><code>ask</code></a></td>
+<td style="text-align: left;">Sample <code>popsize</code> candidate points from the current <code>State</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">4</td>
+<td style="text-align: left;"><code>cmaregen.linalg</code></td>
+<td style="text-align: left;"><a href="../../docs/cmaregen/reference/linalg.eigh.html"><code>eigh</code></a></td>
+<td style="text-align: left;">Eigenvalues and orthonormal basis of a symmetric matrix (cyclic Jacobi)</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: left;"><code>cmaregen.linalg</code></td>
+<td style="text-align: left;"><a href="../../docs/cmaregen/reference/linalg.eye.html"><code>eye</code></a></td>
+<td style="text-align: left;">Build an <span class="math inline">\(N \times N\)</span> identity matrix (used inside <code>eigh</code>)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">4</td>
+<td style="text-align: left;"><code>cmaregen.linalg</code></td>
+<td style="text-align: left;"><a href="../../docs/cmaregen/reference/linalg.dot.html"><code>dot</code></a></td>
+<td style="text-align: left;">Matrix-vector product (with optional <code>transpose=True</code>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: left;"><code>cmaregen.linalg</code></td>
+<td style="text-align: left;"><a href="../../docs/cmaregen/reference/linalg.plus.html"><code>plus</code></a></td>
+<td style="text-align: left;">Vector addition <code>a + b</code> (shifts sampled offsets by <code>mean</code>)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: left;"><code>cmaregen.objectives</code></td>
+<td style="text-align: left;"><a href="../../docs/cmaregen/reference/objectives.rosenbrock.html"><code>rosenbrock</code></a></td>
+<td style="text-align: left;">Curved valley test function (minimum 0 at <code>(1, ..., 1)</code>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">5*</td>
+<td style="text-align: left;"><code>cmaregen.objectives</code></td>
+<td style="text-align: left;"><a href="../../docs/cmaregen/reference/objectives.sphere.html"><code>sphere</code></a></td>
+<td style="text-align: left;">Isotropic quadratic bowl (minimum 0 at origin)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5*</td>
+<td style="text-align: left;"><code>cmaregen.objectives</code></td>
+<td style="text-align: left;"><a href="../../docs/cmaregen/reference/objectives.tablet.html"><code>tablet</code></a></td>
+<td style="text-align: left;">One-axis ill-conditioned quadratic (weight <span class="math inline">\(10^6\)</span> on <span class="math inline">\(x_0\)</span>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">5*</td>
+<td style="text-align: left;"><code>cmaregen.objectives</code></td>
+<td style="text-align: left;"><a href="../../docs/cmaregen/reference/objectives.elli.html"><code>elli</code></a></td>
+<td style="text-align: left;">Full ellipsoid with weights from <span class="math inline">\(1\)</span> to <span class="math inline">\(10^6\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">6</td>
+<td style="text-align: left;"><code>cmaregen.recombination</code></td>
+<td style="text-align: left;"><a href="../../docs/cmaregen/reference/recombination.ranked.html"><code>ranked</code></a></td>
+<td style="text-align: left;">Sort candidate points by ascending fitness (best first)</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td style="text-align: left;"><code>cmaregen.recombination</code></td>
+<td style="text-align: left;"><a href="../../docs/cmaregen/reference/recombination.new_mean.html"><code>new_mean</code></a></td>
+<td style="text-align: left;">Weighted average of the best <code>mu</code> candidate points</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">7</td>
+<td style="text-align: left;"><code>cmaregen.update</code></td>
+<td style="text-align: left;"><a href="../../docs/cmaregen/reference/update.tell.html"><code>tell</code></a></td>
+<td style="text-align: left;">Advance <code>State</code> by one generation (paths, covariance, <code>sigma</code>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">7</td>
+<td style="text-align: left;"><code>cmaregen.linalg</code></td>
+<td style="text-align: left;"><a href="../../docs/cmaregen/reference/linalg.minus.html"><code>minus</code></a></td>
+<td style="text-align: left;">Vector subtraction <code>a - b</code> (computes mean and candidate steps)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">8</td>
+<td style="text-align: left;"><code>cmaregen.strategy</code></td>
+<td style="text-align: left;"><a href="../../docs/cmaregen/reference/strategy.Result.html"><code>Result</code></a></td>
+<td style="text-align: left;">Frozen dataclass returned by <code>fmin</code> (<code>x</code>, <code>f</code>, counts, <code>stop</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><em>Items marked <code>5*</code> are sibling benchmark functions in <code>cmaregen.objectives</code> that can be passed to <code>fmin</code> in place of <code>rosenbrock</code>.</em></p>
+</section>
+<section id="where-to-go-next" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="where-to-go-next"><span class="header-section-number">6</span> Where to go next</h2>
+<ul>
+<li>Compare <code>cmaregen</code> directly against <code>pycma</code> (numerical parity, multi-seed convergence, and runtime scaling) in <a href="../../docs/cmaregen/pycma-comparison.html">Tutorial: reproducing <code>pycma</code></a>.</li>
+<li>Browse full docstrings and signatures in the <a href="../../docs/cmaregen/reference/index.html">API Reference</a>.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/bartzandbartz-research\.github\.io\/babregen-examples\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>babregen-examples · mathregen v0.1.0 · spanregen v0.1.0 · cmaregen v0.1.0 (AGPL-3.0-or-later)</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Example projects for <a href="https://advm1.gm.fh-koeln.de/~bartz/babregen/">babregen</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
