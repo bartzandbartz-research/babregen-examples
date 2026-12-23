@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>cmaregen: walkthrough &amp; records – babregen-examples</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-555eb0db19bfabfba005d30a72c7817a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">babregen-examples</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://advm1.gm.fh-koeln.de/~bartz/babregen/"> 
+<span class="menu-text">babregen docs</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/bartzandbartz-research/babregen-examples"> <i class="bi bi-github" role="img" aria-label="GitHub repository">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../docs/cmaregen/index.html">cmaregen</a></li><li class="breadcrumb-item"><a href="../../docs/cmaregen/walkthrough.html">Walkthrough &amp; records</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">mathregen</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/mathregen/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/mathregen/walkthrough.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Walkthrough &amp; records</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">API Reference</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/mathregen/reference/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/mathregen/reference/fibonacci.fibonacci.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">fibonacci</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/mathregen/reference/primes.nth_prime.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">nth_prime</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">spanregen</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/spanregen/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/spanregen/walkthrough.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Walkthrough &amp; records</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">API Reference</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/spanregen/reference/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/spanregen/reference/span.Span.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Span</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/spanregen/reference/spanset.normalize.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">normalize</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/spanregen/reference/algebra.union.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">union</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/spanregen/reference/algebra.intersection.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">intersection</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/spanregen/reference/algebra.difference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">difference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/spanregen/reference/notation.parse.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">parse</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/spanregen/reference/notation.render.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">render</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">cmaregen</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/walkthrough.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Walkthrough &amp; records</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">API Reference</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Test functions</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/objectives.sphere.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">sphere</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/objectives.elli.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">elli</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/objectives.tablet.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">tablet</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/objectives.rosenbrock.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">rosenbrock</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Strategy parameters</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/parameters.StrategyParameters.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">StrategyParameters</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/parameters.strategy_parameters.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">strategy_parameters</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">Linear algebra</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/linalg.plus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">plus</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/linalg.minus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">minus</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/linalg.eye.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">eye</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/linalg.dot.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">dot</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/linalg.eigh.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">eigh</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">Selection and recombination</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/recombination.ranked.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ranked</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/recombination.new_mean.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">new_mean</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">State update</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/update.State.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">State</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/update.initial_state.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">initial_state</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/update.tell.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">tell</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Sampling and loop</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/strategy.Result.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Result</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/strategy.ask.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ask</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/strategy.fmin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">fmin</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#static-check-and-measures" id="toc-static-check-and-measures" class="nav-link active" data-scroll-target="#static-check-and-measures">Static check and measures</a></li>
+  <li><a href="#running-the-package-demo" id="toc-running-the-package-demo" class="nav-link" data-scroll-target="#running-the-package-demo">Running the package demo</a></li>
+  <li><a href="#stepping-through-ask-and-tell" id="toc-stepping-through-ask-and-tell" class="nav-link" data-scroll-target="#stepping-through-ask-and-tell">Stepping through <code>ask</code> and <code>tell</code></a></li>
+  <li><a href="#deletion-test-and-regeneration-bundle" id="toc-deletion-test-and-regeneration-bundle" class="nav-link" data-scroll-target="#deletion-test-and-regeneration-bundle">Deletion test and regeneration bundle</a></li>
+  <li><a href="#hand-written-candidates" id="toc-hand-written-candidates" class="nav-link" data-scroll-target="#hand-written-candidates">Hand-written candidates</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../docs/cmaregen/index.html">cmaregen</a></li><li class="breadcrumb-item"><a href="../../docs/cmaregen/walkthrough.html">Walkthrough &amp; records</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">cmaregen: walkthrough &amp; records</h1>
+<p class="subtitle lead">Checking multi-layer dependencies, stepping ask/tell, and judging candidates</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>This page runs real <code>babregen</code> commands against <code>cmaregen/</code>, steps through the <code>ask</code>/<code>tell</code> loop directly in Python, and summarises the candidate modules and <code>pycma</code> reference comparison.</p>
+<section id="static-check-and-measures" class="level2">
+<h2 class="anchored" data-anchor-id="static-check-and-measures">Static check and measures</h2>
+<div id="662b05d6" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>run_babregen(<span class="st">"check"</span>, <span class="st">"--strict"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$ babregen check --strict
+regen check: 6 units, 0 errors, 0 warnings
+[exit 0]</code></pre>
+</div>
+</div>
+<div id="3b87e470" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>run_babregen(<span class="st">"check"</span>, <span class="st">"--measures"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$ babregen check --measures
+regen check: 6 units, 0 errors, 0 warnings
+
+measures:
+| unit | pace | coverage | decisions | consumers | code | record | decision lines | evaluation lines | spec | ratio |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| cmaregen.linalg | fast | 4/4 | 3 | 4 | 185 | 94 | 100 | 143 | 337 | 1.8 |
+| cmaregen.objectives | fast | 5/5 | 3 | 7 | 118 | 112 | 100 | 64 | 276 | 2.3 |
+| cmaregen.parameters | fast | 6/6 | 3 | 11 | 121 | 157 | 100 | 202 | 459 | 3.8 |
+| cmaregen.recombination | fast | 4/4 | 3 | 3 | 94 | 93 | 100 | 152 | 345 | 3.7 |
+| cmaregen.strategy | fast | 6/6 | 3 | 3 | 170 | 121 | 100 | 156 | 377 | 2.2 |
+| cmaregen.update | fast | 6/6 | 3 | 5 | 186 | 126 | 100 | 286 | 512 | 2.8 |
+| total | - | 31/31 | 18 | 33 | 874 | 703 | 600 | 1003 | 2306 | 2.6 |
+[exit 0]</code></pre>
+</div>
+</div>
+</section>
+<section id="running-the-package-demo" class="level2">
+<h2 class="anchored" data-anchor-id="running-the-package-demo">Running the package demo</h2>
+<p><code>cmaregen/scripts/demo.py</code> minimises the 4-dimensional Rosenbrock function:</p>
+<div id="73d661b9" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>done <span class="op">=</span> subprocess.run(</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    [sys.executable, <span class="st">"scripts/demo.py"</span>],</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    cwd<span class="op">=</span>PKG_ROOT,</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    capture_output<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    text<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    check<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(done.stdout, end<span class="op">=</span><span class="st">""</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>best point:  [1.0, 1.0, 1.0, 1.0]
+best value:  1.895e-14
+evaluations: 1672 in 209 steps
+stopped by:  tolfun</code></pre>
+</div>
+</div>
+</section>
+<section id="stepping-through-ask-and-tell" class="level2">
+<h2 class="anchored" data-anchor-id="stepping-through-ask-and-tell">Stepping through <code>ask</code> and <code>tell</code></h2>
+<p>Because <a href="../../docs/cmaregen/reference/update.State.html"><code>State</code></a> is a frozen dataclass, you can observe each iteration of the CMA-ES cleanly without mutating earlier states:</p>
+<div id="9ceb7ee6" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cmaregen <span class="im">import</span> ask, initial_state, sphere, strategy_parameters, tell</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>params <span class="op">=</span> strategy_parameters(dimension<span class="op">=</span><span class="dv">3</span>)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>state <span class="op">=</span> initial_state([<span class="fl">2.0</span>, <span class="op">-</span><span class="fl">1.5</span>, <span class="fl">1.0</span>], sigma<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> random.Random(<span class="dv">42</span>)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="st">'Step'</span><span class="sc">:&gt;4s}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'Evals'</span><span class="sc">:&gt;6s}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'Best f'</span><span class="sc">:&gt;12s}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'Sigma'</span><span class="sc">:&gt;10s}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'Mean'</span><span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> step <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">7</span>):</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    points <span class="op">=</span> ask(state, params, rng)</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    values <span class="op">=</span> [sphere(p) <span class="cf">for</span> p <span class="kw">in</span> points]</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    state <span class="op">=</span> tell(state, points, values, params)</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    mean_str <span class="op">=</span> [<span class="bu">round</span>(v, <span class="dv">4</span>) <span class="cf">for</span> v <span class="kw">in</span> state.mean]</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>step<span class="sc">:4d}</span><span class="ss"> </span><span class="sc">{</span>state<span class="sc">.</span>evaluations<span class="sc">:6d}</span><span class="ss"> </span><span class="sc">{</span><span class="bu">min</span>(values)<span class="sc">:12.6f}</span><span class="ss"> </span><span class="sc">{</span>state<span class="sc">.</span>sigma<span class="sc">:10.5f}</span><span class="ss"> </span><span class="sc">{</span>mean_str<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Step  Evals       Best f      Sigma Mean
+   1      7     1.696298    0.75975 [1.2194, -1.0027, 0.9887]
+   2     14     0.484964    1.00959 [0.4291, 0.0577, 0.3355]
+   3     21     0.513087    1.20778 [-0.2138, 0.4169, -0.0178]
+   4     28     0.872761    1.11297 [-0.0609, 0.2225, 0.5503]
+   5     35     0.631446    0.97431 [0.2604, 0.3029, 0.4018]
+   6     42     0.567283    0.85805 [-0.0054, -0.1621, 0.5547]</code></pre>
+</div>
+</div>
+</section>
+<section id="deletion-test-and-regeneration-bundle" class="level2">
+<h2 class="anchored" data-anchor-id="deletion-test-and-regeneration-bundle">Deletion test and regeneration bundle</h2>
+<p>Because <code>cmaregen.update</code> depends on <code>linalg</code>, <code>parameters</code>, and <code>recombination</code>, and <code>cmaregen.strategy</code> depends on <code>update</code>, the deletion test shows both upstream contracts and downstream dependents:</p>
+<div id="ad2c75ea" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>run_babregen(<span class="st">"deletion-test"</span>, <span class="st">"update"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$ babregen deletion-test update
+# Deletion test: cmaregen.update
+
+File `src/cmaregen/update.py`, pace fast.
+
+## Blast radius
+
+| consumer | kind | declared | note |
+|---|---|---|---|
+| `README.md` | doc | yes | names the unit in the table |
+| `scripts/reference.py` | code | yes | compares the state after some steps with purecma |
+| `src/cmaregen/__init__.py` | code | yes | re-exports the three names |
+| `src/cmaregen/strategy.py` | code | yes | starts with initial_state and calls tell after every step |
+| `tests/test_regen_eval_strategy.py` | code | yes | the evaluations of strategy build a State by hand and with initial_state |
+| `tests/test_regen_eval_update.py` | test | yes | evaluation |
+| `tests/test_update.py` | test | yes |  |
+
+## Knowledge outside the implementation
+
+| intent | evaluations | decisions |
+|---|---|---|
+| UPD-1 | 2 | argument-errors |
+| UPD-2 | 1 | follows-purecma |
+| UPD-3 | 1 | follows-purecma |
+| UPD-4 | 2 | follows-purecma, floats-with-tolerance |
+| UPD-5 | 2 | follows-purecma, floats-with-tolerance |
+| UPD-6 | 1 | argument-errors |
+
+Verdict: regenerable. 6 intent items, all evaluated; 7 dependents, all declared.
+[exit 0]</code></pre>
+</div>
+</div>
+<p><code>babregen why --bundle recombination</code> shows a compact regeneration bundle that carries the contract of <code>cmaregen.parameters</code>:</p>
+<div id="9cf590e0" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>run_babregen(<span class="st">"why"</span>, <span class="st">"--bundle"</span>, <span class="st">"recombination"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$ babregen why --bundle recombination
+# Regeneration bundle: cmaregen.recombination
+
+Write `src/cmaregen/recombination.py` from scratch. You do not get the current implementation. Keep every public name and signature of the contract below, satisfy every intent item, and import nothing outside `depends_on`.
+
+## Purpose
+
+Selection and recombination of one step: `ranked(solutions, fitnesses)` orders the points by their fitness, and `new_mean(solutions, fitnesses, parameters)` is the weighted mean of the best `mu` of them. The module is two public functions without state.
+
+Pace: fast (the durable evaluations (make regen-eval) and a clean babregen check).
+
+## Architecture (compilation target)
+
+- `allowed`, what `recombination` may import: parameters
+- `depends_on`, what this unit may import: cmaregen.parameters
+- convention: Python &gt;= 3.13, standard library only: [project].dependencies stays empty
+- convention: one module per unit; the package __init__ re-exports the public names
+- convention: numbers are Python floats; an evaluation states the tolerance of every comparison that is not exact
+- convention: a vector is a sequence of numbers and a matrix a sequence of rows; a function returns new lists or tuples and changes no argument
+- convention: the state and the parameters are frozen dataclasses; a function that advances them returns a new object
+- convention: the objective is minimised: the smallest value is the best
+- convention: Google-style docstring with a live ```{python} Examples block for every public name
+- open choice: the method of the eigendecomposition (Jacobi rotations, tridiagonal form and QL)
+- open choice: loops, comprehensions or helper functions for the sums over coordinates
+- open choice: private helpers and their names
+- open choice: the names of local variables
+- open choice: the wording of error messages
+
+## Intent
+
+### REC-1
+
+- scope: ranked
+- invariant: `ranked` returns a new list with the solutions in the order of increasing fitness: the smallest value is first. Solutions of equal fitness keep their order. No argument is changed.
+- reason: The package minimises. A generator that knows evolutionary algorithms from texts on fitness sorts the largest value first, and the optimiser then walks away from the minimum. The order of ties decides which point enters the mean on a plateau.
+- evaluations: test_the_smallest_fitness_comes_first, test_solutions_of_equal_fitness_keep_their_order, test_ranked_returns_a_new_list_and_changes_no_argument
+- decisions: follows-purecma
+
+### REC-2
+
+- scope: new_mean
+- invariant: Coordinate `i` of `new_mean` is the sum over the ranks `k` below `mu` of `weights[k]` times coordinate `i` of the solution of rank `k`. With the weights 0.75 and 0.25 the best points `[0, 8]` and `[2, 2]` give `[0.5, 6.5]`. The result is a list of `dimension` floats.
+- reason: The weights belong to the ranks and not to the positions in the argument. A mean with the weights applied before the sorting passes every test in which the points come in their order.
+- evaluations: test_the_mean_is_the_weighted_sum_of_the_best_solutions, test_the_mean_uses_the_weights_of_the_default_parameters
+- decisions: follows-purecma, floats-with-tolerance
+
+### REC-3
+
+- scope: new_mean
+- invariant: Only the `mu` best solutions count: a change of a worse one leaves the mean as it is. The order of the solutions in the argument does not matter, except between solutions of equal fitness. The mean of equal points is that point, and the mean lies between the best solutions. No argument is changed.
+- reason: A mean over the whole population is the mean of the sample and carries no selection. It has the right length and type, and the optimiser then does not move.
+- evaluations: test_only_the_mu_best_solutions_count, test_the_order_of_the_solutions_does_not_matter, test_a_tie_at_the_edge_is_decided_by_the_order_of_the_solutions, test_the_mean_lies_between_the_best_solutions, test_new_mean_changes_no_argument
+- decisions: follows-purecma
+
+### REC-4
+
+- scope: ranked, new_mean
+- invariant: Solutions and fitness values of different number raise `ValueError` in both functions. `new_mean` also raises it when the number of solutions is not `popsize` or a solution does not have `dimension` coordinates.
+- reason: `zip` over two sequences of different length drops the rest without a word, and a population of the wrong size gives a mean with weights that were made for another one.
+- evaluations: test_numbers_that_do_not_fit_raise_value_error
+- decisions: argument-errors
+
+## Provenance
+
+### argument-errors: Counts are checked where they enter, lengths where they are combined
+
+- status: active, date 2026-12-22, approved by bartzbeielstein
+- driver: The units pass vectors and counts to each other. A check in every function would triple the code, and no check at all would let a wrong population size surface as an IndexError three units later.
+- decision: (1) The dimension and the population size enter in strategy_parameters. It raises TypeError for a value that is not an int (a bool is not an int here) and ValueError for a value out of range. (2) A function that combines sequences raises ValueError when their lengths do not fit: the solutions and their fitness values, a solution and the dimension, a vector and a matrix. (3) A start without coordinates and a step size that is not positive raise ValueError in initial_state. (4) The numbers inside a vector are not checked. An int is as good as a float, and a value that is not a number fails in the arithmetic.
+- rejected: check every number of every vector (the check would cost more than the arithmetic and would need a rule for NaN and infinity that the algorithm does not have)
+- evidence: file:src/cmaregen/parameters.py
+- evidence: file:src/cmaregen/recombination.py
+- assumes: the callers are the units of this package and scripts of a person, and no service that receives untrusted input
+
+### floats-with-tolerance: Evaluations compare floats with a stated tolerance or check a property
+
+- status: active, date 2026-12-22, approved by bartzbeielstein
+- driver: A regenerated module may add the same numbers in another order, and the last digits of a float then differ. An evaluation that asks for equal floats rejects a correct module, and one with a wide tolerance accepts a wrong constant.
+- decision: (1) A value that is exact in binary arithmetic for every order of the operations is compared with ==: sums and products of small integers and of halves and quarters. (2) Every other value is compared with math.isclose and a relative tolerance: 1e-12 for a closed formula, 1e-9 for the state after several steps and for an eigendecomposition. The evaluation names the tolerance at the comparison. (3) Where many methods are correct, an evaluation checks a property and no value: the basis of eigh is orthonormal and rebuilds the matrix, the weights sum to 1, the covariance matrix stays positive definite, fmin reaches the minimum for several seeds. (4) No evaluation depends on the order in which a module draws random numbers.
+- rejected: fractions.Fraction in place of float (the logarithm, the square root and the exponential have no exact value, and an optimiser that people use computes with floats)
+- rejected: one tolerance of 1e-6 for every comparison (a learning rate with a constant 1.32 in place of 1.3 would pass in high dimensions)
+- evidence: file:tests/test_regen_eval_parameters.py
+- evidence: file:tests/test_regen_eval_linalg.py
+- evidence: file:tests/test_regen_eval_strategy.py
+- assumes: IEEE 754 double precision, the float of every Python that runs the examples
+
+### follows-purecma: cmaregen follows the CMA-ES of the module purecma of pycma
+
+- status: active, date 2026-12-22, approved by bartzbeielstein
+- driver: The examples so far compute with integers, and every wrong result is wrong by a whole number. A third example shall be a numerical algorithm that people use, with constants that a generator cannot guess and with units that build on each other. The CMA-ES has a reference implementation in plain Python that is meant to be read: the module cma/more_algorithms/purecma.py of pycma.
+- decision: (1) cmaregen implements the CMA-ES with positive recombination weights as purecma does: the default population size, the weights, the learning rates, the order of the updates in one step and the reasons to stop are those of the classes CMAESParameters and CMAES. (2) The code is written anew from the formulas, as six modules of functions on values. It is no copy of the file, and it leaves out what purecma has beyond the algorithm: negative weights, the delayed eigendecomposition, the logger and the plots. (3) The eigendecomposition is the cyclic Jacobi method in place of the tridiagonal method of purecma, because it is a tenth of the length. (4) Where an evaluation needs a number that only the formulas give, it compares with the value of purecma, as a literal with a relative tolerance. scripts/reference.py computes these values with pycma 4.6.0 and prints the largest difference to cmaregen: 8.4e-16 for the parameters of nine settings, 1.8e-15 for the state after four to six steps in 2, 3 and 5 dimensions. (5) pycma is no dependency. The README names pycma, its authors and its licence, the BSD 3-Clause License.
+- rejected: depend on pycma and regenerate a wrapper (the units would hold no algorithm, and the examples use the standard library only)
+- rejected: the formulas of the tutorial of Hansen (arXiv:1604.00772) in place of purecma (the tutorial gives another damping of the step size and negative weights; a runnable reference with the same defaults makes every number checkable)
+- rejected: a class CMAES with the methods ask and tell, as in purecma (one class would be one unit; functions on frozen values give units that are small enough for one model session and that have dependencies)
+- evidence: url:https://github.com/CMA-ES/pycma
+- evidence: url:https://arxiv.org/abs/1604.00772
+- evidence: file:scripts/reference.py
+- assumes: the search spaces of the examples have at most about ten coordinates, so that two eigendecompositions for each step cost nothing that matters
+- assumes: pycma 4.6.0: a later version may change a default, and the literals of the evaluations then state the version that they follow
+
+## Public contract (signatures and docstrings, no bodies)
+
+```python
+"""Selection and recombination: the best points of a step form the new mean."""
+
+
+def ranked(solutions: Sequence[Sequence[float]], fitnesses: Sequence[float]) -&gt; list[Sequence[float]]:
+    """Return the solutions in the order of their fitness, the smallest fitness first.
+
+    The CMA-ES minimises, so the best solution is the first of the result. Solutions with
+    equal fitness keep the order that they have in `solutions`. The arguments are not
+    changed.
+
+    Args:
+        solutions: The points of one step.
+        fitnesses: The value of the objective function for each point, in the same order.
+
+    Returns:
+        list: A new list with the same solutions, the best first.
+
+    Raises:
+        ValueError: If `solutions` and `fitnesses` differ in length.
+
+    Examples:
+        ```{python}
+        from cmaregen.recombination import ranked
+
+        print(ranked([[0, 0], [1, 1], [2, 2]], [5.0, 0.5, 3.0]))
+        ```
+    """
+    ...
+
+
+def new_mean(solutions: Sequence[Sequence[float]], fitnesses: Sequence[float], parameters: StrategyParameters) -&gt; list[float]:
+    """Return the weighted mean of the `mu` best solutions of one step.
+
+    The solutions are ranked as `ranked` does. Coordinate ``i`` of the result is the sum
+    over ``k`` from 0 to ``parameters.mu - 1`` of ``parameters.weights[k]`` times
+    coordinate ``i`` of the solution of rank ``k``. The other solutions do not count.
+
+    Args:
+        solutions: The points of one step, ``parameters.popsize`` sequences of
+            ``parameters.dimension`` numbers.
+        fitnesses: The value of the objective function for each point, in the same order.
+        parameters: The strategy parameters; `mu`, `weights`, `popsize` and `dimension`
+            are read.
+
+    Returns:
+        list[float]: The new mean, ``parameters.dimension`` numbers.
+
+    Raises:
+        ValueError: If `solutions` and `fitnesses` differ in length, if their number is
+            not ``parameters.popsize``, or if a solution does not have
+            ``parameters.dimension`` coordinates.
+
+    Examples:
+        ```{python}
+        from cmaregen.parameters import strategy_parameters
+        from cmaregen.recombination import new_mean
+
+        parameters = strategy_parameters(2, popsize=4)
+        points = [[4, 0], [0, 0], [9, 9], [2, 2]]
+        print(new_mean(points, [3.0, 1.0, 9.0, 2.0], parameters))
+        ```
+    """
+    ...
+```
+
+## Contracts of dependencies
+
+### cmaregen.parameters
+
+```python
+@dataclass(frozen=True)
+class StrategyParameters:
+    """The fixed numbers of one CMA-ES for a search space of `dimension` coordinates.
+
+    The object is a value: it cannot be changed, and two objects with equal fields are
+    equal. `strategy_parameters` computes it; the class itself checks nothing.
+
+    Args:
+        dimension: Number of coordinates of a point, called N below.
+        popsize: Number of points that are sampled in one step.
+        mu: Number of the best points that form the new mean, ``popsize // 2``.
+        weights: The `mu` recombination weights as a ``tuple``, the largest first. They
+            are positive and sum to 1.
+        mueff: The variance effective selection mass, ``1 / sum(w**2 for w in weights)``.
+        cc: Learning rate of the evolution path of the covariance matrix.
+        cs: Learning rate of the evolution path of the step size.
+        c1: Learning rate of the rank-one update of the covariance matrix.
+        cmu: Learning rate of the rank-mu update of the covariance matrix.
+        damps: Damping of the step size.
+
+    Examples:
+        ```{python}
+        from cmaregen.parameters import strategy_parameters
+
+        parameters = strategy_parameters(10)
+        print(parameters.popsize, parameters.mu, round(parameters.mueff, 3))
+        ```
+    """
+    dimension: int
+    popsize: int
+    mu: int
+    weights: tuple[float, ...]
+    mueff: float
+    cc: float
+    cs: float
+    c1: float
+    cmu: float
+    damps: float
+
+
+def strategy_parameters(dimension: int, popsize: int | None=None) -&gt; StrategyParameters:
+    """Return the default strategy parameters for a search space of `dimension` coordinates.
+
+    With N for `dimension` and ``log`` for the natural logarithm, the fields are:
+
+    - ``popsize``: the argument, or ``4 + int(3 * log(N))`` if it is ``None``;
+    - ``mu = popsize // 2``;
+    - ``weights``: weight ``k`` (from 0 to ``mu - 1``) is
+      ``log(popsize / 2 + 0.5) - log(k + 1)``, divided by the sum of these `mu` numbers;
+    - ``mueff = 1 / sum(w**2 for w in weights)``;
+    - ``cc = (4 + mueff / N) / (N + 4 + 2 * mueff / N)``;
+    - ``cs = (mueff + 2) / (N + mueff + 5)``;
+    - ``c1 = 2 / ((N + 1.3)**2 + mueff)``;
+    - ``cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((N + 2)**2 + mueff))``;
+    - ``damps = 2 * mueff / popsize + 0.3 + cs``.
+
+    Args:
+        dimension: Number of coordinates of a point, an ``int`` of at least 1.
+        popsize: Number of points sampled in one step, an ``int`` of at least 2, or
+            ``None`` for the default.
+
+    Returns:
+        StrategyParameters: The parameters, with `weights` as a ``tuple`` of `mu` floats.
+
+    Raises:
+        TypeError: If `dimension` is not an ``int``, or if `popsize` is neither ``None``
+            nor an ``int``. A ``bool`` is not an ``int`` here.
+        ValueError: If `dimension` is smaller than 1 or `popsize` is smaller than 2.
+
+    Examples:
+        ```{python}
+        from cmaregen.parameters import strategy_parameters
+
+        parameters = strategy_parameters(2)
+        print(parameters.popsize, [round(w, 4) for w in parameters.weights])
+        ```
+    """
+    ...
+```
+
+## Durable evaluations
+
+`tests/test_regen_eval_recombination.py`
+
+```python
+"""Durable evaluations of the unit cmaregen.recombination (regen/units/recombination.toml).
+
+They use the two public functions only. Where a test needs weights that are easy to
+compute with, it builds the parameters by hand; `made` does that.
+"""
+
+from itertools import permutations
+from math import isclose
+
+import pytest
+
+from cmaregen.parameters import StrategyParameters, strategy_parameters
+from cmaregen.recombination import new_mean, ranked
+
+pytestmark = pytest.mark.regen
+
+
+def made(dimension, popsize, weights):
+    """Parameters with the given weights; the learning rates are not read here."""
+    return StrategyParameters(
+        dimension=dimension,
+        popsize=popsize,
+        mu=len(weights),
+        weights=tuple(weights),
+        mueff=1 / sum(weight**2 for weight in weights),
+        cc=0.5,
+        cs=0.5,
+        c1=0.1,
+        cmu=0.1,
+        damps=1.0,
+    )
+
+
+POINTS = [[4.0, 0.0], [0.0, 8.0], [9.0, 9.0], [2.0, 2.0]]
+VALUES = [3.0, 1.0, 9.0, 2.0]
+
+
+def test_the_smallest_fitness_comes_first():
+    assert ranked(POINTS, VALUES) == [[0.0, 8.0], [2.0, 2.0], [4.0, 0.0], [9.0, 9.0]]
+    assert ranked([[1], [2], [3]], [-1.0, -3.0, -2.0]) == [[2], [3], [1]]
+    assert ranked([], []) == []
+
+
+def test_solutions_of_equal_fitness_keep_their_order():
+    points = [["a"], ["b"], ["c"], ["d"], ["e"]]
+    assert ranked(points, [2.0, 1.0, 2.0, 1.0, 2.0]) == [
+        ["b"],
+        ["d"],
+        ["a"],
+        ["c"],
+        ["e"],
+    ]
+    assert ranked(points, [0.0] * 5) == points
+
+
+def test_ranked_returns_a_new_list_and_changes_no_argument():
+    points = [[4.0, 0.0], [0.0, 8.0], [2.0, 2.0]]
+    values = [3.0, 1.0, 2.0]
+    result = ranked(points, values)
+    assert type(result) is list and result is not points
+    assert points == [[4.0, 0.0], [0.0, 8.0], [2.0, 2.0]]
+    assert values == [3.0, 1.0, 2.0]
+    assert ranked(tuple(map(tuple, points)), tuple(values))[0] == (0.0, 8.0)
+
+
+def test_the_mean_is_the_weighted_sum_of_the_best_solutions():
+    assert new_mean(POINTS, VALUES, made(2, 4, [0.75, 0.25])) == [0.5, 6.5]
+    assert new_mean(POINTS, VALUES, made(2, 4, [0.5, 0.25, 0.25])) == [1.5, 4.5]
+    assert new_mean(POINTS, VALUES, made(2, 4, [1.0])) == [0.0, 8.0]
+
+
+def test_the_mean_uses_the_weights_of_the_default_parameters():
+    parameters = strategy_parameters(3)
+    points = [
+        [float(k * k - 3 * i) for i in range(3)] for k in range(parameters.popsize)
+    ]
+    values = [float((5 * k) % 7) for k in range(parameters.popsize)]
+    order = sorted(range(len(values)), key=lambda k: (values[k], k))
+    expected = [
+        sum(parameters.weights[r] * points[order[r]][i] for r in range(parameters.mu))
+        for i in range(3)
+    ]
+    result = new_mean(points, values, parameters)
+    assert type(result) is list and len(result) == 3
+    assert all(
+        isclose(a, b, rel_tol=1e-12, abs_tol=1e-12) for a, b in zip(result, expected)
+    )
+
+
+def test_only_the_mu_best_solutions_count():
+    parameters = made(2, 4, [0.75, 0.25])
+    moved = [[4.0, 0.0], [0.0, 8.0], [-50.0, 70.0], [2.0, 2.0]]
+    assert new_mean(moved, VALUES, parameters) == new_mean(POINTS, VALUES, parameters)
+    far = [[1e9, -1e9], [0.0, 8.0], [9.0, 9.0], [2.0, 2.0]]
+    assert new_mean(far, VALUES, parameters) == [0.5, 6.5]
+
+
+def test_the_order_of_the_solutions_does_not_matter():
+    parameters = made(2, 4, [0.5, 0.25, 0.25])
+    for order in permutations(range(4)):
+        points = [POINTS[k] for k in order]
+        values = [VALUES[k] for k in order]
+        assert new_mean(points, values, parameters) == [1.5, 4.5]
+
+
+def test_a_tie_at_the_edge_is_decided_by_the_order_of_the_solutions():
+    parameters = made(1, 4, [0.75, 0.25])
+    assert new_mean([[8.0], [4.0], [0.0], [2.0]], [1.0, 5.0, 5.0, 9.0], parameters) == [
+        7.0
+    ]
+    assert new_mean([[8.0], [0.0], [4.0], [2.0]], [1.0, 5.0, 5.0, 9.0], parameters) == [
+        6.0
+    ]
+
+
+def test_the_mean_lies_between_the_best_solutions():
+    parameters = strategy_parameters(2, 6)
+    same = [[1.25, -3.5]] * 6
+    result = new_mean(same, [float(k) for k in range(6)], parameters)
+    assert isclose(result[0], 1.25, rel_tol=1e-12) and isclose(
+        result[1], -3.5, rel_tol=1e-12
+    )
+    points = [[float(k), float(10 - 3 * k)] for k in range(6)]
+    result = new_mean(points, [float(k) for k in range(6)], parameters)
+    best = points[: parameters.mu]
+    for i in range(2):
+        column = [point[i] for point in best]
+        assert min(column) &lt; result[i] &lt; max(column)
+    assert result[0] &lt; 1.0
+
+
+def test_new_mean_changes_no_argument():
+    points = [list(point) for point in POINTS]
+    values = list(VALUES)
+    new_mean(points, values, made(2, 4, [0.75, 0.25]))
+    assert points == POINTS and values == VALUES
+
+
+def test_numbers_that_do_not_fit_raise_value_error():
+    parameters = made(2, 4, [0.75, 0.25])
+    with pytest.raises(ValueError):
+        ranked(POINTS, VALUES[:3])
+    with pytest.raises(ValueError):
+        new_mean(POINTS, VALUES[:3], parameters)
+    with pytest.raises(ValueError):
+        new_mean(POINTS[:3], VALUES[:3], parameters)
+    with pytest.raises(ValueError):
+        new_mean(POINTS + [[1.0, 1.0]], VALUES + [4.0], parameters)
+    with pytest.raises(ValueError):
+        new_mean([[4.0, 0.0], [0.0, 8.0], [9.0, 9.0], [2.0]], VALUES, parameters)
+    with pytest.raises(ValueError):
+        new_mean([[9.0, 9.0, 9.0]] + POINTS[1:], [9.0] + VALUES[1:], parameters)
+```
+
+## Consumers (must keep working)
+
+- `src/cmaregen/__init__.py` (code): re-exports both functions
+- `src/cmaregen/update.py` (code): takes the new mean and the best points from here
+- `README.md` (doc): names the unit in the table
+[exit 0]</code></pre>
+</div>
+</div>
+</section>
+<section id="hand-written-candidates" class="level2">
+<h2 class="anchored" data-anchor-id="hand-written-candidates">Hand-written candidates</h2>
+<p><code>cmaregen/candidates/</code> includes three candidates for <code>babregen score</code>:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Candidate</th>
+<th style="text-align: left;">Unit</th>
+<th style="text-align: left;">Expected verdict</th>
+<th style="text-align: left;">Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>candidates/recombination_pairs.py</code></td>
+<td style="text-align: left;"><code>recombination</code></td>
+<td style="text-align: left;">Accepted (exit 0)</td>
+<td style="text-align: left;">Alternative valid implementation pairing solutions with fitnesses</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>candidates/recombination_maximise.py</code></td>
+<td style="text-align: left;"><code>recombination</code></td>
+<td style="text-align: left;">Rejected (exit 1)</td>
+<td style="text-align: left;">Ranks largest fitness first instead of minimising</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>candidates/update_centred.py</code></td>
+<td style="text-align: left;"><code>update</code></td>
+<td style="text-align: left;">Rejected (exit 1)</td>
+<td style="text-align: left;">Measures the rank-<span class="math inline">\(\mu\)</span> term from the new mean rather than the old mean</td>
+</tr>
+</tbody>
+</table>
+<p>Run all candidate checks inside <code>cmaregen/</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> cmaregen</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> score</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>To reproduce the numerical comparison against <code>pycma</code> (requires <code>cma</code> on PyPI):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> cmaregen</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run <span class="at">--with</span> cma python scripts/reference.py reference.json</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/bartzandbartz-research\.github\.io\/babregen-examples\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>babregen-examples · mathregen v0.1.0 · spanregen v0.1.0 · cmaregen v0.1.0 (AGPL-3.0-or-later)</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Example projects for <a href="https://advm1.gm.fh-koeln.de/~bartz/babregen/">babregen</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

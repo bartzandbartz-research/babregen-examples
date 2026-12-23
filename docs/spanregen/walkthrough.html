@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>spanregen: walkthrough &amp; records – babregen-examples</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-555eb0db19bfabfba005d30a72c7817a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">babregen-examples</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://advm1.gm.fh-koeln.de/~bartz/babregen/"> 
+<span class="menu-text">babregen docs</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/bartzandbartz-research/babregen-examples"> <i class="bi bi-github" role="img" aria-label="GitHub repository">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../docs/spanregen/index.html">spanregen</a></li><li class="breadcrumb-item"><a href="../../docs/spanregen/walkthrough.html">Walkthrough &amp; records</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">mathregen</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/mathregen/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/mathregen/walkthrough.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Walkthrough &amp; records</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">API Reference</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/mathregen/reference/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/mathregen/reference/fibonacci.fibonacci.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">fibonacci</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/mathregen/reference/primes.nth_prime.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">nth_prime</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">spanregen</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/spanregen/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/spanregen/walkthrough.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Walkthrough &amp; records</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">API Reference</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/spanregen/reference/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/spanregen/reference/span.Span.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Span</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/spanregen/reference/spanset.normalize.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">normalize</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/spanregen/reference/algebra.union.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">union</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/spanregen/reference/algebra.intersection.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">intersection</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/spanregen/reference/algebra.difference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">difference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/spanregen/reference/notation.parse.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">parse</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/spanregen/reference/notation.render.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">render</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">cmaregen</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/walkthrough.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Walkthrough &amp; records</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">API Reference</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Test functions</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/objectives.sphere.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">sphere</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/objectives.elli.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">elli</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/objectives.tablet.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">tablet</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/objectives.rosenbrock.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">rosenbrock</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Strategy parameters</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/parameters.StrategyParameters.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">StrategyParameters</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/parameters.strategy_parameters.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">strategy_parameters</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">Linear algebra</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/linalg.plus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">plus</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/linalg.minus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">minus</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/linalg.eye.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">eye</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/linalg.dot.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">dot</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/linalg.eigh.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">eigh</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">Selection and recombination</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/recombination.ranked.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ranked</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/recombination.new_mean.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">new_mean</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">State update</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/update.State.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">State</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/update.initial_state.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">initial_state</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/update.tell.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">tell</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Sampling and loop</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/strategy.Result.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Result</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/strategy.ask.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ask</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/cmaregen/reference/strategy.fmin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">fmin</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#static-check-and-measures" id="toc-static-check-and-measures" class="nav-link active" data-scroll-target="#static-check-and-measures">Static check and measures</a></li>
+  <li><a href="#running-the-package-demo" id="toc-running-the-package-demo" class="nav-link" data-scroll-target="#running-the-package-demo">Running the package demo</a></li>
+  <li><a href="#deletion-test-on-the-foundational-unit" id="toc-deletion-test-on-the-foundational-unit" class="nav-link" data-scroll-target="#deletion-test-on-the-foundational-unit">Deletion test on the foundational unit</a></li>
+  <li><a href="#regeneration-bundle-with-dependency-contracts" id="toc-regeneration-bundle-with-dependency-contracts" class="nav-link" data-scroll-target="#regeneration-bundle-with-dependency-contracts">Regeneration bundle with dependency contracts</a></li>
+  <li><a href="#archived-runs-and-rescore-verdicts" id="toc-archived-runs-and-rescore-verdicts" class="nav-link" data-scroll-target="#archived-runs-and-rescore-verdicts">Archived runs and rescore verdicts</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../docs/spanregen/index.html">spanregen</a></li><li class="breadcrumb-item"><a href="../../docs/spanregen/walkthrough.html">Walkthrough &amp; records</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">spanregen: walkthrough &amp; records</h1>
+<p class="subtitle lead">Dependency contracts, small-universe oracles, and archived run outcomes</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>This page executes real <code>babregen</code> commands and scripts against <code>spanregen/</code> and reads its archived run records without invoking any language model.</p>
+<section id="static-check-and-measures" class="level2">
+<h2 class="anchored" data-anchor-id="static-check-and-measures">Static check and measures</h2>
+<div id="9e730b19" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>run_babregen(<span class="st">"check"</span>, <span class="st">"--strict"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$ babregen check --strict
+regen check: 4 units, 0 errors, 0 warnings
+[exit 0]</code></pre>
+</div>
+</div>
+<div id="a572873c" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>run_babregen(<span class="st">"check"</span>, <span class="st">"--measures"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$ babregen check --measures
+regen check: 4 units, 0 errors, 0 warnings
+
+measures:
+| unit | pace | coverage | decisions | consumers | code | record | decision lines | evaluation lines | spec | ratio |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| spanregen.span | slow | 3/3 | 2 | 11 | 52 | 118 | 53 | 89 | 260 | 5.0 |
+| spanregen.algebra | fast | 4/4 | 2 | 3 | 106 | 90 | 53 | 135 | 278 | 2.6 |
+| spanregen.notation | fast | 4/4 | 2 | 3 | 85 | 97 | 62 | 153 | 312 | 3.7 |
+| spanregen.spanset | fast | 3/3 | 2 | 4 | 47 | 86 | 53 | 114 | 253 | 5.4 |
+| total | - | 14/14 | 8 | 21 | 290 | 391 | 221 | 491 | 1103 | 3.8 |
+[exit 0]</code></pre>
+</div>
+</div>
+</section>
+<section id="running-the-package-demo" class="level2">
+<h2 class="anchored" data-anchor-id="running-the-package-demo">Running the package demo</h2>
+<p><code>spanregen/scripts/demo.py</code> exercises <code>parse</code>, <code>render</code>, <code>union</code>, <code>intersection</code>, and <code>difference</code> together:</p>
+<div id="d5081661" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>done <span class="op">=</span> subprocess.run(</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    [sys.executable, <span class="st">"scripts/demo.py"</span>],</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    cwd<span class="op">=</span>PKG_ROOT,</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    capture_output<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    text<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    check<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(done.stdout, end<span class="op">=</span><span class="st">""</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>a            1..6,10..12
+b            0..2,5..9,20
+union        0..12,20
+intersection 1..2,5..6
+difference   3..4,10..12</code></pre>
+</div>
+</div>
+</section>
+<section id="deletion-test-on-the-foundational-unit" class="level2">
+<h2 class="anchored" data-anchor-id="deletion-test-on-the-foundational-unit">Deletion test on the foundational unit</h2>
+<p>Because every other unit builds on <code>spanregen.span</code>, <code>babregen deletion-test span</code> reports all downstream units and test suites that act as consumers of <code>span</code>:</p>
+<div id="21d3b324" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>run_babregen(<span class="st">"deletion-test"</span>, <span class="st">"span"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$ babregen deletion-test span
+# Deletion test: spanregen.span
+
+File `src/spanregen/span.py`, pace slow.
+
+## Blast radius
+
+| consumer | kind | declared | note |
+|---|---|---|---|
+| `README.md` | doc | yes | states that a span includes both ends |
+| `src/spanregen/__init__.py` | code | yes | re-exports Span |
+| `src/spanregen/algebra.py` | code | yes | builds spans and reads lo and hi |
+| `src/spanregen/notation.py` | code | yes | builds spans and reads lo and hi |
+| `src/spanregen/spanset.py` | code | yes | sorts spans and reads lo and hi |
+| `tests/test_algebra.py` | code | yes | the unit tests of algebra build spans |
+| `tests/test_notation.py` | code | yes | the unit tests of notation build spans |
+| `tests/test_regen_eval_algebra.py` | code | yes | the evaluations of algebra build spans and read lo and hi |
+| `tests/test_regen_eval_notation.py` | code | yes | the evaluations of notation build spans and read lo and hi |
+| `tests/test_regen_eval_span.py` | test | yes | evaluation |
+| `tests/test_regen_eval_spanset.py` | code | yes | the evaluations of spanset build spans and read lo and hi |
+| `tests/test_span.py` | test | yes |  |
+| `tests/test_spanset.py` | code | yes | the unit tests of spanset build spans |
+
+## Knowledge outside the implementation
+
+| intent | evaluations | decisions |
+|---|---|---|
+| SPAN-1 | 3 | closed-integer-spans |
+| SPAN-2 | 3 | closed-integer-spans |
+| SPAN-3 | 3 | normal-form |
+
+Verdict: regenerable. 3 intent items, all evaluated; 13 dependents, all declared.
+[exit 0]</code></pre>
+</div>
+</div>
+</section>
+<section id="regeneration-bundle-with-dependency-contracts" class="level2">
+<h2 class="anchored" data-anchor-id="regeneration-bundle-with-dependency-contracts">Regeneration bundle with dependency contracts</h2>
+<p>When rebuilding <code>spanregen.algebra</code>, <code>babregen why --bundle algebra</code> includes the public contracts of <code>spanregen.span</code> and <code>spanregen.spanset</code> (signatures and docstrings only, never their implementations):</p>
+<div id="80e78c30" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>run_babregen(<span class="st">"why"</span>, <span class="st">"--bundle"</span>, <span class="st">"algebra"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$ babregen why --bundle algebra
+# Regeneration bundle: spanregen.algebra
+
+Write `src/spanregen/algebra.py` from scratch. You do not get the current implementation. Keep every public name and signature of the contract below, satisfy every intent item, and import nothing outside `depends_on`.
+
+## Purpose
+
+The set algebra of sets of integers that are given as spans: `union(a, b)`, `intersection(a, b)` and `difference(a, b)`. The module is three public functions without state.
+
+Pace: fast (the durable evaluations (make regen-eval) and a clean babregen check).
+
+## Architecture (compilation target)
+
+- `allowed`, what `algebra` may import: span, spanset
+- `depends_on`, what this unit may import: spanregen.span; spanregen.spanset
+- convention: Python &gt;= 3.13, standard library only: [project].dependencies stays empty
+- convention: one module per unit; the package __init__ re-exports the public names
+- convention: the ends of a span are Python ints; no floating-point arithmetic
+- convention: a set of integers leaves a function as a tuple of spans in normal form
+- convention: Google-style docstring with a live ```{python} Examples block for every public name
+- open choice: how Span is built (a dataclass, a NamedTuple subclass, a class with __slots__)
+- open choice: the algorithm (sorting and merging, a sweep over the ends)
+- open choice: how the text is read (a regular expression, a hand-written scanner)
+- open choice: private helpers and their names
+- open choice: the wording of error messages
+
+## Intent
+
+### ALG-1
+
+- scope: union, intersection, difference
+- invariant: For all sets A and B the results cover exactly the integers of `A | B`, `A &amp; B` and `A - B` of Python sets. `difference(a, b)` holds what lies in `a` and not in `b`. The empty set behaves as in set algebra.
+- reason: The faults of such code sit at the ends of the spans: a cut that removes one integer too many, an intersection that loses a span of one integer, a difference that stops after the first cut. A few examples do not find them; every pair of sets of a small universe does.
+- evaluations: test_known_values, test_every_pair_of_sets_agrees_with_the_set_algebra_of_python, test_the_empty_set_behaves_as_in_set_algebra
+- decisions: closed-integer-spans
+
+### ALG-2
+
+- scope: union, intersection, difference
+- invariant: Every result is a `tuple` in normal form. The arguments may be any iterables of spans, also iterators that can be read once, need not be in normal form, and are not changed.
+- reason: A walk over two sorted lists is only correct if both lists are in normal form. An implementation that assumes this of its arguments gives wrong sets for a caller who passes spans as they came, and no error.
+- evaluations: test_the_arguments_need_not_be_in_normal_form, test_iterators_are_accepted_and_the_result_is_a_tuple, test_the_arguments_are_not_changed
+- decisions: normal-form
+
+### ALG-3
+
+- scope: union, intersection, difference
+- invariant: The work depends on the number of spans and not on their length: sets with spans of 10**15 integers are computed at once.
+- reason: The shortest correct implementation turns both arguments into Python sets of integers and back. It passes every test on a small universe and never returns for a span that a caller uses for "everything from here on".
+- evaluations: test_long_spans_are_no_effort
+- decisions: normal-form
+
+### ALG-4
+
+- scope: union, intersection, difference
+- invariant: An argument that is not iterable, or an item that is not a `Span`, raises `TypeError` in either position, also when the other argument is the empty set.
+- reason: An implementation that returns early for an empty argument does not look at the other one, so `intersection([], "1..3")` returns the empty set and hides the mistake of the caller.
+- evaluations: test_an_item_that_is_not_a_span_raises_type_error, test_an_argument_that_is_not_iterable_raises_type_error
+- decisions: closed-integer-spans
+
+## Provenance
+
+### closed-integer-spans: A span is a closed interval of Python ints
+
+- status: active, date 2026-12-01, approved by bartzbeielstein
+- driver: An interval has two conventions for its upper end, included or excluded, and Python uses the excluded one in range() and in slices. The package has to state one of them before the first caller relies on it. Python also treats a bool as an int.
+- decision: A span includes both of its ends: Span(1, 3) holds 1, 2 and 3, and Span(7, 7) holds the single integer 7. A span is never empty, so lo &lt;= hi always holds, and the empty set is a collection without spans. The ends are ints; a bool and a float, also one with an integral value, are refused with TypeError. The text notation 1..3 shows both ends as the reader sees them in the set.
+- rejected: half-open spans, as range(lo, hi) (the notation 1..3 would not show the largest member, and a span of one integer would be written 7..8)
+- rejected: allow lo &gt; hi as an empty span (the empty set would have many forms, and every function would have to filter them)
+- evidence: file:src/spanregen/span.py
+- evidence: file:README.md
+- assumes: no caller needs intervals of real numbers, where an end can be open
+
+### normal-form: Every set of integers has exactly one normal form
+
+- status: active, date 2026-12-01, approved by bartzbeielstein
+- driver: The same set of integers can be written with many collections of spans. If functions returned any of them, two results could be the same set and compare unequal, and every caller would have to merge spans before a comparison.
+- decision: The normal form of a set is the tuple of its spans in increasing order in which no two spans overlap and no two spans touch. Because the members are integers, Span(1, 3) and Span(4, 5) touch and are one span, Span(1, 5). Every function of the package that returns a set returns its normal form, and accepts its arguments in any form. Two sets are equal exactly if their normal forms are equal. The normal form is a tuple, so it is immutable and can be a key of a dict.
+- rejected: merge overlapping spans only, and keep touching spans apart (1..3,4..5 and 1..5 would be the same integers in two forms)
+- rejected: require arguments in normal form and reject every other collection (every caller would call normalize first, and a forgotten call would be an error far from its cause)
+- rejected: a class SpanSet with operators (it adds state and a second public type; functions on tuples keep each unit small enough for one model session)
+- evidence: file:src/spanregen/spanset.py
+- evidence: file:tests/test_regen_eval_spanset.py
+- assumes: the sets have few spans, so that sorting them at every call costs nothing that matters
+
+## Public contract (signatures and docstrings, no bodies)
+
+```python
+"""Union, intersection and difference of sets of integers that are given as spans."""
+
+
+def union(a: Iterable[Span], b: Iterable[Span]) -&gt; tuple[Span, ...]:
+    """Return the integers that lie in `a` or in `b`, in normal form.
+
+    Args:
+        a: Any iterable of spans; it need not be in normal form.
+        b: Any iterable of spans; it need not be in normal form.
+
+    Returns:
+        tuple[Span, ...]: The normal form of the union.
+
+    Raises:
+        TypeError: If an argument is not iterable, or an item is not a `Span`.
+
+    Examples:
+        ```{python}
+        from spanregen.algebra import union
+        from spanregen.span import Span
+
+        print(union([Span(1, 3)], [Span(4, 5), Span(9, 9)]))
+        ```
+    """
+    ...
+
+
+def intersection(a: Iterable[Span], b: Iterable[Span]) -&gt; tuple[Span, ...]:
+    """Return the integers that lie in `a` and in `b`, in normal form.
+
+    Args:
+        a: Any iterable of spans; it need not be in normal form.
+        b: Any iterable of spans; it need not be in normal form.
+
+    Returns:
+        tuple[Span, ...]: The normal form of the intersection.
+
+    Raises:
+        TypeError: If an argument is not iterable, or an item is not a `Span`.
+
+    Examples:
+        ```{python}
+        from spanregen.algebra import intersection
+        from spanregen.span import Span
+
+        print(intersection([Span(1, 6)], [Span(0, 2), Span(5, 9)]))
+        ```
+    """
+    ...
+
+
+def difference(a: Iterable[Span], b: Iterable[Span]) -&gt; tuple[Span, ...]:
+    """Return the integers that lie in `a` and not in `b`, in normal form.
+
+    Args:
+        a: Any iterable of spans; it need not be in normal form.
+        b: Any iterable of spans; it need not be in normal form.
+
+    Returns:
+        tuple[Span, ...]: The normal form of the difference.
+
+    Raises:
+        TypeError: If an argument is not iterable, or an item is not a `Span`.
+
+    Examples:
+        ```{python}
+        from spanregen.algebra import difference
+        from spanregen.span import Span
+
+        print(difference([Span(1, 9)], [Span(3, 4), Span(9, 12)]))
+        ```
+    """
+    ...
+```
+
+## Contracts of dependencies
+
+### spanregen.span
+
+```python
+@dataclass(frozen=True, order=True)
+class Span:
+    """The integers from `lo` to `hi`, both ends included.
+
+    A span is a value: it cannot be changed, two spans with the same ends are equal
+    and have the same hash, and spans are ordered by `lo` first and by `hi` second.
+    `len(span)` is the number of integers in the span, and `k in span` says whether
+    the integer `k` lies in it.
+
+    Args:
+        lo: The smallest integer of the span, an ``int``.
+        hi: The largest integer of the span, an ``int`` of at least `lo`.
+
+    Raises:
+        TypeError: If `lo` or `hi` is not an ``int``, or is a ``bool``.
+        ValueError: If `lo` is larger than `hi`.
+
+    Examples:
+        ```{python}
+        from spanregen.span import Span
+
+        span = Span(-3, 2)
+        print(len(span), 0 in span, 3 in span, Span(7, 7) &lt; Span(7, 9))
+        ```
+    """
+    lo: int
+    hi: int
+
+    def __post_init__(self) -&gt; None:
+        ...
+
+    def __len__(self) -&gt; int:
+        """The number of integers in the span, at least 1."""
+        ...
+
+    def __contains__(self, value: object) -&gt; bool:
+        """Whether `value` is an ``int`` (not a ``bool``) between `lo` and `hi`."""
+        ...
+```
+
+### spanregen.spanset
+
+```python
+def normalize(spans: Iterable[Span]) -&gt; tuple[Span, ...]:
+    """Return the normal form of the set of integers that `spans` cover.
+
+    The normal form is a tuple of spans in increasing order in which no two spans
+    overlap and no two spans touch: between two neighbours lies at least one integer
+    that the set does not contain. ``Span(1, 3)`` and ``Span(4, 5)`` touch and become
+    ``Span(1, 5)``. Two collections of spans cover the same integers exactly if their
+    normal forms are equal. The empty set is the empty tuple.
+
+    Args:
+        spans: Any iterable of spans, in any order, with overlaps and repetitions.
+
+    Returns:
+        tuple[Span, ...]: The normal form.
+
+    Raises:
+        TypeError: If `spans` is not iterable, or an item of it is not a `Span`.
+
+    Examples:
+        ```{python}
+        from spanregen.span import Span
+        from spanregen.spanset import normalize
+
+        print(normalize([Span(7, 9), Span(1, 3), Span(4, 5), Span(8, 8)]))
+        ```
+    """
+    ...
+```
+
+## Durable evaluations
+
+`tests/test_regen_eval_algebra.py`
+
+```python
+"""Durable evaluations of the unit spanregen.algebra (regen/units/algebra.toml).
+
+The oracle is the set algebra of Python: every pair of subsets of a small universe is
+computed with `|`, `&amp;` and `-` on sets of integers and compared with the result of the
+unit. The evaluations say nothing about how the unit walks over the spans.
+"""
+
+from itertools import combinations
+
+import pytest
+
+from spanregen.algebra import difference, intersection, union
+from spanregen.span import Span
+
+pytestmark = pytest.mark.regen
+
+UNIVERSE = range(-2, 4)
+ALL_SPANS = [Span(lo, hi) for lo in UNIVERSE for hi in UNIVERSE if lo &lt;= hi]
+SUBSETS = [
+    frozenset(c) for r in range(len(UNIVERSE) + 1) for c in combinations(UNIVERSE, r)
+]
+
+
+def members(spans):
+    """The integers that the spans cover, as a Python set."""
+    return {k for span in spans for k in range(span.lo, span.hi + 1)}
+
+
+def normal_form(integers):
+    """The normal form of a set of integers, built one integer at a time."""
+    runs = []
+    for k in sorted(integers):
+        if runs and runs[-1][1] == k - 1:
+            runs[-1][1] = k
+        else:
+            runs.append([k, k])
+    return tuple(Span(lo, hi) for lo, hi in runs)
+
+
+def scattered(integers):
+    """The set as one span for each integer, largest first, with one repetition."""
+    spans = [Span(k, k) for k in sorted(integers, reverse=True)]
+    return spans + spans[:1]
+
+
+OPERATIONS = [
+    (union, lambda a, b: a | b),
+    (intersection, lambda a, b: a &amp; b),
+    (difference, lambda a, b: a - b),
+]
+
+
+def test_known_values():
+    a = [Span(1, 6), Span(10, 12)]
+    b = [Span(0, 2), Span(5, 9), Span(20, 20)]
+    assert union(a, b) == (Span(0, 12), Span(20, 20))
+    assert intersection(a, b) == (Span(1, 2), Span(5, 6))
+    assert difference(a, b) == (Span(3, 4), Span(10, 12))
+    assert difference(b, a) == (Span(0, 0), Span(7, 9), Span(20, 20))
+
+
+def test_every_pair_of_sets_agrees_with_the_set_algebra_of_python():
+    for operation, expected in OPERATIONS:
+        for a in SUBSETS:
+            for b in SUBSETS:
+                result = operation(normal_form(a), normal_form(b))
+                assert result == normal_form(expected(a, b))
+
+
+def test_the_arguments_need_not_be_in_normal_form():
+    for operation, expected in OPERATIONS:
+        for a in SUBSETS:
+            for b in SUBSETS:
+                result = operation(scattered(a), scattered(b))
+                assert result == normal_form(expected(a, b))
+
+
+def test_the_empty_set_behaves_as_in_set_algebra():
+    a = (Span(-2, 0), Span(2, 3))
+    assert union(a, []) == a and union([], a) == a
+    assert intersection(a, []) == () and intersection([], a) == ()
+    assert difference(a, []) == a and difference([], a) == ()
+    assert union([], []) == () and difference(a, a) == ()
+
+
+def test_iterators_are_accepted_and_the_result_is_a_tuple():
+    a = [Span(4, 5), Span(1, 3)]
+    b = [Span(2, 4)]
+    assert union(iter(a), iter(b)) == (Span(1, 5),)
+    assert intersection(iter(a), iter(b)) == (Span(2, 4),)
+    assert difference(iter(a), iter(b)) == (Span(1, 1), Span(5, 5))
+    for operation, _ in OPERATIONS:
+        assert type(operation(a, b)) is tuple
+        assert type(operation([], [])) is tuple
+
+
+def test_the_arguments_are_not_changed():
+    a = [Span(4, 5), Span(1, 3)]
+    b = [Span(9, 9), Span(2, 4)]
+    for operation, _ in OPERATIONS:
+        operation(a, b)
+        assert a == [Span(4, 5), Span(1, 3)]
+        assert b == [Span(9, 9), Span(2, 4)]
+
+
+def test_long_spans_are_no_effort():
+    far = 10**15
+    a = [Span(-far, far)]
+    b = [Span(-5, 5), Span(far, 2 * far)]
+    assert union(a, b) == (Span(-far, 2 * far),)
+    assert intersection(a, b) == (Span(-5, 5), Span(far, far))
+    assert difference(a, b) == (Span(-far, -6), Span(6, far - 1))
+    assert difference(b, a) == (Span(far + 1, 2 * far),)
+
+
+@pytest.mark.parametrize("wrong", [[(1, 3)], [1, 2], "1..3", [Span(1, 2), None]])
+def test_an_item_that_is_not_a_span_raises_type_error(wrong):
+    for operation, _ in OPERATIONS:
+        with pytest.raises(TypeError):
+            operation(wrong, [Span(1, 2)])
+        with pytest.raises(TypeError):
+            operation([Span(1, 2)], wrong)
+        with pytest.raises(TypeError):
+            operation(wrong, [])
+        with pytest.raises(TypeError):
+            operation([], wrong)
+
+
+@pytest.mark.parametrize("wrong", [None, 5])
+def test_an_argument_that_is_not_iterable_raises_type_error(wrong):
+    for operation, _ in OPERATIONS:
+        with pytest.raises(TypeError):
+            operation(wrong, [Span(1, 2)])
+        with pytest.raises(TypeError):
+            operation([Span(1, 2)], wrong)
+```
+
+## Consumers (must keep working)
+
+- `src/spanregen/__init__.py` (code): re-exports union, intersection and difference
+- `scripts/demo.py` (code): prints the three results for two sets
+- `README.md` (doc): shows a difference
+[exit 0]</code></pre>
+</div>
+</div>
+</section>
+<section id="archived-runs-and-rescore-verdicts" class="level2">
+<h2 class="anchored" data-anchor-id="archived-runs-and-rescore-verdicts">Archived runs and rescore verdicts</h2>
+<p>In <code>spanregen/regen/runs/</code>, the runs from <code>2026-12-01</code> (Qwen3-Coder-30B-A3B) show an instructive contrast: <code>span</code> and <code>spanset</code> were accepted, while <code>algebra</code> (which enumerated every integer and timed out on long spans) and <code>notation</code> (which accepted malformed text) were rejected. Re-scoring the same final candidates later under <code>2026-12-10-rescore/</code> reproduced every verdict.</p>
+<div id="fc1a0d23" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>runs_dir <span class="op">=</span> PKG_ROOT <span class="op">/</span> <span class="st">"regen"</span> <span class="op">/</span> <span class="st">"runs"</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="st">'Run directory'</span><span class="sc">:50s}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'Unit'</span><span class="sc">:10s}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'Protocol'</span><span class="sc">:13s}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'Verdict'</span><span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"-"</span> <span class="op">*</span> <span class="dv">86</span>)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> run_toml <span class="kw">in</span> <span class="bu">sorted</span>(runs_dir.glob(<span class="st">"*/run.toml"</span>)):</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    rec <span class="op">=</span> tomllib.loads(run_toml.read_text(encoding<span class="op">=</span><span class="st">"utf-8"</span>))</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    verdict <span class="op">=</span> rec.get(<span class="st">"final"</span>, {}).get(<span class="st">"verdict"</span>, rec.get(<span class="st">"verdict"</span>, <span class="st">"-"</span>))</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f"</span><span class="sc">{</span>run_toml<span class="sc">.</span>parent<span class="sc">.</span>name<span class="sc">:50s}</span><span class="ss"> "</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f"</span><span class="sc">{</span>rec<span class="sc">.</span>get(<span class="st">'unit'</span>, <span class="st">'-'</span>)<span class="sc">:10s}</span><span class="ss"> "</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f"</span><span class="sc">{</span>rec<span class="sc">.</span>get(<span class="st">'protocol'</span>, <span class="st">'-'</span>)<span class="sc">:13s}</span><span class="ss"> "</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f"</span><span class="sc">{</span>verdict<span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Run directory                                      Unit       Protocol      Verdict
+--------------------------------------------------------------------------------------
+2026-12-01-algebra-qwen-qwen3-coder-30b-seed1      algebra    regeneration  -
+2026-12-01-canary-qwen-qwen3-coder-30b             spanset    canary        -
+2026-12-01-notation-qwen-qwen3-coder-30b-seed1     notation   regeneration  -
+2026-12-01-span-qwen-qwen3-coder-30b-seed1         span       regeneration  -
+2026-12-01-spanset-qwen-qwen3-coder-30b-seed1      spanset    regeneration  -</code></pre>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/bartzandbartz-research\.github\.io\/babregen-examples\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>babregen-examples · mathregen v0.1.0 · spanregen v0.1.0 · cmaregen v0.1.0 (AGPL-3.0-or-later)</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Example projects for <a href="https://advm1.gm.fh-koeln.de/~bartz/babregen/">babregen</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
