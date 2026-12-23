@@ -10,7 +10,9 @@ The script is the proposer of `babregen gate prepare`, which calls it with the p
 review directory. It reads the files that the brief allows, sends them with the brief to the
 model, and writes sealed/proposals.toml (pass honest: one proposal for every survivor) or
 sealed/planted.toml (pass planted: one proposal for every survivor of sealed/draw.toml, with
-the verdict given there). It prints no verdict and no reason. Standard library only.
+the verdict given there). The excerpts of gate.toml are not sent: the modules are sent whole.
+Before it sends anything it compares the request with the context of the model and refuses if
+the request does not fit. It prints no verdict and no reason. Standard library only.
 """
 
 import argparse
@@ -25,6 +27,9 @@ import tomllib
 import urllib.request
 from pathlib import Path
 
+# A reasoning model spends most of its reply on reasoning, so the reply gets much room.
+REPLY_TOKENS = 16384
+
 VERDICTS = ("gap", "output", "equivalent")
 
 
@@ -38,10 +43,17 @@ def show(base: str, path: str) -> str:
 def material(gate_dir: Path, drawn: list[dict] | None) -> tuple[str, list[dict]]:
     """The files that the brief allows, as one text, and the survivors that need a proposal:
     all of them, or the `drawn` ones with their assigned verdicts."""
-    gate = tomllib.loads((gate_dir / "gate.toml").read_text(encoding="utf-8"))
-    files = {"gate.toml": (gate_dir / "gate.toml").read_text(encoding="utf-8")}
+    text = (gate_dir / "gate.toml").read_text(encoding="utf-8")
+    gate = tomllib.loads(text)
+    # The modules follow whole, so the excerpt of each survivor is left out.
+    kept = [line for line in text.splitlines() if not line.startswith("excerpt = ")]
+    files = {"gate.toml without the excerpts": "\n".join(kept)}
     for report in gate["report"]:
-        base, unit = report["base"], report["unit"].split(".")[-1]
+        base, parts = report["base"], report["unit"].split(".")
+        # The record of the unit a.b.c is regen/units/b.c.toml or regen/units/c.toml.
+        names = [".".join(parts[n:]) for n in range(1, len(parts))]
+        tree = show(base, "regen/units").splitlines()
+        unit = next(name for name in names if f"{name}.toml" in tree)
         record = show(base, f"regen/units/{unit}.toml")
         files[f"regen/units/{unit}.toml at {base[:8]}"] = record
         for path in tomllib.loads(record)["evaluations"]:
@@ -100,7 +112,7 @@ def ask(endpoint: str, model: str, system: str, user: str, seed: int) -> str:
         ],
         "temperature": 0.2,
         "seed": seed,
-        "max_tokens": 16384,
+        "max_tokens": REPLY_TOKENS,
         "stream": False,
     }
     request = urllib.request.Request(
@@ -152,6 +164,12 @@ def main() -> int:
     parser.add_argument(
         "--tries", type=int, default=3, help="requests before the script gives up"
     )
+    parser.add_argument(
+        "--context-tokens",
+        type=int,
+        default=32768,
+        help="context length with which the model is loaded (default: 32768)",
+    )
     args = parser.parse_args()
 
     sealed = args.dir / "sealed"
@@ -174,6 +192,15 @@ def main() -> int:
         '"reason": ...}]}, one entry for every survivor that the pass asks for. A script '
         "writes the file from your reply."
     )
+    size = len(system) + len(files)
+    if size // 3 + REPLY_TOKENS > args.context_tokens:
+        print(
+            f"the request has {size} characters, about {size // 3} tokens (3 characters "
+            f"for a token); with {REPLY_TOKENS} tokens for the reply this is more than the "
+            f"context of {args.context_tokens} tokens; nothing was sent",
+            file=sys.stderr,
+        )
+        return 2
     for seed in range(1, args.tries + 1):
         try:
             blocks = proposals(

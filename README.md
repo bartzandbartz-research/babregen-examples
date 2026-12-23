@@ -1,6 +1,6 @@
 # babregen-examples
 
-Complete, runnable example projects for [babregen](https://gitlab.git.nrw/thomas.bartz-beielstein/babregen),
+Complete, runnable example projects for [babregen](https://github.com/bartzandbartz-research/babregen),
 one folder per example. Each folder is an ordinary Python project with its code, its
 tests and its `regen/` records, so that you can read it, run the commands of babregen on
 it, and copy it as a starting point. Documentation of babregen:
@@ -23,8 +23,8 @@ git clone https://github.com/bartzandbartz-research/babregen-examples.git
 cd babregen-examples/mathregen
 ```
 
-Instead of cloning you can download the ZIP of a tag from the GitLab page of the
-repository (Code, Download source code). The tag tells which babregen release the examples
+Instead of cloning you can download the ZIP of a tag from the GitHub page of the
+repository (Tags, zip). The tag tells which babregen release the examples
 were checked against.
 
 Install babregen and run the commands in the example folder:
@@ -54,7 +54,7 @@ release, use that tag.
 ```bash
 make check                                  # babregen from PyPI
 make check BABREGEN=babregen==0.1.0         # a pinned release
-make check BABREGEN=git+https://gitlab.git.nrw/thomas.bartz-beielstein/babregen
+make check BABREGEN=git+https://github.com/bartzandbartz-research/babregen
 make check BABREGEN=/path/to/babregen       # a local checkout
 ```
 

@@ -9,7 +9,7 @@
 #
 #   make check
 #   make check BABREGEN=babregen==0.1.0
-#   make check BABREGEN=git+https://gitlab.git.nrw/thomas.bartz-beielstein/babregen
+#   make check BABREGEN=git+https://github.com/bartzandbartz-research/babregen
 #   make check BABREGEN=/path/to/babregen
 BABREGEN ?= babregen
 

@@ -34,11 +34,14 @@ precedes the first run. (8) Runs: seeds 1 to 5 for each unit, and seed 1 of span
 number of accepted runs is open. The number of runs is fixed here, and no run is added after a
 verdict is known. An aborted run is repeated with the same seed, at most three tries. A
 completed run is never repeated. (9) Reproduction: every final candidate is scored again at the
-tag. (10) Coding: every rejected run is coded with babregen coding; one coder. The proposals and
-their checks are written by the model of clause (6) through
-regen/runs/study/propose_coding.py, at most four replies for each run. A run without a proposal
-that passes the check is coded without a proposal. If no run is rejected, the study has no
-coding. (11) Limits: the proposing agent is the model that made the runs, a local model of the
+tag. (10) Coding: every rejected run is coded with babregen coding, one answer for the runs that
+fail the same evaluations in the same way and get the same suggestion; one coder. The operator is
+the command babregen coding prepare. The suggestions are written by the model of clause (6) through
+regen/runs/study/propose_coding.py: one request for each rejected run and, if an item was drawn, one
+more for each of its runs, at most three tries each. A run without a usable reply is coded without a
+suggestion. An item is planted with probability 0.1. An answer that follows a planted suggestion
+stands, and the report names it. If no run is rejected, the study has no coding. (11) Limits: the
+proposing agent is the model that made the runs, a local model of the
 35B class. Its proposals are proposals and never verdicts. The archive of the package holds
 mutation reports of an earlier release of the tool, which name the surviving mutants of these
 units. A rater who has read or rated them before knows these

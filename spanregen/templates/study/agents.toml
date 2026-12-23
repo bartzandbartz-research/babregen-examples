@@ -3,7 +3,8 @@
 # file to regen/agents.toml. A command runs only after you approved it once in a terminal.
 #
 # {model} is the model of the plan ([plan.generator] of regen/ui.toml), so the file names
-# no model. {pass} and {dir} are filled in by `babregen gate prepare`.
+# no model. {pass} and {dir} are filled in by `babregen gate prepare` and
+# `babregen coding prepare`.
 format = 1
 
 [[agent]]
@@ -13,10 +14,5 @@ timeout_s = 3600
 
 [[agent]]
 role = "coding-propose"
-argv = ["uv", "run", "python", "regen/runs/study/propose_coding.py", "{brief}", "--model", "{model}"]
-timeout_s = 3600
-
-[[agent]]
-role = "coding-check"
-argv = ["uv", "run", "python", "regen/runs/study/propose_coding.py", "{brief}", "--model", "{model}"]
+argv = ["uv", "run", "python", "regen/runs/study/propose_coding.py", "{pass}", "{dir}", "--model", "{model}"]
 timeout_s = 3600
