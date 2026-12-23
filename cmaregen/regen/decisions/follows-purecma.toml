@@ -1,0 +1,45 @@
+title = "cmaregen follows the CMA-ES of the module purecma of pycma"
+date = 2026-12-22
+status = "active"
+driver = """
+The examples so far compute with integers, and every wrong result is wrong by a whole
+number. A third example shall be a numerical algorithm that people use, with constants
+that a generator cannot guess and with units that build on each other. The CMA-ES has a
+reference implementation in plain Python that is meant to be read: the module
+cma/more_algorithms/purecma.py of pycma."""
+decision = """
+(1) cmaregen implements the CMA-ES with positive recombination weights as purecma does:
+the default population size, the weights, the learning rates, the order of the updates in
+one step and the reasons to stop are those of the classes CMAESParameters and CMAES. (2)
+The code is written anew from the formulas, as six modules of functions on values. It is
+no copy of the file, and it leaves out what purecma has beyond the algorithm: negative
+weights, the delayed eigendecomposition, the logger and the plots. (3) The
+eigendecomposition is the cyclic Jacobi method in place of the tridiagonal method of
+purecma, because it is a tenth of the length. (4) Where an evaluation needs a number that
+only the formulas give, it compares with the value of purecma, as a literal with a
+relative tolerance. scripts/reference.py computes these values with pycma 4.6.0 and prints
+the largest difference to cmaregen: 8.4e-16 for the parameters of nine settings, 1.8e-15
+for the state after four to six steps in 2, 3 and 5 dimensions. (5) pycma is no dependency.
+The README names pycma, its authors and its licence, the BSD 3-Clause License."""
+approved_by = "bartzbeielstein"
+evidence = [
+    "url:https://github.com/CMA-ES/pycma",
+    "url:https://arxiv.org/abs/1604.00772",
+    "file:scripts/reference.py",
+]
+assumes = [
+    "the search spaces of the examples have at most about ten coordinates, so that two eigendecompositions for each step cost nothing that matters",
+    "pycma 4.6.0: a later version may change a default, and the literals of the evaluations then state the version that they follow",
+]
+
+[[alternatives]]
+option = "depend on pycma and regenerate a wrapper"
+rejected_because = "the units would hold no algorithm, and the examples use the standard library only"
+
+[[alternatives]]
+option = "the formulas of the tutorial of Hansen (arXiv:1604.00772) in place of purecma"
+rejected_because = "the tutorial gives another damping of the step size and negative weights; a runnable reference with the same defaults makes every number checkable"
+
+[[alternatives]]
+option = "a class CMAES with the methods ask and tell, as in purecma"
+rejected_because = "one class would be one unit; functions on frozen values give units that are small enough for one model session and that have dependencies"

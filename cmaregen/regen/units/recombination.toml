@@ -1,0 +1,93 @@
+summary = """
+Selection and recombination of one step: `ranked(solutions, fitnesses)` orders the
+points by their fitness, and `new_mean(solutions, fitnesses, parameters)` is the weighted
+mean of the best `mu` of them. The module is two public functions without state."""
+pace = "fast"
+public = ["ranked", "new_mean"]
+depends_on = ["cmaregen.parameters"]
+evaluations = ["tests/test_regen_eval_recombination.py"]
+unit_tests = ["tests/test_recombination.py"]
+
+[[intent]]
+id = "REC-1"
+scope = "ranked"
+invariant = """
+`ranked` returns a new list with the solutions in the order of increasing fitness: the
+smallest value is first. Solutions of equal fitness keep their order. No argument is
+changed."""
+reason = """
+The package minimises. A generator that knows evolutionary algorithms from texts on
+fitness sorts the largest value first, and the optimiser then walks away from the
+minimum. The order of ties decides which point enters the mean on a plateau."""
+evaluations = [
+    "test_the_smallest_fitness_comes_first",
+    "test_solutions_of_equal_fitness_keep_their_order",
+    "test_ranked_returns_a_new_list_and_changes_no_argument",
+]
+decisions = ["follows-purecma"]
+
+[[intent]]
+id = "REC-2"
+scope = "new_mean"
+invariant = """
+Coordinate `i` of `new_mean` is the sum over the ranks `k` below `mu` of `weights[k]`
+times coordinate `i` of the solution of rank `k`. With the weights 0.75 and 0.25 the best
+points `[0, 8]` and `[2, 2]` give `[0.5, 6.5]`. The result is a list of `dimension`
+floats."""
+reason = """
+The weights belong to the ranks and not to the positions in the argument. A mean with
+the weights applied before the sorting passes every test in which the points come in
+their order."""
+evaluations = [
+    "test_the_mean_is_the_weighted_sum_of_the_best_solutions",
+    "test_the_mean_uses_the_weights_of_the_default_parameters",
+]
+decisions = ["follows-purecma", "floats-with-tolerance"]
+
+[[intent]]
+id = "REC-3"
+scope = "new_mean"
+invariant = """
+Only the `mu` best solutions count: a change of a worse one leaves the mean as it is.
+The order of the solutions in the argument does not matter, except between solutions of
+equal fitness. The mean of equal points is that point, and the mean lies between the
+best solutions. No argument is changed."""
+reason = """
+A mean over the whole population is the mean of the sample and carries no selection.
+It has the right length and type, and the optimiser then does not move."""
+evaluations = [
+    "test_only_the_mu_best_solutions_count",
+    "test_the_order_of_the_solutions_does_not_matter",
+    "test_a_tie_at_the_edge_is_decided_by_the_order_of_the_solutions",
+    "test_the_mean_lies_between_the_best_solutions",
+    "test_new_mean_changes_no_argument",
+]
+decisions = ["follows-purecma"]
+
+[[intent]]
+id = "REC-4"
+scope = "ranked, new_mean"
+invariant = """
+Solutions and fitness values of different number raise `ValueError` in both functions.
+`new_mean` also raises it when the number of solutions is not `popsize` or a solution
+does not have `dimension` coordinates."""
+reason = """
+`zip` over two sequences of different length drops the rest without a word, and a
+population of the wrong size gives a mean with weights that were made for another one."""
+evaluations = ["test_numbers_that_do_not_fit_raise_value_error"]
+decisions = ["argument-errors"]
+
+[[consumers]]
+ref = "src/cmaregen/__init__.py"
+kind = "code"
+note = "re-exports both functions"
+
+[[consumers]]
+ref = "src/cmaregen/update.py"
+kind = "code"
+note = "takes the new mean and the best points from here"
+
+[[consumers]]
+ref = "README.md"
+kind = "doc"
+note = "names the unit in the table"

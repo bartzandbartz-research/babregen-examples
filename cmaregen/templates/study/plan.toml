@@ -1,0 +1,92 @@
+# The plan of a study on cmaregen, as data. The protocol record states the same plan in
+# words and stays the authority. Write it into regen/ui.toml with
+#
+#     uv run babregen plan templates/study/plan.toml --protocol my-study --study study
+#
+# and compare the lines that the command prints with the clauses of the record.
+[plan]
+units = ["cmaregen.recombination", "cmaregen.update"]
+seeds = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+mutate_timeout = 20
+attempts = 3
+tries = 3
+setup = ["model-sha256.txt", "pytest.log"]
+
+# Clause (6): the generator of the runs, with its sampling and the time limit of a scoring
+# call. A tool that starts runs from the plan passes these values to `babregen run` and
+# compares them with the model server. `babregen run` does not read the table.
+[plan.generator]
+model = "qwen4-35b-a3b"
+model_sha256 = "f471cd0986419792f35f7f8459f710490375c91eec7960a3a72bbde8fd50b88b"
+context_length = 32768
+template = "qwen4"
+reasoning = "off"
+temperature = 0.7
+top_p = 0.8
+top_k = 20
+score_timeout = 120
+
+# Clause (3): the module of the tag must be accepted and its docstring alone rejected.
+# `source` says what the candidate is made from; the page "Study" makes these four files.
+[[plan.controls]]
+name = "recombination-positive"
+unit = "cmaregen.recombination"
+expected = "accepted"
+source = "module"
+
+[[plan.controls]]
+name = "recombination-negative"
+unit = "cmaregen.recombination"
+expected = "rejected"
+source = "docstring"
+
+[[plan.controls]]
+name = "update-positive"
+unit = "cmaregen.update"
+expected = "accepted"
+source = "module"
+
+[[plan.controls]]
+name = "update-negative"
+unit = "cmaregen.update"
+expected = "rejected"
+source = "docstring"
+
+# Clause (3): the three files of candidates/.
+[[plan.controls]]
+name = "recombination_pairs"
+unit = "cmaregen.recombination"
+expected = "accepted"
+
+[[plan.controls]]
+name = "recombination_maximise"
+unit = "cmaregen.recombination"
+expected = "rejected"
+
+[[plan.controls]]
+name = "update_centred"
+unit = "cmaregen.update"
+expected = "rejected"
+
+# Clause (8): seed 1 of recombination runs a second time.
+[[plan.repetitions]]
+unit = "cmaregen.recombination"
+seed = 1
+
+# Clause (14): the four changes after the report, each with the units that it should make
+# stale. `babregen report` compares them with what `babregen stale` named after the change.
+[[plan.changes]]
+name = "1-outside"
+stale = []
+
+[[plan.changes]]
+name = "2-unit"
+stale = ["cmaregen.recombination"]
+
+[[plan.changes]]
+name = "3-contract"
+stale = ["cmaregen.recombination", "cmaregen.update"]
+
+[[plan.changes]]
+name = "4-shared"
+stale = ["cmaregen.recombination", "cmaregen.update"]

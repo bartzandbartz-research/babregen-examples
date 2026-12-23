@@ -1,0 +1,62 @@
+# The protocol record of the study on cmaregen, as a template. A tool
+# that writes the record with `babregen add decision` takes the values from here, so that no
+# clause is typed. It fills two placeholders: {model} is the identifier under which the model
+# server serves the model, and {model_sha256} is the SHA-256 of the model file. The approver
+# is the name that git has for the person (`git config user.name`). The tool shows the whole
+# record before it writes it. The plan of the study as data is plan.toml in this directory.
+format = 1
+id = "my-study"
+tag = "my-study-v1"
+title = "A study on cmaregen: one local model, ten seeds for each of two units, one rater"
+driver = "A reader repeats the study on cmaregen without a hosted assistant. The protocol is fixed before the first run."
+assumes = ["model SHA-256 {model_sha256}"]
+evidence = ["file:regen/decisions/regen-protocol.toml"]
+cite = true
+decision = """
+(1) Freeze: the tag my-study-v1, on the commit that holds this record and the file uv.lock, which
+pins the version of the tool. Until the last run of clause (8) has ended no commit touches the
+package outside regen/runs/. (2) Units: cmaregen.recombination and cmaregen.update; update builds on
+recombination, and no file is passed with --allow. The other four units of the package are not
+regenerated. (3) Controls: for each unit the module of the tag must be accepted and its docstring
+alone rejected; candidates/recombination_pairs.py must be accepted, candidates/recombination_maximise.py
+and candidates/update_centred.py rejected. If a control fails, no run starts. (4) Mutation analysis:
+babregen mutate UNIT --timeout 20 for each unit. (5) Gate: every surviving mutant gets one rating
+with babregen gate, a verdict or unknown; one rater. The operator is the command babregen gate prepare.
+The proposals are written by the model of clause (6) through regen/runs/study/propose_gate.py: one
+request for the proposals of all survivors and, if a survivor was drawn, a second request without
+shared context for the planted proposals, at most three tries each. A proposal is planted with
+probability 0.1. A rating that follows a planted proposal stands, and the report names it. (6)
+Generator: Qwen4-35B-A3B, the file Qwen4-35B-A3B-Q4_K_M.gguf, in LM Studio on localhost as {model},
+context length 32768, one prediction at a time, --template qwen4 --reasoning off --attempts 3
+--temperature 0.7 --top-p 0.8 --top-k 20 --score-timeout 120. (7) Setup: the model hash is computed
+on the run machine, the test suite passes, and one canary run precedes the first run. (8) Runs:
+seeds 1 to 10 for each unit, and seed 1 of recombination a second time, 21 runs. In a trial before
+this record, with this generator and babregen 1.0.1, recombination was accepted in 10 of 10 runs and
+update in 2 of 5. Ten seeds are chosen so that one rater can code the rejected runs. The number is
+fixed here, and no run is added after a verdict is known. An aborted run is repeated with the same
+seed, at most three tries. A completed run is never repeated. (9) Reproduction: every final
+candidate is scored again at the tag. (10) Coding: every rejected run is coded with babregen coding;
+one coder. The proposals and their checks are written by the model of clause (6) through
+regen/runs/study/propose_coding.py, at most four replies for each run. A run without a proposal that
+passes the check is coded without a proposal. If no run is rejected, the study has no coding. (11)
+Limits: the proposing agent is the model that made the runs, a local model of the 35B class. Its
+proposals are proposals and never verdicts. The author of the package wrote the records, the
+evaluations and the candidates of the controls, and the trial of clause (8) was known when this
+record was written. The algorithm and its reference values follow the module purecma of pycma, so
+the model may have seen that module. (12) Analysis: counts only. (13) Deviations and archive: a
+deviation from this record is entered in regen/runs/study/deviations.toml when it occurs. A defect
+of the tool that is found after the freeze is entered there and is not fixed before the last run.
+If the study is published, the branch of the study and the tag are pushed after the freeze, and the
+branch again after every later commit. (14) Changes: after the report of the study is written, four
+changes are made, one after the other, each in one commit. An evidence record about REC-1 of
+recombination is added, which should leave both units current. The intent item REC-5 of
+recombination is added to its record with one evaluation, which should make recombination stale and
+update not, because the bundle of update takes the contract of recombination from the module and not
+from the record. A sentence is added to the docstring of the function ranked in the module of
+recombination, which should make both units stale. One convention is added to
+regen/architecture.toml, which should make both units stale. After each change the output of
+babregen stale is stored below regen/runs/study/change/, and every unit that it names is regenerated
+once with the generator of clause (6) and seed 1. These runs are no part of the 21 runs of clause
+(8). After the fourth change the report of the study is written once more, so that it states what
+babregen stale named.
+"""

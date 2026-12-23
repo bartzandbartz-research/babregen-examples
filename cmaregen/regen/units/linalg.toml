@@ -1,0 +1,94 @@
+summary = """
+The linear algebra that the CMA-ES needs, on lists: `plus`, `minus`, `eye`, `dot` and
+`eigh`, the eigendecomposition of a symmetric matrix. The module is five public functions
+without state."""
+pace = "fast"
+public = ["plus", "minus", "eye", "dot", "eigh"]
+depends_on = []
+evaluations = ["tests/test_regen_eval_linalg.py"]
+unit_tests = ["tests/test_linalg.py"]
+
+[[intent]]
+id = "LIN-1"
+scope = "plus, minus, eye, dot"
+invariant = """
+`plus` and `minus` work coordinate by coordinate, `eye(n)` is the identity matrix with
+rows of their own, and `dot(matrix, vector)` is the product; with `transpose=True` the
+transposed matrix is multiplied. Each returns a new list and changes no argument."""
+reason = """
+`n * [n * [0.0]]` is the short way to an identity matrix and gives one row `n` times, so
+that a write to one row changes all. The transposed product is the one that confuses
+rows and columns, and a square matrix hides a wrong loop."""
+evaluations = [
+    "test_plus_and_minus_work_coordinate_by_coordinate",
+    "test_the_identity_matrix_has_rows_of_their_own",
+    "test_dot_multiplies_a_matrix_or_its_transpose_with_a_vector",
+]
+decisions = ["follows-purecma"]
+
+[[intent]]
+id = "LIN-2"
+scope = "plus, minus, eye, dot"
+invariant = """
+Vectors of different length, a vector that does not fit the matrix and a dimension
+below 1 raise `ValueError`."""
+reason = """
+A comprehension over the shorter of two vectors returns a shorter vector, and the fault
+appears as a wrong number in the state several steps later."""
+evaluations = ["test_lengths_that_do_not_fit_raise_value_error"]
+decisions = ["argument-errors"]
+
+[[intent]]
+id = "LIN-3"
+scope = "eigh"
+invariant = """
+`eigh(matrix)` returns the eigenvalues in increasing order and a basis whose column `k`
+is the eigenvector of eigenvalue `k`. The basis is orthonormal within 1e-10, and
+`basis * diag(eigenvalues) * basis^T` is the matrix within 1e-9, for matrices of up to 7
+rows. Eigenvalues that differ by a factor of 1e12 are found."""
+reason = """
+The update divides by the root of an eigenvalue and multiplies with the basis and with
+its transpose. A basis with the eigenvectors as rows, or eigenvalues in another order
+than their vectors, gives a decomposition of another matrix."""
+evaluations = [
+    "test_known_matrices_have_their_eigenvalues_in_increasing_order",
+    "test_the_basis_is_orthonormal_and_rebuilds_the_matrix",
+    "test_eigenvalues_of_very_different_size_are_found",
+]
+decisions = ["follows-purecma", "floats-with-tolerance"]
+
+[[intent]]
+id = "LIN-4"
+scope = "eigh"
+invariant = """
+`eigh` uses the mean of `matrix[i][j]` and `matrix[j][i]`, accepts tuples and does not
+change its argument. A matrix that is empty or not square raises `ValueError`."""
+reason = """
+The covariance matrix is symmetric up to rounding. A method that reads one triangle
+and a method that reads the other then disagree, and a method that works in place would
+destroy the state from which it was called."""
+evaluations = [
+    "test_eigh_uses_the_mean_of_the_two_triangles_and_changes_nothing",
+    "test_a_matrix_that_is_not_square_raises_value_error",
+]
+decisions = ["argument-errors"]
+
+[[consumers]]
+ref = "src/cmaregen/__init__.py"
+kind = "code"
+note = "re-exports the five functions"
+
+[[consumers]]
+ref = "src/cmaregen/update.py"
+kind = "code"
+note = "uses dot, eigh and minus"
+
+[[consumers]]
+ref = "src/cmaregen/strategy.py"
+kind = "code"
+note = "uses dot, eigh and plus"
+
+[[consumers]]
+ref = "README.md"
+kind = "doc"
+note = "names the unit in the table"

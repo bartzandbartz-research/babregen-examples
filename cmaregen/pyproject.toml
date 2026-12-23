@@ -1,0 +1,31 @@
+[project]
+name = "cmaregen"
+version = "0.1.0"
+description = "A small CMA-ES after pycma's purecma, kept regenerable with babregen: six modules from test functions to the optimisation loop"
+readme = "README.md"
+requires-python = ">=3.13"
+# Standard library only (regen/architecture.toml, conventions).
+dependencies = []
+
+[build-system]
+requires = ["uv_build>=0.9.18"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+    "ruff>=0.3.0",
+    "babregen>=1.0.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "regen: durable evaluations of a regenerable unit (regen/units/*.toml); they must survive a rewrite of the implementation",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py313"
+# Archived candidates are evidence and are kept as the generator wrote them.
+extend-exclude = ["regen/runs"]
