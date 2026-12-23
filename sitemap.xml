@@ -45,76 +45,80 @@
     <lastmod>2026-12-23T20:42:26.882Z</lastmod>
   </url>
   <url>
-    <loc>https://bartzandbartz-research.github.io/babregen-examples/docs/spanregen/reference/spanset.normalize.html</loc>
-    <lastmod>2026-12-23T20:41:24.732Z</lastmod>
-  </url>
-  <url>
-    <loc>https://bartzandbartz-research.github.io/babregen-examples/docs/spanregen/reference/notation.render.html</loc>
-    <lastmod>2026-12-23T20:41:24.737Z</lastmod>
-  </url>
-  <url>
-    <loc>https://bartzandbartz-research.github.io/babregen-examples/docs/spanregen/reference/index.html</loc>
-    <lastmod>2026-12-23T20:48:26.713Z</lastmod>
-  </url>
-  <url>
-    <loc>https://bartzandbartz-research.github.io/babregen-examples/docs/spanregen/reference/algebra.intersection.html</loc>
-    <lastmod>2026-12-23T20:41:24.734Z</lastmod>
-  </url>
-  <url>
-    <loc>https://bartzandbartz-research.github.io/babregen-examples/docs/spanregen/walkthrough.html</loc>
-    <lastmod>2026-12-23T20:42:26.866Z</lastmod>
-  </url>
-  <url>
-    <loc>https://bartzandbartz-research.github.io/babregen-examples/docs/mathregen/reference/primes.nth_prime.html</loc>
-    <lastmod>2026-12-23T20:41:24.443Z</lastmod>
-  </url>
-  <url>
-    <loc>https://bartzandbartz-research.github.io/babregen-examples/docs/mathregen/reference/fibonacci.fibonacci.html</loc>
-    <lastmod>2026-12-23T20:41:24.442Z</lastmod>
-  </url>
-  <url>
-    <loc>https://bartzandbartz-research.github.io/babregen-examples/docs/mathregen/index.html</loc>
-    <lastmod>2026-12-23T20:42:26.838Z</lastmod>
-  </url>
-  <url>
-    <loc>https://bartzandbartz-research.github.io/babregen-examples/index.html</loc>
-    <lastmod>2026-12-23T20:42:26.830Z</lastmod>
-  </url>
-  <url>
-    <loc>https://bartzandbartz-research.github.io/babregen-examples/docs/mathregen/walkthrough.html</loc>
-    <lastmod>2026-12-23T20:42:26.846Z</lastmod>
-  </url>
-  <url>
-    <loc>https://bartzandbartz-research.github.io/babregen-examples/docs/mathregen/reference/index.html</loc>
-    <lastmod>2026-12-23T20:48:26.158Z</lastmod>
-  </url>
-  <url>
-    <loc>https://bartzandbartz-research.github.io/babregen-examples/docs/spanregen/index.html</loc>
-    <lastmod>2026-12-23T20:42:26.854Z</lastmod>
-  </url>
-  <url>
-    <loc>https://bartzandbartz-research.github.io/babregen-examples/docs/spanregen/reference/algebra.difference.html</loc>
-    <lastmod>2026-12-23T20:41:24.735Z</lastmod>
-  </url>
-  <url>
-    <loc>https://bartzandbartz-research.github.io/babregen-examples/docs/spanregen/reference/algebra.union.html</loc>
-    <lastmod>2026-12-23T20:41:24.733Z</lastmod>
-  </url>
-  <url>
-    <loc>https://bartzandbartz-research.github.io/babregen-examples/docs/spanregen/reference/notation.parse.html</loc>
-    <lastmod>2026-12-23T20:41:24.736Z</lastmod>
+    <loc>https://bartzandbartz-research.github.io/babregen-examples/docs/cmaregen/index.html</loc>
+    <lastmod>2026-12-23T20:54:57.649Z</lastmod>
   </url>
   <url>
     <loc>https://bartzandbartz-research.github.io/babregen-examples/docs/spanregen/reference/span.Span.html</loc>
     <lastmod>2026-12-23T20:41:24.731Z</lastmod>
   </url>
   <url>
-    <loc>https://bartzandbartz-research.github.io/babregen-examples/docs/cmaregen/index.html</loc>
-    <lastmod>2026-12-23T20:42:26.874Z</lastmod>
+    <loc>https://bartzandbartz-research.github.io/babregen-examples/docs/spanregen/reference/notation.parse.html</loc>
+    <lastmod>2026-12-23T20:41:24.736Z</lastmod>
+  </url>
+  <url>
+    <loc>https://bartzandbartz-research.github.io/babregen-examples/docs/spanregen/reference/algebra.union.html</loc>
+    <lastmod>2026-12-23T20:41:24.733Z</lastmod>
+  </url>
+  <url>
+    <loc>https://bartzandbartz-research.github.io/babregen-examples/docs/spanregen/reference/algebra.difference.html</loc>
+    <lastmod>2026-12-23T20:41:24.735Z</lastmod>
+  </url>
+  <url>
+    <loc>https://bartzandbartz-research.github.io/babregen-examples/docs/spanregen/index.html</loc>
+    <lastmod>2026-12-23T20:42:26.854Z</lastmod>
+  </url>
+  <url>
+    <loc>https://bartzandbartz-research.github.io/babregen-examples/docs/mathregen/reference/index.html</loc>
+    <lastmod>2026-12-23T21:02:49.972Z</lastmod>
+  </url>
+  <url>
+    <loc>https://bartzandbartz-research.github.io/babregen-examples/docs/mathregen/walkthrough.html</loc>
+    <lastmod>2026-12-23T20:42:26.846Z</lastmod>
+  </url>
+  <url>
+    <loc>https://bartzandbartz-research.github.io/babregen-examples/index.html</loc>
+    <lastmod>2026-12-23T20:42:26.830Z</lastmod>
+  </url>
+  <url>
+    <loc>https://bartzandbartz-research.github.io/babregen-examples/docs/mathregen/index.html</loc>
+    <lastmod>2026-12-23T20:42:26.838Z</lastmod>
+  </url>
+  <url>
+    <loc>https://bartzandbartz-research.github.io/babregen-examples/docs/mathregen/reference/fibonacci.fibonacci.html</loc>
+    <lastmod>2026-12-23T20:41:24.442Z</lastmod>
+  </url>
+  <url>
+    <loc>https://bartzandbartz-research.github.io/babregen-examples/docs/mathregen/reference/primes.nth_prime.html</loc>
+    <lastmod>2026-12-23T20:41:24.443Z</lastmod>
+  </url>
+  <url>
+    <loc>https://bartzandbartz-research.github.io/babregen-examples/docs/spanregen/walkthrough.html</loc>
+    <lastmod>2026-12-23T20:42:26.866Z</lastmod>
+  </url>
+  <url>
+    <loc>https://bartzandbartz-research.github.io/babregen-examples/docs/spanregen/reference/algebra.intersection.html</loc>
+    <lastmod>2026-12-23T20:41:24.734Z</lastmod>
+  </url>
+  <url>
+    <loc>https://bartzandbartz-research.github.io/babregen-examples/docs/spanregen/reference/index.html</loc>
+    <lastmod>2026-12-23T21:02:50.575Z</lastmod>
+  </url>
+  <url>
+    <loc>https://bartzandbartz-research.github.io/babregen-examples/docs/spanregen/reference/notation.render.html</loc>
+    <lastmod>2026-12-23T20:41:24.737Z</lastmod>
+  </url>
+  <url>
+    <loc>https://bartzandbartz-research.github.io/babregen-examples/docs/spanregen/reference/spanset.normalize.html</loc>
+    <lastmod>2026-12-23T20:41:24.732Z</lastmod>
+  </url>
+  <url>
+    <loc>https://bartzandbartz-research.github.io/babregen-examples/docs/cmaregen/pycma-comparison.html</loc>
+    <lastmod>2026-12-23T20:58:27.884Z</lastmod>
   </url>
   <url>
     <loc>https://bartzandbartz-research.github.io/babregen-examples/docs/cmaregen/reference/index.html</loc>
-    <lastmod>2026-12-23T20:48:27.273Z</lastmod>
+    <lastmod>2026-12-23T21:02:51.196Z</lastmod>
   </url>
   <url>
     <loc>https://bartzandbartz-research.github.io/babregen-examples/docs/cmaregen/reference/linalg.eigh.html</loc>

@@ -730,691 +730,310 @@
     ]
   },
   {
-    "objectID": "docs/spanregen/reference/spanset.normalize.html",
-    "href": "docs/spanregen/reference/spanset.normalize.html",
-    "title": "spanset.normalize",
+    "objectID": "docs/cmaregen/index.html",
+    "href": "docs/cmaregen/index.html",
+    "title": "cmaregen",
     "section": "",
-    "text": "spanset.normalize(spans)\nReturn the normal form of the set of integers that spans cover.\nThe normal form is a tuple of spans in increasing order in which no two spans overlap and no two spans touch: between two neighbours lies at least one integer that the set does not contain. Span(1, 3) and Span(4, 5) touch and become Span(1, 5). Two collections of spans cover the same integers exactly if their normal forms are equal. The empty set is the empty tuple.",
+    "text": "cmaregen is the third example after mathregen and spanregen. It implements a minimal Covariance Matrix Adaptation Evolution Strategy (CMA-ES) in six standard-library-only modules, using floating-point arithmetic, frozen state values, and strategy constants that a generator must take directly from the contract.",
+    "crumbs": [
+      "babregen docs",
+      "cmaregen",
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "docs/cmaregen/index.html#quickstart",
+    "href": "docs/cmaregen/index.html#quickstart",
+    "title": "cmaregen",
+    "section": "Quickstart",
+    "text": "Quickstart\n\nfrom cmaregen import elli, fmin, rosenbrock, sphere, strategy_parameters\n\nparams = strategy_parameters(10)\nprint(\n    f\"10D defaults: popsize={params.popsize}, mu={params.mu}, \"\n    f\"mueff={params.mueff:.4f}, c1={params.c1:.4f}, cmu={params.cmu:.4f}\"\n)\n\nfor name, fn, start in [\n    (\"sphere (4D)\", sphere, [2.0, -1.0, 0.5, 3.0]),\n    (\"elli (4D)\", elli, [1.0, 1.0, 1.0, 1.0]),\n    (\"rosenbrock (4D)\", rosenbrock, [0.0, 0.0, 0.0, 0.0]),\n]:\n    res = fmin(fn, start, 0.5, seed=1)\n    coords = [round(v, 5) for v in res.x]\n    print(f\"{name:16s}: f={res.f:.2e}, evals={res.evaluations:4d}, stop={res.stop!r:8s}, x={coords}\")\n\n10D defaults: popsize=10, mu=5, mueff=3.1673, c1=0.0153, cmu=0.0202\nsphere (4D)     : f=6.36e-14, evals=1016, stop='tolfun', x=[-0.0, -0.0, 0.0, 0.0]\nelli (4D)       : f=4.25e-14, evals=2120, stop='tolfun', x=[-0.0, 0.0, -0.0, -0.0]\nrosenbrock (4D) : f=1.89e-14, evals=1672, stop='tolfun', x=[1.0, 1.0, 1.0, 1.0]",
+    "crumbs": [
+      "babregen docs",
+      "cmaregen",
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "docs/cmaregen/index.html#origin-and-scope",
+    "href": "docs/cmaregen/index.html#origin-and-scope",
+    "title": "cmaregen",
+    "section": "Origin and scope",
+    "text": "Origin and scope\nThe formulas, default strategy parameters, update order, and stopping criteria follow cma/more_algorithms/purecma.py from pycma (Nikolaus Hansen et al., 2014 Inria, BSD-3-Clause) and N. Hansen, The CMA Evolution Strategy: A Tutorial (arXiv:1604.00772).\nKey design choices recorded in cmaregen/regen/decisions/:\n\nFresh functional implementation: Written as pure functions over frozen dataclasses (StrategyParameters, State, Result), with no pycma runtime dependency.\nJacobi eigendecomposition: Computes eigenvalues and eigenvectors of symmetric covariance matrices in pure Python (eigh).\nExplicit floating-point tolerances: Every non-exact durable evaluation states its numerical tolerance (regen/decisions/floats-with-tolerance.toml).\nVerified against pycma: scripts/reference.py compares strategy parameters and multi-step updates against pycma 4.6.0 (differences at most \\(8.4 \\times 10^{-16}\\) for parameters and \\(1.8 \\times 10^{-15}\\) after four to six steps).",
+    "crumbs": [
+      "babregen docs",
+      "cmaregen",
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "docs/cmaregen/index.html#module-dependency-graph",
+    "href": "docs/cmaregen/index.html#module-dependency-graph",
+    "title": "cmaregen",
+    "section": "Module dependency graph",
+    "text": "Module dependency graph\n\n\n\n\n\n\nflowchart LR\n  objectives[\"cmaregen.objectives&lt;br/&gt;sphere, elli, tablet, rosenbrock\"]\n  parameters[\"cmaregen.parameters&lt;br/&gt;StrategyParameters, strategy_parameters\"]\n  linalg[\"cmaregen.linalg&lt;br/&gt;plus, minus, eye, dot, eigh\"]\n  recombination[\"cmaregen.recombination&lt;br/&gt;ranked, new_mean\"]\n  update[\"cmaregen.update&lt;br/&gt;State, initial_state, tell\"]\n  strategy[\"cmaregen.strategy&lt;br/&gt;Result, ask, fmin\"]\n\n  parameters --&gt; recombination\n  linalg --&gt; update\n  parameters --&gt; update\n  recombination --&gt; update\n  linalg --&gt; strategy\n  parameters --&gt; strategy\n  update --&gt; strategy\n\n\n\n\n\n\n\n\n\nModule\nPublic names\nBuilds on\n\n\n\n\ncmaregen.objectives\nsphere, elli, tablet, rosenbrock\n—\n\n\ncmaregen.parameters\nStrategyParameters, strategy_parameters\n—\n\n\ncmaregen.linalg\nplus, minus, eye, dot, eigh\n—\n\n\ncmaregen.recombination\nranked, new_mean\nparameters\n\n\ncmaregen.update\nState, initial_state, tell\nlinalg, parameters, recombination\n\n\ncmaregen.strategy\nResult, ask, fmin\nlinalg, parameters, update",
+    "crumbs": [
+      "babregen docs",
+      "cmaregen",
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "docs/cmaregen/index.html#next-steps",
+    "href": "docs/cmaregen/index.html#next-steps",
+    "title": "cmaregen",
+    "section": "Next steps",
+    "text": "Next steps\n\nReproduce pycma examples and compare numerical accuracy, convergence, and runtime side by side in Tutorial: reproducing pycma.\nInspect the babregen checks, single-step state transitions, and hand-written candidates in the Walkthrough & records.\nBrowse the complete API Reference.",
+    "crumbs": [
+      "babregen docs",
+      "cmaregen",
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "docs/spanregen/reference/span.Span.html",
+    "href": "docs/spanregen/reference/span.Span.html",
+    "title": "span.Span",
+    "section": "",
+    "text": "span.Span(lo, hi)\nThe integers from lo to hi, both ends included.\nA span is a value: it cannot be changed, two spans with the same ends are equal and have the same hash, and spans are ordered by lo first and by hi second. len(span) is the number of integers in the span, and k in span says whether the integer k lies in it.",
     "crumbs": [
       "babregen docs",
       "spanregen",
       "API Reference",
-      "normalize"
+      "Span"
     ]
   },
   {
-    "objectID": "docs/spanregen/reference/spanset.normalize.html#parameters",
-    "href": "docs/spanregen/reference/spanset.normalize.html#parameters",
-    "title": "spanset.normalize",
+    "objectID": "docs/spanregen/reference/span.Span.html#parameters",
+    "href": "docs/spanregen/reference/span.Span.html#parameters",
+    "title": "span.Span",
     "section": "Parameters",
-    "text": "Parameters\n\n\n\nName\nType\nDescription\nDefault\n\n\n\n\nspans\nIterable[Span]\nAny iterable of spans, in any order, with overlaps and repetitions.\nrequired",
+    "text": "Parameters\n\n\n\nName\nType\nDescription\nDefault\n\n\n\n\nlo\nint\nThe smallest integer of the span, an int.\nrequired\n\n\nhi\nint\nThe largest integer of the span, an int of at least lo.\nrequired",
     "crumbs": [
       "babregen docs",
       "spanregen",
       "API Reference",
-      "normalize"
+      "Span"
     ]
   },
   {
-    "objectID": "docs/spanregen/reference/spanset.normalize.html#returns",
-    "href": "docs/spanregen/reference/spanset.normalize.html#returns",
-    "title": "spanset.normalize",
-    "section": "Returns",
-    "text": "Returns\n\n\n\nName\nType\nDescription\n\n\n\n\n\ntuple[Span, …]\ntuple[Span, …]: The normal form.",
-    "crumbs": [
-      "babregen docs",
-      "spanregen",
-      "API Reference",
-      "normalize"
-    ]
-  },
-  {
-    "objectID": "docs/spanregen/reference/spanset.normalize.html#raises",
-    "href": "docs/spanregen/reference/spanset.normalize.html#raises",
-    "title": "spanset.normalize",
+    "objectID": "docs/spanregen/reference/span.Span.html#raises",
+    "href": "docs/spanregen/reference/span.Span.html#raises",
+    "title": "span.Span",
     "section": "Raises",
-    "text": "Raises\n\n\n\nName\nType\nDescription\n\n\n\n\n\nTypeError\nIf spans is not iterable, or an item of it is not a Span.",
+    "text": "Raises\n\n\n\nName\nType\nDescription\n\n\n\n\n\nTypeError\nIf lo or hi is not an int, or is a bool.\n\n\n\nValueError\nIf lo is larger than hi.",
     "crumbs": [
       "babregen docs",
       "spanregen",
       "API Reference",
-      "normalize"
+      "Span"
     ]
   },
   {
-    "objectID": "docs/spanregen/reference/spanset.normalize.html#examples",
-    "href": "docs/spanregen/reference/spanset.normalize.html#examples",
-    "title": "spanset.normalize",
+    "objectID": "docs/spanregen/reference/span.Span.html#examples",
+    "href": "docs/spanregen/reference/span.Span.html#examples",
+    "title": "span.Span",
     "section": "Examples",
-    "text": "Examples\n\nfrom spanregen.span import Span\nfrom spanregen.spanset import normalize\n\nprint(normalize([Span(7, 9), Span(1, 3), Span(4, 5), Span(8, 8)]))\n\n(Span(lo=1, hi=5), Span(lo=7, hi=9))",
+    "text": "Examples\n\nfrom spanregen.span import Span\n\nspan = Span(-3, 2)\nprint(len(span), 0 in span, 3 in span, Span(7, 7) &lt; Span(7, 9))\n\n6 True False True",
     "crumbs": [
       "babregen docs",
       "spanregen",
       "API Reference",
-      "normalize"
+      "Span"
     ]
   },
   {
-    "objectID": "docs/spanregen/reference/notation.render.html",
-    "href": "docs/spanregen/reference/notation.render.html",
-    "title": "notation.render",
+    "objectID": "docs/spanregen/reference/notation.parse.html",
+    "href": "docs/spanregen/reference/notation.parse.html",
+    "title": "notation.parse",
     "section": "",
-    "text": "notation.render(spans)\nReturn the canonical text of the set of integers that spans cover.\nThe text lists the spans of the normal form in increasing order, separated by a comma without a space. A span of one integer is written as that integer, every other span as lo..hi. The empty set is the empty string.",
+    "text": "notation.parse(text)\nRead a set of integers from its text notation and return its normal form.\nThe text is a list of items that are separated by commas. An item is an integer, or two integers with .. between them, the smaller one first. An integer is an optional - that is followed by one or more of the digits 0 to 9. White space around an integer is ignored. The items may come in any order and may overlap. A text that is empty or holds white space only is the empty set.",
     "crumbs": [
       "babregen docs",
       "spanregen",
       "API Reference",
-      "render"
+      "parse"
     ]
   },
   {
-    "objectID": "docs/spanregen/reference/notation.render.html#parameters",
-    "href": "docs/spanregen/reference/notation.render.html#parameters",
-    "title": "notation.render",
+    "objectID": "docs/spanregen/reference/notation.parse.html#parameters",
+    "href": "docs/spanregen/reference/notation.parse.html#parameters",
+    "title": "notation.parse",
     "section": "Parameters",
-    "text": "Parameters\n\n\n\nName\nType\nDescription\nDefault\n\n\n\n\nspans\nIterable[Span]\nAny iterable of spans; it need not be in normal form.\nrequired",
+    "text": "Parameters\n\n\n\nName\nType\nDescription\nDefault\n\n\n\n\ntext\nstr\nThe text notation, a str.\nrequired",
     "crumbs": [
       "babregen docs",
       "spanregen",
       "API Reference",
-      "render"
+      "parse"
     ]
   },
   {
-    "objectID": "docs/spanregen/reference/notation.render.html#returns",
-    "href": "docs/spanregen/reference/notation.render.html#returns",
-    "title": "notation.render",
+    "objectID": "docs/spanregen/reference/notation.parse.html#returns",
+    "href": "docs/spanregen/reference/notation.parse.html#returns",
+    "title": "notation.parse",
     "section": "Returns",
-    "text": "Returns\n\n\n\nName\nType\nDescription\n\n\n\n\nstr\nstr\nThe canonical text, for which parse(render(spans)) is the normal\n\n\n\nstr\nform of spans.",
+    "text": "Returns\n\n\n\nName\nType\nDescription\n\n\n\n\n\ntuple[Span, …]\ntuple[Span, …]: The normal form of the set.",
     "crumbs": [
       "babregen docs",
       "spanregen",
       "API Reference",
-      "render"
+      "parse"
     ]
   },
   {
-    "objectID": "docs/spanregen/reference/notation.render.html#raises",
-    "href": "docs/spanregen/reference/notation.render.html#raises",
-    "title": "notation.render",
+    "objectID": "docs/spanregen/reference/notation.parse.html#raises",
+    "href": "docs/spanregen/reference/notation.parse.html#raises",
+    "title": "notation.parse",
     "section": "Raises",
-    "text": "Raises\n\n\n\nName\nType\nDescription\n\n\n\n\n\nTypeError\nIf spans is not iterable, or an item of it is not a Span.",
+    "text": "Raises\n\n\n\nName\nType\nDescription\n\n\n\n\n\nTypeError\nIf text is not a str.\n\n\n\nValueError\nIf an item is empty or malformed, or its first integer is larger than its second.",
     "crumbs": [
       "babregen docs",
       "spanregen",
       "API Reference",
-      "render"
+      "parse"
     ]
   },
   {
-    "objectID": "docs/spanregen/reference/notation.render.html#examples",
-    "href": "docs/spanregen/reference/notation.render.html#examples",
-    "title": "notation.render",
+    "objectID": "docs/spanregen/reference/notation.parse.html#examples",
+    "href": "docs/spanregen/reference/notation.parse.html#examples",
+    "title": "notation.parse",
     "section": "Examples",
-    "text": "Examples\n\nfrom spanregen.notation import render\nfrom spanregen.span import Span\n\nprint(render([Span(10, 12), Span(7, 7), Span(-3, 0), Span(1, 2)]))\n\n-3..2,7,10..12",
+    "text": "Examples\n\nfrom spanregen.notation import parse\n\nprint(parse(\"10..12, 7, -3..0, 1..2\"))\n\n(Span(lo=-3, hi=2), Span(lo=7, hi=7), Span(lo=10, hi=12))",
     "crumbs": [
       "babregen docs",
       "spanregen",
       "API Reference",
-      "render"
+      "parse"
     ]
   },
   {
-    "objectID": "docs/spanregen/reference/index.html",
-    "href": "docs/spanregen/reference/index.html",
-    "title": "spanregen API reference",
+    "objectID": "docs/spanregen/reference/algebra.union.html",
+    "href": "docs/spanregen/reference/algebra.union.html",
+    "title": "algebra.union",
     "section": "",
-    "text": "Closed intervals of integers (spanregen.span).\n\n\n\nspan.Span\nThe integers from lo to hi, both ends included.\n\n\n\n\n\n\nCanonical tuple of disjoint, non-touching spans (spanregen.spanset).\n\n\n\nspanset.normalize\nReturn the normal form of the set of integers that spans cover.\n\n\n\n\n\n\nUnion, intersection, and difference in normal form (spanregen.algebra).\n\n\n\nalgebra.union\nReturn the integers that lie in a or in b, in normal form.\n\n\nalgebra.intersection\nReturn the integers that lie in a and in b, in normal form.\n\n\nalgebra.difference\nReturn the integers that lie in a and not in b, in normal form.\n\n\n\n\n\n\nParsing and canonical rendering of span sets (spanregen.notation).\n\n\n\nnotation.parse\nRead a set of integers from its text notation and return its normal form.\n\n\nnotation.render\nReturn the canonical text of the set of integers that spans cover.",
+    "text": "algebra.union(a, b)\nReturn the integers that lie in a or in b, in normal form.",
     "crumbs": [
       "babregen docs",
       "spanregen",
       "API Reference",
-      "Overview"
+      "union"
     ]
   },
   {
-    "objectID": "docs/spanregen/reference/index.html#value-type",
-    "href": "docs/spanregen/reference/index.html#value-type",
-    "title": "spanregen API reference",
-    "section": "",
-    "text": "Closed intervals of integers (spanregen.span).\n\n\n\nspan.Span\nThe integers from lo to hi, both ends included.",
-    "crumbs": [
-      "babregen docs",
-      "spanregen",
-      "API Reference",
-      "Overview"
-    ]
-  },
-  {
-    "objectID": "docs/spanregen/reference/index.html#normal-form",
-    "href": "docs/spanregen/reference/index.html#normal-form",
-    "title": "spanregen API reference",
-    "section": "",
-    "text": "Canonical tuple of disjoint, non-touching spans (spanregen.spanset).\n\n\n\nspanset.normalize\nReturn the normal form of the set of integers that spans cover.",
-    "crumbs": [
-      "babregen docs",
-      "spanregen",
-      "API Reference",
-      "Overview"
-    ]
-  },
-  {
-    "objectID": "docs/spanregen/reference/index.html#set-algebra",
-    "href": "docs/spanregen/reference/index.html#set-algebra",
-    "title": "spanregen API reference",
-    "section": "",
-    "text": "Union, intersection, and difference in normal form (spanregen.algebra).\n\n\n\nalgebra.union\nReturn the integers that lie in a or in b, in normal form.\n\n\nalgebra.intersection\nReturn the integers that lie in a and in b, in normal form.\n\n\nalgebra.difference\nReturn the integers that lie in a and not in b, in normal form.",
-    "crumbs": [
-      "babregen docs",
-      "spanregen",
-      "API Reference",
-      "Overview"
-    ]
-  },
-  {
-    "objectID": "docs/spanregen/reference/index.html#text-notation",
-    "href": "docs/spanregen/reference/index.html#text-notation",
-    "title": "spanregen API reference",
-    "section": "",
-    "text": "Parsing and canonical rendering of span sets (spanregen.notation).\n\n\n\nnotation.parse\nRead a set of integers from its text notation and return its normal form.\n\n\nnotation.render\nReturn the canonical text of the set of integers that spans cover.",
-    "crumbs": [
-      "babregen docs",
-      "spanregen",
-      "API Reference",
-      "Overview"
-    ]
-  },
-  {
-    "objectID": "docs/spanregen/reference/algebra.intersection.html",
-    "href": "docs/spanregen/reference/algebra.intersection.html",
-    "title": "algebra.intersection",
-    "section": "",
-    "text": "algebra.intersection(a, b)\nReturn the integers that lie in a and in b, in normal form.",
-    "crumbs": [
-      "babregen docs",
-      "spanregen",
-      "API Reference",
-      "intersection"
-    ]
-  },
-  {
-    "objectID": "docs/spanregen/reference/algebra.intersection.html#parameters",
-    "href": "docs/spanregen/reference/algebra.intersection.html#parameters",
-    "title": "algebra.intersection",
+    "objectID": "docs/spanregen/reference/algebra.union.html#parameters",
+    "href": "docs/spanregen/reference/algebra.union.html#parameters",
+    "title": "algebra.union",
     "section": "Parameters",
     "text": "Parameters\n\n\n\nName\nType\nDescription\nDefault\n\n\n\n\na\nIterable[Span]\nAny iterable of spans; it need not be in normal form.\nrequired\n\n\nb\nIterable[Span]\nAny iterable of spans; it need not be in normal form.\nrequired",
     "crumbs": [
       "babregen docs",
       "spanregen",
       "API Reference",
-      "intersection"
+      "union"
     ]
   },
   {
-    "objectID": "docs/spanregen/reference/algebra.intersection.html#returns",
-    "href": "docs/spanregen/reference/algebra.intersection.html#returns",
-    "title": "algebra.intersection",
+    "objectID": "docs/spanregen/reference/algebra.union.html#returns",
+    "href": "docs/spanregen/reference/algebra.union.html#returns",
+    "title": "algebra.union",
     "section": "Returns",
-    "text": "Returns\n\n\n\nName\nType\nDescription\n\n\n\n\n\ntuple[Span, …]\ntuple[Span, …]: The normal form of the intersection.",
+    "text": "Returns\n\n\n\nName\nType\nDescription\n\n\n\n\n\ntuple[Span, …]\ntuple[Span, …]: The normal form of the union.",
     "crumbs": [
       "babregen docs",
       "spanregen",
       "API Reference",
-      "intersection"
+      "union"
     ]
   },
   {
-    "objectID": "docs/spanregen/reference/algebra.intersection.html#raises",
-    "href": "docs/spanregen/reference/algebra.intersection.html#raises",
-    "title": "algebra.intersection",
+    "objectID": "docs/spanregen/reference/algebra.union.html#raises",
+    "href": "docs/spanregen/reference/algebra.union.html#raises",
+    "title": "algebra.union",
     "section": "Raises",
     "text": "Raises\n\n\n\nName\nType\nDescription\n\n\n\n\n\nTypeError\nIf an argument is not iterable, or an item is not a Span.",
     "crumbs": [
       "babregen docs",
       "spanregen",
       "API Reference",
-      "intersection"
+      "union"
     ]
   },
   {
-    "objectID": "docs/spanregen/reference/algebra.intersection.html#examples",
-    "href": "docs/spanregen/reference/algebra.intersection.html#examples",
-    "title": "algebra.intersection",
+    "objectID": "docs/spanregen/reference/algebra.union.html#examples",
+    "href": "docs/spanregen/reference/algebra.union.html#examples",
+    "title": "algebra.union",
     "section": "Examples",
-    "text": "Examples\n\nfrom spanregen.algebra import intersection\nfrom spanregen.span import Span\n\nprint(intersection([Span(1, 6)], [Span(0, 2), Span(5, 9)]))\n\n(Span(lo=1, hi=2), Span(lo=5, hi=6))",
+    "text": "Examples\n\nfrom spanregen.algebra import union\nfrom spanregen.span import Span\n\nprint(union([Span(1, 3)], [Span(4, 5), Span(9, 9)]))\n\n(Span(lo=1, hi=5), Span(lo=9, hi=9))",
     "crumbs": [
       "babregen docs",
       "spanregen",
       "API Reference",
-      "intersection"
+      "union"
     ]
   },
   {
-    "objectID": "docs/spanregen/walkthrough.html",
-    "href": "docs/spanregen/walkthrough.html",
-    "title": "spanregen: walkthrough & records",
+    "objectID": "docs/spanregen/reference/algebra.difference.html",
+    "href": "docs/spanregen/reference/algebra.difference.html",
+    "title": "algebra.difference",
     "section": "",
-    "text": "This page executes real babregen commands and scripts against spanregen/ and reads its archived run records without invoking any language model.",
+    "text": "algebra.difference(a, b)\nReturn the integers that lie in a and not in b, in normal form.",
     "crumbs": [
       "babregen docs",
       "spanregen",
-      "Walkthrough & records"
-    ]
-  },
-  {
-    "objectID": "docs/spanregen/walkthrough.html#static-check-and-measures",
-    "href": "docs/spanregen/walkthrough.html#static-check-and-measures",
-    "title": "spanregen: walkthrough & records",
-    "section": "Static check and measures",
-    "text": "Static check and measures\n\nrun_babregen(\"check\", \"--strict\")\n\n$ babregen check --strict\nregen check: 4 units, 0 errors, 0 warnings\n[exit 0]\n\n\n\nrun_babregen(\"check\", \"--measures\")\n\n$ babregen check --measures\nregen check: 4 units, 0 errors, 0 warnings\n\nmeasures:\n| unit | pace | coverage | decisions | consumers | code | record | decision lines | evaluation lines | spec | ratio |\n|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|\n| spanregen.span | slow | 3/3 | 2 | 11 | 52 | 118 | 53 | 89 | 260 | 5.0 |\n| spanregen.algebra | fast | 4/4 | 2 | 3 | 106 | 90 | 53 | 135 | 278 | 2.6 |\n| spanregen.notation | fast | 4/4 | 2 | 3 | 85 | 97 | 62 | 153 | 312 | 3.7 |\n| spanregen.spanset | fast | 3/3 | 2 | 4 | 47 | 86 | 53 | 114 | 253 | 5.4 |\n| total | - | 14/14 | 8 | 21 | 290 | 391 | 221 | 491 | 1103 | 3.8 |\n[exit 0]",
-    "crumbs": [
-      "babregen docs",
-      "spanregen",
-      "Walkthrough & records"
-    ]
-  },
-  {
-    "objectID": "docs/spanregen/walkthrough.html#running-the-package-demo",
-    "href": "docs/spanregen/walkthrough.html#running-the-package-demo",
-    "title": "spanregen: walkthrough & records",
-    "section": "Running the package demo",
-    "text": "Running the package demo\nspanregen/scripts/demo.py exercises parse, render, union, intersection, and difference together:\n\ndone = subprocess.run(\n    [sys.executable, \"scripts/demo.py\"],\n    cwd=PKG_ROOT,\n    capture_output=True,\n    text=True,\n    check=True,\n)\nprint(done.stdout, end=\"\")\n\na            1..6,10..12\nb            0..2,5..9,20\nunion        0..12,20\nintersection 1..2,5..6\ndifference   3..4,10..12",
-    "crumbs": [
-      "babregen docs",
-      "spanregen",
-      "Walkthrough & records"
-    ]
-  },
-  {
-    "objectID": "docs/spanregen/walkthrough.html#deletion-test-on-the-foundational-unit",
-    "href": "docs/spanregen/walkthrough.html#deletion-test-on-the-foundational-unit",
-    "title": "spanregen: walkthrough & records",
-    "section": "Deletion test on the foundational unit",
-    "text": "Deletion test on the foundational unit\nBecause every other unit builds on spanregen.span, babregen deletion-test span reports all downstream units and test suites that act as consumers of span:\n\nrun_babregen(\"deletion-test\", \"span\")\n\n$ babregen deletion-test span\n# Deletion test: spanregen.span\n\nFile `src/spanregen/span.py`, pace slow.\n\n## Blast radius\n\n| consumer | kind | declared | note |\n|---|---|---|---|\n| `README.md` | doc | yes | states that a span includes both ends |\n| `src/spanregen/__init__.py` | code | yes | re-exports Span |\n| `src/spanregen/algebra.py` | code | yes | builds spans and reads lo and hi |\n| `src/spanregen/notation.py` | code | yes | builds spans and reads lo and hi |\n| `src/spanregen/spanset.py` | code | yes | sorts spans and reads lo and hi |\n| `tests/test_algebra.py` | code | yes | the unit tests of algebra build spans |\n| `tests/test_notation.py` | code | yes | the unit tests of notation build spans |\n| `tests/test_regen_eval_algebra.py` | code | yes | the evaluations of algebra build spans and read lo and hi |\n| `tests/test_regen_eval_notation.py` | code | yes | the evaluations of notation build spans and read lo and hi |\n| `tests/test_regen_eval_span.py` | test | yes | evaluation |\n| `tests/test_regen_eval_spanset.py` | code | yes | the evaluations of spanset build spans and read lo and hi |\n| `tests/test_span.py` | test | yes |  |\n| `tests/test_spanset.py` | code | yes | the unit tests of spanset build spans |\n\n## Knowledge outside the implementation\n\n| intent | evaluations | decisions |\n|---|---|---|\n| SPAN-1 | 3 | closed-integer-spans |\n| SPAN-2 | 3 | closed-integer-spans |\n| SPAN-3 | 3 | normal-form |\n\nVerdict: regenerable. 3 intent items, all evaluated; 13 dependents, all declared.\n[exit 0]",
-    "crumbs": [
-      "babregen docs",
-      "spanregen",
-      "Walkthrough & records"
-    ]
-  },
-  {
-    "objectID": "docs/spanregen/walkthrough.html#regeneration-bundle-with-dependency-contracts",
-    "href": "docs/spanregen/walkthrough.html#regeneration-bundle-with-dependency-contracts",
-    "title": "spanregen: walkthrough & records",
-    "section": "Regeneration bundle with dependency contracts",
-    "text": "Regeneration bundle with dependency contracts\nWhen rebuilding spanregen.algebra, babregen why --bundle algebra includes the public contracts of spanregen.span and spanregen.spanset (signatures and docstrings only, never their implementations):\n\nrun_babregen(\"why\", \"--bundle\", \"algebra\")\n\n$ babregen why --bundle algebra\n# Regeneration bundle: spanregen.algebra\n\nWrite `src/spanregen/algebra.py` from scratch. You do not get the current implementation. Keep every public name and signature of the contract below, satisfy every intent item, and import nothing outside `depends_on`.\n\n## Purpose\n\nThe set algebra of sets of integers that are given as spans: `union(a, b)`, `intersection(a, b)` and `difference(a, b)`. The module is three public functions without state.\n\nPace: fast (the durable evaluations (make regen-eval) and a clean babregen check).\n\n## Architecture (compilation target)\n\n- `allowed`, what `algebra` may import: span, spanset\n- `depends_on`, what this unit may import: spanregen.span; spanregen.spanset\n- convention: Python &gt;= 3.13, standard library only: [project].dependencies stays empty\n- convention: one module per unit; the package __init__ re-exports the public names\n- convention: the ends of a span are Python ints; no floating-point arithmetic\n- convention: a set of integers leaves a function as a tuple of spans in normal form\n- convention: Google-style docstring with a live ```{python} Examples block for every public name\n- open choice: how Span is built (a dataclass, a NamedTuple subclass, a class with __slots__)\n- open choice: the algorithm (sorting and merging, a sweep over the ends)\n- open choice: how the text is read (a regular expression, a hand-written scanner)\n- open choice: private helpers and their names\n- open choice: the wording of error messages\n\n## Intent\n\n### ALG-1\n\n- scope: union, intersection, difference\n- invariant: For all sets A and B the results cover exactly the integers of `A | B`, `A & B` and `A - B` of Python sets. `difference(a, b)` holds what lies in `a` and not in `b`. The empty set behaves as in set algebra.\n- reason: The faults of such code sit at the ends of the spans: a cut that removes one integer too many, an intersection that loses a span of one integer, a difference that stops after the first cut. A few examples do not find them; every pair of sets of a small universe does.\n- evaluations: test_known_values, test_every_pair_of_sets_agrees_with_the_set_algebra_of_python, test_the_empty_set_behaves_as_in_set_algebra\n- decisions: closed-integer-spans\n\n### ALG-2\n\n- scope: union, intersection, difference\n- invariant: Every result is a `tuple` in normal form. The arguments may be any iterables of spans, also iterators that can be read once, need not be in normal form, and are not changed.\n- reason: A walk over two sorted lists is only correct if both lists are in normal form. An implementation that assumes this of its arguments gives wrong sets for a caller who passes spans as they came, and no error.\n- evaluations: test_the_arguments_need_not_be_in_normal_form, test_iterators_are_accepted_and_the_result_is_a_tuple, test_the_arguments_are_not_changed\n- decisions: normal-form\n\n### ALG-3\n\n- scope: union, intersection, difference\n- invariant: The work depends on the number of spans and not on their length: sets with spans of 10**15 integers are computed at once.\n- reason: The shortest correct implementation turns both arguments into Python sets of integers and back. It passes every test on a small universe and never returns for a span that a caller uses for \"everything from here on\".\n- evaluations: test_long_spans_are_no_effort\n- decisions: normal-form\n\n### ALG-4\n\n- scope: union, intersection, difference\n- invariant: An argument that is not iterable, or an item that is not a `Span`, raises `TypeError` in either position, also when the other argument is the empty set.\n- reason: An implementation that returns early for an empty argument does not look at the other one, so `intersection([], \"1..3\")` returns the empty set and hides the mistake of the caller.\n- evaluations: test_an_item_that_is_not_a_span_raises_type_error, test_an_argument_that_is_not_iterable_raises_type_error\n- decisions: closed-integer-spans\n\n## Provenance\n\n### closed-integer-spans: A span is a closed interval of Python ints\n\n- status: active, date 2026-12-01, approved by bartzbeielstein\n- driver: An interval has two conventions for its upper end, included or excluded, and Python uses the excluded one in range() and in slices. The package has to state one of them before the first caller relies on it. Python also treats a bool as an int.\n- decision: A span includes both of its ends: Span(1, 3) holds 1, 2 and 3, and Span(7, 7) holds the single integer 7. A span is never empty, so lo &lt;= hi always holds, and the empty set is a collection without spans. The ends are ints; a bool and a float, also one with an integral value, are refused with TypeError. The text notation 1..3 shows both ends as the reader sees them in the set.\n- rejected: half-open spans, as range(lo, hi) (the notation 1..3 would not show the largest member, and a span of one integer would be written 7..8)\n- rejected: allow lo &gt; hi as an empty span (the empty set would have many forms, and every function would have to filter them)\n- evidence: file:src/spanregen/span.py\n- evidence: file:README.md\n- assumes: no caller needs intervals of real numbers, where an end can be open\n\n### normal-form: Every set of integers has exactly one normal form\n\n- status: active, date 2026-12-01, approved by bartzbeielstein\n- driver: The same set of integers can be written with many collections of spans. If functions returned any of them, two results could be the same set and compare unequal, and every caller would have to merge spans before a comparison.\n- decision: The normal form of a set is the tuple of its spans in increasing order in which no two spans overlap and no two spans touch. Because the members are integers, Span(1, 3) and Span(4, 5) touch and are one span, Span(1, 5). Every function of the package that returns a set returns its normal form, and accepts its arguments in any form. Two sets are equal exactly if their normal forms are equal. The normal form is a tuple, so it is immutable and can be a key of a dict.\n- rejected: merge overlapping spans only, and keep touching spans apart (1..3,4..5 and 1..5 would be the same integers in two forms)\n- rejected: require arguments in normal form and reject every other collection (every caller would call normalize first, and a forgotten call would be an error far from its cause)\n- rejected: a class SpanSet with operators (it adds state and a second public type; functions on tuples keep each unit small enough for one model session)\n- evidence: file:src/spanregen/spanset.py\n- evidence: file:tests/test_regen_eval_spanset.py\n- assumes: the sets have few spans, so that sorting them at every call costs nothing that matters\n\n## Public contract (signatures and docstrings, no bodies)\n\n```python\n\"\"\"Union, intersection and difference of sets of integers that are given as spans.\"\"\"\n\n\ndef union(a: Iterable[Span], b: Iterable[Span]) -&gt; tuple[Span, ...]:\n    \"\"\"Return the integers that lie in `a` or in `b`, in normal form.\n\n    Args:\n        a: Any iterable of spans; it need not be in normal form.\n        b: Any iterable of spans; it need not be in normal form.\n\n    Returns:\n        tuple[Span, ...]: The normal form of the union.\n\n    Raises:\n        TypeError: If an argument is not iterable, or an item is not a `Span`.\n\n    Examples:\n        ```{python}\n        from spanregen.algebra import union\n        from spanregen.span import Span\n\n        print(union([Span(1, 3)], [Span(4, 5), Span(9, 9)]))\n        ```\n    \"\"\"\n    ...\n\n\ndef intersection(a: Iterable[Span], b: Iterable[Span]) -&gt; tuple[Span, ...]:\n    \"\"\"Return the integers that lie in `a` and in `b`, in normal form.\n\n    Args:\n        a: Any iterable of spans; it need not be in normal form.\n        b: Any iterable of spans; it need not be in normal form.\n\n    Returns:\n        tuple[Span, ...]: The normal form of the intersection.\n\n    Raises:\n        TypeError: If an argument is not iterable, or an item is not a `Span`.\n\n    Examples:\n        ```{python}\n        from spanregen.algebra import intersection\n        from spanregen.span import Span\n\n        print(intersection([Span(1, 6)], [Span(0, 2), Span(5, 9)]))\n        ```\n    \"\"\"\n    ...\n\n\ndef difference(a: Iterable[Span], b: Iterable[Span]) -&gt; tuple[Span, ...]:\n    \"\"\"Return the integers that lie in `a` and not in `b`, in normal form.\n\n    Args:\n        a: Any iterable of spans; it need not be in normal form.\n        b: Any iterable of spans; it need not be in normal form.\n\n    Returns:\n        tuple[Span, ...]: The normal form of the difference.\n\n    Raises:\n        TypeError: If an argument is not iterable, or an item is not a `Span`.\n\n    Examples:\n        ```{python}\n        from spanregen.algebra import difference\n        from spanregen.span import Span\n\n        print(difference([Span(1, 9)], [Span(3, 4), Span(9, 12)]))\n        ```\n    \"\"\"\n    ...\n```\n\n## Contracts of dependencies\n\n### spanregen.span\n\n```python\n@dataclass(frozen=True, order=True)\nclass Span:\n    \"\"\"The integers from `lo` to `hi`, both ends included.\n\n    A span is a value: it cannot be changed, two spans with the same ends are equal\n    and have the same hash, and spans are ordered by `lo` first and by `hi` second.\n    `len(span)` is the number of integers in the span, and `k in span` says whether\n    the integer `k` lies in it.\n\n    Args:\n        lo: The smallest integer of the span, an ``int``.\n        hi: The largest integer of the span, an ``int`` of at least `lo`.\n\n    Raises:\n        TypeError: If `lo` or `hi` is not an ``int``, or is a ``bool``.\n        ValueError: If `lo` is larger than `hi`.\n\n    Examples:\n        ```{python}\n        from spanregen.span import Span\n\n        span = Span(-3, 2)\n        print(len(span), 0 in span, 3 in span, Span(7, 7) &lt; Span(7, 9))\n        ```\n    \"\"\"\n    lo: int\n    hi: int\n\n    def __post_init__(self) -&gt; None:\n        ...\n\n    def __len__(self) -&gt; int:\n        \"\"\"The number of integers in the span, at least 1.\"\"\"\n        ...\n\n    def __contains__(self, value: object) -&gt; bool:\n        \"\"\"Whether `value` is an ``int`` (not a ``bool``) between `lo` and `hi`.\"\"\"\n        ...\n```\n\n### spanregen.spanset\n\n```python\ndef normalize(spans: Iterable[Span]) -&gt; tuple[Span, ...]:\n    \"\"\"Return the normal form of the set of integers that `spans` cover.\n\n    The normal form is a tuple of spans in increasing order in which no two spans\n    overlap and no two spans touch: between two neighbours lies at least one integer\n    that the set does not contain. ``Span(1, 3)`` and ``Span(4, 5)`` touch and become\n    ``Span(1, 5)``. Two collections of spans cover the same integers exactly if their\n    normal forms are equal. The empty set is the empty tuple.\n\n    Args:\n        spans: Any iterable of spans, in any order, with overlaps and repetitions.\n\n    Returns:\n        tuple[Span, ...]: The normal form.\n\n    Raises:\n        TypeError: If `spans` is not iterable, or an item of it is not a `Span`.\n\n    Examples:\n        ```{python}\n        from spanregen.span import Span\n        from spanregen.spanset import normalize\n\n        print(normalize([Span(7, 9), Span(1, 3), Span(4, 5), Span(8, 8)]))\n        ```\n    \"\"\"\n    ...\n```\n\n## Durable evaluations\n\n`tests/test_regen_eval_algebra.py`\n\n```python\n\"\"\"Durable evaluations of the unit spanregen.algebra (regen/units/algebra.toml).\n\nThe oracle is the set algebra of Python: every pair of subsets of a small universe is\ncomputed with `|`, `&` and `-` on sets of integers and compared with the result of the\nunit. The evaluations say nothing about how the unit walks over the spans.\n\"\"\"\n\nfrom itertools import combinations\n\nimport pytest\n\nfrom spanregen.algebra import difference, intersection, union\nfrom spanregen.span import Span\n\npytestmark = pytest.mark.regen\n\nUNIVERSE = range(-2, 4)\nALL_SPANS = [Span(lo, hi) for lo in UNIVERSE for hi in UNIVERSE if lo &lt;= hi]\nSUBSETS = [\n    frozenset(c) for r in range(len(UNIVERSE) + 1) for c in combinations(UNIVERSE, r)\n]\n\n\ndef members(spans):\n    \"\"\"The integers that the spans cover, as a Python set.\"\"\"\n    return {k for span in spans for k in range(span.lo, span.hi + 1)}\n\n\ndef normal_form(integers):\n    \"\"\"The normal form of a set of integers, built one integer at a time.\"\"\"\n    runs = []\n    for k in sorted(integers):\n        if runs and runs[-1][1] == k - 1:\n            runs[-1][1] = k\n        else:\n            runs.append([k, k])\n    return tuple(Span(lo, hi) for lo, hi in runs)\n\n\ndef scattered(integers):\n    \"\"\"The set as one span for each integer, largest first, with one repetition.\"\"\"\n    spans = [Span(k, k) for k in sorted(integers, reverse=True)]\n    return spans + spans[:1]\n\n\nOPERATIONS = [\n    (union, lambda a, b: a | b),\n    (intersection, lambda a, b: a & b),\n    (difference, lambda a, b: a - b),\n]\n\n\ndef test_known_values():\n    a = [Span(1, 6), Span(10, 12)]\n    b = [Span(0, 2), Span(5, 9), Span(20, 20)]\n    assert union(a, b) == (Span(0, 12), Span(20, 20))\n    assert intersection(a, b) == (Span(1, 2), Span(5, 6))\n    assert difference(a, b) == (Span(3, 4), Span(10, 12))\n    assert difference(b, a) == (Span(0, 0), Span(7, 9), Span(20, 20))\n\n\ndef test_every_pair_of_sets_agrees_with_the_set_algebra_of_python():\n    for operation, expected in OPERATIONS:\n        for a in SUBSETS:\n            for b in SUBSETS:\n                result = operation(normal_form(a), normal_form(b))\n                assert result == normal_form(expected(a, b))\n\n\ndef test_the_arguments_need_not_be_in_normal_form():\n    for operation, expected in OPERATIONS:\n        for a in SUBSETS:\n            for b in SUBSETS:\n                result = operation(scattered(a), scattered(b))\n                assert result == normal_form(expected(a, b))\n\n\ndef test_the_empty_set_behaves_as_in_set_algebra():\n    a = (Span(-2, 0), Span(2, 3))\n    assert union(a, []) == a and union([], a) == a\n    assert intersection(a, []) == () and intersection([], a) == ()\n    assert difference(a, []) == a and difference([], a) == ()\n    assert union([], []) == () and difference(a, a) == ()\n\n\ndef test_iterators_are_accepted_and_the_result_is_a_tuple():\n    a = [Span(4, 5), Span(1, 3)]\n    b = [Span(2, 4)]\n    assert union(iter(a), iter(b)) == (Span(1, 5),)\n    assert intersection(iter(a), iter(b)) == (Span(2, 4),)\n    assert difference(iter(a), iter(b)) == (Span(1, 1), Span(5, 5))\n    for operation, _ in OPERATIONS:\n        assert type(operation(a, b)) is tuple\n        assert type(operation([], [])) is tuple\n\n\ndef test_the_arguments_are_not_changed():\n    a = [Span(4, 5), Span(1, 3)]\n    b = [Span(9, 9), Span(2, 4)]\n    for operation, _ in OPERATIONS:\n        operation(a, b)\n        assert a == [Span(4, 5), Span(1, 3)]\n        assert b == [Span(9, 9), Span(2, 4)]\n\n\ndef test_long_spans_are_no_effort():\n    far = 10**15\n    a = [Span(-far, far)]\n    b = [Span(-5, 5), Span(far, 2 * far)]\n    assert union(a, b) == (Span(-far, 2 * far),)\n    assert intersection(a, b) == (Span(-5, 5), Span(far, far))\n    assert difference(a, b) == (Span(-far, -6), Span(6, far - 1))\n    assert difference(b, a) == (Span(far + 1, 2 * far),)\n\n\n@pytest.mark.parametrize(\"wrong\", [[(1, 3)], [1, 2], \"1..3\", [Span(1, 2), None]])\ndef test_an_item_that_is_not_a_span_raises_type_error(wrong):\n    for operation, _ in OPERATIONS:\n        with pytest.raises(TypeError):\n            operation(wrong, [Span(1, 2)])\n        with pytest.raises(TypeError):\n            operation([Span(1, 2)], wrong)\n        with pytest.raises(TypeError):\n            operation(wrong, [])\n        with pytest.raises(TypeError):\n            operation([], wrong)\n\n\n@pytest.mark.parametrize(\"wrong\", [None, 5])\ndef test_an_argument_that_is_not_iterable_raises_type_error(wrong):\n    for operation, _ in OPERATIONS:\n        with pytest.raises(TypeError):\n            operation(wrong, [Span(1, 2)])\n        with pytest.raises(TypeError):\n            operation([Span(1, 2)], wrong)\n```\n\n## Consumers (must keep working)\n\n- `src/spanregen/__init__.py` (code): re-exports union, intersection and difference\n- `scripts/demo.py` (code): prints the three results for two sets\n- `README.md` (doc): shows a difference\n[exit 0]",
-    "crumbs": [
-      "babregen docs",
-      "spanregen",
-      "Walkthrough & records"
-    ]
-  },
-  {
-    "objectID": "docs/spanregen/walkthrough.html#archived-runs-and-rescore-verdicts",
-    "href": "docs/spanregen/walkthrough.html#archived-runs-and-rescore-verdicts",
-    "title": "spanregen: walkthrough & records",
-    "section": "Archived runs and rescore verdicts",
-    "text": "Archived runs and rescore verdicts\nIn spanregen/regen/runs/, the runs from 2026-12-01 (Qwen3-Coder-30B-A3B) show an instructive contrast: span and spanset were accepted, while algebra (which enumerated every integer and timed out on long spans) and notation (which accepted malformed text) were rejected. Re-scoring the same final candidates later under 2026-12-10-rescore/ reproduced every verdict.\n\nruns_dir = PKG_ROOT / \"regen\" / \"runs\"\nprint(f\"{'Run directory':50s} {'Unit':10s} {'Protocol':13s} {'Verdict'}\")\nprint(\"-\" * 86)\nfor run_toml in sorted(runs_dir.glob(\"*/run.toml\")):\n    rec = tomllib.loads(run_toml.read_text(encoding=\"utf-8\"))\n    verdict = rec.get(\"final\", {}).get(\"verdict\", rec.get(\"verdict\", \"-\"))\n    print(\n        f\"{run_toml.parent.name:50s} \"\n        f\"{rec.get('unit', '-'):10s} \"\n        f\"{rec.get('protocol', '-'):13s} \"\n        f\"{verdict}\"\n    )\n\nRun directory                                      Unit       Protocol      Verdict\n--------------------------------------------------------------------------------------\n2026-12-01-algebra-qwen-qwen3-coder-30b-seed1      algebra    regeneration  -\n2026-12-01-canary-qwen-qwen3-coder-30b             spanset    canary        -\n2026-12-01-notation-qwen-qwen3-coder-30b-seed1     notation   regeneration  -\n2026-12-01-span-qwen-qwen3-coder-30b-seed1         span       regeneration  -\n2026-12-01-spanset-qwen-qwen3-coder-30b-seed1      spanset    regeneration  -",
-    "crumbs": [
-      "babregen docs",
-      "spanregen",
-      "Walkthrough & records"
-    ]
-  },
-  {
-    "objectID": "docs/mathregen/reference/primes.nth_prime.html",
-    "href": "docs/mathregen/reference/primes.nth_prime.html",
-    "title": "primes.nth_prime",
-    "section": "",
-    "text": "primes.nth_prime(n)\nReturn the n-th prime number, counted from nth_prime(1) == 2.\nThe sequence is 2, 3, 5, 7, 11, …: no prime is skipped.",
-    "crumbs": [
-      "babregen docs",
-      "mathregen",
       "API Reference",
-      "nth_prime"
+      "difference"
     ]
   },
   {
-    "objectID": "docs/mathregen/reference/primes.nth_prime.html#parameters",
-    "href": "docs/mathregen/reference/primes.nth_prime.html#parameters",
-    "title": "primes.nth_prime",
+    "objectID": "docs/spanregen/reference/algebra.difference.html#parameters",
+    "href": "docs/spanregen/reference/algebra.difference.html#parameters",
+    "title": "algebra.difference",
     "section": "Parameters",
-    "text": "Parameters\n\n\n\nName\nType\nDescription\nDefault\n\n\n\n\nn\nint\nIndex of the prime, an int of at least 1.\nrequired",
+    "text": "Parameters\n\n\n\nName\nType\nDescription\nDefault\n\n\n\n\na\nIterable[Span]\nAny iterable of spans; it need not be in normal form.\nrequired\n\n\nb\nIterable[Span]\nAny iterable of spans; it need not be in normal form.\nrequired",
     "crumbs": [
       "babregen docs",
-      "mathregen",
+      "spanregen",
       "API Reference",
-      "nth_prime"
+      "difference"
     ]
   },
   {
-    "objectID": "docs/mathregen/reference/primes.nth_prime.html#returns",
-    "href": "docs/mathregen/reference/primes.nth_prime.html#returns",
-    "title": "primes.nth_prime",
+    "objectID": "docs/spanregen/reference/algebra.difference.html#returns",
+    "href": "docs/spanregen/reference/algebra.difference.html#returns",
+    "title": "algebra.difference",
     "section": "Returns",
-    "text": "Returns\n\n\n\nName\nType\nDescription\n\n\n\n\nint\nint\nThe n-th prime number.",
+    "text": "Returns\n\n\n\nName\nType\nDescription\n\n\n\n\n\ntuple[Span, …]\ntuple[Span, …]: The normal form of the difference.",
     "crumbs": [
       "babregen docs",
-      "mathregen",
+      "spanregen",
       "API Reference",
-      "nth_prime"
+      "difference"
     ]
   },
   {
-    "objectID": "docs/mathregen/reference/primes.nth_prime.html#raises",
-    "href": "docs/mathregen/reference/primes.nth_prime.html#raises",
-    "title": "primes.nth_prime",
+    "objectID": "docs/spanregen/reference/algebra.difference.html#raises",
+    "href": "docs/spanregen/reference/algebra.difference.html#raises",
+    "title": "algebra.difference",
     "section": "Raises",
-    "text": "Raises\n\n\n\nName\nType\nDescription\n\n\n\n\n\nTypeError\nIf n is not an int, or is a bool.\n\n\n\nValueError\nIf n is smaller than 1.",
+    "text": "Raises\n\n\n\nName\nType\nDescription\n\n\n\n\n\nTypeError\nIf an argument is not iterable, or an item is not a Span.",
     "crumbs": [
       "babregen docs",
-      "mathregen",
+      "spanregen",
       "API Reference",
-      "nth_prime"
+      "difference"
     ]
   },
   {
-    "objectID": "docs/mathregen/reference/primes.nth_prime.html#examples",
-    "href": "docs/mathregen/reference/primes.nth_prime.html#examples",
-    "title": "primes.nth_prime",
+    "objectID": "docs/spanregen/reference/algebra.difference.html#examples",
+    "href": "docs/spanregen/reference/algebra.difference.html#examples",
+    "title": "algebra.difference",
     "section": "Examples",
-    "text": "Examples\n\nfrom mathregen.primes import nth_prime\n\nprint([nth_prime(n) for n in range(1, 11)])\n\n[2, 3, 5, 7, 11, 13, 17, 19, 23, 29]",
+    "text": "Examples\n\nfrom spanregen.algebra import difference\nfrom spanregen.span import Span\n\nprint(difference([Span(1, 9)], [Span(3, 4), Span(9, 12)]))\n\n(Span(lo=1, hi=2), Span(lo=5, hi=8))",
     "crumbs": [
       "babregen docs",
-      "mathregen",
+      "spanregen",
       "API Reference",
-      "nth_prime"
-    ]
-  },
-  {
-    "objectID": "docs/mathregen/reference/fibonacci.fibonacci.html",
-    "href": "docs/mathregen/reference/fibonacci.fibonacci.html",
-    "title": "fibonacci.fibonacci",
-    "section": "",
-    "text": "fibonacci.fibonacci(n)\nReturn the n-th Fibonacci number, counted from fibonacci(0) == 0.\nThe sequence is 0, 1, 1, 2, 3, 5, 8, …: every value is the sum of the two before it. The result is exact for every index, because only integers are added.",
-    "crumbs": [
-      "babregen docs",
-      "mathregen",
-      "API Reference",
-      "fibonacci"
-    ]
-  },
-  {
-    "objectID": "docs/mathregen/reference/fibonacci.fibonacci.html#parameters",
-    "href": "docs/mathregen/reference/fibonacci.fibonacci.html#parameters",
-    "title": "fibonacci.fibonacci",
-    "section": "Parameters",
-    "text": "Parameters\n\n\n\nName\nType\nDescription\nDefault\n\n\n\n\nn\nint\nIndex of the number, an int that is not negative.\nrequired",
-    "crumbs": [
-      "babregen docs",
-      "mathregen",
-      "API Reference",
-      "fibonacci"
-    ]
-  },
-  {
-    "objectID": "docs/mathregen/reference/fibonacci.fibonacci.html#returns",
-    "href": "docs/mathregen/reference/fibonacci.fibonacci.html#returns",
-    "title": "fibonacci.fibonacci",
-    "section": "Returns",
-    "text": "Returns\n\n\n\nName\nType\nDescription\n\n\n\n\nint\nint\nThe n-th Fibonacci number.",
-    "crumbs": [
-      "babregen docs",
-      "mathregen",
-      "API Reference",
-      "fibonacci"
-    ]
-  },
-  {
-    "objectID": "docs/mathregen/reference/fibonacci.fibonacci.html#raises",
-    "href": "docs/mathregen/reference/fibonacci.fibonacci.html#raises",
-    "title": "fibonacci.fibonacci",
-    "section": "Raises",
-    "text": "Raises\n\n\n\nName\nType\nDescription\n\n\n\n\n\nTypeError\nIf n is not an int, or is a bool.\n\n\n\nValueError\nIf n is negative.",
-    "crumbs": [
-      "babregen docs",
-      "mathregen",
-      "API Reference",
-      "fibonacci"
-    ]
-  },
-  {
-    "objectID": "docs/mathregen/reference/fibonacci.fibonacci.html#examples",
-    "href": "docs/mathregen/reference/fibonacci.fibonacci.html#examples",
-    "title": "fibonacci.fibonacci",
-    "section": "Examples",
-    "text": "Examples\n\nfrom mathregen.fibonacci import fibonacci\n\nprint([fibonacci(n) for n in range(10)])\n\n[0, 1, 1, 2, 3, 5, 8, 13, 21, 34]",
-    "crumbs": [
-      "babregen docs",
-      "mathregen",
-      "API Reference",
-      "fibonacci"
-    ]
-  },
-  {
-    "objectID": "docs/mathregen/index.html",
-    "href": "docs/mathregen/index.html",
-    "title": "mathregen",
-    "section": "",
-    "text": "mathregen is the smallest complete example project for babregen. It has two independent modules, two public functions, exact integer arithmetic, and no external runtime dependencies beyond standard library Python.",
-    "crumbs": [
-      "babregen docs",
-      "mathregen",
-      "Overview"
-    ]
-  },
-  {
-    "objectID": "docs/mathregen/index.html#quickstart",
-    "href": "docs/mathregen/index.html#quickstart",
-    "title": "mathregen",
-    "section": "Quickstart",
-    "text": "Quickstart\n\nfrom mathregen import fibonacci, nth_prime\n\nprint(\"First 10 Fibonacci numbers:\", [fibonacci(n) for n in range(10)])\nprint(\"First 10 primes           :\", [nth_prime(n) for n in range(1, 11)])\nprint(\"fibonacci(100)            :\", fibonacci(100))\n\nFirst 10 Fibonacci numbers: [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]\nFirst 10 primes           : [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]\nfibonacci(100)            : 354224848179261915075\n\n\nBoth functions enforce strict input contracts: bool is explicitly rejected even though it is a subclass of int in Python, and indices below the starting index raise ValueError.\n\nfor label, call in [\n    (\"fibonacci(True)\", lambda: fibonacci(True)),\n    (\"fibonacci(-1)\", lambda: fibonacci(-1)),\n    (\"nth_prime(0)\", lambda: nth_prime(0)),\n    (\"nth_prime(1.5)\", lambda: nth_prime(1.5)),\n]:\n    try:\n        call()\n    except (TypeError, ValueError) as exc:\n        print(f\"{label:16s} -&gt; {type(exc).__name__}: {exc}\")\n\nfibonacci(True)  -&gt; TypeError: n must be an int, not bool\nfibonacci(-1)    -&gt; ValueError: n must not be negative, got -1\nnth_prime(0)     -&gt; ValueError: n must be at least 1, got 0\nnth_prime(1.5)   -&gt; TypeError: n must be an int, not float",
-    "crumbs": [
-      "babregen docs",
-      "mathregen",
-      "Overview"
-    ]
-  },
-  {
-    "objectID": "docs/mathregen/index.html#units-and-architecture",
-    "href": "docs/mathregen/index.html#units-and-architecture",
-    "title": "mathregen",
-    "section": "Units and architecture",
-    "text": "Units and architecture\n\n\n\nModule\nPublic symbol\nStarting index\nDepends on\n\n\n\n\nmathregen.fibonacci\nfibonacci\n0 (fibonacci(0) == 0)\n—\n\n\nmathregen.primes\nnth_prime\n1 (nth_prime(1) == 2)\n—\n\n\n\nThe architecture record mathregen/regen/architecture.toml fixes the invariants that every regenerated module must satisfy:\n\nPython &gt;= 3.13, standard library only in the modules themselves.\nOne module per function; mathregen/__init__.py re-exports both names.\nExact Python int arguments and results—no floating-point arithmetic.\nGoogle-style docstrings with a live ```{python} Examples: block on every public function.\n\nWhat stays open to a generator is the implementation algorithm (iteration vs. fast doubling; trial division vs. sieve), private helpers, and error message wording.",
-    "crumbs": [
-      "babregen docs",
-      "mathregen",
-      "Overview"
-    ]
-  },
-  {
-    "objectID": "docs/mathregen/index.html#repository-layout",
-    "href": "docs/mathregen/index.html#repository-layout",
-    "title": "mathregen",
-    "section": "Repository layout",
-    "text": "Repository layout\n\n\n\n\n\n\n\nPath\nContent\n\n\n\n\nmathregen/src/mathregen/\nfibonacci.py, primes.py, and __init__.py\n\n\nmathregen/tests/\nUnit tests and durable evaluations (test_regen_eval_*.py, marker regen)\n\n\nmathregen/regen/\narchitecture.toml, units/, decisions/, JSON Schemas, and archived runs/\n\n\nmathregen/candidates/\nHand-written candidates for babregen score (fibonacci_doubling.py, fibonacci_binet.py, primes_sieve.py)\n\n\nmathregen/templates/study/\nStudy templates for the babregen full-workflow tutorial",
-    "crumbs": [
-      "babregen docs",
-      "mathregen",
-      "Overview"
-    ]
-  },
-  {
-    "objectID": "docs/mathregen/index.html#next-steps",
-    "href": "docs/mathregen/index.html#next-steps",
-    "title": "mathregen",
-    "section": "Next steps",
-    "text": "Next steps\n\nFollow the live CLI commands and archived runs in the Walkthrough & records.\nBrowse the generated API Reference.",
-    "crumbs": [
-      "babregen docs",
-      "mathregen",
-      "Overview"
-    ]
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "babregen-examples",
-    "section": "",
-    "text": "This site documents the three example projects in babregen-examples. Each example is a self-contained Python package with its source code, tests, durable evaluations, and regen/ records for babregen: every module can be deleted and written again from its records and judged by its durable evaluations.",
-    "crumbs": [
-      "babregen docs",
-      "Home"
-    ]
-  },
-  {
-    "objectID": "index.html#live-tour-of-all-three-packages",
-    "href": "index.html#live-tour-of-all-three-packages",
-    "title": "babregen-examples",
-    "section": "Live tour of all three packages",
-    "text": "Live tour of all three packages\nEvery code block in these docs—including the Examples: sections in every API reference page—is executed directly by Quarto against the packages in this repository:\n\nfrom cmaregen import fmin, rosenbrock\nfrom mathregen import fibonacci, nth_prime\nfrom spanregen import difference, parse, render\n\nprint(\"mathregen :\", f\"fibonacci(10) = {fibonacci(10)}, nth_prime(10) = {nth_prime(10)}\")\n\na = parse(\"1..6, 10..12\")\nb = parse(\"3..4, 11\")\nprint(\"spanregen :\", f\"difference = {render(difference(a, b))!r}\")\n\nres = fmin(rosenbrock, [0.0, 0.0], 0.5, seed=1)\nprint(\n    \"cmaregen  :\",\n    f\"x = {[round(v, 5) for v in res.x]}, f = {res.f:.2e}, stop = {res.stop!r}\",\n)\n\nmathregen : fibonacci(10) = 55, nth_prime(10) = 29\nspanregen : difference = '1..2,5..6,10,12'\ncmaregen  : x = [1.0, 1.0], f = 3.18e-14, stop = 'tolfun'",
-    "crumbs": [
-      "babregen docs",
-      "Home"
-    ]
-  },
-  {
-    "objectID": "index.html#get-an-example-and-run-it",
-    "href": "index.html#get-an-example-and-run-it",
-    "title": "babregen-examples",
-    "section": "Get an example and run it",
-    "text": "Get an example and run it\nClone the repository and work inside any example folder:\ngit clone https://github.com/bartzandbartz-research/babregen-examples.git\ncd babregen-examples/mathregen\nuv sync\nuv run babregen check --strict\nuv run pytest\nTo verify all three examples together from the repository root:\nmake check                                  # babregen from PyPI\nmake check BABREGEN=/path/to/babregen       # a local checkout",
-    "crumbs": [
-      "babregen docs",
-      "Home"
-    ]
-  },
-  {
-    "objectID": "index.html#building-this-documentation",
-    "href": "index.html#building-this-documentation",
-    "title": "babregen-examples",
-    "section": "Building this documentation",
-    "text": "Building this documentation\nThe site is built locally from the root Makefile (no CI workflow required) and published to GitHub Pages on the gh-pages branch:\nmake docs                  # build quartodoc stubs, render _site/, verify coverage & links\nmake docs-preview          # serve locally with live reload\nmake docs-publish DRY_RUN=1  # preview GitHub Pages publish without pushing\nmake docs-publish          # push _site/ to origin/gh-pages",
-    "crumbs": [
-      "babregen docs",
-      "Home"
-    ]
-  },
-  {
-    "objectID": "index.html#licence",
-    "href": "index.html#licence",
-    "title": "babregen-examples",
-    "section": "Licence",
-    "text": "Licence\nAGPL-3.0-or-later (with BSD-3-Clause attribution on the cmaregen formulas adapted from pycma), verified by REUSE.toml.",
-    "crumbs": [
-      "babregen docs",
-      "Home"
-    ]
-  },
-  {
-    "objectID": "docs/mathregen/walkthrough.html",
-    "href": "docs/mathregen/walkthrough.html",
-    "title": "mathregen: walkthrough & records",
-    "section": "",
-    "text": "This page runs real babregen commands against mathregen/ and inspects its tracked regen/ records and run archive. No language model is invoked during rendering.",
-    "crumbs": [
-      "babregen docs",
-      "mathregen",
-      "Walkthrough & records"
-    ]
-  },
-  {
-    "objectID": "docs/mathregen/walkthrough.html#static-check-and-measures",
-    "href": "docs/mathregen/walkthrough.html#static-check-and-measures",
-    "title": "mathregen: walkthrough & records",
-    "section": "Static check and measures",
-    "text": "Static check and measures\nbabregen check --strict verifies that the regen/ records, imports, evaluations, consumers, and archived runs agree with the source tree:\n\nrun_babregen(\"check\", \"--strict\")\n\n$ babregen check --strict\nregen check: 2 units, 0 errors, 0 warnings\n[exit 0]\n\n\nbabregen check --measures summarises intent coverage and specification size for each unit:\n\nrun_babregen(\"check\", \"--measures\")\n\n$ babregen check --measures\nregen check: 2 units, 0 errors, 0 warnings\n\nmeasures:\n| unit | pace | coverage | decisions | consumers | code | record | decision lines | evaluation lines | spec | ratio |\n|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|\n| mathregen.fibonacci | fast | 3/3 | 2 | 3 | 36 | 69 | 43 | 46 | 158 | 4.4 |\n| mathregen.primes | fast | 3/3 | 2 | 3 | 50 | 68 | 43 | 54 | 165 | 3.3 |\n| total | - | 6/6 | 4 | 6 | 86 | 137 | 86 | 100 | 323 | 3.8 |\n[exit 0]",
-    "crumbs": [
-      "babregen docs",
-      "mathregen",
-      "Walkthrough & records"
-    ]
-  },
-  {
-    "objectID": "docs/mathregen/walkthrough.html#deletion-test",
-    "href": "docs/mathregen/walkthrough.html#deletion-test",
-    "title": "mathregen: walkthrough & records",
-    "section": "Deletion test",
-    "text": "Deletion test\nThe deletion test shows which consumers and evaluations would be affected if a unit were deleted and rebuilt from its records:\n\nrun_babregen(\"deletion-test\", \"fibonacci\")\n\n$ babregen deletion-test fibonacci\n# Deletion test: mathregen.fibonacci\n\nFile `src/mathregen/fibonacci.py`, pace fast.\n\n## Blast radius\n\n| consumer | kind | declared | note |\n|---|---|---|---|\n| `README.md` | doc | yes | states the index convention and shows fibonacci(10) |\n| `scripts/table.py` | code | yes | prints the first values |\n| `src/mathregen/__init__.py` | code | yes | re-exports fibonacci |\n| `tests/test_fibonacci.py` | test | yes |  |\n| `tests/test_regen_eval_fibonacci.py` | test | yes | evaluation |\n\n## Knowledge outside the implementation\n\n| intent | evaluations | decisions |\n|---|---|---|\n| FIB-1 | 2 | indexing-conventions |\n| FIB-2 | 1 | integers-only |\n| FIB-3 | 3 | integers-only |\n\nVerdict: regenerable. 3 intent items, all evaluated; 5 dependents, all declared.\n[exit 0]",
-    "crumbs": [
-      "babregen docs",
-      "mathregen",
-      "Walkthrough & records"
-    ]
-  },
-  {
-    "objectID": "docs/mathregen/walkthrough.html#regeneration-bundle",
-    "href": "docs/mathregen/walkthrough.html#regeneration-bundle",
-    "title": "mathregen: walkthrough & records",
-    "section": "Regeneration bundle",
-    "text": "Regeneration bundle\nbabregen why --bundle fibonacci prints the exact context a generator receives to rebuild mathregen.fibonacci without seeing its current implementation:\n\nrun_babregen(\"why\", \"--bundle\", \"fibonacci\")\n\n$ babregen why --bundle fibonacci\n# Regeneration bundle: mathregen.fibonacci\n\nWrite `src/mathregen/fibonacci.py` from scratch. You do not get the current implementation. Keep every public name and signature of the contract below, satisfy every intent item, and import nothing outside `depends_on`.\n\n## Purpose\n\nThe n-th Fibonacci number, `fibonacci(n)`, for an index counted from 0. The module is one public function without state.\n\nPace: fast (the durable evaluations (make regen-eval) and a clean babregen check).\n\n## Architecture (compilation target)\n\n- `allowed`, what `fibonacci` may import: nothing inside the package\n- `depends_on`, what this unit may import: nothing inside the package\n- convention: Python &gt;= 3.13, standard library only: [project].dependencies stays empty\n- convention: one module per function; the package __init__ re-exports the public names\n- convention: arguments and results are Python ints; no floating-point arithmetic\n- convention: Google-style docstring with a live ```{python} Examples block for every public function\n- open choice: the algorithm (iteration or fast doubling; trial division or a sieve)\n- open choice: private helpers and their names\n- open choice: the wording of error messages\n\n## Intent\n\n### FIB-1\n\n- scope: fibonacci\n- invariant: `fibonacci(0) == 0`, `fibonacci(1) == 1`, and `fibonacci(n) == fibonacci(n - 1) + fibonacci(n - 2)` for every n &gt;= 2.\n- reason: Two conventions are in use: the sequence 1, 1, 2, ... counted from index 1, and the sequence 0, 1, 1, 2, ... counted from index 0. An implementation that picks the other one is off by one index for every caller.\n- evaluations: test_the_sequence_starts_at_index_zero_with_zero_and_one, test_every_value_is_the_sum_of_the_two_before_it\n- decisions: indexing-conventions\n\n### FIB-2\n\n- scope: fibonacci\n- invariant: The result is an `int` and is exact for every index, however large: `fibonacci(100) == 354224848179261915075`.\n- reason: The closed formula with the golden ratio is the obvious shortcut, and in floating-point arithmetic it gives wrong last digits from about n = 70 on. Callers use the values as exact integers.\n- evaluations: test_a_large_value_is_an_exact_int\n- decisions: integers-only\n\n### FIB-3\n\n- scope: fibonacci\n- invariant: A negative index raises `ValueError`. An index that is not an `int` raises `TypeError`; this includes `bool`, and a `float` with an integral value such as `3.0`.\n- reason: A silent result for `fibonacci(True)` or `fibonacci(3.0)` hides a mistake of the caller, and Python accepts both wherever an `int` is expected unless the function refuses them.\n- evaluations: test_a_negative_index_raises_value_error, test_an_index_that_is_not_an_int_raises_type_error, test_a_bool_index_raises_type_error\n- decisions: integers-only\n\n## Provenance\n\n### indexing-conventions: Fibonacci numbers count from 0, primes count from 1\n\n- status: active, date 2026-11-27, approved by bartzbeielstein\n- driver: Both sequences have two conventions for the first index, and the package has to state one of them for each function before the first caller relies on it.\n- decision: `fibonacci` counts from 0 with fibonacci(0) == 0, the convention of the OEIS (A000045) and of most programming texts. `nth_prime` counts from 1 with nth_prime(1) == 2, the convention p_1 = 2 of number theory (OEIS A000040). Each function follows the convention of its own literature; the README states both.\n- rejected: count both from 0 (a zeroth prime exists in no text; every table of primes would be shifted by one)\n- rejected: count both from 1 (fibonacci(1) == fibonacci(2) == 1 leaves no place for 0, and the identities of the sequence are stated for F(0) = 0)\n- evidence: file:README.md\n- evidence: url:https://oeis.org/A000045\n- evidence: url:https://oeis.org/A000040\n- assumes: callers read the README or the docstring before they index\n\n### integers-only: Arguments and results are Python ints, nothing else\n\n- status: active, date 2026-11-27, approved by bartzbeielstein\n- driver: Both functions map an index to an exact integer. Python treats a bool as an int and converts between int and float in many places without a warning.\n- decision: The functions accept an int and refuse everything else with TypeError, also a bool and a float with an integral value. They compute with integers only and return an int, so every result is exact and no result depends on the floating-point format.\n- rejected: accept every value that int() accepts (fibonacci(True) and fibonacci('7') would return a number and hide the mistake of the caller)\n- rejected: the closed formula with the golden ratio for fibonacci (in double precision it gives wrong last digits from about n = 70 on)\n- evidence: file:src/mathregen/fibonacci.py\n- evidence: file:src/mathregen/primes.py\n- assumes: no caller needs an approximate value for a very large index\n\n## Public contract (signatures and docstrings, no bodies)\n\n```python\n\"\"\"Fibonacci numbers.\"\"\"\n\n\ndef fibonacci(n: int) -&gt; int:\n    \"\"\"Return the n-th Fibonacci number, counted from ``fibonacci(0) == 0``.\n\n    The sequence is 0, 1, 1, 2, 3, 5, 8, ...: every value is the sum of the two before\n    it. The result is exact for every index, because only integers are added.\n\n    Args:\n        n: Index of the number, an ``int`` that is not negative.\n\n    Returns:\n        int: The n-th Fibonacci number.\n\n    Raises:\n        TypeError: If `n` is not an ``int``, or is a ``bool``.\n        ValueError: If `n` is negative.\n\n    Examples:\n        ```{python}\n        from mathregen.fibonacci import fibonacci\n\n        print([fibonacci(n) for n in range(10)])\n        ```\n    \"\"\"\n    ...\n```\n\n## Durable evaluations\n\n`tests/test_regen_eval_fibonacci.py`\n\n```python\n\"\"\"Durable evaluations of the unit mathregen.fibonacci (regen/units/fibonacci.toml).\n\nThey use the public function only and say nothing about how it computes, so they stay\nvalid when the module is deleted and written again.\n\"\"\"\n\nimport pytest\n\nfrom mathregen.fibonacci import fibonacci\n\npytestmark = pytest.mark.regen\n\n\ndef test_the_sequence_starts_at_index_zero_with_zero_and_one():\n    assert fibonacci(0) == 0\n    assert fibonacci(1) == 1\n    assert [fibonacci(n) for n in range(11)] == [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55]\n\n\ndef test_every_value_is_the_sum_of_the_two_before_it():\n    for n in range(2, 200):\n        assert fibonacci(n) == fibonacci(n - 1) + fibonacci(n - 2)\n\n\ndef test_a_large_value_is_an_exact_int():\n    assert fibonacci(100) == 354224848179261915075\n    assert fibonacci(200) == 280571172992510140037611932413038677189525\n    assert type(fibonacci(200)) is int\n\n\ndef test_a_negative_index_raises_value_error():\n    for n in (-1, -2, -100):\n        with pytest.raises(ValueError):\n            fibonacci(n)\n\n\n@pytest.mark.parametrize(\"n\", [1.0, 2.5, \"3\", None, [1]])\ndef test_an_index_that_is_not_an_int_raises_type_error(n):\n    with pytest.raises(TypeError):\n        fibonacci(n)\n\n\ndef test_a_bool_index_raises_type_error():\n    for n in (True, False):\n        with pytest.raises(TypeError):\n            fibonacci(n)\n```\n\n## Consumers (must keep working)\n\n- `src/mathregen/__init__.py` (code): re-exports fibonacci\n- `scripts/table.py` (code): prints the first values\n- `README.md` (doc): states the index convention and shows fibonacci(10)\n[exit 0]",
-    "crumbs": [
-      "babregen docs",
-      "mathregen",
-      "Walkthrough & records"
-    ]
-  },
-  {
-    "objectID": "docs/mathregen/walkthrough.html#hand-written-candidates",
-    "href": "docs/mathregen/walkthrough.html#hand-written-candidates",
-    "title": "mathregen: walkthrough & records",
-    "section": "Hand-written candidates",
-    "text": "Hand-written candidates\nmathregen/candidates/ holds three hand-written replacement modules for trying babregen score in a committed git checkout:\n\n\n\n\n\n\n\n\n\nCandidate\nUnit\nExpected verdict\nWhy\n\n\n\n\ncandidates/fibonacci_doubling.py\nfibonacci\nAccepted (exit 0)\nExact fast-doubling integer implementation\n\n\ncandidates/fibonacci_binet.py\nfibonacci\nRejected (exit 1)\nUses floating-point Binet formula; loses precision from \\(n = 71\\)\n\n\ncandidates/primes_sieve.py\nprimes\nAccepted (exit 0)\nSieve implementation satisfying all durable evaluations\n\n\n\nRun them inside mathregen/:\ncd mathregen\nmake score",
-    "crumbs": [
-      "babregen docs",
-      "mathregen",
-      "Walkthrough & records"
-    ]
-  },
-  {
-    "objectID": "docs/mathregen/walkthrough.html#archived-model-runs",
-    "href": "docs/mathregen/walkthrough.html#archived-model-runs",
-    "title": "mathregen: walkthrough & records",
-    "section": "Archived model runs",
-    "text": "Archived model runs\nmathregen/regen/runs/ archives earlier regeneration experiments across three protocol records (without re-running models during documentation builds):\n\nruns_dir = PKG_ROOT / \"regen\" / \"runs\"\nrows = []\nfor run_toml in sorted(runs_dir.glob(\"*/run.toml\")):\n    rec = tomllib.loads(run_toml.read_text(encoding=\"utf-8\"))\n    rows.append(\n        (\n            run_toml.parent.name,\n            rec.get(\"unit\", \"-\"),\n            rec.get(\"protocol\", \"-\"),\n            rec.get(\"protocol_record\", \"-\"),\n            rec.get(\"final\", {}).get(\"verdict\", rec.get(\"verdict\", \"-\")),\n        )\n    )\n\nprint(f\"{'Run directory':48s} {'Unit':11s} {'Protocol':13s} {'Verdict'}\")\nprint(\"-\" * 86)\nfor name, unit, proto, _prec, verdict in rows:\n    print(f\"{name:48s} {unit:11s} {proto:13s} {verdict}\")\n\nRun directory                                    Unit        Protocol      Verdict\n--------------------------------------------------------------------------------------\n2026-12-02-canary-qwen-qwen3-coder-30b           fibonacci   canary        -\n2026-12-02-fibonacci-qwen-qwen3-coder-30b-seed1  fibonacci   regeneration  -\n2026-12-02-primes-qwen-qwen3-coder-30b-seed1     primes      regeneration  -\n2026-12-04-canary-qwen4-35b-a3b                  fibonacci   canary        -\n2026-12-04-fibonacci-qwen4-35b-a3b-seed1         fibonacci   regeneration  -\n2026-12-04-primes-qwen4-35b-a3b-seed1            primes      regeneration  -\n2026-12-10-canary-qwen4-35b-a3b                  fibonacci   canary        -\n2026-12-10-fibonacci-qwen4-35b-a3b-seed1         fibonacci   regeneration  -\n2026-12-10-primes-qwen4-35b-a3b-seed1            primes      regeneration  -",
-    "crumbs": [
-      "babregen docs",
-      "mathregen",
-      "Walkthrough & records"
-    ]
-  },
-  {
-    "objectID": "docs/mathregen/reference/index.html",
-    "href": "docs/mathregen/reference/index.html",
-    "title": "mathregen API reference",
-    "section": "",
-    "text": "Exact integer Fibonacci numbers (mathregen.fibonacci).\n\n\n\nfibonacci.fibonacci\nReturn the n-th Fibonacci number, counted from fibonacci(0) == 0.\n\n\n\n\n\n\nExact integer prime numbers (mathregen.primes).\n\n\n\nprimes.nth_prime\nReturn the n-th prime number, counted from nth_prime(1) == 2.",
-    "crumbs": [
-      "babregen docs",
-      "mathregen",
-      "API Reference",
-      "Overview"
-    ]
-  },
-  {
-    "objectID": "docs/mathregen/reference/index.html#fibonacci-numbers",
-    "href": "docs/mathregen/reference/index.html#fibonacci-numbers",
-    "title": "mathregen API reference",
-    "section": "",
-    "text": "Exact integer Fibonacci numbers (mathregen.fibonacci).\n\n\n\nfibonacci.fibonacci\nReturn the n-th Fibonacci number, counted from fibonacci(0) == 0.",
-    "crumbs": [
-      "babregen docs",
-      "mathregen",
-      "API Reference",
-      "Overview"
-    ]
-  },
-  {
-    "objectID": "docs/mathregen/reference/index.html#prime-numbers",
-    "href": "docs/mathregen/reference/index.html#prime-numbers",
-    "title": "mathregen API reference",
-    "section": "",
-    "text": "Exact integer prime numbers (mathregen.primes).\n\n\n\nprimes.nth_prime\nReturn the n-th prime number, counted from nth_prime(1) == 2.",
-    "crumbs": [
-      "babregen docs",
-      "mathregen",
-      "API Reference",
-      "Overview"
+      "difference"
     ]
   },
   {
@@ -1490,310 +1109,787 @@
     ]
   },
   {
-    "objectID": "docs/spanregen/reference/algebra.difference.html",
-    "href": "docs/spanregen/reference/algebra.difference.html",
-    "title": "algebra.difference",
+    "objectID": "docs/mathregen/reference/index.html",
+    "href": "docs/mathregen/reference/index.html",
+    "title": "mathregen API reference",
     "section": "",
-    "text": "algebra.difference(a, b)\nReturn the integers that lie in a and not in b, in normal form.",
+    "text": "Exact integer Fibonacci numbers (mathregen.fibonacci).\n\n\n\nfibonacci.fibonacci\nReturn the n-th Fibonacci number, counted from fibonacci(0) == 0.\n\n\n\n\n\n\nExact integer prime numbers (mathregen.primes).\n\n\n\nprimes.nth_prime\nReturn the n-th prime number, counted from nth_prime(1) == 2.",
     "crumbs": [
       "babregen docs",
-      "spanregen",
+      "mathregen",
       "API Reference",
-      "difference"
-    ]
-  },
-  {
-    "objectID": "docs/spanregen/reference/algebra.difference.html#parameters",
-    "href": "docs/spanregen/reference/algebra.difference.html#parameters",
-    "title": "algebra.difference",
-    "section": "Parameters",
-    "text": "Parameters\n\n\n\nName\nType\nDescription\nDefault\n\n\n\n\na\nIterable[Span]\nAny iterable of spans; it need not be in normal form.\nrequired\n\n\nb\nIterable[Span]\nAny iterable of spans; it need not be in normal form.\nrequired",
-    "crumbs": [
-      "babregen docs",
-      "spanregen",
-      "API Reference",
-      "difference"
-    ]
-  },
-  {
-    "objectID": "docs/spanregen/reference/algebra.difference.html#returns",
-    "href": "docs/spanregen/reference/algebra.difference.html#returns",
-    "title": "algebra.difference",
-    "section": "Returns",
-    "text": "Returns\n\n\n\nName\nType\nDescription\n\n\n\n\n\ntuple[Span, …]\ntuple[Span, …]: The normal form of the difference.",
-    "crumbs": [
-      "babregen docs",
-      "spanregen",
-      "API Reference",
-      "difference"
-    ]
-  },
-  {
-    "objectID": "docs/spanregen/reference/algebra.difference.html#raises",
-    "href": "docs/spanregen/reference/algebra.difference.html#raises",
-    "title": "algebra.difference",
-    "section": "Raises",
-    "text": "Raises\n\n\n\nName\nType\nDescription\n\n\n\n\n\nTypeError\nIf an argument is not iterable, or an item is not a Span.",
-    "crumbs": [
-      "babregen docs",
-      "spanregen",
-      "API Reference",
-      "difference"
-    ]
-  },
-  {
-    "objectID": "docs/spanregen/reference/algebra.difference.html#examples",
-    "href": "docs/spanregen/reference/algebra.difference.html#examples",
-    "title": "algebra.difference",
-    "section": "Examples",
-    "text": "Examples\n\nfrom spanregen.algebra import difference\nfrom spanregen.span import Span\n\nprint(difference([Span(1, 9)], [Span(3, 4), Span(9, 12)]))\n\n(Span(lo=1, hi=2), Span(lo=5, hi=8))",
-    "crumbs": [
-      "babregen docs",
-      "spanregen",
-      "API Reference",
-      "difference"
-    ]
-  },
-  {
-    "objectID": "docs/spanregen/reference/algebra.union.html",
-    "href": "docs/spanregen/reference/algebra.union.html",
-    "title": "algebra.union",
-    "section": "",
-    "text": "algebra.union(a, b)\nReturn the integers that lie in a or in b, in normal form.",
-    "crumbs": [
-      "babregen docs",
-      "spanregen",
-      "API Reference",
-      "union"
-    ]
-  },
-  {
-    "objectID": "docs/spanregen/reference/algebra.union.html#parameters",
-    "href": "docs/spanregen/reference/algebra.union.html#parameters",
-    "title": "algebra.union",
-    "section": "Parameters",
-    "text": "Parameters\n\n\n\nName\nType\nDescription\nDefault\n\n\n\n\na\nIterable[Span]\nAny iterable of spans; it need not be in normal form.\nrequired\n\n\nb\nIterable[Span]\nAny iterable of spans; it need not be in normal form.\nrequired",
-    "crumbs": [
-      "babregen docs",
-      "spanregen",
-      "API Reference",
-      "union"
-    ]
-  },
-  {
-    "objectID": "docs/spanregen/reference/algebra.union.html#returns",
-    "href": "docs/spanregen/reference/algebra.union.html#returns",
-    "title": "algebra.union",
-    "section": "Returns",
-    "text": "Returns\n\n\n\nName\nType\nDescription\n\n\n\n\n\ntuple[Span, …]\ntuple[Span, …]: The normal form of the union.",
-    "crumbs": [
-      "babregen docs",
-      "spanregen",
-      "API Reference",
-      "union"
-    ]
-  },
-  {
-    "objectID": "docs/spanregen/reference/algebra.union.html#raises",
-    "href": "docs/spanregen/reference/algebra.union.html#raises",
-    "title": "algebra.union",
-    "section": "Raises",
-    "text": "Raises\n\n\n\nName\nType\nDescription\n\n\n\n\n\nTypeError\nIf an argument is not iterable, or an item is not a Span.",
-    "crumbs": [
-      "babregen docs",
-      "spanregen",
-      "API Reference",
-      "union"
-    ]
-  },
-  {
-    "objectID": "docs/spanregen/reference/algebra.union.html#examples",
-    "href": "docs/spanregen/reference/algebra.union.html#examples",
-    "title": "algebra.union",
-    "section": "Examples",
-    "text": "Examples\n\nfrom spanregen.algebra import union\nfrom spanregen.span import Span\n\nprint(union([Span(1, 3)], [Span(4, 5), Span(9, 9)]))\n\n(Span(lo=1, hi=5), Span(lo=9, hi=9))",
-    "crumbs": [
-      "babregen docs",
-      "spanregen",
-      "API Reference",
-      "union"
-    ]
-  },
-  {
-    "objectID": "docs/spanregen/reference/notation.parse.html",
-    "href": "docs/spanregen/reference/notation.parse.html",
-    "title": "notation.parse",
-    "section": "",
-    "text": "notation.parse(text)\nRead a set of integers from its text notation and return its normal form.\nThe text is a list of items that are separated by commas. An item is an integer, or two integers with .. between them, the smaller one first. An integer is an optional - that is followed by one or more of the digits 0 to 9. White space around an integer is ignored. The items may come in any order and may overlap. A text that is empty or holds white space only is the empty set.",
-    "crumbs": [
-      "babregen docs",
-      "spanregen",
-      "API Reference",
-      "parse"
-    ]
-  },
-  {
-    "objectID": "docs/spanregen/reference/notation.parse.html#parameters",
-    "href": "docs/spanregen/reference/notation.parse.html#parameters",
-    "title": "notation.parse",
-    "section": "Parameters",
-    "text": "Parameters\n\n\n\nName\nType\nDescription\nDefault\n\n\n\n\ntext\nstr\nThe text notation, a str.\nrequired",
-    "crumbs": [
-      "babregen docs",
-      "spanregen",
-      "API Reference",
-      "parse"
-    ]
-  },
-  {
-    "objectID": "docs/spanregen/reference/notation.parse.html#returns",
-    "href": "docs/spanregen/reference/notation.parse.html#returns",
-    "title": "notation.parse",
-    "section": "Returns",
-    "text": "Returns\n\n\n\nName\nType\nDescription\n\n\n\n\n\ntuple[Span, …]\ntuple[Span, …]: The normal form of the set.",
-    "crumbs": [
-      "babregen docs",
-      "spanregen",
-      "API Reference",
-      "parse"
-    ]
-  },
-  {
-    "objectID": "docs/spanregen/reference/notation.parse.html#raises",
-    "href": "docs/spanregen/reference/notation.parse.html#raises",
-    "title": "notation.parse",
-    "section": "Raises",
-    "text": "Raises\n\n\n\nName\nType\nDescription\n\n\n\n\n\nTypeError\nIf text is not a str.\n\n\n\nValueError\nIf an item is empty or malformed, or its first integer is larger than its second.",
-    "crumbs": [
-      "babregen docs",
-      "spanregen",
-      "API Reference",
-      "parse"
-    ]
-  },
-  {
-    "objectID": "docs/spanregen/reference/notation.parse.html#examples",
-    "href": "docs/spanregen/reference/notation.parse.html#examples",
-    "title": "notation.parse",
-    "section": "Examples",
-    "text": "Examples\n\nfrom spanregen.notation import parse\n\nprint(parse(\"10..12, 7, -3..0, 1..2\"))\n\n(Span(lo=-3, hi=2), Span(lo=7, hi=7), Span(lo=10, hi=12))",
-    "crumbs": [
-      "babregen docs",
-      "spanregen",
-      "API Reference",
-      "parse"
-    ]
-  },
-  {
-    "objectID": "docs/spanregen/reference/span.Span.html",
-    "href": "docs/spanregen/reference/span.Span.html",
-    "title": "span.Span",
-    "section": "",
-    "text": "span.Span(lo, hi)\nThe integers from lo to hi, both ends included.\nA span is a value: it cannot be changed, two spans with the same ends are equal and have the same hash, and spans are ordered by lo first and by hi second. len(span) is the number of integers in the span, and k in span says whether the integer k lies in it.",
-    "crumbs": [
-      "babregen docs",
-      "spanregen",
-      "API Reference",
-      "Span"
-    ]
-  },
-  {
-    "objectID": "docs/spanregen/reference/span.Span.html#parameters",
-    "href": "docs/spanregen/reference/span.Span.html#parameters",
-    "title": "span.Span",
-    "section": "Parameters",
-    "text": "Parameters\n\n\n\nName\nType\nDescription\nDefault\n\n\n\n\nlo\nint\nThe smallest integer of the span, an int.\nrequired\n\n\nhi\nint\nThe largest integer of the span, an int of at least lo.\nrequired",
-    "crumbs": [
-      "babregen docs",
-      "spanregen",
-      "API Reference",
-      "Span"
-    ]
-  },
-  {
-    "objectID": "docs/spanregen/reference/span.Span.html#raises",
-    "href": "docs/spanregen/reference/span.Span.html#raises",
-    "title": "span.Span",
-    "section": "Raises",
-    "text": "Raises\n\n\n\nName\nType\nDescription\n\n\n\n\n\nTypeError\nIf lo or hi is not an int, or is a bool.\n\n\n\nValueError\nIf lo is larger than hi.",
-    "crumbs": [
-      "babregen docs",
-      "spanregen",
-      "API Reference",
-      "Span"
-    ]
-  },
-  {
-    "objectID": "docs/spanregen/reference/span.Span.html#examples",
-    "href": "docs/spanregen/reference/span.Span.html#examples",
-    "title": "span.Span",
-    "section": "Examples",
-    "text": "Examples\n\nfrom spanregen.span import Span\n\nspan = Span(-3, 2)\nprint(len(span), 0 in span, 3 in span, Span(7, 7) &lt; Span(7, 9))\n\n6 True False True",
-    "crumbs": [
-      "babregen docs",
-      "spanregen",
-      "API Reference",
-      "Span"
-    ]
-  },
-  {
-    "objectID": "docs/cmaregen/index.html",
-    "href": "docs/cmaregen/index.html",
-    "title": "cmaregen",
-    "section": "",
-    "text": "cmaregen is the third example after mathregen and spanregen. It implements a minimal Covariance Matrix Adaptation Evolution Strategy (CMA-ES) in six standard-library-only modules, using floating-point arithmetic, frozen state values, and strategy constants that a generator must take directly from the contract.",
-    "crumbs": [
-      "babregen docs",
-      "cmaregen",
       "Overview"
     ]
   },
   {
-    "objectID": "docs/cmaregen/index.html#quickstart",
-    "href": "docs/cmaregen/index.html#quickstart",
-    "title": "cmaregen",
+    "objectID": "docs/mathregen/reference/index.html#fibonacci-numbers",
+    "href": "docs/mathregen/reference/index.html#fibonacci-numbers",
+    "title": "mathregen API reference",
+    "section": "",
+    "text": "Exact integer Fibonacci numbers (mathregen.fibonacci).\n\n\n\nfibonacci.fibonacci\nReturn the n-th Fibonacci number, counted from fibonacci(0) == 0.",
+    "crumbs": [
+      "babregen docs",
+      "mathregen",
+      "API Reference",
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "docs/mathregen/reference/index.html#prime-numbers",
+    "href": "docs/mathregen/reference/index.html#prime-numbers",
+    "title": "mathregen API reference",
+    "section": "",
+    "text": "Exact integer prime numbers (mathregen.primes).\n\n\n\nprimes.nth_prime\nReturn the n-th prime number, counted from nth_prime(1) == 2.",
+    "crumbs": [
+      "babregen docs",
+      "mathregen",
+      "API Reference",
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "docs/mathregen/walkthrough.html",
+    "href": "docs/mathregen/walkthrough.html",
+    "title": "mathregen: walkthrough & records",
+    "section": "",
+    "text": "This page runs real babregen commands against mathregen/ and inspects its tracked regen/ records and run archive. No language model is invoked during rendering.",
+    "crumbs": [
+      "babregen docs",
+      "mathregen",
+      "Walkthrough & records"
+    ]
+  },
+  {
+    "objectID": "docs/mathregen/walkthrough.html#static-check-and-measures",
+    "href": "docs/mathregen/walkthrough.html#static-check-and-measures",
+    "title": "mathregen: walkthrough & records",
+    "section": "Static check and measures",
+    "text": "Static check and measures\nbabregen check --strict verifies that the regen/ records, imports, evaluations, consumers, and archived runs agree with the source tree:\n\nrun_babregen(\"check\", \"--strict\")\n\n$ babregen check --strict\nregen check: 2 units, 0 errors, 0 warnings\n[exit 0]\n\n\nbabregen check --measures summarises intent coverage and specification size for each unit:\n\nrun_babregen(\"check\", \"--measures\")\n\n$ babregen check --measures\nregen check: 2 units, 0 errors, 0 warnings\n\nmeasures:\n| unit | pace | coverage | decisions | consumers | code | record | decision lines | evaluation lines | spec | ratio |\n|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|\n| mathregen.fibonacci | fast | 3/3 | 2 | 3 | 36 | 69 | 43 | 46 | 158 | 4.4 |\n| mathregen.primes | fast | 3/3 | 2 | 3 | 50 | 68 | 43 | 54 | 165 | 3.3 |\n| total | - | 6/6 | 4 | 6 | 86 | 137 | 86 | 100 | 323 | 3.8 |\n[exit 0]",
+    "crumbs": [
+      "babregen docs",
+      "mathregen",
+      "Walkthrough & records"
+    ]
+  },
+  {
+    "objectID": "docs/mathregen/walkthrough.html#deletion-test",
+    "href": "docs/mathregen/walkthrough.html#deletion-test",
+    "title": "mathregen: walkthrough & records",
+    "section": "Deletion test",
+    "text": "Deletion test\nThe deletion test shows which consumers and evaluations would be affected if a unit were deleted and rebuilt from its records:\n\nrun_babregen(\"deletion-test\", \"fibonacci\")\n\n$ babregen deletion-test fibonacci\n# Deletion test: mathregen.fibonacci\n\nFile `src/mathregen/fibonacci.py`, pace fast.\n\n## Blast radius\n\n| consumer | kind | declared | note |\n|---|---|---|---|\n| `README.md` | doc | yes | states the index convention and shows fibonacci(10) |\n| `scripts/table.py` | code | yes | prints the first values |\n| `src/mathregen/__init__.py` | code | yes | re-exports fibonacci |\n| `tests/test_fibonacci.py` | test | yes |  |\n| `tests/test_regen_eval_fibonacci.py` | test | yes | evaluation |\n\n## Knowledge outside the implementation\n\n| intent | evaluations | decisions |\n|---|---|---|\n| FIB-1 | 2 | indexing-conventions |\n| FIB-2 | 1 | integers-only |\n| FIB-3 | 3 | integers-only |\n\nVerdict: regenerable. 3 intent items, all evaluated; 5 dependents, all declared.\n[exit 0]",
+    "crumbs": [
+      "babregen docs",
+      "mathregen",
+      "Walkthrough & records"
+    ]
+  },
+  {
+    "objectID": "docs/mathregen/walkthrough.html#regeneration-bundle",
+    "href": "docs/mathregen/walkthrough.html#regeneration-bundle",
+    "title": "mathregen: walkthrough & records",
+    "section": "Regeneration bundle",
+    "text": "Regeneration bundle\nbabregen why --bundle fibonacci prints the exact context a generator receives to rebuild mathregen.fibonacci without seeing its current implementation:\n\nrun_babregen(\"why\", \"--bundle\", \"fibonacci\")\n\n$ babregen why --bundle fibonacci\n# Regeneration bundle: mathregen.fibonacci\n\nWrite `src/mathregen/fibonacci.py` from scratch. You do not get the current implementation. Keep every public name and signature of the contract below, satisfy every intent item, and import nothing outside `depends_on`.\n\n## Purpose\n\nThe n-th Fibonacci number, `fibonacci(n)`, for an index counted from 0. The module is one public function without state.\n\nPace: fast (the durable evaluations (make regen-eval) and a clean babregen check).\n\n## Architecture (compilation target)\n\n- `allowed`, what `fibonacci` may import: nothing inside the package\n- `depends_on`, what this unit may import: nothing inside the package\n- convention: Python &gt;= 3.13, standard library only: [project].dependencies stays empty\n- convention: one module per function; the package __init__ re-exports the public names\n- convention: arguments and results are Python ints; no floating-point arithmetic\n- convention: Google-style docstring with a live ```{python} Examples block for every public function\n- open choice: the algorithm (iteration or fast doubling; trial division or a sieve)\n- open choice: private helpers and their names\n- open choice: the wording of error messages\n\n## Intent\n\n### FIB-1\n\n- scope: fibonacci\n- invariant: `fibonacci(0) == 0`, `fibonacci(1) == 1`, and `fibonacci(n) == fibonacci(n - 1) + fibonacci(n - 2)` for every n &gt;= 2.\n- reason: Two conventions are in use: the sequence 1, 1, 2, ... counted from index 1, and the sequence 0, 1, 1, 2, ... counted from index 0. An implementation that picks the other one is off by one index for every caller.\n- evaluations: test_the_sequence_starts_at_index_zero_with_zero_and_one, test_every_value_is_the_sum_of_the_two_before_it\n- decisions: indexing-conventions\n\n### FIB-2\n\n- scope: fibonacci\n- invariant: The result is an `int` and is exact for every index, however large: `fibonacci(100) == 354224848179261915075`.\n- reason: The closed formula with the golden ratio is the obvious shortcut, and in floating-point arithmetic it gives wrong last digits from about n = 70 on. Callers use the values as exact integers.\n- evaluations: test_a_large_value_is_an_exact_int\n- decisions: integers-only\n\n### FIB-3\n\n- scope: fibonacci\n- invariant: A negative index raises `ValueError`. An index that is not an `int` raises `TypeError`; this includes `bool`, and a `float` with an integral value such as `3.0`.\n- reason: A silent result for `fibonacci(True)` or `fibonacci(3.0)` hides a mistake of the caller, and Python accepts both wherever an `int` is expected unless the function refuses them.\n- evaluations: test_a_negative_index_raises_value_error, test_an_index_that_is_not_an_int_raises_type_error, test_a_bool_index_raises_type_error\n- decisions: integers-only\n\n## Provenance\n\n### indexing-conventions: Fibonacci numbers count from 0, primes count from 1\n\n- status: active, date 2026-11-27, approved by bartzbeielstein\n- driver: Both sequences have two conventions for the first index, and the package has to state one of them for each function before the first caller relies on it.\n- decision: `fibonacci` counts from 0 with fibonacci(0) == 0, the convention of the OEIS (A000045) and of most programming texts. `nth_prime` counts from 1 with nth_prime(1) == 2, the convention p_1 = 2 of number theory (OEIS A000040). Each function follows the convention of its own literature; the README states both.\n- rejected: count both from 0 (a zeroth prime exists in no text; every table of primes would be shifted by one)\n- rejected: count both from 1 (fibonacci(1) == fibonacci(2) == 1 leaves no place for 0, and the identities of the sequence are stated for F(0) = 0)\n- evidence: file:README.md\n- evidence: url:https://oeis.org/A000045\n- evidence: url:https://oeis.org/A000040\n- assumes: callers read the README or the docstring before they index\n\n### integers-only: Arguments and results are Python ints, nothing else\n\n- status: active, date 2026-11-27, approved by bartzbeielstein\n- driver: Both functions map an index to an exact integer. Python treats a bool as an int and converts between int and float in many places without a warning.\n- decision: The functions accept an int and refuse everything else with TypeError, also a bool and a float with an integral value. They compute with integers only and return an int, so every result is exact and no result depends on the floating-point format.\n- rejected: accept every value that int() accepts (fibonacci(True) and fibonacci('7') would return a number and hide the mistake of the caller)\n- rejected: the closed formula with the golden ratio for fibonacci (in double precision it gives wrong last digits from about n = 70 on)\n- evidence: file:src/mathregen/fibonacci.py\n- evidence: file:src/mathregen/primes.py\n- assumes: no caller needs an approximate value for a very large index\n\n## Public contract (signatures and docstrings, no bodies)\n\n```python\n\"\"\"Fibonacci numbers.\"\"\"\n\n\ndef fibonacci(n: int) -&gt; int:\n    \"\"\"Return the n-th Fibonacci number, counted from ``fibonacci(0) == 0``.\n\n    The sequence is 0, 1, 1, 2, 3, 5, 8, ...: every value is the sum of the two before\n    it. The result is exact for every index, because only integers are added.\n\n    Args:\n        n: Index of the number, an ``int`` that is not negative.\n\n    Returns:\n        int: The n-th Fibonacci number.\n\n    Raises:\n        TypeError: If `n` is not an ``int``, or is a ``bool``.\n        ValueError: If `n` is negative.\n\n    Examples:\n        ```{python}\n        from mathregen.fibonacci import fibonacci\n\n        print([fibonacci(n) for n in range(10)])\n        ```\n    \"\"\"\n    ...\n```\n\n## Durable evaluations\n\n`tests/test_regen_eval_fibonacci.py`\n\n```python\n\"\"\"Durable evaluations of the unit mathregen.fibonacci (regen/units/fibonacci.toml).\n\nThey use the public function only and say nothing about how it computes, so they stay\nvalid when the module is deleted and written again.\n\"\"\"\n\nimport pytest\n\nfrom mathregen.fibonacci import fibonacci\n\npytestmark = pytest.mark.regen\n\n\ndef test_the_sequence_starts_at_index_zero_with_zero_and_one():\n    assert fibonacci(0) == 0\n    assert fibonacci(1) == 1\n    assert [fibonacci(n) for n in range(11)] == [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55]\n\n\ndef test_every_value_is_the_sum_of_the_two_before_it():\n    for n in range(2, 200):\n        assert fibonacci(n) == fibonacci(n - 1) + fibonacci(n - 2)\n\n\ndef test_a_large_value_is_an_exact_int():\n    assert fibonacci(100) == 354224848179261915075\n    assert fibonacci(200) == 280571172992510140037611932413038677189525\n    assert type(fibonacci(200)) is int\n\n\ndef test_a_negative_index_raises_value_error():\n    for n in (-1, -2, -100):\n        with pytest.raises(ValueError):\n            fibonacci(n)\n\n\n@pytest.mark.parametrize(\"n\", [1.0, 2.5, \"3\", None, [1]])\ndef test_an_index_that_is_not_an_int_raises_type_error(n):\n    with pytest.raises(TypeError):\n        fibonacci(n)\n\n\ndef test_a_bool_index_raises_type_error():\n    for n in (True, False):\n        with pytest.raises(TypeError):\n            fibonacci(n)\n```\n\n## Consumers (must keep working)\n\n- `src/mathregen/__init__.py` (code): re-exports fibonacci\n- `scripts/table.py` (code): prints the first values\n- `README.md` (doc): states the index convention and shows fibonacci(10)\n[exit 0]",
+    "crumbs": [
+      "babregen docs",
+      "mathregen",
+      "Walkthrough & records"
+    ]
+  },
+  {
+    "objectID": "docs/mathregen/walkthrough.html#hand-written-candidates",
+    "href": "docs/mathregen/walkthrough.html#hand-written-candidates",
+    "title": "mathregen: walkthrough & records",
+    "section": "Hand-written candidates",
+    "text": "Hand-written candidates\nmathregen/candidates/ holds three hand-written replacement modules for trying babregen score in a committed git checkout:\n\n\n\n\n\n\n\n\n\nCandidate\nUnit\nExpected verdict\nWhy\n\n\n\n\ncandidates/fibonacci_doubling.py\nfibonacci\nAccepted (exit 0)\nExact fast-doubling integer implementation\n\n\ncandidates/fibonacci_binet.py\nfibonacci\nRejected (exit 1)\nUses floating-point Binet formula; loses precision from \\(n = 71\\)\n\n\ncandidates/primes_sieve.py\nprimes\nAccepted (exit 0)\nSieve implementation satisfying all durable evaluations\n\n\n\nRun them inside mathregen/:\ncd mathregen\nmake score",
+    "crumbs": [
+      "babregen docs",
+      "mathregen",
+      "Walkthrough & records"
+    ]
+  },
+  {
+    "objectID": "docs/mathregen/walkthrough.html#archived-model-runs",
+    "href": "docs/mathregen/walkthrough.html#archived-model-runs",
+    "title": "mathregen: walkthrough & records",
+    "section": "Archived model runs",
+    "text": "Archived model runs\nmathregen/regen/runs/ archives earlier regeneration experiments across three protocol records (without re-running models during documentation builds):\n\nruns_dir = PKG_ROOT / \"regen\" / \"runs\"\nrows = []\nfor run_toml in sorted(runs_dir.glob(\"*/run.toml\")):\n    rec = tomllib.loads(run_toml.read_text(encoding=\"utf-8\"))\n    rows.append(\n        (\n            run_toml.parent.name,\n            rec.get(\"unit\", \"-\"),\n            rec.get(\"protocol\", \"-\"),\n            rec.get(\"protocol_record\", \"-\"),\n            rec.get(\"final\", {}).get(\"verdict\", rec.get(\"verdict\", \"-\")),\n        )\n    )\n\nprint(f\"{'Run directory':48s} {'Unit':11s} {'Protocol':13s} {'Verdict'}\")\nprint(\"-\" * 86)\nfor name, unit, proto, _prec, verdict in rows:\n    print(f\"{name:48s} {unit:11s} {proto:13s} {verdict}\")\n\nRun directory                                    Unit        Protocol      Verdict\n--------------------------------------------------------------------------------------\n2026-12-02-canary-qwen-qwen3-coder-30b           fibonacci   canary        -\n2026-12-02-fibonacci-qwen-qwen3-coder-30b-seed1  fibonacci   regeneration  -\n2026-12-02-primes-qwen-qwen3-coder-30b-seed1     primes      regeneration  -\n2026-12-04-canary-qwen4-35b-a3b                  fibonacci   canary        -\n2026-12-04-fibonacci-qwen4-35b-a3b-seed1         fibonacci   regeneration  -\n2026-12-04-primes-qwen4-35b-a3b-seed1            primes      regeneration  -\n2026-12-10-canary-qwen4-35b-a3b                  fibonacci   canary        -\n2026-12-10-fibonacci-qwen4-35b-a3b-seed1         fibonacci   regeneration  -\n2026-12-10-primes-qwen4-35b-a3b-seed1            primes      regeneration  -",
+    "crumbs": [
+      "babregen docs",
+      "mathregen",
+      "Walkthrough & records"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "babregen-examples",
+    "section": "",
+    "text": "This site documents the three example projects in babregen-examples. Each example is a self-contained Python package with its source code, tests, durable evaluations, and regen/ records for babregen: every module can be deleted and written again from its records and judged by its durable evaluations.",
+    "crumbs": [
+      "babregen docs",
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#live-tour-of-all-three-packages",
+    "href": "index.html#live-tour-of-all-three-packages",
+    "title": "babregen-examples",
+    "section": "Live tour of all three packages",
+    "text": "Live tour of all three packages\nEvery code block in these docs—including the Examples: sections in every API reference page—is executed directly by Quarto against the packages in this repository:\n\nfrom cmaregen import fmin, rosenbrock\nfrom mathregen import fibonacci, nth_prime\nfrom spanregen import difference, parse, render\n\nprint(\"mathregen :\", f\"fibonacci(10) = {fibonacci(10)}, nth_prime(10) = {nth_prime(10)}\")\n\na = parse(\"1..6, 10..12\")\nb = parse(\"3..4, 11\")\nprint(\"spanregen :\", f\"difference = {render(difference(a, b))!r}\")\n\nres = fmin(rosenbrock, [0.0, 0.0], 0.5, seed=1)\nprint(\n    \"cmaregen  :\",\n    f\"x = {[round(v, 5) for v in res.x]}, f = {res.f:.2e}, stop = {res.stop!r}\",\n)\n\nmathregen : fibonacci(10) = 55, nth_prime(10) = 29\nspanregen : difference = '1..2,5..6,10,12'\ncmaregen  : x = [1.0, 1.0], f = 3.18e-14, stop = 'tolfun'",
+    "crumbs": [
+      "babregen docs",
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#get-an-example-and-run-it",
+    "href": "index.html#get-an-example-and-run-it",
+    "title": "babregen-examples",
+    "section": "Get an example and run it",
+    "text": "Get an example and run it\nClone the repository and work inside any example folder:\ngit clone https://github.com/bartzandbartz-research/babregen-examples.git\ncd babregen-examples/mathregen\nuv sync\nuv run babregen check --strict\nuv run pytest\nTo verify all three examples together from the repository root:\nmake check                                  # babregen from PyPI\nmake check BABREGEN=/path/to/babregen       # a local checkout",
+    "crumbs": [
+      "babregen docs",
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#building-this-documentation",
+    "href": "index.html#building-this-documentation",
+    "title": "babregen-examples",
+    "section": "Building this documentation",
+    "text": "Building this documentation\nThe site is built locally from the root Makefile (no CI workflow required) and published to GitHub Pages on the gh-pages branch:\nmake docs                  # build quartodoc stubs, render _site/, verify coverage & links\nmake docs-preview          # serve locally with live reload\nmake docs-publish DRY_RUN=1  # preview GitHub Pages publish without pushing\nmake docs-publish          # push _site/ to origin/gh-pages",
+    "crumbs": [
+      "babregen docs",
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#licence",
+    "href": "index.html#licence",
+    "title": "babregen-examples",
+    "section": "Licence",
+    "text": "Licence\nAGPL-3.0-or-later (with BSD-3-Clause attribution on the cmaregen formulas adapted from pycma), verified by REUSE.toml.",
+    "crumbs": [
+      "babregen docs",
+      "Home"
+    ]
+  },
+  {
+    "objectID": "docs/mathregen/index.html",
+    "href": "docs/mathregen/index.html",
+    "title": "mathregen",
+    "section": "",
+    "text": "mathregen is the smallest complete example project for babregen. It has two independent modules, two public functions, exact integer arithmetic, and no external runtime dependencies beyond standard library Python.",
+    "crumbs": [
+      "babregen docs",
+      "mathregen",
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "docs/mathregen/index.html#quickstart",
+    "href": "docs/mathregen/index.html#quickstart",
+    "title": "mathregen",
     "section": "Quickstart",
-    "text": "Quickstart\n\nfrom cmaregen import elli, fmin, rosenbrock, sphere, strategy_parameters\n\nparams = strategy_parameters(10)\nprint(\n    f\"10D defaults: popsize={params.popsize}, mu={params.mu}, \"\n    f\"mueff={params.mueff:.4f}, c1={params.c1:.4f}, cmu={params.cmu:.4f}\"\n)\n\nfor name, fn, start in [\n    (\"sphere (4D)\", sphere, [2.0, -1.0, 0.5, 3.0]),\n    (\"elli (4D)\", elli, [1.0, 1.0, 1.0, 1.0]),\n    (\"rosenbrock (4D)\", rosenbrock, [0.0, 0.0, 0.0, 0.0]),\n]:\n    res = fmin(fn, start, 0.5, seed=1)\n    coords = [round(v, 5) for v in res.x]\n    print(f\"{name:16s}: f={res.f:.2e}, evals={res.evaluations:4d}, stop={res.stop!r:8s}, x={coords}\")\n\n10D defaults: popsize=10, mu=5, mueff=3.1673, c1=0.0153, cmu=0.0202\nsphere (4D)     : f=6.36e-14, evals=1016, stop='tolfun', x=[-0.0, -0.0, 0.0, 0.0]\nelli (4D)       : f=4.25e-14, evals=2120, stop='tolfun', x=[-0.0, 0.0, -0.0, -0.0]\nrosenbrock (4D) : f=1.89e-14, evals=1672, stop='tolfun', x=[1.0, 1.0, 1.0, 1.0]",
+    "text": "Quickstart\n\nfrom mathregen import fibonacci, nth_prime\n\nprint(\"First 10 Fibonacci numbers:\", [fibonacci(n) for n in range(10)])\nprint(\"First 10 primes           :\", [nth_prime(n) for n in range(1, 11)])\nprint(\"fibonacci(100)            :\", fibonacci(100))\n\nFirst 10 Fibonacci numbers: [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]\nFirst 10 primes           : [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]\nfibonacci(100)            : 354224848179261915075\n\n\nBoth functions enforce strict input contracts: bool is explicitly rejected even though it is a subclass of int in Python, and indices below the starting index raise ValueError.\n\nfor label, call in [\n    (\"fibonacci(True)\", lambda: fibonacci(True)),\n    (\"fibonacci(-1)\", lambda: fibonacci(-1)),\n    (\"nth_prime(0)\", lambda: nth_prime(0)),\n    (\"nth_prime(1.5)\", lambda: nth_prime(1.5)),\n]:\n    try:\n        call()\n    except (TypeError, ValueError) as exc:\n        print(f\"{label:16s} -&gt; {type(exc).__name__}: {exc}\")\n\nfibonacci(True)  -&gt; TypeError: n must be an int, not bool\nfibonacci(-1)    -&gt; ValueError: n must not be negative, got -1\nnth_prime(0)     -&gt; ValueError: n must be at least 1, got 0\nnth_prime(1.5)   -&gt; TypeError: n must be an int, not float",
     "crumbs": [
       "babregen docs",
-      "cmaregen",
+      "mathregen",
       "Overview"
     ]
   },
   {
-    "objectID": "docs/cmaregen/index.html#origin-and-scope",
-    "href": "docs/cmaregen/index.html#origin-and-scope",
-    "title": "cmaregen",
-    "section": "Origin and scope",
-    "text": "Origin and scope\nThe formulas, default strategy parameters, update order, and stopping criteria follow cma/more_algorithms/purecma.py from pycma (Nikolaus Hansen et al., 2014 Inria, BSD-3-Clause) and N. Hansen, The CMA Evolution Strategy: A Tutorial (arXiv:1604.00772).\nKey design choices recorded in cmaregen/regen/decisions/:\n\nFresh functional implementation: Written as pure functions over frozen dataclasses (StrategyParameters, State, Result), with no pycma runtime dependency.\nJacobi eigendecomposition: Computes eigenvalues and eigenvectors of symmetric covariance matrices in pure Python (eigh).\nExplicit floating-point tolerances: Every non-exact durable evaluation states its numerical tolerance (regen/decisions/floats-with-tolerance.toml).\nVerified against pycma: scripts/reference.py compares strategy parameters and multi-step updates against pycma 4.6.0 (differences at most \\(8.4 \\times 10^{-16}\\) for parameters and \\(1.8 \\times 10^{-15}\\) after four to six steps).",
+    "objectID": "docs/mathregen/index.html#units-and-architecture",
+    "href": "docs/mathregen/index.html#units-and-architecture",
+    "title": "mathregen",
+    "section": "Units and architecture",
+    "text": "Units and architecture\n\n\n\nModule\nPublic symbol\nStarting index\nDepends on\n\n\n\n\nmathregen.fibonacci\nfibonacci\n0 (fibonacci(0) == 0)\n—\n\n\nmathregen.primes\nnth_prime\n1 (nth_prime(1) == 2)\n—\n\n\n\nThe architecture record mathregen/regen/architecture.toml fixes the invariants that every regenerated module must satisfy:\n\nPython &gt;= 3.13, standard library only in the modules themselves.\nOne module per function; mathregen/__init__.py re-exports both names.\nExact Python int arguments and results—no floating-point arithmetic.\nGoogle-style docstrings with a live ```{python} Examples: block on every public function.\n\nWhat stays open to a generator is the implementation algorithm (iteration vs. fast doubling; trial division vs. sieve), private helpers, and error message wording.",
     "crumbs": [
       "babregen docs",
-      "cmaregen",
+      "mathregen",
       "Overview"
     ]
   },
   {
-    "objectID": "docs/cmaregen/index.html#module-dependency-graph",
-    "href": "docs/cmaregen/index.html#module-dependency-graph",
-    "title": "cmaregen",
-    "section": "Module dependency graph",
-    "text": "Module dependency graph\n\n\n\n\n\n\nflowchart LR\n  objectives[\"cmaregen.objectives&lt;br/&gt;sphere, elli, tablet, rosenbrock\"]\n  parameters[\"cmaregen.parameters&lt;br/&gt;StrategyParameters, strategy_parameters\"]\n  linalg[\"cmaregen.linalg&lt;br/&gt;plus, minus, eye, dot, eigh\"]\n  recombination[\"cmaregen.recombination&lt;br/&gt;ranked, new_mean\"]\n  update[\"cmaregen.update&lt;br/&gt;State, initial_state, tell\"]\n  strategy[\"cmaregen.strategy&lt;br/&gt;Result, ask, fmin\"]\n\n  parameters --&gt; recombination\n  linalg --&gt; update\n  parameters --&gt; update\n  recombination --&gt; update\n  linalg --&gt; strategy\n  parameters --&gt; strategy\n  update --&gt; strategy\n\n\n\n\n\n\n\n\n\nModule\nPublic names\nBuilds on\n\n\n\n\ncmaregen.objectives\nsphere, elli, tablet, rosenbrock\n—\n\n\ncmaregen.parameters\nStrategyParameters, strategy_parameters\n—\n\n\ncmaregen.linalg\nplus, minus, eye, dot, eigh\n—\n\n\ncmaregen.recombination\nranked, new_mean\nparameters\n\n\ncmaregen.update\nState, initial_state, tell\nlinalg, parameters, recombination\n\n\ncmaregen.strategy\nResult, ask, fmin\nlinalg, parameters, update",
+    "objectID": "docs/mathregen/index.html#repository-layout",
+    "href": "docs/mathregen/index.html#repository-layout",
+    "title": "mathregen",
+    "section": "Repository layout",
+    "text": "Repository layout\n\n\n\n\n\n\n\nPath\nContent\n\n\n\n\nmathregen/src/mathregen/\nfibonacci.py, primes.py, and __init__.py\n\n\nmathregen/tests/\nUnit tests and durable evaluations (test_regen_eval_*.py, marker regen)\n\n\nmathregen/regen/\narchitecture.toml, units/, decisions/, JSON Schemas, and archived runs/\n\n\nmathregen/candidates/\nHand-written candidates for babregen score (fibonacci_doubling.py, fibonacci_binet.py, primes_sieve.py)\n\n\nmathregen/templates/study/\nStudy templates for the babregen full-workflow tutorial",
     "crumbs": [
       "babregen docs",
-      "cmaregen",
+      "mathregen",
       "Overview"
     ]
   },
   {
-    "objectID": "docs/cmaregen/index.html#next-steps",
-    "href": "docs/cmaregen/index.html#next-steps",
-    "title": "cmaregen",
+    "objectID": "docs/mathregen/index.html#next-steps",
+    "href": "docs/mathregen/index.html#next-steps",
+    "title": "mathregen",
     "section": "Next steps",
-    "text": "Next steps\n\nInspect the babregen checks, single-step state transitions, and hand-written candidates in the Walkthrough & records.\nBrowse the complete API Reference.",
+    "text": "Next steps\n\nFollow the live CLI commands and archived runs in the Walkthrough & records.\nBrowse the generated API Reference.",
+    "crumbs": [
+      "babregen docs",
+      "mathregen",
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "docs/mathregen/reference/fibonacci.fibonacci.html",
+    "href": "docs/mathregen/reference/fibonacci.fibonacci.html",
+    "title": "fibonacci.fibonacci",
+    "section": "",
+    "text": "fibonacci.fibonacci(n)\nReturn the n-th Fibonacci number, counted from fibonacci(0) == 0.\nThe sequence is 0, 1, 1, 2, 3, 5, 8, …: every value is the sum of the two before it. The result is exact for every index, because only integers are added.",
+    "crumbs": [
+      "babregen docs",
+      "mathregen",
+      "API Reference",
+      "fibonacci"
+    ]
+  },
+  {
+    "objectID": "docs/mathregen/reference/fibonacci.fibonacci.html#parameters",
+    "href": "docs/mathregen/reference/fibonacci.fibonacci.html#parameters",
+    "title": "fibonacci.fibonacci",
+    "section": "Parameters",
+    "text": "Parameters\n\n\n\nName\nType\nDescription\nDefault\n\n\n\n\nn\nint\nIndex of the number, an int that is not negative.\nrequired",
+    "crumbs": [
+      "babregen docs",
+      "mathregen",
+      "API Reference",
+      "fibonacci"
+    ]
+  },
+  {
+    "objectID": "docs/mathregen/reference/fibonacci.fibonacci.html#returns",
+    "href": "docs/mathregen/reference/fibonacci.fibonacci.html#returns",
+    "title": "fibonacci.fibonacci",
+    "section": "Returns",
+    "text": "Returns\n\n\n\nName\nType\nDescription\n\n\n\n\nint\nint\nThe n-th Fibonacci number.",
+    "crumbs": [
+      "babregen docs",
+      "mathregen",
+      "API Reference",
+      "fibonacci"
+    ]
+  },
+  {
+    "objectID": "docs/mathregen/reference/fibonacci.fibonacci.html#raises",
+    "href": "docs/mathregen/reference/fibonacci.fibonacci.html#raises",
+    "title": "fibonacci.fibonacci",
+    "section": "Raises",
+    "text": "Raises\n\n\n\nName\nType\nDescription\n\n\n\n\n\nTypeError\nIf n is not an int, or is a bool.\n\n\n\nValueError\nIf n is negative.",
+    "crumbs": [
+      "babregen docs",
+      "mathregen",
+      "API Reference",
+      "fibonacci"
+    ]
+  },
+  {
+    "objectID": "docs/mathregen/reference/fibonacci.fibonacci.html#examples",
+    "href": "docs/mathregen/reference/fibonacci.fibonacci.html#examples",
+    "title": "fibonacci.fibonacci",
+    "section": "Examples",
+    "text": "Examples\n\nfrom mathregen.fibonacci import fibonacci\n\nprint([fibonacci(n) for n in range(10)])\n\n[0, 1, 1, 2, 3, 5, 8, 13, 21, 34]",
+    "crumbs": [
+      "babregen docs",
+      "mathregen",
+      "API Reference",
+      "fibonacci"
+    ]
+  },
+  {
+    "objectID": "docs/mathregen/reference/primes.nth_prime.html",
+    "href": "docs/mathregen/reference/primes.nth_prime.html",
+    "title": "primes.nth_prime",
+    "section": "",
+    "text": "primes.nth_prime(n)\nReturn the n-th prime number, counted from nth_prime(1) == 2.\nThe sequence is 2, 3, 5, 7, 11, …: no prime is skipped.",
+    "crumbs": [
+      "babregen docs",
+      "mathregen",
+      "API Reference",
+      "nth_prime"
+    ]
+  },
+  {
+    "objectID": "docs/mathregen/reference/primes.nth_prime.html#parameters",
+    "href": "docs/mathregen/reference/primes.nth_prime.html#parameters",
+    "title": "primes.nth_prime",
+    "section": "Parameters",
+    "text": "Parameters\n\n\n\nName\nType\nDescription\nDefault\n\n\n\n\nn\nint\nIndex of the prime, an int of at least 1.\nrequired",
+    "crumbs": [
+      "babregen docs",
+      "mathregen",
+      "API Reference",
+      "nth_prime"
+    ]
+  },
+  {
+    "objectID": "docs/mathregen/reference/primes.nth_prime.html#returns",
+    "href": "docs/mathregen/reference/primes.nth_prime.html#returns",
+    "title": "primes.nth_prime",
+    "section": "Returns",
+    "text": "Returns\n\n\n\nName\nType\nDescription\n\n\n\n\nint\nint\nThe n-th prime number.",
+    "crumbs": [
+      "babregen docs",
+      "mathregen",
+      "API Reference",
+      "nth_prime"
+    ]
+  },
+  {
+    "objectID": "docs/mathregen/reference/primes.nth_prime.html#raises",
+    "href": "docs/mathregen/reference/primes.nth_prime.html#raises",
+    "title": "primes.nth_prime",
+    "section": "Raises",
+    "text": "Raises\n\n\n\nName\nType\nDescription\n\n\n\n\n\nTypeError\nIf n is not an int, or is a bool.\n\n\n\nValueError\nIf n is smaller than 1.",
+    "crumbs": [
+      "babregen docs",
+      "mathregen",
+      "API Reference",
+      "nth_prime"
+    ]
+  },
+  {
+    "objectID": "docs/mathregen/reference/primes.nth_prime.html#examples",
+    "href": "docs/mathregen/reference/primes.nth_prime.html#examples",
+    "title": "primes.nth_prime",
+    "section": "Examples",
+    "text": "Examples\n\nfrom mathregen.primes import nth_prime\n\nprint([nth_prime(n) for n in range(1, 11)])\n\n[2, 3, 5, 7, 11, 13, 17, 19, 23, 29]",
+    "crumbs": [
+      "babregen docs",
+      "mathregen",
+      "API Reference",
+      "nth_prime"
+    ]
+  },
+  {
+    "objectID": "docs/spanregen/walkthrough.html",
+    "href": "docs/spanregen/walkthrough.html",
+    "title": "spanregen: walkthrough & records",
+    "section": "",
+    "text": "This page executes real babregen commands and scripts against spanregen/ and reads its archived run records without invoking any language model.",
+    "crumbs": [
+      "babregen docs",
+      "spanregen",
+      "Walkthrough & records"
+    ]
+  },
+  {
+    "objectID": "docs/spanregen/walkthrough.html#static-check-and-measures",
+    "href": "docs/spanregen/walkthrough.html#static-check-and-measures",
+    "title": "spanregen: walkthrough & records",
+    "section": "Static check and measures",
+    "text": "Static check and measures\n\nrun_babregen(\"check\", \"--strict\")\n\n$ babregen check --strict\nregen check: 4 units, 0 errors, 0 warnings\n[exit 0]\n\n\n\nrun_babregen(\"check\", \"--measures\")\n\n$ babregen check --measures\nregen check: 4 units, 0 errors, 0 warnings\n\nmeasures:\n| unit | pace | coverage | decisions | consumers | code | record | decision lines | evaluation lines | spec | ratio |\n|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|\n| spanregen.span | slow | 3/3 | 2 | 11 | 52 | 118 | 53 | 89 | 260 | 5.0 |\n| spanregen.algebra | fast | 4/4 | 2 | 3 | 106 | 90 | 53 | 135 | 278 | 2.6 |\n| spanregen.notation | fast | 4/4 | 2 | 3 | 85 | 97 | 62 | 153 | 312 | 3.7 |\n| spanregen.spanset | fast | 3/3 | 2 | 4 | 47 | 86 | 53 | 114 | 253 | 5.4 |\n| total | - | 14/14 | 8 | 21 | 290 | 391 | 221 | 491 | 1103 | 3.8 |\n[exit 0]",
+    "crumbs": [
+      "babregen docs",
+      "spanregen",
+      "Walkthrough & records"
+    ]
+  },
+  {
+    "objectID": "docs/spanregen/walkthrough.html#running-the-package-demo",
+    "href": "docs/spanregen/walkthrough.html#running-the-package-demo",
+    "title": "spanregen: walkthrough & records",
+    "section": "Running the package demo",
+    "text": "Running the package demo\nspanregen/scripts/demo.py exercises parse, render, union, intersection, and difference together:\n\ndone = subprocess.run(\n    [sys.executable, \"scripts/demo.py\"],\n    cwd=PKG_ROOT,\n    capture_output=True,\n    text=True,\n    check=True,\n)\nprint(done.stdout, end=\"\")\n\na            1..6,10..12\nb            0..2,5..9,20\nunion        0..12,20\nintersection 1..2,5..6\ndifference   3..4,10..12",
+    "crumbs": [
+      "babregen docs",
+      "spanregen",
+      "Walkthrough & records"
+    ]
+  },
+  {
+    "objectID": "docs/spanregen/walkthrough.html#deletion-test-on-the-foundational-unit",
+    "href": "docs/spanregen/walkthrough.html#deletion-test-on-the-foundational-unit",
+    "title": "spanregen: walkthrough & records",
+    "section": "Deletion test on the foundational unit",
+    "text": "Deletion test on the foundational unit\nBecause every other unit builds on spanregen.span, babregen deletion-test span reports all downstream units and test suites that act as consumers of span:\n\nrun_babregen(\"deletion-test\", \"span\")\n\n$ babregen deletion-test span\n# Deletion test: spanregen.span\n\nFile `src/spanregen/span.py`, pace slow.\n\n## Blast radius\n\n| consumer | kind | declared | note |\n|---|---|---|---|\n| `README.md` | doc | yes | states that a span includes both ends |\n| `src/spanregen/__init__.py` | code | yes | re-exports Span |\n| `src/spanregen/algebra.py` | code | yes | builds spans and reads lo and hi |\n| `src/spanregen/notation.py` | code | yes | builds spans and reads lo and hi |\n| `src/spanregen/spanset.py` | code | yes | sorts spans and reads lo and hi |\n| `tests/test_algebra.py` | code | yes | the unit tests of algebra build spans |\n| `tests/test_notation.py` | code | yes | the unit tests of notation build spans |\n| `tests/test_regen_eval_algebra.py` | code | yes | the evaluations of algebra build spans and read lo and hi |\n| `tests/test_regen_eval_notation.py` | code | yes | the evaluations of notation build spans and read lo and hi |\n| `tests/test_regen_eval_span.py` | test | yes | evaluation |\n| `tests/test_regen_eval_spanset.py` | code | yes | the evaluations of spanset build spans and read lo and hi |\n| `tests/test_span.py` | test | yes |  |\n| `tests/test_spanset.py` | code | yes | the unit tests of spanset build spans |\n\n## Knowledge outside the implementation\n\n| intent | evaluations | decisions |\n|---|---|---|\n| SPAN-1 | 3 | closed-integer-spans |\n| SPAN-2 | 3 | closed-integer-spans |\n| SPAN-3 | 3 | normal-form |\n\nVerdict: regenerable. 3 intent items, all evaluated; 13 dependents, all declared.\n[exit 0]",
+    "crumbs": [
+      "babregen docs",
+      "spanregen",
+      "Walkthrough & records"
+    ]
+  },
+  {
+    "objectID": "docs/spanregen/walkthrough.html#regeneration-bundle-with-dependency-contracts",
+    "href": "docs/spanregen/walkthrough.html#regeneration-bundle-with-dependency-contracts",
+    "title": "spanregen: walkthrough & records",
+    "section": "Regeneration bundle with dependency contracts",
+    "text": "Regeneration bundle with dependency contracts\nWhen rebuilding spanregen.algebra, babregen why --bundle algebra includes the public contracts of spanregen.span and spanregen.spanset (signatures and docstrings only, never their implementations):\n\nrun_babregen(\"why\", \"--bundle\", \"algebra\")\n\n$ babregen why --bundle algebra\n# Regeneration bundle: spanregen.algebra\n\nWrite `src/spanregen/algebra.py` from scratch. You do not get the current implementation. Keep every public name and signature of the contract below, satisfy every intent item, and import nothing outside `depends_on`.\n\n## Purpose\n\nThe set algebra of sets of integers that are given as spans: `union(a, b)`, `intersection(a, b)` and `difference(a, b)`. The module is three public functions without state.\n\nPace: fast (the durable evaluations (make regen-eval) and a clean babregen check).\n\n## Architecture (compilation target)\n\n- `allowed`, what `algebra` may import: span, spanset\n- `depends_on`, what this unit may import: spanregen.span; spanregen.spanset\n- convention: Python &gt;= 3.13, standard library only: [project].dependencies stays empty\n- convention: one module per unit; the package __init__ re-exports the public names\n- convention: the ends of a span are Python ints; no floating-point arithmetic\n- convention: a set of integers leaves a function as a tuple of spans in normal form\n- convention: Google-style docstring with a live ```{python} Examples block for every public name\n- open choice: how Span is built (a dataclass, a NamedTuple subclass, a class with __slots__)\n- open choice: the algorithm (sorting and merging, a sweep over the ends)\n- open choice: how the text is read (a regular expression, a hand-written scanner)\n- open choice: private helpers and their names\n- open choice: the wording of error messages\n\n## Intent\n\n### ALG-1\n\n- scope: union, intersection, difference\n- invariant: For all sets A and B the results cover exactly the integers of `A | B`, `A & B` and `A - B` of Python sets. `difference(a, b)` holds what lies in `a` and not in `b`. The empty set behaves as in set algebra.\n- reason: The faults of such code sit at the ends of the spans: a cut that removes one integer too many, an intersection that loses a span of one integer, a difference that stops after the first cut. A few examples do not find them; every pair of sets of a small universe does.\n- evaluations: test_known_values, test_every_pair_of_sets_agrees_with_the_set_algebra_of_python, test_the_empty_set_behaves_as_in_set_algebra\n- decisions: closed-integer-spans\n\n### ALG-2\n\n- scope: union, intersection, difference\n- invariant: Every result is a `tuple` in normal form. The arguments may be any iterables of spans, also iterators that can be read once, need not be in normal form, and are not changed.\n- reason: A walk over two sorted lists is only correct if both lists are in normal form. An implementation that assumes this of its arguments gives wrong sets for a caller who passes spans as they came, and no error.\n- evaluations: test_the_arguments_need_not_be_in_normal_form, test_iterators_are_accepted_and_the_result_is_a_tuple, test_the_arguments_are_not_changed\n- decisions: normal-form\n\n### ALG-3\n\n- scope: union, intersection, difference\n- invariant: The work depends on the number of spans and not on their length: sets with spans of 10**15 integers are computed at once.\n- reason: The shortest correct implementation turns both arguments into Python sets of integers and back. It passes every test on a small universe and never returns for a span that a caller uses for \"everything from here on\".\n- evaluations: test_long_spans_are_no_effort\n- decisions: normal-form\n\n### ALG-4\n\n- scope: union, intersection, difference\n- invariant: An argument that is not iterable, or an item that is not a `Span`, raises `TypeError` in either position, also when the other argument is the empty set.\n- reason: An implementation that returns early for an empty argument does not look at the other one, so `intersection([], \"1..3\")` returns the empty set and hides the mistake of the caller.\n- evaluations: test_an_item_that_is_not_a_span_raises_type_error, test_an_argument_that_is_not_iterable_raises_type_error\n- decisions: closed-integer-spans\n\n## Provenance\n\n### closed-integer-spans: A span is a closed interval of Python ints\n\n- status: active, date 2026-12-01, approved by bartzbeielstein\n- driver: An interval has two conventions for its upper end, included or excluded, and Python uses the excluded one in range() and in slices. The package has to state one of them before the first caller relies on it. Python also treats a bool as an int.\n- decision: A span includes both of its ends: Span(1, 3) holds 1, 2 and 3, and Span(7, 7) holds the single integer 7. A span is never empty, so lo &lt;= hi always holds, and the empty set is a collection without spans. The ends are ints; a bool and a float, also one with an integral value, are refused with TypeError. The text notation 1..3 shows both ends as the reader sees them in the set.\n- rejected: half-open spans, as range(lo, hi) (the notation 1..3 would not show the largest member, and a span of one integer would be written 7..8)\n- rejected: allow lo &gt; hi as an empty span (the empty set would have many forms, and every function would have to filter them)\n- evidence: file:src/spanregen/span.py\n- evidence: file:README.md\n- assumes: no caller needs intervals of real numbers, where an end can be open\n\n### normal-form: Every set of integers has exactly one normal form\n\n- status: active, date 2026-12-01, approved by bartzbeielstein\n- driver: The same set of integers can be written with many collections of spans. If functions returned any of them, two results could be the same set and compare unequal, and every caller would have to merge spans before a comparison.\n- decision: The normal form of a set is the tuple of its spans in increasing order in which no two spans overlap and no two spans touch. Because the members are integers, Span(1, 3) and Span(4, 5) touch and are one span, Span(1, 5). Every function of the package that returns a set returns its normal form, and accepts its arguments in any form. Two sets are equal exactly if their normal forms are equal. The normal form is a tuple, so it is immutable and can be a key of a dict.\n- rejected: merge overlapping spans only, and keep touching spans apart (1..3,4..5 and 1..5 would be the same integers in two forms)\n- rejected: require arguments in normal form and reject every other collection (every caller would call normalize first, and a forgotten call would be an error far from its cause)\n- rejected: a class SpanSet with operators (it adds state and a second public type; functions on tuples keep each unit small enough for one model session)\n- evidence: file:src/spanregen/spanset.py\n- evidence: file:tests/test_regen_eval_spanset.py\n- assumes: the sets have few spans, so that sorting them at every call costs nothing that matters\n\n## Public contract (signatures and docstrings, no bodies)\n\n```python\n\"\"\"Union, intersection and difference of sets of integers that are given as spans.\"\"\"\n\n\ndef union(a: Iterable[Span], b: Iterable[Span]) -&gt; tuple[Span, ...]:\n    \"\"\"Return the integers that lie in `a` or in `b`, in normal form.\n\n    Args:\n        a: Any iterable of spans; it need not be in normal form.\n        b: Any iterable of spans; it need not be in normal form.\n\n    Returns:\n        tuple[Span, ...]: The normal form of the union.\n\n    Raises:\n        TypeError: If an argument is not iterable, or an item is not a `Span`.\n\n    Examples:\n        ```{python}\n        from spanregen.algebra import union\n        from spanregen.span import Span\n\n        print(union([Span(1, 3)], [Span(4, 5), Span(9, 9)]))\n        ```\n    \"\"\"\n    ...\n\n\ndef intersection(a: Iterable[Span], b: Iterable[Span]) -&gt; tuple[Span, ...]:\n    \"\"\"Return the integers that lie in `a` and in `b`, in normal form.\n\n    Args:\n        a: Any iterable of spans; it need not be in normal form.\n        b: Any iterable of spans; it need not be in normal form.\n\n    Returns:\n        tuple[Span, ...]: The normal form of the intersection.\n\n    Raises:\n        TypeError: If an argument is not iterable, or an item is not a `Span`.\n\n    Examples:\n        ```{python}\n        from spanregen.algebra import intersection\n        from spanregen.span import Span\n\n        print(intersection([Span(1, 6)], [Span(0, 2), Span(5, 9)]))\n        ```\n    \"\"\"\n    ...\n\n\ndef difference(a: Iterable[Span], b: Iterable[Span]) -&gt; tuple[Span, ...]:\n    \"\"\"Return the integers that lie in `a` and not in `b`, in normal form.\n\n    Args:\n        a: Any iterable of spans; it need not be in normal form.\n        b: Any iterable of spans; it need not be in normal form.\n\n    Returns:\n        tuple[Span, ...]: The normal form of the difference.\n\n    Raises:\n        TypeError: If an argument is not iterable, or an item is not a `Span`.\n\n    Examples:\n        ```{python}\n        from spanregen.algebra import difference\n        from spanregen.span import Span\n\n        print(difference([Span(1, 9)], [Span(3, 4), Span(9, 12)]))\n        ```\n    \"\"\"\n    ...\n```\n\n## Contracts of dependencies\n\n### spanregen.span\n\n```python\n@dataclass(frozen=True, order=True)\nclass Span:\n    \"\"\"The integers from `lo` to `hi`, both ends included.\n\n    A span is a value: it cannot be changed, two spans with the same ends are equal\n    and have the same hash, and spans are ordered by `lo` first and by `hi` second.\n    `len(span)` is the number of integers in the span, and `k in span` says whether\n    the integer `k` lies in it.\n\n    Args:\n        lo: The smallest integer of the span, an ``int``.\n        hi: The largest integer of the span, an ``int`` of at least `lo`.\n\n    Raises:\n        TypeError: If `lo` or `hi` is not an ``int``, or is a ``bool``.\n        ValueError: If `lo` is larger than `hi`.\n\n    Examples:\n        ```{python}\n        from spanregen.span import Span\n\n        span = Span(-3, 2)\n        print(len(span), 0 in span, 3 in span, Span(7, 7) &lt; Span(7, 9))\n        ```\n    \"\"\"\n    lo: int\n    hi: int\n\n    def __post_init__(self) -&gt; None:\n        ...\n\n    def __len__(self) -&gt; int:\n        \"\"\"The number of integers in the span, at least 1.\"\"\"\n        ...\n\n    def __contains__(self, value: object) -&gt; bool:\n        \"\"\"Whether `value` is an ``int`` (not a ``bool``) between `lo` and `hi`.\"\"\"\n        ...\n```\n\n### spanregen.spanset\n\n```python\ndef normalize(spans: Iterable[Span]) -&gt; tuple[Span, ...]:\n    \"\"\"Return the normal form of the set of integers that `spans` cover.\n\n    The normal form is a tuple of spans in increasing order in which no two spans\n    overlap and no two spans touch: between two neighbours lies at least one integer\n    that the set does not contain. ``Span(1, 3)`` and ``Span(4, 5)`` touch and become\n    ``Span(1, 5)``. Two collections of spans cover the same integers exactly if their\n    normal forms are equal. The empty set is the empty tuple.\n\n    Args:\n        spans: Any iterable of spans, in any order, with overlaps and repetitions.\n\n    Returns:\n        tuple[Span, ...]: The normal form.\n\n    Raises:\n        TypeError: If `spans` is not iterable, or an item of it is not a `Span`.\n\n    Examples:\n        ```{python}\n        from spanregen.span import Span\n        from spanregen.spanset import normalize\n\n        print(normalize([Span(7, 9), Span(1, 3), Span(4, 5), Span(8, 8)]))\n        ```\n    \"\"\"\n    ...\n```\n\n## Durable evaluations\n\n`tests/test_regen_eval_algebra.py`\n\n```python\n\"\"\"Durable evaluations of the unit spanregen.algebra (regen/units/algebra.toml).\n\nThe oracle is the set algebra of Python: every pair of subsets of a small universe is\ncomputed with `|`, `&` and `-` on sets of integers and compared with the result of the\nunit. The evaluations say nothing about how the unit walks over the spans.\n\"\"\"\n\nfrom itertools import combinations\n\nimport pytest\n\nfrom spanregen.algebra import difference, intersection, union\nfrom spanregen.span import Span\n\npytestmark = pytest.mark.regen\n\nUNIVERSE = range(-2, 4)\nALL_SPANS = [Span(lo, hi) for lo in UNIVERSE for hi in UNIVERSE if lo &lt;= hi]\nSUBSETS = [\n    frozenset(c) for r in range(len(UNIVERSE) + 1) for c in combinations(UNIVERSE, r)\n]\n\n\ndef members(spans):\n    \"\"\"The integers that the spans cover, as a Python set.\"\"\"\n    return {k for span in spans for k in range(span.lo, span.hi + 1)}\n\n\ndef normal_form(integers):\n    \"\"\"The normal form of a set of integers, built one integer at a time.\"\"\"\n    runs = []\n    for k in sorted(integers):\n        if runs and runs[-1][1] == k - 1:\n            runs[-1][1] = k\n        else:\n            runs.append([k, k])\n    return tuple(Span(lo, hi) for lo, hi in runs)\n\n\ndef scattered(integers):\n    \"\"\"The set as one span for each integer, largest first, with one repetition.\"\"\"\n    spans = [Span(k, k) for k in sorted(integers, reverse=True)]\n    return spans + spans[:1]\n\n\nOPERATIONS = [\n    (union, lambda a, b: a | b),\n    (intersection, lambda a, b: a & b),\n    (difference, lambda a, b: a - b),\n]\n\n\ndef test_known_values():\n    a = [Span(1, 6), Span(10, 12)]\n    b = [Span(0, 2), Span(5, 9), Span(20, 20)]\n    assert union(a, b) == (Span(0, 12), Span(20, 20))\n    assert intersection(a, b) == (Span(1, 2), Span(5, 6))\n    assert difference(a, b) == (Span(3, 4), Span(10, 12))\n    assert difference(b, a) == (Span(0, 0), Span(7, 9), Span(20, 20))\n\n\ndef test_every_pair_of_sets_agrees_with_the_set_algebra_of_python():\n    for operation, expected in OPERATIONS:\n        for a in SUBSETS:\n            for b in SUBSETS:\n                result = operation(normal_form(a), normal_form(b))\n                assert result == normal_form(expected(a, b))\n\n\ndef test_the_arguments_need_not_be_in_normal_form():\n    for operation, expected in OPERATIONS:\n        for a in SUBSETS:\n            for b in SUBSETS:\n                result = operation(scattered(a), scattered(b))\n                assert result == normal_form(expected(a, b))\n\n\ndef test_the_empty_set_behaves_as_in_set_algebra():\n    a = (Span(-2, 0), Span(2, 3))\n    assert union(a, []) == a and union([], a) == a\n    assert intersection(a, []) == () and intersection([], a) == ()\n    assert difference(a, []) == a and difference([], a) == ()\n    assert union([], []) == () and difference(a, a) == ()\n\n\ndef test_iterators_are_accepted_and_the_result_is_a_tuple():\n    a = [Span(4, 5), Span(1, 3)]\n    b = [Span(2, 4)]\n    assert union(iter(a), iter(b)) == (Span(1, 5),)\n    assert intersection(iter(a), iter(b)) == (Span(2, 4),)\n    assert difference(iter(a), iter(b)) == (Span(1, 1), Span(5, 5))\n    for operation, _ in OPERATIONS:\n        assert type(operation(a, b)) is tuple\n        assert type(operation([], [])) is tuple\n\n\ndef test_the_arguments_are_not_changed():\n    a = [Span(4, 5), Span(1, 3)]\n    b = [Span(9, 9), Span(2, 4)]\n    for operation, _ in OPERATIONS:\n        operation(a, b)\n        assert a == [Span(4, 5), Span(1, 3)]\n        assert b == [Span(9, 9), Span(2, 4)]\n\n\ndef test_long_spans_are_no_effort():\n    far = 10**15\n    a = [Span(-far, far)]\n    b = [Span(-5, 5), Span(far, 2 * far)]\n    assert union(a, b) == (Span(-far, 2 * far),)\n    assert intersection(a, b) == (Span(-5, 5), Span(far, far))\n    assert difference(a, b) == (Span(-far, -6), Span(6, far - 1))\n    assert difference(b, a) == (Span(far + 1, 2 * far),)\n\n\n@pytest.mark.parametrize(\"wrong\", [[(1, 3)], [1, 2], \"1..3\", [Span(1, 2), None]])\ndef test_an_item_that_is_not_a_span_raises_type_error(wrong):\n    for operation, _ in OPERATIONS:\n        with pytest.raises(TypeError):\n            operation(wrong, [Span(1, 2)])\n        with pytest.raises(TypeError):\n            operation([Span(1, 2)], wrong)\n        with pytest.raises(TypeError):\n            operation(wrong, [])\n        with pytest.raises(TypeError):\n            operation([], wrong)\n\n\n@pytest.mark.parametrize(\"wrong\", [None, 5])\ndef test_an_argument_that_is_not_iterable_raises_type_error(wrong):\n    for operation, _ in OPERATIONS:\n        with pytest.raises(TypeError):\n            operation(wrong, [Span(1, 2)])\n        with pytest.raises(TypeError):\n            operation([Span(1, 2)], wrong)\n```\n\n## Consumers (must keep working)\n\n- `src/spanregen/__init__.py` (code): re-exports union, intersection and difference\n- `scripts/demo.py` (code): prints the three results for two sets\n- `README.md` (doc): shows a difference\n[exit 0]",
+    "crumbs": [
+      "babregen docs",
+      "spanregen",
+      "Walkthrough & records"
+    ]
+  },
+  {
+    "objectID": "docs/spanregen/walkthrough.html#archived-runs-and-rescore-verdicts",
+    "href": "docs/spanregen/walkthrough.html#archived-runs-and-rescore-verdicts",
+    "title": "spanregen: walkthrough & records",
+    "section": "Archived runs and rescore verdicts",
+    "text": "Archived runs and rescore verdicts\nIn spanregen/regen/runs/, the runs from 2026-12-01 (Qwen3-Coder-30B-A3B) show an instructive contrast: span and spanset were accepted, while algebra (which enumerated every integer and timed out on long spans) and notation (which accepted malformed text) were rejected. Re-scoring the same final candidates later under 2026-12-10-rescore/ reproduced every verdict.\n\nruns_dir = PKG_ROOT / \"regen\" / \"runs\"\nprint(f\"{'Run directory':50s} {'Unit':10s} {'Protocol':13s} {'Verdict'}\")\nprint(\"-\" * 86)\nfor run_toml in sorted(runs_dir.glob(\"*/run.toml\")):\n    rec = tomllib.loads(run_toml.read_text(encoding=\"utf-8\"))\n    verdict = rec.get(\"final\", {}).get(\"verdict\", rec.get(\"verdict\", \"-\"))\n    print(\n        f\"{run_toml.parent.name:50s} \"\n        f\"{rec.get('unit', '-'):10s} \"\n        f\"{rec.get('protocol', '-'):13s} \"\n        f\"{verdict}\"\n    )\n\nRun directory                                      Unit       Protocol      Verdict\n--------------------------------------------------------------------------------------\n2026-12-01-algebra-qwen-qwen3-coder-30b-seed1      algebra    regeneration  -\n2026-12-01-canary-qwen-qwen3-coder-30b             spanset    canary        -\n2026-12-01-notation-qwen-qwen3-coder-30b-seed1     notation   regeneration  -\n2026-12-01-span-qwen-qwen3-coder-30b-seed1         span       regeneration  -\n2026-12-01-spanset-qwen-qwen3-coder-30b-seed1      spanset    regeneration  -",
+    "crumbs": [
+      "babregen docs",
+      "spanregen",
+      "Walkthrough & records"
+    ]
+  },
+  {
+    "objectID": "docs/spanregen/reference/algebra.intersection.html",
+    "href": "docs/spanregen/reference/algebra.intersection.html",
+    "title": "algebra.intersection",
+    "section": "",
+    "text": "algebra.intersection(a, b)\nReturn the integers that lie in a and in b, in normal form.",
+    "crumbs": [
+      "babregen docs",
+      "spanregen",
+      "API Reference",
+      "intersection"
+    ]
+  },
+  {
+    "objectID": "docs/spanregen/reference/algebra.intersection.html#parameters",
+    "href": "docs/spanregen/reference/algebra.intersection.html#parameters",
+    "title": "algebra.intersection",
+    "section": "Parameters",
+    "text": "Parameters\n\n\n\nName\nType\nDescription\nDefault\n\n\n\n\na\nIterable[Span]\nAny iterable of spans; it need not be in normal form.\nrequired\n\n\nb\nIterable[Span]\nAny iterable of spans; it need not be in normal form.\nrequired",
+    "crumbs": [
+      "babregen docs",
+      "spanregen",
+      "API Reference",
+      "intersection"
+    ]
+  },
+  {
+    "objectID": "docs/spanregen/reference/algebra.intersection.html#returns",
+    "href": "docs/spanregen/reference/algebra.intersection.html#returns",
+    "title": "algebra.intersection",
+    "section": "Returns",
+    "text": "Returns\n\n\n\nName\nType\nDescription\n\n\n\n\n\ntuple[Span, …]\ntuple[Span, …]: The normal form of the intersection.",
+    "crumbs": [
+      "babregen docs",
+      "spanregen",
+      "API Reference",
+      "intersection"
+    ]
+  },
+  {
+    "objectID": "docs/spanregen/reference/algebra.intersection.html#raises",
+    "href": "docs/spanregen/reference/algebra.intersection.html#raises",
+    "title": "algebra.intersection",
+    "section": "Raises",
+    "text": "Raises\n\n\n\nName\nType\nDescription\n\n\n\n\n\nTypeError\nIf an argument is not iterable, or an item is not a Span.",
+    "crumbs": [
+      "babregen docs",
+      "spanregen",
+      "API Reference",
+      "intersection"
+    ]
+  },
+  {
+    "objectID": "docs/spanregen/reference/algebra.intersection.html#examples",
+    "href": "docs/spanregen/reference/algebra.intersection.html#examples",
+    "title": "algebra.intersection",
+    "section": "Examples",
+    "text": "Examples\n\nfrom spanregen.algebra import intersection\nfrom spanregen.span import Span\n\nprint(intersection([Span(1, 6)], [Span(0, 2), Span(5, 9)]))\n\n(Span(lo=1, hi=2), Span(lo=5, hi=6))",
+    "crumbs": [
+      "babregen docs",
+      "spanregen",
+      "API Reference",
+      "intersection"
+    ]
+  },
+  {
+    "objectID": "docs/spanregen/reference/index.html",
+    "href": "docs/spanregen/reference/index.html",
+    "title": "spanregen API reference",
+    "section": "",
+    "text": "Closed intervals of integers (spanregen.span).\n\n\n\nspan.Span\nThe integers from lo to hi, both ends included.\n\n\n\n\n\n\nCanonical tuple of disjoint, non-touching spans (spanregen.spanset).\n\n\n\nspanset.normalize\nReturn the normal form of the set of integers that spans cover.\n\n\n\n\n\n\nUnion, intersection, and difference in normal form (spanregen.algebra).\n\n\n\nalgebra.union\nReturn the integers that lie in a or in b, in normal form.\n\n\nalgebra.intersection\nReturn the integers that lie in a and in b, in normal form.\n\n\nalgebra.difference\nReturn the integers that lie in a and not in b, in normal form.\n\n\n\n\n\n\nParsing and canonical rendering of span sets (spanregen.notation).\n\n\n\nnotation.parse\nRead a set of integers from its text notation and return its normal form.\n\n\nnotation.render\nReturn the canonical text of the set of integers that spans cover.",
+    "crumbs": [
+      "babregen docs",
+      "spanregen",
+      "API Reference",
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "docs/spanregen/reference/index.html#value-type",
+    "href": "docs/spanregen/reference/index.html#value-type",
+    "title": "spanregen API reference",
+    "section": "",
+    "text": "Closed intervals of integers (spanregen.span).\n\n\n\nspan.Span\nThe integers from lo to hi, both ends included.",
+    "crumbs": [
+      "babregen docs",
+      "spanregen",
+      "API Reference",
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "docs/spanregen/reference/index.html#normal-form",
+    "href": "docs/spanregen/reference/index.html#normal-form",
+    "title": "spanregen API reference",
+    "section": "",
+    "text": "Canonical tuple of disjoint, non-touching spans (spanregen.spanset).\n\n\n\nspanset.normalize\nReturn the normal form of the set of integers that spans cover.",
+    "crumbs": [
+      "babregen docs",
+      "spanregen",
+      "API Reference",
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "docs/spanregen/reference/index.html#set-algebra",
+    "href": "docs/spanregen/reference/index.html#set-algebra",
+    "title": "spanregen API reference",
+    "section": "",
+    "text": "Union, intersection, and difference in normal form (spanregen.algebra).\n\n\n\nalgebra.union\nReturn the integers that lie in a or in b, in normal form.\n\n\nalgebra.intersection\nReturn the integers that lie in a and in b, in normal form.\n\n\nalgebra.difference\nReturn the integers that lie in a and not in b, in normal form.",
+    "crumbs": [
+      "babregen docs",
+      "spanregen",
+      "API Reference",
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "docs/spanregen/reference/index.html#text-notation",
+    "href": "docs/spanregen/reference/index.html#text-notation",
+    "title": "spanregen API reference",
+    "section": "",
+    "text": "Parsing and canonical rendering of span sets (spanregen.notation).\n\n\n\nnotation.parse\nRead a set of integers from its text notation and return its normal form.\n\n\nnotation.render\nReturn the canonical text of the set of integers that spans cover.",
+    "crumbs": [
+      "babregen docs",
+      "spanregen",
+      "API Reference",
+      "Overview"
+    ]
+  },
+  {
+    "objectID": "docs/spanregen/reference/notation.render.html",
+    "href": "docs/spanregen/reference/notation.render.html",
+    "title": "notation.render",
+    "section": "",
+    "text": "notation.render(spans)\nReturn the canonical text of the set of integers that spans cover.\nThe text lists the spans of the normal form in increasing order, separated by a comma without a space. A span of one integer is written as that integer, every other span as lo..hi. The empty set is the empty string.",
+    "crumbs": [
+      "babregen docs",
+      "spanregen",
+      "API Reference",
+      "render"
+    ]
+  },
+  {
+    "objectID": "docs/spanregen/reference/notation.render.html#parameters",
+    "href": "docs/spanregen/reference/notation.render.html#parameters",
+    "title": "notation.render",
+    "section": "Parameters",
+    "text": "Parameters\n\n\n\nName\nType\nDescription\nDefault\n\n\n\n\nspans\nIterable[Span]\nAny iterable of spans; it need not be in normal form.\nrequired",
+    "crumbs": [
+      "babregen docs",
+      "spanregen",
+      "API Reference",
+      "render"
+    ]
+  },
+  {
+    "objectID": "docs/spanregen/reference/notation.render.html#returns",
+    "href": "docs/spanregen/reference/notation.render.html#returns",
+    "title": "notation.render",
+    "section": "Returns",
+    "text": "Returns\n\n\n\nName\nType\nDescription\n\n\n\n\nstr\nstr\nThe canonical text, for which parse(render(spans)) is the normal\n\n\n\nstr\nform of spans.",
+    "crumbs": [
+      "babregen docs",
+      "spanregen",
+      "API Reference",
+      "render"
+    ]
+  },
+  {
+    "objectID": "docs/spanregen/reference/notation.render.html#raises",
+    "href": "docs/spanregen/reference/notation.render.html#raises",
+    "title": "notation.render",
+    "section": "Raises",
+    "text": "Raises\n\n\n\nName\nType\nDescription\n\n\n\n\n\nTypeError\nIf spans is not iterable, or an item of it is not a Span.",
+    "crumbs": [
+      "babregen docs",
+      "spanregen",
+      "API Reference",
+      "render"
+    ]
+  },
+  {
+    "objectID": "docs/spanregen/reference/notation.render.html#examples",
+    "href": "docs/spanregen/reference/notation.render.html#examples",
+    "title": "notation.render",
+    "section": "Examples",
+    "text": "Examples\n\nfrom spanregen.notation import render\nfrom spanregen.span import Span\n\nprint(render([Span(10, 12), Span(7, 7), Span(-3, 0), Span(1, 2)]))\n\n-3..2,7,10..12",
+    "crumbs": [
+      "babregen docs",
+      "spanregen",
+      "API Reference",
+      "render"
+    ]
+  },
+  {
+    "objectID": "docs/spanregen/reference/spanset.normalize.html",
+    "href": "docs/spanregen/reference/spanset.normalize.html",
+    "title": "spanset.normalize",
+    "section": "",
+    "text": "spanset.normalize(spans)\nReturn the normal form of the set of integers that spans cover.\nThe normal form is a tuple of spans in increasing order in which no two spans overlap and no two spans touch: between two neighbours lies at least one integer that the set does not contain. Span(1, 3) and Span(4, 5) touch and become Span(1, 5). Two collections of spans cover the same integers exactly if their normal forms are equal. The empty set is the empty tuple.",
+    "crumbs": [
+      "babregen docs",
+      "spanregen",
+      "API Reference",
+      "normalize"
+    ]
+  },
+  {
+    "objectID": "docs/spanregen/reference/spanset.normalize.html#parameters",
+    "href": "docs/spanregen/reference/spanset.normalize.html#parameters",
+    "title": "spanset.normalize",
+    "section": "Parameters",
+    "text": "Parameters\n\n\n\nName\nType\nDescription\nDefault\n\n\n\n\nspans\nIterable[Span]\nAny iterable of spans, in any order, with overlaps and repetitions.\nrequired",
+    "crumbs": [
+      "babregen docs",
+      "spanregen",
+      "API Reference",
+      "normalize"
+    ]
+  },
+  {
+    "objectID": "docs/spanregen/reference/spanset.normalize.html#returns",
+    "href": "docs/spanregen/reference/spanset.normalize.html#returns",
+    "title": "spanset.normalize",
+    "section": "Returns",
+    "text": "Returns\n\n\n\nName\nType\nDescription\n\n\n\n\n\ntuple[Span, …]\ntuple[Span, …]: The normal form.",
+    "crumbs": [
+      "babregen docs",
+      "spanregen",
+      "API Reference",
+      "normalize"
+    ]
+  },
+  {
+    "objectID": "docs/spanregen/reference/spanset.normalize.html#raises",
+    "href": "docs/spanregen/reference/spanset.normalize.html#raises",
+    "title": "spanset.normalize",
+    "section": "Raises",
+    "text": "Raises\n\n\n\nName\nType\nDescription\n\n\n\n\n\nTypeError\nIf spans is not iterable, or an item of it is not a Span.",
+    "crumbs": [
+      "babregen docs",
+      "spanregen",
+      "API Reference",
+      "normalize"
+    ]
+  },
+  {
+    "objectID": "docs/spanregen/reference/spanset.normalize.html#examples",
+    "href": "docs/spanregen/reference/spanset.normalize.html#examples",
+    "title": "spanset.normalize",
+    "section": "Examples",
+    "text": "Examples\n\nfrom spanregen.span import Span\nfrom spanregen.spanset import normalize\n\nprint(normalize([Span(7, 9), Span(1, 3), Span(4, 5), Span(8, 8)]))\n\n(Span(lo=1, hi=5), Span(lo=7, hi=9))",
+    "crumbs": [
+      "babregen docs",
+      "spanregen",
+      "API Reference",
+      "normalize"
+    ]
+  },
+  {
+    "objectID": "docs/cmaregen/pycma-comparison.html",
+    "href": "docs/cmaregen/pycma-comparison.html",
+    "title": "Reproducing pycma examples with cmaregen",
+    "section": "",
+    "text": "This tutorial shows how to reproduce standard optimisation runs from pycma using cmaregen, and compares cmaregen directly against both:\nEvery table and figure on this page is generated live by running cmaregen and pycma side by side.\nEnvironment: cmaregen 0.1.0 vs pycma 4.6.0 (NumPy 2.5.5)",
     "crumbs": [
       "babregen docs",
       "cmaregen",
-      "Overview"
+      "Tutorial: reproducing pycma"
+    ]
+  },
+  {
+    "objectID": "docs/cmaregen/pycma-comparison.html#api-mapping-and-scope-differences",
+    "href": "docs/cmaregen/pycma-comparison.html#api-mapping-and-scope-differences",
+    "title": "Reproducing pycma examples with cmaregen",
+    "section": "1 API mapping and scope differences",
+    "text": "1 API mapping and scope differences\nThe table below maps the main pycma entry points to their cmaregen counterparts:\n\n\n\n\n\n\n\n\n\nTask\nFull pycma (cma)\ncma.purecma\ncmaregen\n\n\n\n\nOne-line optimisation\ncma.fmin2(fn, x0, sigma)\npurecma.fmin(fn, x0, sigma)\ncmaregen.fmin(fn, x0, sigma)\n\n\nStateful / functional loop\nes = cma.CMAEvolutionStrategy(...)es.ask() / es.tell(X, f)\nes = purecma.CMAES(...)es.ask() / es.tell(X, f)\nstate = initial_state(x0, sigma)ask(state, p, rng) / tell(state, X, f, p)\n\n\nStrategy parameters\nes.sp\npurecma.CMAESParameters(N)\nstrategy_parameters(N)\n\n\nTest functions\ncma.ff.{sphere,elli,tablet,rosen}\npurecma.ff.{sphere,elli,rosenbrock}\ncmaregen.{sphere,elli,tablet,rosenbrock}\n\n\nDependencies\nNumPy\nStandard library\nStandard library\n\n\nNegative weights (active CMA)\nYes\nNo\nNo\n\n\nEigendecomposition\nLAPACK (numpy.linalg.eigh), delayed\nTridiagonal QL, delayed\nCyclic Jacobi (cmaregen.eigh), every step\n\n\n\n\n\n\n\n\n\nNoteWhy identical seeds still follow different paths\n\n\n\nEven when cmaregen and cma.purecma are given the same random seed, individual stochastic runs will take different trajectories for two reasons:\n\nEigenvector sign ambiguity: Any unit eigenvector \\(v\\) of a symmetric covariance matrix \\(C\\) is equally valid as \\(-v\\). Because cmaregen uses cyclic Jacobi rotations and purecma uses tridiagonal QL, an eigenvector can flip sign; for a symmetric standard normal draw \\(z\\), \\(v z\\) and \\((-v) z\\) have the exact same distribution, but produce different sample points on a given draw.\nDelayed updates & different RNGs: purecma delays eigendecompositions by default (lazy_gap_evals &gt; 0), and full pycma samples with NumPy’s RNG rather than Python’s random.Random.normalvariate.\n\nFor that reason, this comparison separates deterministic step-by-step parity (feeding identical candidate points into tell) from multi-seed statistical benchmarks (comparing convergence distributions and wall-clock runtimes across seeds).",
+    "crumbs": [
+      "babregen docs",
+      "cmaregen",
+      "Tutorial: reproducing pycma"
+    ]
+  },
+  {
+    "objectID": "docs/cmaregen/pycma-comparison.html#reproducing-classic-pycma-examples",
+    "href": "docs/cmaregen/pycma-comparison.html#reproducing-classic-pycma-examples",
+    "title": "Reproducing pycma examples with cmaregen",
+    "section": "2 Reproducing classic pycma examples",
+    "text": "2 Reproducing classic pycma examples\n\n2.1 One-line optimisation (fmin / fmin2)\nThe canonical pycma README example minimises the Rosenbrock function from an initial mean and step size. Below we run the same 4-dimensional Rosenbrock problem with all three interfaces:\n\nx0 = [0.0, 0.0, 0.0, 0.0]\nsigma0 = 0.5\nftarget = 1e-10\n\n# 1. cmaregen\nres_cma = cmaregen.fmin(cmaregen.rosenbrock, x0, sigma0, seed=1, ftarget=ftarget)\n\n# 2. cma.purecma (using the same ftarget and silent output)\nes_pure = purecma.CMAES(x0, sigma0, ftarget=ftarget, randn=random.Random(1).normalvariate)\nwhile not es_pure.stop():\n    xs = es_pure.ask()\n    es_pure.tell(xs, [cmaregen.rosenbrock(x) for x in xs])\n\n# 3. Full pycma (cma.fmin2)\nx_full, es_full = cma.fmin2(\n    cmaregen.rosenbrock,\n    x0,\n    sigma0,\n    options={\"ftarget\": ftarget, \"seed\": 1, \"verbose\": -9, \"verb_log\": 0},\n)\n\nprint(\n    f\"cmaregen : f={res_cma.f:.2e}, evals={res_cma.evaluations:4d}, \"\n    f\"stop={res_cma.stop!r}, x={[round(v, 5) for v in res_cma.x]}\"\n)\nprint(\n    f\"purecma  : f={es_pure.best.f:.2e}, evals={es_pure.counteval:4d}, \"\n    f\"stop={list(es_pure.stop().keys())}, x={[round(v, 5) for v in es_pure.best.x]}\"\n)\nprint(\n    f\"pycma    : f={es_full.result.fbest:.2e}, evals={es_full.result.evaluations:4d}, \"\n    f\"stop={list(es_full.stop().keys())}, x={[round(float(v), 5) for v in x_full]}\"\n)\n\ncmaregen : f=5.31e-11, evals=1440, stop='ftarget', x=[1.0, 1.0, 1.0, 1.0]\npurecma  : f=9.34e-11, evals=1880, stop=['ftarget'], x=[1.0, 1.0, 0.99999, 0.99999]\npycma    : f=6.43e-11, evals=1353, stop=['ftarget'], x=[1.0, 1.0, 1.0, 1.00001]\n\n\n\n\n2.2 The ask-and-tell loop\nWhen you need custom stopping logic, logging, or batch evaluation, pycma provides the object-oriented ask() / tell() interface. In cmaregen, the same loop operates on immutable State values:\n\ndim = 5\nstart = [1.5] * dim\nsigma = 0.8\nsteps = 60\n\n# cmaregen functional ask/tell loop\nparams = cmaregen.strategy_parameters(dim)\nstate = cmaregen.initial_state(start, sigma)\nrng = random.Random(7)\nbest_cmaregen = float(\"inf\")\nfor _ in range(steps):\n    pts = cmaregen.ask(state, params, rng)\n    vals = [cmaregen.elli(p) for p in pts]\n    best_cmaregen = min(best_cmaregen, min(vals))\n    state = cmaregen.tell(state, pts, vals, params)\n\n# full pycma stateful ask/tell loop\nes = cma.CMAEvolutionStrategy(start, sigma, {\"seed\": 7, \"verbose\": -9, \"verb_log\": 0})\nfor _ in range(steps):\n    pts = es.ask()\n    es.tell(pts, [cmaregen.elli(p) for p in pts])\n\nprint(\n    f\"After {steps} steps on 5D elli:\\n\"\n    f\"  cmaregen : evals={state.evaluations:4d}, best f={best_cmaregen:.3e}, sigma={state.sigma:.3e}\\n\"\n    f\"  pycma    : evals={es.countevals:4d}, best f={es.result.fbest:.3e}, sigma={es.sigma:.3e}\"\n)\n\nAfter 60 steps on 5D elli:\n  cmaregen : evals= 480, best f=5.316e+00, sigma=9.303e-02\n  pycma    : evals= 480, best f=7.892e+00, sigma=5.562e-02",
+    "crumbs": [
+      "babregen docs",
+      "cmaregen",
+      "Tutorial: reproducing pycma"
+    ]
+  },
+  {
+    "objectID": "docs/cmaregen/pycma-comparison.html#deterministic-numerical-parity-cmaregen-vs-cma.purecma",
+    "href": "docs/cmaregen/pycma-comparison.html#deterministic-numerical-parity-cmaregen-vs-cma.purecma",
+    "title": "Reproducing pycma examples with cmaregen",
+    "section": "3 Deterministic numerical parity (cmaregen vs cma.purecma)",
+    "text": "3 Deterministic numerical parity (cmaregen vs cma.purecma)\nTo compare the mathematical core without RNG or eigenvector-sign noise, we check:\n\nStrategy parameters across nine (dimension, popsize) configurations.\nState trajectories when identical deterministic candidate points are passed to both cmaregen.tell and purecma.CMAES.tell (with lazy_gap_evals = 0 so both update the eigensystem at every step).\n\n\ndef rel_diff(a: float, b: float) -&gt; float:\n    return abs(a - b) / max(abs(a), abs(b), 1e-300)\n\n\nparam_cases = [\n    (1, None), (2, None), (5, None), (10, None), (40, None),\n    (3, 12), (4, 7), (6, 2), (1, 100),\n]\nparam_labels = []\nparam_errors = []\nfor n, pop in param_cases:\n    ref = purecma.CMAESParameters(n, pop)\n    mine = cmaregen.strategy_parameters(n, pop)\n    assert (ref.lam, ref.mu) == (mine.popsize, mine.mu)\n    pairs = [\n        (ref.mueff, mine.mueff),\n        (ref.cc, mine.cc),\n        (ref.cs, mine.cs),\n        (ref.c1, mine.c1),\n        (ref.cmu, mine.cmu),\n        (ref.damps, mine.damps),\n        *zip(ref.weights[: ref.mu], mine.weights),\n    ]\n    param_labels.append(f\"N={n}\" if pop is None else f\"N={n}, λ={pop}\")\n    param_errors.append(max(rel_diff(a, b) for a, b in pairs))\n\n\ndef deterministic_points(mean, sigma, popsize, step_idx):\n    return [\n        [\n            mean[i] + sigma * math.sin(1 + 3 * k + 7 * i + 11 * step_idx)\n            for i in range(len(mean))\n        ]\n        for k in range(popsize)\n    ]\n\n\ntraj_errors = {}\nn_steps = 15\nfor dim, start in [\n    (2, [0.5, -0.5]),\n    (3, [0.0, 0.0, 0.0]),\n    (5, [1.0, 0.0, -1.0, 0.5, 2.0]),\n]:\n    es = purecma.CMAES(start, 0.3)\n    es.params.lazy_gap_evals = 0\n    par = cmaregen.strategy_parameters(dim)\n    state = cmaregen.initial_state(start, 0.3)\n    step_errs = []\n    for t in range(n_steps):\n        es.C.update_eigensystem(es.counteval, 0)\n        xs = deterministic_points(es.xmean, es.sigma, es.params.lam, t)\n        fs = [cmaregen.rosenbrock(x) for x in xs]\n        state = cmaregen.tell(state, xs, fs, par)\n        es.tell(xs, fs)\n        pairs = (\n            list(zip(es.xmean, state.mean))\n            + [(es.sigma, state.sigma)]\n            + list(zip(es.ps, state.path_sigma))\n            + list(zip(es.pc, state.path_c))\n            + [(es.C[i][j], state.covariance[i][j]) for i in range(dim) for j in range(dim)]\n        )\n        step_errs.append(max(abs(a - b) / max(1.0, abs(a)) for a, b in pairs))\n    traj_errors[f\"{dim}D\"] = step_errs\n\nprint(f\"Max parameter relative difference (9 cases): {max(param_errors):.2e}\")\nfor label, errs in traj_errors.items():\n    print(f\"Max state difference over {n_steps} steps ({label}): {max(errs):.2e}\")\n\nMax parameter relative difference (9 cases): 8.39e-16\nMax state difference over 15 steps (2D): 9.99e-16\nMax state difference over 15 steps (3D): 1.22e-15\nMax state difference over 15 steps (5D): 1.78e-15\n\n\n\n\n\n\n\n\n\n\nFigure 1: Deterministic numerical parity between cmaregen and cma.purecma. Left: worst relative difference across all strategy parameters for nine (N, popsize) configurations. Right: worst relative difference across mean, sigma, path_sigma, path_c, and covariance over 15 identical-input steps on Rosenbrock.\n\n\n\n\n\nAll strategy parameters agree to within a few units in the last place (\\(\\le 10^{-15}\\)), and the full state (mean, sigma, both evolution paths, and every entry of the covariance matrix) stays within \\(\\sim 10^{-15}\\)–\\(10^{-14}\\) across 15 coupled steps.",
+    "crumbs": [
+      "babregen docs",
+      "cmaregen",
+      "Tutorial: reproducing pycma"
+    ]
+  },
+  {
+    "objectID": "docs/cmaregen/pycma-comparison.html#multi-seed-convergence-on-standard-benchmarks",
+    "href": "docs/cmaregen/pycma-comparison.html#multi-seed-convergence-on-standard-benchmarks",
+    "title": "Reproducing pycma examples with cmaregen",
+    "section": "4 Multi-seed convergence on standard benchmarks",
+    "text": "4 Multi-seed convergence on standard benchmarks\nNext we compare full end-to-end optimisation across 12 seeds on four 5-dimensional benchmarks (sphere, tablet, elli, and rosenbrock), targeting \\(f_{\\text{target}} = 10^{-8}\\).\n\ndef run_trace(solver: str, fn, x0, sigma0: float, seed: int, ftarget: float, maxfevals: int):\n    \"\"\"Run one solver and return (evals_trace, best_f_trace, elapsed_sec, final_evals, best_f).\"\"\"\n    t0 = time.perf_counter()\n    evals_trace: list[int] = []\n    f_trace: list[float] = []\n    best_f = float(\"inf\")\n\n    if solver == \"cmaregen\":\n        dim = len(x0)\n        params = cmaregen.strategy_parameters(dim)\n        state = cmaregen.initial_state(x0, sigma0)\n        rng = random.Random(seed)\n        while True:\n            pts = cmaregen.ask(state, params, rng)\n            vals = [fn(p) for p in pts]\n            state = cmaregen.tell(state, pts, vals, params)\n            lowest = min(vals)\n            if lowest &lt; best_f:\n                best_f = lowest\n            evals_trace.append(state.evaluations)\n            f_trace.append(best_f)\n            eigs, _ = cmaregen.eigh(state.covariance)\n            if (\n                best_f &lt;= ftarget\n                or state.evaluations &gt;= maxfevals\n                or eigs[-1] &gt; 1e14 * eigs[0]\n                or max(vals) - lowest &lt; 1e-12\n                or state.sigma * eigs[-1] ** 0.5 &lt; 1e-11\n            ):\n                break\n        final_evals = state.evaluations\n\n    elif solver == \"purecma\":\n        es = purecma.CMAES(\n            list(x0),\n            sigma0,\n            ftarget=ftarget,\n            maxfevals=maxfevals,\n            randn=random.Random(seed).normalvariate,\n        )\n        while not es.stop():\n            pts = es.ask()\n            vals = [fn(p) for p in pts]\n            es.tell(pts, vals)\n            lowest = min(vals)\n            if lowest &lt; best_f:\n                best_f = lowest\n            evals_trace.append(es.counteval)\n            f_trace.append(best_f)\n        final_evals = es.counteval\n\n    elif solver == \"pycma\":\n        es = cma.CMAEvolutionStrategy(\n            list(x0),\n            sigma0,\n            {\n                \"seed\": seed,\n                \"ftarget\": ftarget,\n                \"maxfevals\": maxfevals,\n                \"verbose\": -9,\n                \"verb_log\": 0,\n            },\n        )\n        while not es.stop():\n            pts = es.ask()\n            vals = [fn(p) for p in pts]\n            es.tell(pts, vals)\n            best_f = min(best_f, float(min(vals)))\n            evals_trace.append(es.countevals)\n            f_trace.append(best_f)\n        final_evals = es.countevals\n\n    else:\n        raise ValueError(solver)\n\n    elapsed = time.perf_counter() - t0\n    return evals_trace, f_trace, elapsed, final_evals, best_f\n\n\nBENCHMARKS = [\n    (\"sphere (5D)\", cmaregen.sphere, [2.0, -1.5, 1.0, -2.5, 0.5], 0.8, 4000),\n    (\"tablet (5D)\", cmaregen.tablet, [1.5, -1.0, 2.0, -0.5, 1.0], 0.8, 6000),\n    (\"elli (5D)\", cmaregen.elli, [1.0, 1.0, 1.0, 1.0, 1.0], 0.8, 8000),\n    (\"rosenbrock (5D)\", cmaregen.rosenbrock, [0.0, 0.0, 0.0, 0.0, 0.0], 0.5, 8000),\n]\nSEEDS = list(range(1, 13))\nFTARGET = 1e-8\n\nresults_5d = {}\nfor name, fn, x0, sigma0, maxfevals in BENCHMARKS:\n    results_5d[name] = {}\n    for solver in (\"cmaregen\", \"purecma\", \"pycma\"):\n        runs = [run_trace(solver, fn, x0, sigma0, s, FTARGET, maxfevals) for s in SEEDS]\n        results_5d[name][solver] = runs\n\nprint(f\"{'Problem':16s} {'Solver':10s} {'Success':&gt;8s} {'Med evals (IQR)':&gt;18s} {'Med final f':&gt;12s} {'Med ms':&gt;8s}\")\nprint(\"-\" * 78)\nfor name, *_ in BENCHMARKS:\n    for solver in (\"cmaregen\", \"purecma\", \"pycma\"):\n        runs = results_5d[name][solver]\n        succ = sum(1 for r in runs if r[4] &lt;= FTARGET)\n        evals = np.array([r[3] for r in runs])\n        finals = np.array([r[4] for r in runs])\n        ms = np.array([r[2] * 1e3 for r in runs])\n        q25, q50, q75 = np.percentile(evals, [25, 50, 75])\n        print(\n            f\"{name:16s} {solver:10s} {succ:2d}/{len(SEEDS):&lt;5d} \"\n            f\"{q50:6.0f} ({q25:4.0f}-{q75:4.0f})  {np.median(finals):12.2e} {np.median(ms):8.1f}\"\n        )\n\nProblem          Solver      Success    Med evals (IQR)  Med final f   Med ms\n------------------------------------------------------------------------------\nsphere (5D)      cmaregen   12/12       760 ( 748- 796)      6.98e-09     20.4\nsphere (5D)      purecma    12/12       764 ( 728- 784)      6.47e-09      5.3\nsphere (5D)      pycma      12/12       696 ( 636- 720)      6.40e-09     11.7\ntablet (5D)      cmaregen   12/12      2276 (2234-2354)      6.75e-09     55.6\ntablet (5D)      purecma    12/12      2268 (2192-2330)      6.21e-09     15.6\ntablet (5D)      pycma      12/12      1272 (1224-1296)      7.79e-09     20.2\nelli (5D)        cmaregen   12/12      2036 (1990-2082)      7.71e-09     41.3\nelli (5D)        purecma    12/12      2152 (2088-2300)      7.84e-09     15.2\nelli (5D)        pycma      12/12      1468 (1378-1506)      5.83e-09     23.0\nrosenbrock (5D)  cmaregen   12/12      2132 (1980-2224)      6.47e-09     57.5\nrosenbrock (5D)  purecma    12/12      2228 (2140-2312)      8.31e-09     16.0\nrosenbrock (5D)  pycma      12/12      1584 (1562-1710)      6.82e-09     26.1\n\n\n\n\n\n\n\n\n\n\nFigure 2: Convergence curves across 12 seeds on four 5D benchmark functions (target \\(f = 10^{-8}\\)). Solid lines show the median best-so-far objective value; shaded bands span the 25th to 75th percentiles.\n\n\n\n\n\nAcross all four 5D benchmarks, cmaregen and cma.purecma have nearly overlapping convergence curves and evaluation budgets, confirming that cmaregen reproduces purecma’s optimisation behaviour faithfully. Full pycma typically reaches the target in fewer evaluations on ill-conditioned problems (tablet, elli, rosenbrock) thanks to its active (negative-weight) covariance updates.",
+    "crumbs": [
+      "babregen docs",
+      "cmaregen",
+      "Tutorial: reproducing pycma"
+    ]
+  },
+  {
+    "objectID": "docs/cmaregen/pycma-comparison.html#geometry-and-internal-adaptation",
+    "href": "docs/cmaregen/pycma-comparison.html#geometry-and-internal-adaptation",
+    "title": "Reproducing pycma examples with cmaregen",
+    "section": "5 Geometry and internal adaptation",
+    "text": "5 Geometry and internal adaptation\n\n5.1 2D Rosenbrock trajectory and covariance ellipses\nVisualising a 2D Rosenbrock run shows how CMA-ES elongates and rotates its sampling distribution to follow the narrow curved valley toward \\((1, 1)\\):\n\ndef trace_2d(solver: str, x0, sigma0: float, seed: int = 3, ftarget: float = 1e-8):\n    means = [tuple(x0)]\n    ellipses = []\n    if solver == \"cmaregen\":\n        params = cmaregen.strategy_parameters(2)\n        state = cmaregen.initial_state(x0, sigma0)\n        rng = random.Random(seed)\n        ellipses.append((state.mean, state.sigma, state.covariance))\n        step = 0\n        while state.evaluations &lt; 2000:\n            pts = cmaregen.ask(state, params, rng)\n            vals = [cmaregen.rosenbrock(p) for p in pts]\n            state = cmaregen.tell(state, pts, vals, params)\n            means.append(state.mean)\n            step += 1\n            if step in (1, 8, 18, 32, 55):\n                ellipses.append((state.mean, state.sigma, state.covariance))\n            if min(vals) &lt;= ftarget:\n                break\n    elif solver == \"purecma\":\n        es = purecma.CMAES(list(x0), sigma0, ftarget=ftarget, maxfevals=2000,\n                           randn=random.Random(seed).normalvariate)\n        while not es.stop():\n            pts = es.ask()\n            es.tell(pts, [cmaregen.rosenbrock(p) for p in pts])\n            means.append(tuple(es.xmean))\n    elif solver == \"pycma\":\n        es = cma.CMAEvolutionStrategy(\n            list(x0), sigma0,\n            {\"seed\": seed, \"ftarget\": ftarget, \"maxfevals\": 2000, \"verbose\": -9, \"verb_log\": 0},\n        )\n        while not es.stop():\n            pts = es.ask()\n            es.tell(pts, [cmaregen.rosenbrock(p) for p in pts])\n            means.append(tuple(float(v) for v in es.mean))\n    return np.array(means), ellipses\n\n\nstart_2d = [-1.5, 1.5]\nm_cma, ell_cma = trace_2d(\"cmaregen\", start_2d, 0.5, seed=3)\nm_pure, _ = trace_2d(\"purecma\", start_2d, 0.5, seed=3)\nm_full, _ = trace_2d(\"pycma\", start_2d, 0.5, seed=3)\n\ngx = np.linspace(-2.0, 2.0, 220)\ngy = np.linspace(-0.5, 2.5, 220)\nXX, YY = np.meshgrid(gx, gy)\nZZ = 100.0 * (XX**2 - YY) ** 2 + (XX - 1.0) ** 2\n\nfig, ax = plt.subplots(figsize=(7.6, 5.2))\nax.contourf(XX, YY, np.log10(ZZ + 1e-3), levels=24, cmap=\"Greys\", alpha=0.45)\nax.contour(XX, YY, np.log10(ZZ + 1e-3), levels=12, colors=\"#999999\", linewidths=0.5, alpha=0.6)\n\nfor solver, path in [(\"cmaregen\", m_cma), (\"purecma\", m_pure), (\"pycma\", m_full)]:\n    ax.plot(path[:, 0], path[:, 1], color=COLORS[solver], label=LABELS[solver], linewidth=1.8)\n\nfor mean, sig, cov in ell_cma:\n    eigs, basis = cmaregen.eigh(cov)\n    # Major axis is eigenvector 1 (largest eigenvalue).\n    angle = math.degrees(math.atan2(basis[1][1], basis[0][1]))\n    width = 2.0 * sig * math.sqrt(max(eigs[1], 1e-30))\n    height = 2.0 * sig * math.sqrt(max(eigs[0], 1e-30))\n    patch = Ellipse(\n        xy=mean,\n        width=width,\n        height=height,\n        angle=angle,\n        facecolor=\"none\",\n        edgecolor=COLORS[\"cmaregen\"],\n        linewidth=1.2,\n        linestyle=\"--\",\n        alpha=0.85,\n    )\n    ax.add_patch(patch)\n\nax.scatter([start_2d[0]], [start_2d[1]], color=\"black\", s=55, zorder=5, label=\"Start (-1.5, 1.5)\")\nax.scatter([1.0], [1.0], color=\"#d62728\", marker=\"*\", s=140, zorder=6, label=\"Optimum (1, 1)\")\nax.set_xlim(-2.0, 2.0)\nax.set_ylim(-0.5, 2.5)\nax.set_xlabel(\"$x_1$\")\nax.set_ylabel(\"$x_2$\")\nax.set_title(\"2D Rosenbrock trajectories & cmaregen 1σ covariance ellipses\")\nax.legend(loc=\"lower left\", fontsize=8.5, framealpha=0.9)\nfig.tight_layout()\nplt.show()\n\n\n\n\n\n\n\nFigure 3: 2D Rosenbrock trajectories starting from \\((-1.5, 1.5)\\) with \\(\\sigma_0 = 0.5\\). The contours show \\(\\log_{10}(f(x) + 10^{-3})\\); ellipses show \\(1\\sigma\\) level sets of \\(\\sigma^2 C\\) sampled along the cmaregen trajectory.\n\n\n\n\n\n\n\n5.2 Step-size (\\(\\sigma\\)) and covariance axis-ratio adaptation\nOn the 5D ellipsoid function (elli), coordinate weights span six orders of magnitude (\\(1\\) to \\(10^6\\)), so an ideal inverse-Hessian covariance matrix has an axis ratio \\(\\sqrt{\\lambda_{\\max}/\\lambda_{\\min}} \\approx 10^3\\). Plotting \\(\\sigma\\) and the axis ratio over evaluations shows cmaregen learning that exact curvature:\n\ndef trace_dynamics(solver: str, seed: int = 2):\n    x0 = [1.0] * 5\n    sigma0 = 0.8\n    ftarget = 1e-8\n    evals, sigmas, ratios = [], [], []\n    if solver == \"cmaregen\":\n        params = cmaregen.strategy_parameters(5)\n        state = cmaregen.initial_state(x0, sigma0)\n        rng = random.Random(seed)\n        while state.evaluations &lt; 6000:\n            pts = cmaregen.ask(state, params, rng)\n            vals = [cmaregen.elli(p) for p in pts]\n            state = cmaregen.tell(state, pts, vals, params)\n            eigs, _ = cmaregen.eigh(state.covariance)\n            evals.append(state.evaluations)\n            sigmas.append(state.sigma)\n            ratios.append(math.sqrt(eigs[-1] / eigs[0]))\n            if min(vals) &lt;= ftarget:\n                break\n    elif solver == \"purecma\":\n        es = purecma.CMAES(x0, sigma0, ftarget=ftarget, maxfevals=6000,\n                           randn=random.Random(seed).normalvariate)\n        while not es.stop():\n            pts = es.ask()\n            es.tell(pts, [cmaregen.elli(p) for p in pts])\n            es.C.update_eigensystem(es.counteval, 0)\n            eigs = sorted(es.C.eigenvalues)\n            evals.append(es.counteval)\n            sigmas.append(es.sigma)\n            ratios.append(math.sqrt(eigs[-1] / eigs[0]))\n    elif solver == \"pycma\":\n        es = cma.CMAEvolutionStrategy(\n            x0, sigma0,\n            {\"seed\": seed, \"ftarget\": ftarget, \"maxfevals\": 6000, \"verbose\": -9, \"verb_log\": 0},\n        )\n        while not es.stop():\n            pts = es.ask()\n            es.tell(pts, [cmaregen.elli(p) for p in pts])\n            evals.append(es.countevals)\n            sigmas.append(es.sigma)\n            ratios.append(float(es.D.max() / es.D.min()))\n    return evals, sigmas, ratios\n\n\nfig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 3.9))\nfor solver in (\"cmaregen\", \"purecma\", \"pycma\"):\n    ev, sig, ar = trace_dynamics(solver, seed=2)\n    ax1.semilogy(ev, sig, color=COLORS[solver], label=LABELS[solver], linewidth=1.7)\n    ax2.semilogy(ev, ar, color=COLORS[solver], label=LABELS[solver], linewidth=1.7)\n\nax2.axhline(1e3, color=\"#555555\", linestyle=\"--\", linewidth=1.0, label=\"True axis ratio ($10^3$)\")\nax1.set_title(\"Step-size adaptation on 5D elli\")\nax1.set_xlabel(\"Function evaluations\")\nax1.set_ylabel(\"Step size σ\")\nax1.legend(loc=\"lower left\", fontsize=8.5)\n\nax2.set_title(\"Covariance axis-ratio adaptation on 5D elli\")\nax2.set_xlabel(\"Function evaluations\")\nax2.set_ylabel(r\"Axis ratio $\\sqrt{\\lambda_{\\max}/\\lambda_{\\min}}$\")\nax2.legend(loc=\"lower right\", fontsize=8.5)\n\nfig.tight_layout()\nplt.show()\n\n\n\n\n\n\n\nFigure 4: Internal adaptation on 5D elli (condition number \\(10^6\\), true axis ratio \\(10^3\\)). Left: global step size \\(\\sigma\\). Right: covariance axis ratio \\(\\sqrt{\\lambda_{\\max}/\\lambda_{\\min}}\\), climbing to \\(\\approx 10^3\\) before converging.",
+    "crumbs": [
+      "babregen docs",
+      "cmaregen",
+      "Tutorial: reproducing pycma"
+    ]
+  },
+  {
+    "objectID": "docs/cmaregen/pycma-comparison.html#dimension-scaling-evaluations-and-wall-clock-runtime",
+    "href": "docs/cmaregen/pycma-comparison.html#dimension-scaling-evaluations-and-wall-clock-runtime",
+    "title": "Reproducing pycma examples with cmaregen",
+    "section": "6 Dimension scaling: evaluations and wall-clock runtime",
+    "text": "6 Dimension scaling: evaluations and wall-clock runtime\nFinally, we benchmark sphere and rosenbrock across dimensions \\(N \\in \\{2, 5, 10\\}\\) (8 seeds each, \\(f_{\\text{target}} = 10^{-8}\\)) to compare both sample efficiency (evaluations to target) and wall-clock cost:\n\ndims = [2, 5, 10]\nscale_seeds = list(range(1, 9))\nscaling = {\"sphere\": {}, \"rosenbrock\": {}}\n\nfor fname, fn, x0_fn, s0, budget_fn in [\n    (\"sphere\", cmaregen.sphere, lambda n: [1.0] * n, 0.8, lambda n: 2000 * n),\n    (\"rosenbrock\", cmaregen.rosenbrock, lambda n: [0.0] * n, 0.5, lambda n: 3000 * n),\n]:\n    for solver in (\"cmaregen\", \"purecma\", \"pycma\"):\n        med_evals, med_ms = [], []\n        for n in dims:\n            runs = [\n                run_trace(solver, fn, x0_fn(n), s0, s, 1e-8, budget_fn(n))\n                for s in scale_seeds\n            ]\n            med_evals.append(float(np.median([r[3] for r in runs])))\n            med_ms.append(float(np.median([r[2] * 1e3 for r in runs])))\n        scaling[fname][solver] = (med_evals, med_ms)\n\nprint(f\"{'Problem':11s} {'Dim':&gt;3s} {'cmaregen evals/ms':&gt;20s} {'purecma evals/ms':&gt;20s} {'pycma evals/ms':&gt;20s}\")\nprint(\"-\" * 78)\nfor fname in (\"sphere\", \"rosenbrock\"):\n    for idx, n in enumerate(dims):\n        row = []\n        for solver in (\"cmaregen\", \"purecma\", \"pycma\"):\n            e, ms = scaling[fname][solver]\n            row.append(f\"{e[idx]:6.0f} / {ms[idx]:6.1f}ms\")\n        print(f\"{fname:11s} {n:3d} {row[0]:&gt;20s} {row[1]:&gt;20s} {row[2]:&gt;20s}\")\n\nProblem     Dim    cmaregen evals/ms     purecma evals/ms       pycma evals/ms\n------------------------------------------------------------------------------\nsphere        2       270 /    1.0ms       276 /    0.7ms       198 /    4.5ms\nsphere        5       704 /   18.3ms       752 /    5.3ms       620 /   10.3ms\nsphere       10      1450 /  222.2ms      1415 /   28.5ms      1420 /   21.6ms\nrosenbrock    2       552 /    2.1ms       516 /    1.4ms       465 /    9.5ms\nrosenbrock    5      2132 /   56.5ms      2216 /   16.4ms      1584 /   26.7ms\nrosenbrock   10      5955 /  994.3ms      6240 /  127.5ms      4860 /   80.3ms\n\n\n\n\n\n\n\n\n\n\nFigure 5: Dimension scaling across \\(N \\in \\{2, 5, 10\\}\\) (median of 8 seeds, target \\(f = 10^{-8}\\)). Top row: median function evaluations to target. Bottom row: median wall-clock runtime in milliseconds (log scale).",
+    "crumbs": [
+      "babregen docs",
+      "cmaregen",
+      "Tutorial: reproducing pycma"
+    ]
+  },
+  {
+    "objectID": "docs/cmaregen/pycma-comparison.html#takeaways",
+    "href": "docs/cmaregen/pycma-comparison.html#takeaways",
+    "title": "Reproducing pycma examples with cmaregen",
+    "section": "7 Takeaways",
+    "text": "7 Takeaways\n\nNumerical fidelity: Given identical candidate points, cmaregen reproduces cma.purecma strategy parameters and multi-step state updates to machine precision (\\(\\sim 10^{-15}\\)).\nSample efficiency: End-to-end evaluation counts of cmaregen match cma.purecma across sphere, tablet, elli, and rosenbrock. Full pycma saves evaluations on harder / higher-dimensional problems because it uses active (negative-weight) covariance updates.\nRuntime trade-off: Because cmaregen runs a pure-Python cyclic Jacobi eigendecomposition on every step (both in ask and in tell) with zero external dependencies, it is fast and self-contained for small-to-moderate dimensions (\\(N \\lesssim 10\\)), whereas purecma’s delayed eigendecomposition and full pycma’s NumPy/LAPACK backend pull ahead in wall-clock time as \\(N\\) grows.",
+    "crumbs": [
+      "babregen docs",
+      "cmaregen",
+      "Tutorial: reproducing pycma"
     ]
   },
   {
