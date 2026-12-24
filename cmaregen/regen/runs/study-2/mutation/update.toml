@@ -1,0 +1,1082 @@
+format = 1
+unit = "cmaregen.update"
+module = "src/cmaregen/update.py"
+module_sha256 = "70aa0ae1147915ca238b2164b56ffecf87831394fd7ec0076977b243ef5c945b"
+babregen_version = "3.0.0"
+base = "cacf1bf232a2fd22f38fea2211f66baff1c18726"
+dirty = false
+python = "3.14.2"
+pytest = "9.2.0"
+packages_sha256 = "922e619bc9f3013340c3074beb79734a445a1f2a5189fea3486385b8fd635cb4"
+timeout_s = 20.0
+evaluations = ["tests/test_regen_eval_update.py"]
+baseline_passed = 13
+planted = 97
+killed = 83
+
+[[mutant]]
+id = "M001"
+line = 14
+end_line = 14
+operator = "constant"
+original = "True"
+mutated = "False"
+diff = "--- original\n+++ M001\n@@ -8,5 +8,5 @@\n __all__ = ['State', 'initial_state', 'tell']\n \n-@dataclass(frozen=True)\n+@dataclass(frozen=False)\n class State:\n     \"\"\"What a CMA-ES knows between two steps: a normal distribution and two paths.\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M002"
+line = 70
+end_line = 70
+operator = "compare"
+original = "n < 1"
+mutated = "n <= 1"
+diff = "--- original\n+++ M002\n@@ -62,5 +62,5 @@\n     \"\"\"\n     n = len(start)\n-    if n < 1:\n+    if n <= 1:\n         raise ValueError('start must have at least one coordinate')\n     if not sigma > 0:\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M003"
+line = 70
+end_line = 70
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M003\n@@ -62,5 +62,5 @@\n     \"\"\"\n     n = len(start)\n-    if n < 1:\n+    if n < 2:\n         raise ValueError('start must have at least one coordinate')\n     if not sigma > 0:\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M004"
+line = 71
+end_line = 71
+operator = "raise"
+original = "raise ValueError('start must have at least one coordinate')"
+mutated = "pass"
+diff = "--- original\n+++ M004\n@@ -63,5 +63,5 @@\n     n = len(start)\n     if n < 1:\n-        raise ValueError('start must have at least one coordinate')\n+        pass\n     if not sigma > 0:\n         raise ValueError(f'sigma must be positive, got {sigma}')\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M005"
+line = 72
+end_line = 72
+operator = "negation"
+original = "not sigma > 0"
+mutated = "sigma > 0"
+diff = "--- original\n+++ M005\n@@ -64,5 +64,5 @@\n     if n < 1:\n         raise ValueError('start must have at least one coordinate')\n-    if not sigma > 0:\n+    if sigma > 0:\n         raise ValueError(f'sigma must be positive, got {sigma}')\n     return State(mean=tuple((float(value) for value in start)), sigma=float(sigma), covariance=tuple((tuple((1.0 if i == j else 0.0 for j in range(n))) for i in range(n))), path_sigma=(0.0,) * n, path_c=(0.0,) * n, evaluations=0)\n"
+killed = true
+detail = "13 failed"
+
+[[mutant]]
+id = "M006"
+line = 72
+end_line = 72
+operator = "compare"
+original = "sigma > 0"
+mutated = "sigma >= 0"
+diff = "--- original\n+++ M006\n@@ -64,5 +64,5 @@\n     if n < 1:\n         raise ValueError('start must have at least one coordinate')\n-    if not sigma > 0:\n+    if not sigma >= 0:\n         raise ValueError(f'sigma must be positive, got {sigma}')\n     return State(mean=tuple((float(value) for value in start)), sigma=float(sigma), covariance=tuple((tuple((1.0 if i == j else 0.0 for j in range(n))) for i in range(n))), path_sigma=(0.0,) * n, path_c=(0.0,) * n, evaluations=0)\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M007"
+line = 72
+end_line = 72
+operator = "constant"
+original = "0"
+mutated = "1"
+diff = "--- original\n+++ M007\n@@ -64,5 +64,5 @@\n     if n < 1:\n         raise ValueError('start must have at least one coordinate')\n-    if not sigma > 0:\n+    if not sigma > 1:\n         raise ValueError(f'sigma must be positive, got {sigma}')\n     return State(mean=tuple((float(value) for value in start)), sigma=float(sigma), covariance=tuple((tuple((1.0 if i == j else 0.0 for j in range(n))) for i in range(n))), path_sigma=(0.0,) * n, path_c=(0.0,) * n, evaluations=0)\n"
+killed = true
+detail = "11 failed"
+
+[[mutant]]
+id = "M008"
+line = 73
+end_line = 73
+operator = "raise"
+original = "raise ValueError(f'sigma must be positive, got {sigma}')"
+mutated = "pass"
+diff = "--- original\n+++ M008\n@@ -65,5 +65,5 @@\n         raise ValueError('start must have at least one coordinate')\n     if not sigma > 0:\n-        raise ValueError(f'sigma must be positive, got {sigma}')\n+        pass\n     return State(mean=tuple((float(value) for value in start)), sigma=float(sigma), covariance=tuple((tuple((1.0 if i == j else 0.0 for j in range(n))) for i in range(n))), path_sigma=(0.0,) * n, path_c=(0.0,) * n, evaluations=0)\n \n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M009"
+line = 74
+end_line = 83
+operator = "return"
+original = "return State(mean=tuple((float(value) for value in start)), sigma=f..."
+mutated = "return None"
+diff = "--- original\n+++ M009\n@@ -66,5 +66,5 @@\n     if not sigma > 0:\n         raise ValueError(f'sigma must be positive, got {sigma}')\n-    return State(mean=tuple((float(value) for value in start)), sigma=float(sigma), covariance=tuple((tuple((1.0 if i == j else 0.0 for j in range(n))) for i in range(n))), path_sigma=(0.0,) * n, path_c=(0.0,) * n, evaluations=0)\n+    return None\n \n def tell(state: State, solutions: Sequence[Sequence[float]], fitnesses: Sequence[float], parameters: StrategyParameters) -> State:\n"
+killed = true
+detail = "12 failed"
+
+[[mutant]]
+id = "M010"
+line = 78
+end_line = 78
+operator = "compare"
+original = "i == j"
+mutated = "i != j"
+diff = "--- original\n+++ M010\n@@ -66,5 +66,5 @@\n     if not sigma > 0:\n         raise ValueError(f'sigma must be positive, got {sigma}')\n-    return State(mean=tuple((float(value) for value in start)), sigma=float(sigma), covariance=tuple((tuple((1.0 if i == j else 0.0 for j in range(n))) for i in range(n))), path_sigma=(0.0,) * n, path_c=(0.0,) * n, evaluations=0)\n+    return State(mean=tuple((float(value) for value in start)), sigma=float(sigma), covariance=tuple((tuple((1.0 if i != j else 0.0 for j in range(n))) for i in range(n))), path_sigma=(0.0,) * n, path_c=(0.0,) * n, evaluations=0)\n \n def tell(state: State, solutions: Sequence[Sequence[float]], fitnesses: Sequence[float], parameters: StrategyParameters) -> State:\n"
+killed = true
+detail = "11 failed"
+
+[[mutant]]
+id = "M011"
+line = 78
+end_line = 78
+operator = "constant"
+original = "1.0"
+mutated = "2.0"
+diff = "--- original\n+++ M011\n@@ -66,5 +66,5 @@\n     if not sigma > 0:\n         raise ValueError(f'sigma must be positive, got {sigma}')\n-    return State(mean=tuple((float(value) for value in start)), sigma=float(sigma), covariance=tuple((tuple((1.0 if i == j else 0.0 for j in range(n))) for i in range(n))), path_sigma=(0.0,) * n, path_c=(0.0,) * n, evaluations=0)\n+    return State(mean=tuple((float(value) for value in start)), sigma=float(sigma), covariance=tuple((tuple((2.0 if i == j else 0.0 for j in range(n))) for i in range(n))), path_sigma=(0.0,) * n, path_c=(0.0,) * n, evaluations=0)\n \n def tell(state: State, solutions: Sequence[Sequence[float]], fitnesses: Sequence[float], parameters: StrategyParameters) -> State:\n"
+killed = true
+detail = "6 failed"
+
+[[mutant]]
+id = "M012"
+line = 78
+end_line = 78
+operator = "constant"
+original = "0.0"
+mutated = "1.0"
+diff = "--- original\n+++ M012\n@@ -66,5 +66,5 @@\n     if not sigma > 0:\n         raise ValueError(f'sigma must be positive, got {sigma}')\n-    return State(mean=tuple((float(value) for value in start)), sigma=float(sigma), covariance=tuple((tuple((1.0 if i == j else 0.0 for j in range(n))) for i in range(n))), path_sigma=(0.0,) * n, path_c=(0.0,) * n, evaluations=0)\n+    return State(mean=tuple((float(value) for value in start)), sigma=float(sigma), covariance=tuple((tuple((1.0 if i == j else 1.0 for j in range(n))) for i in range(n))), path_sigma=(0.0,) * n, path_c=(0.0,) * n, evaluations=0)\n \n def tell(state: State, solutions: Sequence[Sequence[float]], fitnesses: Sequence[float], parameters: StrategyParameters) -> State:\n"
+killed = true
+detail = "11 failed"
+
+[[mutant]]
+id = "M013"
+line = 80
+end_line = 80
+operator = "operator"
+original = "(0.0,) * n"
+mutated = "(0.0,) / n"
+diff = "--- original\n+++ M013\n@@ -66,5 +66,5 @@\n     if not sigma > 0:\n         raise ValueError(f'sigma must be positive, got {sigma}')\n-    return State(mean=tuple((float(value) for value in start)), sigma=float(sigma), covariance=tuple((tuple((1.0 if i == j else 0.0 for j in range(n))) for i in range(n))), path_sigma=(0.0,) * n, path_c=(0.0,) * n, evaluations=0)\n+    return State(mean=tuple((float(value) for value in start)), sigma=float(sigma), covariance=tuple((tuple((1.0 if i == j else 0.0 for j in range(n))) for i in range(n))), path_sigma=(0.0,) / n, path_c=(0.0,) * n, evaluations=0)\n \n def tell(state: State, solutions: Sequence[Sequence[float]], fitnesses: Sequence[float], parameters: StrategyParameters) -> State:\n"
+killed = true
+detail = "12 failed"
+
+[[mutant]]
+id = "M014"
+line = 80
+end_line = 80
+operator = "constant"
+original = "0.0"
+mutated = "1.0"
+diff = "--- original\n+++ M014\n@@ -66,5 +66,5 @@\n     if not sigma > 0:\n         raise ValueError(f'sigma must be positive, got {sigma}')\n-    return State(mean=tuple((float(value) for value in start)), sigma=float(sigma), covariance=tuple((tuple((1.0 if i == j else 0.0 for j in range(n))) for i in range(n))), path_sigma=(0.0,) * n, path_c=(0.0,) * n, evaluations=0)\n+    return State(mean=tuple((float(value) for value in start)), sigma=float(sigma), covariance=tuple((tuple((1.0 if i == j else 0.0 for j in range(n))) for i in range(n))), path_sigma=(1.0,) * n, path_c=(0.0,) * n, evaluations=0)\n \n def tell(state: State, solutions: Sequence[Sequence[float]], fitnesses: Sequence[float], parameters: StrategyParameters) -> State:\n"
+killed = true
+detail = "5 failed"
+
+[[mutant]]
+id = "M015"
+line = 81
+end_line = 81
+operator = "operator"
+original = "(0.0,) * n"
+mutated = "(0.0,) / n"
+diff = "--- original\n+++ M015\n@@ -66,5 +66,5 @@\n     if not sigma > 0:\n         raise ValueError(f'sigma must be positive, got {sigma}')\n-    return State(mean=tuple((float(value) for value in start)), sigma=float(sigma), covariance=tuple((tuple((1.0 if i == j else 0.0 for j in range(n))) for i in range(n))), path_sigma=(0.0,) * n, path_c=(0.0,) * n, evaluations=0)\n+    return State(mean=tuple((float(value) for value in start)), sigma=float(sigma), covariance=tuple((tuple((1.0 if i == j else 0.0 for j in range(n))) for i in range(n))), path_sigma=(0.0,) * n, path_c=(0.0,) / n, evaluations=0)\n \n def tell(state: State, solutions: Sequence[Sequence[float]], fitnesses: Sequence[float], parameters: StrategyParameters) -> State:\n"
+killed = true
+detail = "12 failed"
+
+[[mutant]]
+id = "M016"
+line = 81
+end_line = 81
+operator = "constant"
+original = "0.0"
+mutated = "1.0"
+diff = "--- original\n+++ M016\n@@ -66,5 +66,5 @@\n     if not sigma > 0:\n         raise ValueError(f'sigma must be positive, got {sigma}')\n-    return State(mean=tuple((float(value) for value in start)), sigma=float(sigma), covariance=tuple((tuple((1.0 if i == j else 0.0 for j in range(n))) for i in range(n))), path_sigma=(0.0,) * n, path_c=(0.0,) * n, evaluations=0)\n+    return State(mean=tuple((float(value) for value in start)), sigma=float(sigma), covariance=tuple((tuple((1.0 if i == j else 0.0 for j in range(n))) for i in range(n))), path_sigma=(0.0,) * n, path_c=(1.0,) * n, evaluations=0)\n \n def tell(state: State, solutions: Sequence[Sequence[float]], fitnesses: Sequence[float], parameters: StrategyParameters) -> State:\n"
+killed = true
+detail = "6 failed"
+
+[[mutant]]
+id = "M017"
+line = 82
+end_line = 82
+operator = "constant"
+original = "0"
+mutated = "1"
+diff = "--- original\n+++ M017\n@@ -66,5 +66,5 @@\n     if not sigma > 0:\n         raise ValueError(f'sigma must be positive, got {sigma}')\n-    return State(mean=tuple((float(value) for value in start)), sigma=float(sigma), covariance=tuple((tuple((1.0 if i == j else 0.0 for j in range(n))) for i in range(n))), path_sigma=(0.0,) * n, path_c=(0.0,) * n, evaluations=0)\n+    return State(mean=tuple((float(value) for value in start)), sigma=float(sigma), covariance=tuple((tuple((1.0 if i == j else 0.0 for j in range(n))) for i in range(n))), path_sigma=(0.0,) * n, path_c=(0.0,) * n, evaluations=1)\n \n def tell(state: State, solutions: Sequence[Sequence[float]], fitnesses: Sequence[float], parameters: StrategyParameters) -> State:\n"
+killed = true
+detail = "5 failed"
+
+[[mutant]]
+id = "M018"
+line = 140
+end_line = 140
+operator = "compare"
+original = "p.dimension != n"
+mutated = "p.dimension == n"
+diff = "--- original\n+++ M018\n@@ -117,5 +117,5 @@\n     p = parameters\n     n = len(state.mean)\n-    if p.dimension != n:\n+    if p.dimension == n:\n         raise ValueError(f'parameters for dimension {p.dimension}, state of dimension {n}')\n     mean = new_mean(solutions, fitnesses, p)\n"
+killed = true
+detail = "10 failed"
+
+[[mutant]]
+id = "M019"
+line = 141
+end_line = 143
+operator = "raise"
+original = "raise ValueError(f'parameters for dimension {p.dimension}, state of..."
+mutated = "pass"
+diff = "--- original\n+++ M019\n@@ -118,5 +118,5 @@\n     n = len(state.mean)\n     if p.dimension != n:\n-        raise ValueError(f'parameters for dimension {p.dimension}, state of dimension {n}')\n+        pass\n     mean = new_mean(solutions, fitnesses, p)\n     best = ranked(solutions, fitnesses)[:p.mu]\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M020"
+line = 147
+end_line = 147
+operator = "operator"
+original = "state.evaluations + p.popsize"
+mutated = "state.evaluations - p.popsize"
+diff = "--- original\n+++ M020\n@@ -122,5 +122,5 @@\n     best = ranked(solutions, fitnesses)[:p.mu]\n     old, s = (list(state.mean), state.sigma)\n-    evaluations = state.evaluations + p.popsize\n+    evaluations = state.evaluations - p.popsize\n     y = minus(mean, old)\n     eigenvalues, basis = eigh(state.covariance)\n"
+killed = true
+detail = "5 failed"
+
+[[mutant]]
+id = "M021"
+line = 152
+end_line = 152
+operator = "operator"
+original = "value / eigenvalues[k] ** 0.5"
+mutated = "value * eigenvalues[k] ** 0.5"
+diff = "--- original\n+++ M021\n@@ -125,5 +125,5 @@\n     y = minus(mean, old)\n     eigenvalues, basis = eigh(state.covariance)\n-    scaled = [value / eigenvalues[k] ** 0.5 for k, value in enumerate(dot(basis, y, True))]\n+    scaled = [value * eigenvalues[k] ** 0.5 for k, value in enumerate(dot(basis, y, True))]\n     z = dot(basis, scaled)\n     csn = (p.cs * (2 - p.cs) * p.mueff) ** 0.5 / s\n"
+killed = true
+detail = "3 failed"
+
+[[mutant]]
+id = "M022"
+line = 152
+end_line = 152
+operator = "constant"
+original = "0.5"
+mutated = "1.5"
+diff = "--- original\n+++ M022\n@@ -125,5 +125,5 @@\n     y = minus(mean, old)\n     eigenvalues, basis = eigh(state.covariance)\n-    scaled = [value / eigenvalues[k] ** 0.5 for k, value in enumerate(dot(basis, y, True))]\n+    scaled = [value / eigenvalues[k] ** 1.5 for k, value in enumerate(dot(basis, y, True))]\n     z = dot(basis, scaled)\n     csn = (p.cs * (2 - p.cs) * p.mueff) ** 0.5 / s\n"
+killed = true
+detail = "3 failed"
+
+[[mutant]]
+id = "M023"
+line = 152
+end_line = 152
+operator = "constant"
+original = "True"
+mutated = "False"
+diff = "--- original\n+++ M023\n@@ -125,5 +125,5 @@\n     y = minus(mean, old)\n     eigenvalues, basis = eigh(state.covariance)\n-    scaled = [value / eigenvalues[k] ** 0.5 for k, value in enumerate(dot(basis, y, True))]\n+    scaled = [value / eigenvalues[k] ** 0.5 for k, value in enumerate(dot(basis, y, False))]\n     z = dot(basis, scaled)\n     csn = (p.cs * (2 - p.cs) * p.mueff) ** 0.5 / s\n"
+killed = true
+detail = "3 failed"
+
+[[mutant]]
+id = "M024"
+line = 156
+end_line = 156
+operator = "operator"
+original = "(p.cs * (2 - p.cs) * p.mueff) ** 0.5 / s"
+mutated = "(p.cs * (2 - p.cs) * p.mueff) ** 0.5 * s"
+diff = "--- original\n+++ M024\n@@ -127,5 +127,5 @@\n     scaled = [value / eigenvalues[k] ** 0.5 for k, value in enumerate(dot(basis, y, True))]\n     z = dot(basis, scaled)\n-    csn = (p.cs * (2 - p.cs) * p.mueff) ** 0.5 / s\n+    csn = (p.cs * (2 - p.cs) * p.mueff) ** 0.5 * s\n     path_sigma = [(1 - p.cs) * state.path_sigma[i] + csn * z[i] for i in range(n)]\n     square = sum((value ** 2 for value in path_sigma))\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M025"
+line = 156
+end_line = 156
+operator = "operator"
+original = "p.cs * (2 - p.cs) * p.mueff"
+mutated = "p.cs * (2 - p.cs) / p.mueff"
+diff = "--- original\n+++ M025\n@@ -127,5 +127,5 @@\n     scaled = [value / eigenvalues[k] ** 0.5 for k, value in enumerate(dot(basis, y, True))]\n     z = dot(basis, scaled)\n-    csn = (p.cs * (2 - p.cs) * p.mueff) ** 0.5 / s\n+    csn = (p.cs * (2 - p.cs) / p.mueff) ** 0.5 / s\n     path_sigma = [(1 - p.cs) * state.path_sigma[i] + csn * z[i] for i in range(n)]\n     square = sum((value ** 2 for value in path_sigma))\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M026"
+line = 156
+end_line = 156
+operator = "operator"
+original = "p.cs * (2 - p.cs)"
+mutated = "p.cs / (2 - p.cs)"
+diff = "--- original\n+++ M026\n@@ -127,5 +127,5 @@\n     scaled = [value / eigenvalues[k] ** 0.5 for k, value in enumerate(dot(basis, y, True))]\n     z = dot(basis, scaled)\n-    csn = (p.cs * (2 - p.cs) * p.mueff) ** 0.5 / s\n+    csn = (p.cs / (2 - p.cs) * p.mueff) ** 0.5 / s\n     path_sigma = [(1 - p.cs) * state.path_sigma[i] + csn * z[i] for i in range(n)]\n     square = sum((value ** 2 for value in path_sigma))\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M027"
+line = 156
+end_line = 156
+operator = "operator"
+original = "2 - p.cs"
+mutated = "2 + p.cs"
+diff = "--- original\n+++ M027\n@@ -127,5 +127,5 @@\n     scaled = [value / eigenvalues[k] ** 0.5 for k, value in enumerate(dot(basis, y, True))]\n     z = dot(basis, scaled)\n-    csn = (p.cs * (2 - p.cs) * p.mueff) ** 0.5 / s\n+    csn = (p.cs * (2 + p.cs) * p.mueff) ** 0.5 / s\n     path_sigma = [(1 - p.cs) * state.path_sigma[i] + csn * z[i] for i in range(n)]\n     square = sum((value ** 2 for value in path_sigma))\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M028"
+line = 156
+end_line = 156
+operator = "constant"
+original = "2"
+mutated = "3"
+diff = "--- original\n+++ M028\n@@ -127,5 +127,5 @@\n     scaled = [value / eigenvalues[k] ** 0.5 for k, value in enumerate(dot(basis, y, True))]\n     z = dot(basis, scaled)\n-    csn = (p.cs * (2 - p.cs) * p.mueff) ** 0.5 / s\n+    csn = (p.cs * (3 - p.cs) * p.mueff) ** 0.5 / s\n     path_sigma = [(1 - p.cs) * state.path_sigma[i] + csn * z[i] for i in range(n)]\n     square = sum((value ** 2 for value in path_sigma))\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M029"
+line = 156
+end_line = 156
+operator = "constant"
+original = "0.5"
+mutated = "1.5"
+diff = "--- original\n+++ M029\n@@ -127,5 +127,5 @@\n     scaled = [value / eigenvalues[k] ** 0.5 for k, value in enumerate(dot(basis, y, True))]\n     z = dot(basis, scaled)\n-    csn = (p.cs * (2 - p.cs) * p.mueff) ** 0.5 / s\n+    csn = (p.cs * (2 - p.cs) * p.mueff) ** 1.5 / s\n     path_sigma = [(1 - p.cs) * state.path_sigma[i] + csn * z[i] for i in range(n)]\n     square = sum((value ** 2 for value in path_sigma))\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M030"
+line = 157
+end_line = 157
+operator = "operator"
+original = "(1 - p.cs) * state.path_sigma[i] + csn * z[i]"
+mutated = "(1 - p.cs) * state.path_sigma[i] - csn * z[i]"
+diff = "--- original\n+++ M030\n@@ -128,5 +128,5 @@\n     z = dot(basis, scaled)\n     csn = (p.cs * (2 - p.cs) * p.mueff) ** 0.5 / s\n-    path_sigma = [(1 - p.cs) * state.path_sigma[i] + csn * z[i] for i in range(n)]\n+    path_sigma = [(1 - p.cs) * state.path_sigma[i] - csn * z[i] for i in range(n)]\n     square = sum((value ** 2 for value in path_sigma))\n     correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M031"
+line = 157
+end_line = 157
+operator = "operator"
+original = "(1 - p.cs) * state.path_sigma[i]"
+mutated = "(1 - p.cs) / state.path_sigma[i]"
+diff = "--- original\n+++ M031\n@@ -128,5 +128,5 @@\n     z = dot(basis, scaled)\n     csn = (p.cs * (2 - p.cs) * p.mueff) ** 0.5 / s\n-    path_sigma = [(1 - p.cs) * state.path_sigma[i] + csn * z[i] for i in range(n)]\n+    path_sigma = [(1 - p.cs) / state.path_sigma[i] + csn * z[i] for i in range(n)]\n     square = sum((value ** 2 for value in path_sigma))\n     correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n"
+killed = true
+detail = "10 failed"
+
+[[mutant]]
+id = "M032"
+line = 157
+end_line = 157
+operator = "operator"
+original = "1 - p.cs"
+mutated = "1 + p.cs"
+diff = "--- original\n+++ M032\n@@ -128,5 +128,5 @@\n     z = dot(basis, scaled)\n     csn = (p.cs * (2 - p.cs) * p.mueff) ** 0.5 / s\n-    path_sigma = [(1 - p.cs) * state.path_sigma[i] + csn * z[i] for i in range(n)]\n+    path_sigma = [(1 + p.cs) * state.path_sigma[i] + csn * z[i] for i in range(n)]\n     square = sum((value ** 2 for value in path_sigma))\n     correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n"
+killed = true
+detail = "3 failed"
+
+[[mutant]]
+id = "M033"
+line = 157
+end_line = 157
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M033\n@@ -128,5 +128,5 @@\n     z = dot(basis, scaled)\n     csn = (p.cs * (2 - p.cs) * p.mueff) ** 0.5 / s\n-    path_sigma = [(1 - p.cs) * state.path_sigma[i] + csn * z[i] for i in range(n)]\n+    path_sigma = [(2 - p.cs) * state.path_sigma[i] + csn * z[i] for i in range(n)]\n     square = sum((value ** 2 for value in path_sigma))\n     correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n"
+killed = true
+detail = "3 failed"
+
+[[mutant]]
+id = "M034"
+line = 157
+end_line = 157
+operator = "operator"
+original = "csn * z[i]"
+mutated = "csn / z[i]"
+diff = "--- original\n+++ M034\n@@ -128,5 +128,5 @@\n     z = dot(basis, scaled)\n     csn = (p.cs * (2 - p.cs) * p.mueff) ** 0.5 / s\n-    path_sigma = [(1 - p.cs) * state.path_sigma[i] + csn * z[i] for i in range(n)]\n+    path_sigma = [(1 - p.cs) * state.path_sigma[i] + csn / z[i] for i in range(n)]\n     square = sum((value ** 2 for value in path_sigma))\n     correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n"
+killed = true
+detail = "5 failed"
+
+[[mutant]]
+id = "M035"
+line = 158
+end_line = 158
+operator = "constant"
+original = "2"
+mutated = "3"
+diff = "--- original\n+++ M035\n@@ -129,5 +129,5 @@\n     csn = (p.cs * (2 - p.cs) * p.mueff) ** 0.5 / s\n     path_sigma = [(1 - p.cs) * state.path_sigma[i] + csn * z[i] for i in range(n)]\n-    square = sum((value ** 2 for value in path_sigma))\n+    square = sum((value ** 3 for value in path_sigma))\n     correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n     hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M036"
+line = 159
+end_line = 159
+operator = "operator"
+original = "1 - (1 - p.cs) ** (2 * evaluations / p.popsize)"
+mutated = "1 + (1 - p.cs) ** (2 * evaluations / p.popsize)"
+diff = "--- original\n+++ M036\n@@ -130,5 +130,5 @@\n     path_sigma = [(1 - p.cs) * state.path_sigma[i] + csn * z[i] for i in range(n)]\n     square = sum((value ** 2 for value in path_sigma))\n-    correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n+    correction = 1 + (1 - p.cs) ** (2 * evaluations / p.popsize)\n     hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M037"
+line = 159
+end_line = 159
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M037\n@@ -130,5 +130,5 @@\n     path_sigma = [(1 - p.cs) * state.path_sigma[i] + csn * z[i] for i in range(n)]\n     square = sum((value ** 2 for value in path_sigma))\n-    correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n+    correction = 2 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n     hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M038"
+line = 159
+end_line = 159
+operator = "operator"
+original = "1 - p.cs"
+mutated = "1 + p.cs"
+diff = "--- original\n+++ M038\n@@ -130,5 +130,5 @@\n     path_sigma = [(1 - p.cs) * state.path_sigma[i] + csn * z[i] for i in range(n)]\n     square = sum((value ** 2 for value in path_sigma))\n-    correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n+    correction = 1 - (1 + p.cs) ** (2 * evaluations / p.popsize)\n     hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M039"
+line = 159
+end_line = 159
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M039\n@@ -130,5 +130,5 @@\n     path_sigma = [(1 - p.cs) * state.path_sigma[i] + csn * z[i] for i in range(n)]\n     square = sum((value ** 2 for value in path_sigma))\n-    correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n+    correction = 1 - (2 - p.cs) ** (2 * evaluations / p.popsize)\n     hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M040"
+line = 159
+end_line = 159
+operator = "operator"
+original = "2 * evaluations / p.popsize"
+mutated = "2 * evaluations * p.popsize"
+diff = "--- original\n+++ M040\n@@ -130,5 +130,5 @@\n     path_sigma = [(1 - p.cs) * state.path_sigma[i] + csn * z[i] for i in range(n)]\n     square = sum((value ** 2 for value in path_sigma))\n-    correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n+    correction = 1 - (1 - p.cs) ** (2 * evaluations * p.popsize)\n     hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M041"
+line = 159
+end_line = 159
+operator = "operator"
+original = "2 * evaluations"
+mutated = "2 / evaluations"
+diff = "--- original\n+++ M041\n@@ -130,5 +130,5 @@\n     path_sigma = [(1 - p.cs) * state.path_sigma[i] + csn * z[i] for i in range(n)]\n     square = sum((value ** 2 for value in path_sigma))\n-    correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n+    correction = 1 - (1 - p.cs) ** (2 / evaluations / p.popsize)\n     hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M042"
+line = 159
+end_line = 159
+operator = "constant"
+original = "2"
+mutated = "3"
+diff = "--- original\n+++ M042\n@@ -130,5 +130,5 @@\n     path_sigma = [(1 - p.cs) * state.path_sigma[i] + csn * z[i] for i in range(n)]\n     square = sum((value ** 2 for value in path_sigma))\n-    correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n+    correction = 1 - (1 - p.cs) ** (3 * evaluations / p.popsize)\n     hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M043"
+line = 160
+end_line = 160
+operator = "compare"
+original = "square / n / correction < 2 + 4 / (n + 1)"
+mutated = "square / n / correction <= 2 + 4 / (n + 1)"
+diff = "--- original\n+++ M043\n@@ -131,5 +131,5 @@\n     square = sum((value ** 2 for value in path_sigma))\n     correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n-    hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n+    hsig = 1.0 if square / n / correction <= 2 + 4 / (n + 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n     path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M044"
+line = 160
+end_line = 160
+operator = "operator"
+original = "square / n / correction"
+mutated = "square / n * correction"
+diff = "--- original\n+++ M044\n@@ -131,5 +131,5 @@\n     square = sum((value ** 2 for value in path_sigma))\n     correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n-    hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n+    hsig = 1.0 if square / n * correction < 2 + 4 / (n + 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n     path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M045"
+line = 160
+end_line = 160
+operator = "operator"
+original = "square / n"
+mutated = "square * n"
+diff = "--- original\n+++ M045\n@@ -131,5 +131,5 @@\n     square = sum((value ** 2 for value in path_sigma))\n     correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n-    hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n+    hsig = 1.0 if square * n / correction < 2 + 4 / (n + 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n     path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M046"
+line = 160
+end_line = 160
+operator = "operator"
+original = "2 + 4 / (n + 1)"
+mutated = "2 - 4 / (n + 1)"
+diff = "--- original\n+++ M046\n@@ -131,5 +131,5 @@\n     square = sum((value ** 2 for value in path_sigma))\n     correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n-    hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n+    hsig = 1.0 if square / n / correction < 2 - 4 / (n + 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n     path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M047"
+line = 160
+end_line = 160
+operator = "constant"
+original = "2"
+mutated = "3"
+diff = "--- original\n+++ M047\n@@ -131,5 +131,5 @@\n     square = sum((value ** 2 for value in path_sigma))\n     correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n-    hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n+    hsig = 1.0 if square / n / correction < 3 + 4 / (n + 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n     path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M048"
+line = 160
+end_line = 160
+operator = "operator"
+original = "4 / (n + 1)"
+mutated = "4 * (n + 1)"
+diff = "--- original\n+++ M048\n@@ -131,5 +131,5 @@\n     square = sum((value ** 2 for value in path_sigma))\n     correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n-    hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n+    hsig = 1.0 if square / n / correction < 2 + 4 * (n + 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n     path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M049"
+line = 160
+end_line = 160
+operator = "constant"
+original = "4"
+mutated = "5"
+diff = "--- original\n+++ M049\n@@ -131,5 +131,5 @@\n     square = sum((value ** 2 for value in path_sigma))\n     correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n-    hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n+    hsig = 1.0 if square / n / correction < 2 + 5 / (n + 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n     path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M050"
+line = 160
+end_line = 160
+operator = "operator"
+original = "n + 1"
+mutated = "n - 1"
+diff = "--- original\n+++ M050\n@@ -131,5 +131,5 @@\n     square = sum((value ** 2 for value in path_sigma))\n     correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n-    hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n+    hsig = 1.0 if square / n / correction < 2 + 4 / (n - 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n     path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M051"
+line = 160
+end_line = 160
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M051\n@@ -131,5 +131,5 @@\n     square = sum((value ** 2 for value in path_sigma))\n     correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n-    hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n+    hsig = 1.0 if square / n / correction < 2 + 4 / (n + 2) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n     path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M052"
+line = 160
+end_line = 160
+operator = "constant"
+original = "1.0"
+mutated = "2.0"
+diff = "--- original\n+++ M052\n@@ -131,5 +131,5 @@\n     square = sum((value ** 2 for value in path_sigma))\n     correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n-    hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n+    hsig = 2.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n     path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M053"
+line = 160
+end_line = 160
+operator = "constant"
+original = "0.0"
+mutated = "1.0"
+diff = "--- original\n+++ M053\n@@ -131,5 +131,5 @@\n     square = sum((value ** 2 for value in path_sigma))\n     correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n-    hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n+    hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 1.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n     path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M054"
+line = 162
+end_line = 162
+operator = "operator"
+original = "(p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s"
+mutated = "(p.cc * (2 - p.cc) * p.mueff) ** 0.5 * s"
+diff = "--- original\n+++ M054\n@@ -132,5 +132,5 @@\n     correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n     hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n-    ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n+    ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 * s\n     path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n     c1a = p.c1 * (1 - (1 - hsig) * p.cc * (2 - p.cc))\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M055"
+line = 162
+end_line = 162
+operator = "operator"
+original = "p.cc * (2 - p.cc) * p.mueff"
+mutated = "p.cc * (2 - p.cc) / p.mueff"
+diff = "--- original\n+++ M055\n@@ -132,5 +132,5 @@\n     correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n     hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n-    ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n+    ccn = (p.cc * (2 - p.cc) / p.mueff) ** 0.5 / s\n     path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n     c1a = p.c1 * (1 - (1 - hsig) * p.cc * (2 - p.cc))\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M056"
+line = 162
+end_line = 162
+operator = "operator"
+original = "p.cc * (2 - p.cc)"
+mutated = "p.cc / (2 - p.cc)"
+diff = "--- original\n+++ M056\n@@ -132,5 +132,5 @@\n     correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n     hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n-    ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n+    ccn = (p.cc / (2 - p.cc) * p.mueff) ** 0.5 / s\n     path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n     c1a = p.c1 * (1 - (1 - hsig) * p.cc * (2 - p.cc))\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M057"
+line = 162
+end_line = 162
+operator = "operator"
+original = "2 - p.cc"
+mutated = "2 + p.cc"
+diff = "--- original\n+++ M057\n@@ -132,5 +132,5 @@\n     correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n     hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n-    ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n+    ccn = (p.cc * (2 + p.cc) * p.mueff) ** 0.5 / s\n     path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n     c1a = p.c1 * (1 - (1 - hsig) * p.cc * (2 - p.cc))\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M058"
+line = 162
+end_line = 162
+operator = "constant"
+original = "2"
+mutated = "3"
+diff = "--- original\n+++ M058\n@@ -132,5 +132,5 @@\n     correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n     hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n-    ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n+    ccn = (p.cc * (3 - p.cc) * p.mueff) ** 0.5 / s\n     path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n     c1a = p.c1 * (1 - (1 - hsig) * p.cc * (2 - p.cc))\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M059"
+line = 162
+end_line = 162
+operator = "constant"
+original = "0.5"
+mutated = "1.5"
+diff = "--- original\n+++ M059\n@@ -132,5 +132,5 @@\n     correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n     hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n-    ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n+    ccn = (p.cc * (2 - p.cc) * p.mueff) ** 1.5 / s\n     path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n     c1a = p.c1 * (1 - (1 - hsig) * p.cc * (2 - p.cc))\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M060"
+line = 163
+end_line = 163
+operator = "operator"
+original = "(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i]"
+mutated = "(1 - p.cc) * state.path_c[i] - hsig * ccn * y[i]"
+diff = "--- original\n+++ M060\n@@ -133,5 +133,5 @@\n     hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n-    path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n+    path_c = [(1 - p.cc) * state.path_c[i] - hsig * ccn * y[i] for i in range(n)]\n     c1a = p.c1 * (1 - (1 - hsig) * p.cc * (2 - p.cc))\n     steps = [minus(solution, old) for solution in best]\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M061"
+line = 163
+end_line = 163
+operator = "operator"
+original = "(1 - p.cc) * state.path_c[i]"
+mutated = "(1 - p.cc) / state.path_c[i]"
+diff = "--- original\n+++ M061\n@@ -133,5 +133,5 @@\n     hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n-    path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n+    path_c = [(1 - p.cc) / state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n     c1a = p.c1 * (1 - (1 - hsig) * p.cc * (2 - p.cc))\n     steps = [minus(solution, old) for solution in best]\n"
+killed = true
+detail = "10 failed"
+
+[[mutant]]
+id = "M062"
+line = 163
+end_line = 163
+operator = "operator"
+original = "1 - p.cc"
+mutated = "1 + p.cc"
+diff = "--- original\n+++ M062\n@@ -133,5 +133,5 @@\n     hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n-    path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n+    path_c = [(1 + p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n     c1a = p.c1 * (1 - (1 - hsig) * p.cc * (2 - p.cc))\n     steps = [minus(solution, old) for solution in best]\n"
+killed = true
+detail = "3 failed"
+
+[[mutant]]
+id = "M063"
+line = 163
+end_line = 163
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M063\n@@ -133,5 +133,5 @@\n     hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n-    path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n+    path_c = [(2 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n     c1a = p.c1 * (1 - (1 - hsig) * p.cc * (2 - p.cc))\n     steps = [minus(solution, old) for solution in best]\n"
+killed = true
+detail = "3 failed"
+
+[[mutant]]
+id = "M064"
+line = 163
+end_line = 163
+operator = "operator"
+original = "hsig * ccn * y[i]"
+mutated = "hsig * ccn / y[i]"
+diff = "--- original\n+++ M064\n@@ -133,5 +133,5 @@\n     hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n-    path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n+    path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn / y[i] for i in range(n)]\n     c1a = p.c1 * (1 - (1 - hsig) * p.cc * (2 - p.cc))\n     steps = [minus(solution, old) for solution in best]\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M065"
+line = 163
+end_line = 163
+operator = "operator"
+original = "hsig * ccn"
+mutated = "hsig / ccn"
+diff = "--- original\n+++ M065\n@@ -133,5 +133,5 @@\n     hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n-    path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n+    path_c = [(1 - p.cc) * state.path_c[i] + hsig / ccn * y[i] for i in range(n)]\n     c1a = p.c1 * (1 - (1 - hsig) * p.cc * (2 - p.cc))\n     steps = [minus(solution, old) for solution in best]\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M066"
+line = 165
+end_line = 165
+operator = "operator"
+original = "p.c1 * (1 - (1 - hsig) * p.cc * (2 - p.cc))"
+mutated = "p.c1 / (1 - (1 - hsig) * p.cc * (2 - p.cc))"
+diff = "--- original\n+++ M066\n@@ -134,5 +134,5 @@\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n     path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n-    c1a = p.c1 * (1 - (1 - hsig) * p.cc * (2 - p.cc))\n+    c1a = p.c1 / (1 - (1 - hsig) * p.cc * (2 - p.cc))\n     steps = [minus(solution, old) for solution in best]\n     covariance = tuple((tuple(((1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M067"
+line = 165
+end_line = 165
+operator = "operator"
+original = "1 - (1 - hsig) * p.cc * (2 - p.cc)"
+mutated = "1 + (1 - hsig) * p.cc * (2 - p.cc)"
+diff = "--- original\n+++ M067\n@@ -134,5 +134,5 @@\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n     path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n-    c1a = p.c1 * (1 - (1 - hsig) * p.cc * (2 - p.cc))\n+    c1a = p.c1 * (1 + (1 - hsig) * p.cc * (2 - p.cc))\n     steps = [minus(solution, old) for solution in best]\n     covariance = tuple((tuple(((1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M068"
+line = 165
+end_line = 165
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M068\n@@ -134,5 +134,5 @@\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n     path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n-    c1a = p.c1 * (1 - (1 - hsig) * p.cc * (2 - p.cc))\n+    c1a = p.c1 * (2 - (1 - hsig) * p.cc * (2 - p.cc))\n     steps = [minus(solution, old) for solution in best]\n     covariance = tuple((tuple(((1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n"
+killed = true
+detail = "5 failed"
+
+[[mutant]]
+id = "M069"
+line = 165
+end_line = 165
+operator = "operator"
+original = "(1 - hsig) * p.cc * (2 - p.cc)"
+mutated = "(1 - hsig) * p.cc / (2 - p.cc)"
+diff = "--- original\n+++ M069\n@@ -134,5 +134,5 @@\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n     path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n-    c1a = p.c1 * (1 - (1 - hsig) * p.cc * (2 - p.cc))\n+    c1a = p.c1 * (1 - (1 - hsig) * p.cc / (2 - p.cc))\n     steps = [minus(solution, old) for solution in best]\n     covariance = tuple((tuple(((1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M070"
+line = 165
+end_line = 165
+operator = "operator"
+original = "(1 - hsig) * p.cc"
+mutated = "(1 - hsig) / p.cc"
+diff = "--- original\n+++ M070\n@@ -134,5 +134,5 @@\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n     path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n-    c1a = p.c1 * (1 - (1 - hsig) * p.cc * (2 - p.cc))\n+    c1a = p.c1 * (1 - (1 - hsig) / p.cc * (2 - p.cc))\n     steps = [minus(solution, old) for solution in best]\n     covariance = tuple((tuple(((1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M071"
+line = 165
+end_line = 165
+operator = "operator"
+original = "1 - hsig"
+mutated = "1 + hsig"
+diff = "--- original\n+++ M071\n@@ -134,5 +134,5 @@\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n     path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n-    c1a = p.c1 * (1 - (1 - hsig) * p.cc * (2 - p.cc))\n+    c1a = p.c1 * (1 - (1 + hsig) * p.cc * (2 - p.cc))\n     steps = [minus(solution, old) for solution in best]\n     covariance = tuple((tuple(((1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M072"
+line = 165
+end_line = 165
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M072\n@@ -134,5 +134,5 @@\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n     path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n-    c1a = p.c1 * (1 - (1 - hsig) * p.cc * (2 - p.cc))\n+    c1a = p.c1 * (1 - (2 - hsig) * p.cc * (2 - p.cc))\n     steps = [minus(solution, old) for solution in best]\n     covariance = tuple((tuple(((1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n"
+killed = true
+detail = "5 failed"
+
+[[mutant]]
+id = "M073"
+line = 165
+end_line = 165
+operator = "operator"
+original = "2 - p.cc"
+mutated = "2 + p.cc"
+diff = "--- original\n+++ M073\n@@ -134,5 +134,5 @@\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n     path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n-    c1a = p.c1 * (1 - (1 - hsig) * p.cc * (2 - p.cc))\n+    c1a = p.c1 * (1 - (1 - hsig) * p.cc * (2 + p.cc))\n     steps = [minus(solution, old) for solution in best]\n     covariance = tuple((tuple(((1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M074"
+line = 165
+end_line = 165
+operator = "constant"
+original = "2"
+mutated = "3"
+diff = "--- original\n+++ M074\n@@ -134,5 +134,5 @@\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n     path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n-    c1a = p.c1 * (1 - (1 - hsig) * p.cc * (2 - p.cc))\n+    c1a = p.c1 * (1 - (1 - hsig) * p.cc * (3 - p.cc))\n     steps = [minus(solution, old) for solution in best]\n     covariance = tuple((tuple(((1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M075"
+line = 169
+end_line = 173
+operator = "operator"
+original = "(1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * pat..."
+mutated = "(1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * pat..."
+diff = "--- original\n+++ M075\n@@ -136,5 +136,5 @@\n     c1a = p.c1 * (1 - (1 - hsig) * p.cc * (2 - p.cc))\n     steps = [minus(solution, old) for solution in best]\n-    covariance = tuple((tuple(((1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n+    covariance = tuple((tuple(((1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] - p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n     sigma = s * exp(min(1.0, p.cs / p.damps * (square / n - 1) / 2))\n     return State(mean=tuple(mean), sigma=sigma, covariance=covariance, path_sigma=tuple(path_sigma), path_c=tuple(path_c), evaluations=evaluations)\n"
+killed = true
+detail = "5 failed"
+
+[[mutant]]
+id = "M076"
+line = 169
+end_line = 170
+operator = "operator"
+original = "(1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * pat..."
+mutated = "(1 - c1a - p.cmu) * state.covariance[i][j] - p.c1 * path_c[i] * pat..."
+diff = "--- original\n+++ M076\n@@ -136,5 +136,5 @@\n     c1a = p.c1 * (1 - (1 - hsig) * p.cc * (2 - p.cc))\n     steps = [minus(solution, old) for solution in best]\n-    covariance = tuple((tuple(((1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n+    covariance = tuple((tuple(((1 - c1a - p.cmu) * state.covariance[i][j] - p.c1 * path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n     sigma = s * exp(min(1.0, p.cs / p.damps * (square / n - 1) / 2))\n     return State(mean=tuple(mean), sigma=sigma, covariance=covariance, path_sigma=tuple(path_sigma), path_c=tuple(path_c), evaluations=evaluations)\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M077"
+line = 169
+end_line = 169
+operator = "operator"
+original = "(1 - c1a - p.cmu) * state.covariance[i][j]"
+mutated = "(1 - c1a - p.cmu) / state.covariance[i][j]"
+diff = "--- original\n+++ M077\n@@ -136,5 +136,5 @@\n     c1a = p.c1 * (1 - (1 - hsig) * p.cc * (2 - p.cc))\n     steps = [minus(solution, old) for solution in best]\n-    covariance = tuple((tuple(((1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n+    covariance = tuple((tuple(((1 - c1a - p.cmu) / state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n     sigma = s * exp(min(1.0, p.cs / p.damps * (square / n - 1) / 2))\n     return State(mean=tuple(mean), sigma=sigma, covariance=covariance, path_sigma=tuple(path_sigma), path_c=tuple(path_c), evaluations=evaluations)\n"
+killed = true
+detail = "10 failed"
+
+[[mutant]]
+id = "M078"
+line = 169
+end_line = 169
+operator = "operator"
+original = "1 - c1a - p.cmu"
+mutated = "1 - c1a + p.cmu"
+diff = "--- original\n+++ M078\n@@ -136,5 +136,5 @@\n     c1a = p.c1 * (1 - (1 - hsig) * p.cc * (2 - p.cc))\n     steps = [minus(solution, old) for solution in best]\n-    covariance = tuple((tuple(((1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n+    covariance = tuple((tuple(((1 - c1a + p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n     sigma = s * exp(min(1.0, p.cs / p.damps * (square / n - 1) / 2))\n     return State(mean=tuple(mean), sigma=sigma, covariance=covariance, path_sigma=tuple(path_sigma), path_c=tuple(path_c), evaluations=evaluations)\n"
+killed = true
+detail = "5 failed"
+
+[[mutant]]
+id = "M079"
+line = 169
+end_line = 169
+operator = "operator"
+original = "1 - c1a"
+mutated = "1 + c1a"
+diff = "--- original\n+++ M079\n@@ -136,5 +136,5 @@\n     c1a = p.c1 * (1 - (1 - hsig) * p.cc * (2 - p.cc))\n     steps = [minus(solution, old) for solution in best]\n-    covariance = tuple((tuple(((1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n+    covariance = tuple((tuple(((1 + c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n     sigma = s * exp(min(1.0, p.cs / p.damps * (square / n - 1) / 2))\n     return State(mean=tuple(mean), sigma=sigma, covariance=covariance, path_sigma=tuple(path_sigma), path_c=tuple(path_c), evaluations=evaluations)\n"
+killed = true
+detail = "5 failed"
+
+[[mutant]]
+id = "M080"
+line = 169
+end_line = 169
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M080\n@@ -136,5 +136,5 @@\n     c1a = p.c1 * (1 - (1 - hsig) * p.cc * (2 - p.cc))\n     steps = [minus(solution, old) for solution in best]\n-    covariance = tuple((tuple(((1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n+    covariance = tuple((tuple(((2 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n     sigma = s * exp(min(1.0, p.cs / p.damps * (square / n - 1) / 2))\n     return State(mean=tuple(mean), sigma=sigma, covariance=covariance, path_sigma=tuple(path_sigma), path_c=tuple(path_c), evaluations=evaluations)\n"
+killed = true
+detail = "5 failed"
+
+[[mutant]]
+id = "M081"
+line = 170
+end_line = 170
+operator = "operator"
+original = "p.c1 * path_c[i] * path_c[j]"
+mutated = "p.c1 * path_c[i] / path_c[j]"
+diff = "--- original\n+++ M081\n@@ -136,5 +136,5 @@\n     c1a = p.c1 * (1 - (1 - hsig) * p.cc * (2 - p.cc))\n     steps = [minus(solution, old) for solution in best]\n-    covariance = tuple((tuple(((1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n+    covariance = tuple((tuple(((1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] / path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n     sigma = s * exp(min(1.0, p.cs / p.damps * (square / n - 1) / 2))\n     return State(mean=tuple(mean), sigma=sigma, covariance=covariance, path_sigma=tuple(path_sigma), path_c=tuple(path_c), evaluations=evaluations)\n"
+killed = true
+detail = "8 failed"
+
+[[mutant]]
+id = "M082"
+line = 170
+end_line = 170
+operator = "operator"
+original = "p.c1 * path_c[i]"
+mutated = "p.c1 / path_c[i]"
+diff = "--- original\n+++ M082\n@@ -136,5 +136,5 @@\n     c1a = p.c1 * (1 - (1 - hsig) * p.cc * (2 - p.cc))\n     steps = [minus(solution, old) for solution in best]\n-    covariance = tuple((tuple(((1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n+    covariance = tuple((tuple(((1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 / path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n     sigma = s * exp(min(1.0, p.cs / p.damps * (square / n - 1) / 2))\n     return State(mean=tuple(mean), sigma=sigma, covariance=covariance, path_sigma=tuple(path_sigma), path_c=tuple(path_c), evaluations=evaluations)\n"
+killed = true
+detail = "8 failed"
+
+[[mutant]]
+id = "M083"
+line = 171
+end_line = 173
+operator = "operator"
+original = "p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in rang..."
+mutated = "p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in rang..."
+diff = "--- original\n+++ M083\n@@ -136,5 +136,5 @@\n     c1a = p.c1 * (1 - (1 - hsig) * p.cc * (2 - p.cc))\n     steps = [minus(solution, old) for solution in best]\n-    covariance = tuple((tuple(((1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n+    covariance = tuple((tuple(((1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) * s ** 2 for j in range(n))) for i in range(n)))\n     sigma = s * exp(min(1.0, p.cs / p.damps * (square / n - 1) / 2))\n     return State(mean=tuple(mean), sigma=sigma, covariance=covariance, path_sigma=tuple(path_sigma), path_c=tuple(path_c), evaluations=evaluations)\n"
+killed = true
+detail = "5 failed"
+
+[[mutant]]
+id = "M084"
+line = 171
+end_line = 172
+operator = "operator"
+original = "p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in rang..."
+mutated = "p.cmu / sum((p.weights[k] * steps[k][i] * steps[k][j] for k in rang..."
+diff = "--- original\n+++ M084\n@@ -136,5 +136,5 @@\n     c1a = p.c1 * (1 - (1 - hsig) * p.cc * (2 - p.cc))\n     steps = [minus(solution, old) for solution in best]\n-    covariance = tuple((tuple(((1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n+    covariance = tuple((tuple(((1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] + p.cmu / sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n     sigma = s * exp(min(1.0, p.cs / p.damps * (square / n - 1) / 2))\n     return State(mean=tuple(mean), sigma=sigma, covariance=covariance, path_sigma=tuple(path_sigma), path_c=tuple(path_c), evaluations=evaluations)\n"
+killed = true
+detail = "10 failed"
+
+[[mutant]]
+id = "M085"
+line = 172
+end_line = 172
+operator = "operator"
+original = "p.weights[k] * steps[k][i] * steps[k][j]"
+mutated = "p.weights[k] * steps[k][i] / steps[k][j]"
+diff = "--- original\n+++ M085\n@@ -136,5 +136,5 @@\n     c1a = p.c1 * (1 - (1 - hsig) * p.cc * (2 - p.cc))\n     steps = [minus(solution, old) for solution in best]\n-    covariance = tuple((tuple(((1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n+    covariance = tuple((tuple(((1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] / steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n     sigma = s * exp(min(1.0, p.cs / p.damps * (square / n - 1) / 2))\n     return State(mean=tuple(mean), sigma=sigma, covariance=covariance, path_sigma=tuple(path_sigma), path_c=tuple(path_c), evaluations=evaluations)\n"
+killed = true
+detail = "10 failed"
+
+[[mutant]]
+id = "M086"
+line = 172
+end_line = 172
+operator = "operator"
+original = "p.weights[k] * steps[k][i]"
+mutated = "p.weights[k] / steps[k][i]"
+diff = "--- original\n+++ M086\n@@ -136,5 +136,5 @@\n     c1a = p.c1 * (1 - (1 - hsig) * p.cc * (2 - p.cc))\n     steps = [minus(solution, old) for solution in best]\n-    covariance = tuple((tuple(((1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n+    covariance = tuple((tuple(((1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] / steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n     sigma = s * exp(min(1.0, p.cs / p.damps * (square / n - 1) / 2))\n     return State(mean=tuple(mean), sigma=sigma, covariance=covariance, path_sigma=tuple(path_sigma), path_c=tuple(path_c), evaluations=evaluations)\n"
+killed = true
+detail = "10 failed"
+
+[[mutant]]
+id = "M087"
+line = 173
+end_line = 173
+operator = "constant"
+original = "2"
+mutated = "3"
+diff = "--- original\n+++ M087\n@@ -136,5 +136,5 @@\n     c1a = p.c1 * (1 - (1 - hsig) * p.cc * (2 - p.cc))\n     steps = [minus(solution, old) for solution in best]\n-    covariance = tuple((tuple(((1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n+    covariance = tuple((tuple(((1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 3 for j in range(n))) for i in range(n)))\n     sigma = s * exp(min(1.0, p.cs / p.damps * (square / n - 1) / 2))\n     return State(mean=tuple(mean), sigma=sigma, covariance=covariance, path_sigma=tuple(path_sigma), path_c=tuple(path_c), evaluations=evaluations)\n"
+killed = true
+detail = "5 failed"
+
+[[mutant]]
+id = "M088"
+line = 178
+end_line = 178
+operator = "operator"
+original = "s * exp(min(1.0, p.cs / p.damps * (square / n - 1) / 2))"
+mutated = "s / exp(min(1.0, p.cs / p.damps * (square / n - 1) / 2))"
+diff = "--- original\n+++ M088\n@@ -137,4 +137,4 @@\n     steps = [minus(solution, old) for solution in best]\n     covariance = tuple((tuple(((1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n-    sigma = s * exp(min(1.0, p.cs / p.damps * (square / n - 1) / 2))\n+    sigma = s / exp(min(1.0, p.cs / p.damps * (square / n - 1) / 2))\n     return State(mean=tuple(mean), sigma=sigma, covariance=covariance, path_sigma=tuple(path_sigma), path_c=tuple(path_c), evaluations=evaluations)\n"
+killed = true
+detail = "5 failed"
+
+[[mutant]]
+id = "M089"
+line = 178
+end_line = 178
+operator = "constant"
+original = "1.0"
+mutated = "2.0"
+diff = "--- original\n+++ M089\n@@ -137,4 +137,4 @@\n     steps = [minus(solution, old) for solution in best]\n     covariance = tuple((tuple(((1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n-    sigma = s * exp(min(1.0, p.cs / p.damps * (square / n - 1) / 2))\n+    sigma = s * exp(min(2.0, p.cs / p.damps * (square / n - 1) / 2))\n     return State(mean=tuple(mean), sigma=sigma, covariance=covariance, path_sigma=tuple(path_sigma), path_c=tuple(path_c), evaluations=evaluations)\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M090"
+line = 178
+end_line = 178
+operator = "operator"
+original = "p.cs / p.damps * (square / n - 1) / 2"
+mutated = "p.cs / p.damps * (square / n - 1) * 2"
+diff = "--- original\n+++ M090\n@@ -137,4 +137,4 @@\n     steps = [minus(solution, old) for solution in best]\n     covariance = tuple((tuple(((1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n-    sigma = s * exp(min(1.0, p.cs / p.damps * (square / n - 1) / 2))\n+    sigma = s * exp(min(1.0, p.cs / p.damps * (square / n - 1) * 2))\n     return State(mean=tuple(mean), sigma=sigma, covariance=covariance, path_sigma=tuple(path_sigma), path_c=tuple(path_c), evaluations=evaluations)\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M091"
+line = 178
+end_line = 178
+operator = "operator"
+original = "p.cs / p.damps * (square / n - 1)"
+mutated = "p.cs / p.damps / (square / n - 1)"
+diff = "--- original\n+++ M091\n@@ -137,4 +137,4 @@\n     steps = [minus(solution, old) for solution in best]\n     covariance = tuple((tuple(((1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n-    sigma = s * exp(min(1.0, p.cs / p.damps * (square / n - 1) / 2))\n+    sigma = s * exp(min(1.0, p.cs / p.damps / (square / n - 1) / 2))\n     return State(mean=tuple(mean), sigma=sigma, covariance=covariance, path_sigma=tuple(path_sigma), path_c=tuple(path_c), evaluations=evaluations)\n"
+killed = true
+detail = "5 failed"
+
+[[mutant]]
+id = "M092"
+line = 178
+end_line = 178
+operator = "operator"
+original = "p.cs / p.damps"
+mutated = "p.cs * p.damps"
+diff = "--- original\n+++ M092\n@@ -137,4 +137,4 @@\n     steps = [minus(solution, old) for solution in best]\n     covariance = tuple((tuple(((1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n-    sigma = s * exp(min(1.0, p.cs / p.damps * (square / n - 1) / 2))\n+    sigma = s * exp(min(1.0, p.cs * p.damps * (square / n - 1) / 2))\n     return State(mean=tuple(mean), sigma=sigma, covariance=covariance, path_sigma=tuple(path_sigma), path_c=tuple(path_c), evaluations=evaluations)\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M093"
+line = 178
+end_line = 178
+operator = "operator"
+original = "square / n - 1"
+mutated = "square / n + 1"
+diff = "--- original\n+++ M093\n@@ -137,4 +137,4 @@\n     steps = [minus(solution, old) for solution in best]\n     covariance = tuple((tuple(((1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n-    sigma = s * exp(min(1.0, p.cs / p.damps * (square / n - 1) / 2))\n+    sigma = s * exp(min(1.0, p.cs / p.damps * (square / n + 1) / 2))\n     return State(mean=tuple(mean), sigma=sigma, covariance=covariance, path_sigma=tuple(path_sigma), path_c=tuple(path_c), evaluations=evaluations)\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M094"
+line = 178
+end_line = 178
+operator = "operator"
+original = "square / n"
+mutated = "square * n"
+diff = "--- original\n+++ M094\n@@ -137,4 +137,4 @@\n     steps = [minus(solution, old) for solution in best]\n     covariance = tuple((tuple(((1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n-    sigma = s * exp(min(1.0, p.cs / p.damps * (square / n - 1) / 2))\n+    sigma = s * exp(min(1.0, p.cs / p.damps * (square * n - 1) / 2))\n     return State(mean=tuple(mean), sigma=sigma, covariance=covariance, path_sigma=tuple(path_sigma), path_c=tuple(path_c), evaluations=evaluations)\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M095"
+line = 178
+end_line = 178
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M095\n@@ -137,4 +137,4 @@\n     steps = [minus(solution, old) for solution in best]\n     covariance = tuple((tuple(((1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n-    sigma = s * exp(min(1.0, p.cs / p.damps * (square / n - 1) / 2))\n+    sigma = s * exp(min(1.0, p.cs / p.damps * (square / n - 2) / 2))\n     return State(mean=tuple(mean), sigma=sigma, covariance=covariance, path_sigma=tuple(path_sigma), path_c=tuple(path_c), evaluations=evaluations)\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M096"
+line = 178
+end_line = 178
+operator = "constant"
+original = "2"
+mutated = "3"
+diff = "--- original\n+++ M096\n@@ -137,4 +137,4 @@\n     steps = [minus(solution, old) for solution in best]\n     covariance = tuple((tuple(((1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n-    sigma = s * exp(min(1.0, p.cs / p.damps * (square / n - 1) / 2))\n+    sigma = s * exp(min(1.0, p.cs / p.damps * (square / n - 1) / 3))\n     return State(mean=tuple(mean), sigma=sigma, covariance=covariance, path_sigma=tuple(path_sigma), path_c=tuple(path_c), evaluations=evaluations)\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M097"
+line = 179
+end_line = 186
+operator = "return"
+original = "return State(mean=tuple(mean), sigma=sigma, covariance=covariance, ..."
+mutated = "return None"
+diff = "--- original\n+++ M097\n@@ -138,3 +138,3 @@\n     covariance = tuple((tuple(((1 - c1a - p.cmu) * state.covariance[i][j] + p.c1 * path_c[i] * path_c[j] + p.cmu * sum((p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))) / s ** 2 for j in range(n))) for i in range(n)))\n     sigma = s * exp(min(1.0, p.cs / p.damps * (square / n - 1) / 2))\n-    return State(mean=tuple(mean), sigma=sigma, covariance=covariance, path_sigma=tuple(path_sigma), path_c=tuple(path_c), evaluations=evaluations)\n+    return None\n"
+killed = true
+detail = "10 failed"

@@ -1,0 +1,46 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________ test_a_step_keeps_the_dimension_of_every_field ________________
+
+    def test_a_step_keeps_the_dimension_of_every_field():
+        parameters = strategy_parameters(3)
+        state = initial_state([0.0, 0.0, 0.0], 1.0)
+        points = [[float(k), float(-k), 0.5 * k] for k in range(parameters.popsize)]
+>       state = tell(
+            state, points, [float(k) for k in range(parameters.popsize)], parameters
+        )
+
+tests/test_update.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cmaregen/update.py:142: in tell
+    path_sigma_vec = _path_sigma(state.path_sigma, y, s, eigenvalues, basis, p.cs, p.mueff)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/update.py:234: in _path_sigma
+    z = _inverse_sqrt(y, eigenvalues, basis, n)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+y = [0.5358872337255874, -0.5358872337255874, 0.2679436168627937]
+eigenvalues = [1.0, 1.0, 1.0]
+basis = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]], n = 3
+
+    def _inverse_sqrt(
+        y: Sequence[float], eigenvalues: list[float], basis: list[list[float]], n: int
+    ) -> list[float]:
+        """Return ``C**(-1/2) * y`` from the eigendecomposition of C."""
+        # B^T * y
+        byt = [sum(basis[i][k] * float(y[i]) for i in range(n)) for k in range(n)]
+    
+        # diag(1 / sqrt(d)) * B^T * y, clamping eigenvalues away from zero or below
+        bd: list[float] = []
+        for value in byt:
+            if value != 0.0:
+>               ev = math.sqrt(max(eigenvalue, 1e-20))
+                                   ^^^^^^^^^^
+E               NameError: name 'eigenvalue' is not defined
+
+src/cmaregen/update.py:213: NameError
+1 failed in <time>
+babregen: failing evaluations
+FAILED tests/test_update.py::test_a_step_keeps_the_dimension_of_every_field
+    src/cmaregen/update.py:213: NameError: name 'eigenvalue' is not defined

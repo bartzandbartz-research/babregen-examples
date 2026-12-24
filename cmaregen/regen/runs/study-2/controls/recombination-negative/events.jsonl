@@ -1,0 +1,12 @@
+{"id": 4, "parent": 3, "name": "evaluation", "start": "2026-12-24T11:56:50.190Z", "seconds": 0.0, "status": "ok", "attributes": {"id": "tests/test_regen_eval_recombination.py", "outcome": "error"}}
+{"id": 3, "parent": 2, "name": "pytest", "start": "2026-12-24T11:56:50.056Z", "seconds": 0.134, "status": "ok", "attributes": {"tests": ["tests/test_regen_eval_recombination.py"], "passed": 0, "failed": 0, "errors": 1, "skipped": 0}}
+{"id": 2, "parent": 1, "name": "evaluations", "start": "2026-12-24T11:56:49.922Z", "seconds": 0.351, "status": "ok", "attributes": {}}
+{"id": 7, "parent": 6, "name": "evaluation", "start": "2026-12-24T11:56:50.532Z", "seconds": 0.0, "status": "ok", "attributes": {"id": "tests/test_recombination.py", "outcome": "error"}}
+{"id": 6, "parent": 5, "name": "pytest", "start": "2026-12-24T11:56:50.407Z", "seconds": 0.125, "status": "ok", "attributes": {"tests": ["tests/test_recombination.py"], "passed": 0, "failed": 0, "errors": 1, "skipped": 0}}
+{"id": 5, "parent": 1, "name": "unit_tests", "start": "2026-12-24T11:56:50.274Z", "seconds": 0.343, "status": "ok", "attributes": {}}
+{"id": 9, "parent": 8, "name": "dependent", "start": "2026-12-24T11:56:50.750Z", "seconds": 0.025, "status": "ok", "attributes": {"id": "import cmaregen", "outcome": "failed"}}
+{"id": 10, "parent": 8, "name": "dependent", "start": "2026-12-24T11:56:50.776Z", "seconds": 0.024, "status": "ok", "attributes": {"id": "import cmaregen.update", "outcome": "failed"}}
+{"id": 11, "parent": 8, "name": "dependent", "start": "2026-12-24T11:56:50.800Z", "seconds": 0.024, "status": "ok", "attributes": {"id": "docstring example ranked #1", "outcome": "failed"}}
+{"id": 12, "parent": 8, "name": "dependent", "start": "2026-12-24T11:56:50.824Z", "seconds": 0.025, "status": "ok", "attributes": {"id": "docstring example new_mean #1", "outcome": "failed"}}
+{"id": 8, "parent": 1, "name": "dependents", "start": "2026-12-24T11:56:50.617Z", "seconds": 0.306, "status": "ok", "attributes": {"passed": 0, "failed": 4}}
+{"id": 1, "parent": 0, "name": "run", "start": "2026-12-24T11:56:49.922Z", "seconds": 1.001, "status": "ok", "attributes": {"format": 1, "unit": "cmaregen.recombination", "protocol": "score"}}

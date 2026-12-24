@@ -1,0 +1,25 @@
+..........F.                                                             [100%]
+=================================== FAILURES ===================================
+________________ test_numbers_that_do_not_fit_raise_value_error ________________
+
+    def test_numbers_that_do_not_fit_raise_value_error():
+        parameters = made(2, 4, [0.75, 0.25])
+        with pytest.raises(ValueError):
+            ranked(POINTS, VALUES[:3])
+        with pytest.raises(ValueError):
+            new_mean(POINTS, VALUES[:3], parameters)
+        with pytest.raises(ValueError):
+            new_mean(POINTS[:3], VALUES[:3], parameters)
+        with pytest.raises(ValueError):
+            new_mean(POINTS + [[1.0, 1.0]], VALUES + [4.0], parameters)
+        with pytest.raises(ValueError):
+            new_mean([[4.0, 0.0], [0.0, 8.0], [9.0, 9.0], [2.0]], VALUES, parameters)
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_regen_eval_recombination.py:151: Failed
+1 failed, 11 passed in <time>
+babregen: failing evaluations
+FAILED tests/test_regen_eval_recombination.py::test_numbers_that_do_not_fit_raise_value_error
+    tests/test_regen_eval_recombination.py:151: Failed: DID NOT RAISE ValueError

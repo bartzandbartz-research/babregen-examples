@@ -1,0 +1,425 @@
+..FFFFFFFFFF.                                                            [100%]
+=================================== FAILURES ===================================
+__________ test_a_state_cannot_be_changed_and_tell_returns_a_new_one ___________
+
+    def test_a_state_cannot_be_changed_and_tell_returns_a_new_one():
+        parameters = strategy_parameters(2, popsize=4)
+        before = initial_state([0, 0], 0.5)
+        solutions = [[1.0, 0.0], [0.0, 1.0], [-1.0, 0.0], [0.0, -1.0]]
+>       after = tell(before, solutions, [1.0, 2.0, 3.0, 4.0], parameters)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cmaregen/update.py:142: in tell
+    path_sigma_vec = _path_sigma(state.path_sigma, y, s, eigenvalues, basis, p.cs, p.mueff)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/update.py:234: in _path_sigma
+    z = _inverse_sqrt(y, eigenvalues, basis, n)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+y = [0.8041628599327295, 0.19583714006727054], eigenvalues = [1.0, 1.0]
+basis = [[1.0, 0.0], [0.0, 1.0]], n = 2
+
+    def _inverse_sqrt(
+        y: Sequence[float], eigenvalues: list[float], basis: list[list[float]], n: int
+    ) -> list[float]:
+        """Return ``C**(-1/2) * y`` from the eigendecomposition of C."""
+        # B^T * y
+        byt = [sum(basis[i][k] * float(y[i]) for i in range(n)) for k in range(n)]
+    
+        # diag(1 / sqrt(d)) * B^T * y, clamping eigenvalues away from zero or below
+        bd: list[float] = []
+        for value in byt:
+            if value != 0.0:
+>               ev = math.sqrt(max(eigenvalue, 1e-20))
+                                   ^^^^^^^^^^
+E               NameError: name 'eigenvalue' is not defined
+
+src/cmaregen/update.py:213: NameError
+___ test_a_step_counts_the_evaluations_and_moves_the_mean_to_the_best_points ___
+
+    def test_a_step_counts_the_evaluations_and_moves_the_mean_to_the_best_points():
+>       parameters, state = first_step()
+                            ^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:185: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:146: in first_step
+    state = tell(
+src/cmaregen/update.py:142: in tell
+    path_sigma_vec = _path_sigma(state.path_sigma, y, s, eigenvalues, basis, p.cs, p.mueff)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/update.py:234: in _path_sigma
+    z = _inverse_sqrt(y, eigenvalues, basis, n)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+y = [0.8041628599327295, 0.19583714006727054], eigenvalues = [1.0, 1.0]
+basis = [[1.0, 0.0], [0.0, 1.0]], n = 2
+
+    def _inverse_sqrt(
+        y: Sequence[float], eigenvalues: list[float], basis: list[list[float]], n: int
+    ) -> list[float]:
+        """Return ``C**(-1/2) * y`` from the eigendecomposition of C."""
+        # B^T * y
+        byt = [sum(basis[i][k] * float(y[i]) for i in range(n)) for k in range(n)]
+    
+        # diag(1 / sqrt(d)) * B^T * y, clamping eigenvalues away from zero or below
+        bd: list[float] = []
+        for value in byt:
+            if value != 0.0:
+>               ev = math.sqrt(max(eigenvalue, 1e-20))
+                                   ^^^^^^^^^^
+E               NameError: name 'eigenvalue' is not defined
+
+src/cmaregen/update.py:213: NameError
+__________ test_the_first_step_from_the_identity_follows_the_formulas __________
+
+    def test_the_first_step_from_the_identity_follows_the_formulas():
+>       p, state = first_step()
+                   ^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:195: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:146: in first_step
+    state = tell(
+src/cmaregen/update.py:142: in tell
+    path_sigma_vec = _path_sigma(state.path_sigma, y, s, eigenvalues, basis, p.cs, p.mueff)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/update.py:234: in _path_sigma
+    z = _inverse_sqrt(y, eigenvalues, basis, n)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+y = [0.8041628599327295, 0.19583714006727054], eigenvalues = [1.0, 1.0]
+basis = [[1.0, 0.0], [0.0, 1.0]], n = 2
+
+    def _inverse_sqrt(
+        y: Sequence[float], eigenvalues: list[float], basis: list[list[float]], n: int
+    ) -> list[float]:
+        """Return ``C**(-1/2) * y`` from the eigendecomposition of C."""
+        # B^T * y
+        byt = [sum(basis[i][k] * float(y[i]) for i in range(n)) for k in range(n)]
+    
+        # diag(1 / sqrt(d)) * B^T * y, clamping eigenvalues away from zero or below
+        bd: list[float] = []
+        for value in byt:
+            if value != 0.0:
+>               ev = math.sqrt(max(eigenvalue, 1e-20))
+                                   ^^^^^^^^^^
+E               NameError: name 'eigenvalue' is not defined
+
+src/cmaregen/update.py:213: NameError
+________ test_a_very_long_step_stalls_the_path_of_the_covariance_matrix ________
+
+    def test_a_very_long_step_stalls_the_path_of_the_covariance_matrix():
+>       p, state = first_step(far=100.0)
+                   ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:222: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:146: in first_step
+    state = tell(
+src/cmaregen/update.py:142: in tell
+    path_sigma_vec = _path_sigma(state.path_sigma, y, s, eigenvalues, basis, p.cs, p.mueff)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/update.py:234: in _path_sigma
+    z = _inverse_sqrt(y, eigenvalues, basis, n)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+y = [80.41628599327295, 19.583714006727053], eigenvalues = [1.0, 1.0]
+basis = [[1.0, 0.0], [0.0, 1.0]], n = 2
+
+    def _inverse_sqrt(
+        y: Sequence[float], eigenvalues: list[float], basis: list[list[float]], n: int
+    ) -> list[float]:
+        """Return ``C**(-1/2) * y`` from the eigendecomposition of C."""
+        # B^T * y
+        byt = [sum(basis[i][k] * float(y[i]) for i in range(n)) for k in range(n)]
+    
+        # diag(1 / sqrt(d)) * B^T * y, clamping eigenvalues away from zero or below
+        bd: list[float] = []
+        for value in byt:
+            if value != 0.0:
+>               ev = math.sqrt(max(eigenvalue, 1e-20))
+                                   ^^^^^^^^^^
+E               NameError: name 'eigenvalue' is not defined
+
+src/cmaregen/update.py:213: NameError
+_______________ test_several_steps_reach_the_reference_state[2] ________________
+
+dimension = 2
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_several_steps_reach_the_reference_state(dimension):
+>       state, reference = run(dimension)
+                           ^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:241: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:134: in run
+    state = tell(state, solutions, [rosenbrock(x) for x in solutions], parameters)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/update.py:142: in tell
+    path_sigma_vec = _path_sigma(state.path_sigma, y, s, eigenvalues, basis, p.cs, p.mueff)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/update.py:234: in _path_sigma
+    z = _inverse_sqrt(y, eigenvalues, basis, n)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+y = [0.15617509958074993, 0.2823106123595243], eigenvalues = [1.0, 1.0]
+basis = [[1.0, 0.0], [0.0, 1.0]], n = 2
+
+    def _inverse_sqrt(
+        y: Sequence[float], eigenvalues: list[float], basis: list[list[float]], n: int
+    ) -> list[float]:
+        """Return ``C**(-1/2) * y`` from the eigendecomposition of C."""
+        # B^T * y
+        byt = [sum(basis[i][k] * float(y[i]) for i in range(n)) for k in range(n)]
+    
+        # diag(1 / sqrt(d)) * B^T * y, clamping eigenvalues away from zero or below
+        bd: list[float] = []
+        for value in byt:
+            if value != 0.0:
+>               ev = math.sqrt(max(eigenvalue, 1e-20))
+                                   ^^^^^^^^^^
+E               NameError: name 'eigenvalue' is not defined
+
+src/cmaregen/update.py:213: NameError
+_______________ test_several_steps_reach_the_reference_state[3] ________________
+
+dimension = 3
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_several_steps_reach_the_reference_state(dimension):
+>       state, reference = run(dimension)
+                           ^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:241: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:134: in run
+    state = tell(state, solutions, [rosenbrock(x) for x in solutions], parameters)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/update.py:142: in tell
+    path_sigma_vec = _path_sigma(state.path_sigma, y, s, eigenvalues, basis, p.cs, p.mueff)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/update.py:234: in _path_sigma
+    z = _inverse_sqrt(y, eigenvalues, basis, n)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+y = [0.2208743223267208, 0.29413120911461504, 0.22261804092173967]
+eigenvalues = [1.0, 1.0, 1.0]
+basis = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]], n = 3
+
+    def _inverse_sqrt(
+        y: Sequence[float], eigenvalues: list[float], basis: list[list[float]], n: int
+    ) -> list[float]:
+        """Return ``C**(-1/2) * y`` from the eigendecomposition of C."""
+        # B^T * y
+        byt = [sum(basis[i][k] * float(y[i]) for i in range(n)) for k in range(n)]
+    
+        # diag(1 / sqrt(d)) * B^T * y, clamping eigenvalues away from zero or below
+        bd: list[float] = []
+        for value in byt:
+            if value != 0.0:
+>               ev = math.sqrt(max(eigenvalue, 1e-20))
+                                   ^^^^^^^^^^
+E               NameError: name 'eigenvalue' is not defined
+
+src/cmaregen/update.py:213: NameError
+_______________ test_several_steps_reach_the_reference_state[5] ________________
+
+dimension = 5
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_several_steps_reach_the_reference_state(dimension):
+>       state, reference = run(dimension)
+                           ^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:241: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:134: in run
+    state = tell(state, solutions, [rosenbrock(x) for x in solutions], parameters)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/update.py:142: in tell
+    path_sigma_vec = _path_sigma(state.path_sigma, y, s, eigenvalues, basis, p.cs, p.mueff)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/update.py:234: in _path_sigma
+    z = _inverse_sqrt(y, eigenvalues, basis, n)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+y = [0.09847412972893332, 0.25425490452737554, 0.28489256167312693, 0.17530738445464344, -0.020563296986358948]
+eigenvalues = [1.0, 1.0, 1.0, 1.0, 1.0]
+basis = [[1.0, 0.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 0.0, 1.0, 0.0], [0.0, 0.0, 0.0, 0.0, 1.0]]
+n = 5
+
+    def _inverse_sqrt(
+        y: Sequence[float], eigenvalues: list[float], basis: list[list[float]], n: int
+    ) -> list[float]:
+        """Return ``C**(-1/2) * y`` from the eigendecomposition of C."""
+        # B^T * y
+        byt = [sum(basis[i][k] * float(y[i]) for i in range(n)) for k in range(n)]
+    
+        # diag(1 / sqrt(d)) * B^T * y, clamping eigenvalues away from zero or below
+        bd: list[float] = []
+        for value in byt:
+            if value != 0.0:
+>               ev = math.sqrt(max(eigenvalue, 1e-20))
+                                   ^^^^^^^^^^
+E               NameError: name 'eigenvalue' is not defined
+
+src/cmaregen/update.py:213: NameError
+_____ test_the_covariance_matrix_stays_symmetric_and_positive_definite[2] ______
+
+dimension = 2
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_the_covariance_matrix_stays_symmetric_and_positive_definite(dimension):
+>       state, _reference = run(dimension)
+                            ^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:134: in run
+    state = tell(state, solutions, [rosenbrock(x) for x in solutions], parameters)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/update.py:142: in tell
+    path_sigma_vec = _path_sigma(state.path_sigma, y, s, eigenvalues, basis, p.cs, p.mueff)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/update.py:234: in _path_sigma
+    z = _inverse_sqrt(y, eigenvalues, basis, n)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+y = [0.15617509958074993, 0.2823106123595243], eigenvalues = [1.0, 1.0]
+basis = [[1.0, 0.0], [0.0, 1.0]], n = 2
+
+    def _inverse_sqrt(
+        y: Sequence[float], eigenvalues: list[float], basis: list[list[float]], n: int
+    ) -> list[float]:
+        """Return ``C**(-1/2) * y`` from the eigendecomposition of C."""
+        # B^T * y
+        byt = [sum(basis[i][k] * float(y[i]) for i in range(n)) for k in range(n)]
+    
+        # diag(1 / sqrt(d)) * B^T * y, clamping eigenvalues away from zero or below
+        bd: list[float] = []
+        for value in byt:
+            if value != 0.0:
+>               ev = math.sqrt(max(eigenvalue, 1e-20))
+                                   ^^^^^^^^^^
+E               NameError: name 'eigenvalue' is not defined
+
+src/cmaregen/update.py:213: NameError
+_____ test_the_covariance_matrix_stays_symmetric_and_positive_definite[3] ______
+
+dimension = 3
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_the_covariance_matrix_stays_symmetric_and_positive_definite(dimension):
+>       state, _reference = run(dimension)
+                            ^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:134: in run
+    state = tell(state, solutions, [rosenbrock(x) for x in solutions], parameters)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/update.py:142: in tell
+    path_sigma_vec = _path_sigma(state.path_sigma, y, s, eigenvalues, basis, p.cs, p.mueff)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/update.py:234: in _path_sigma
+    z = _inverse_sqrt(y, eigenvalues, basis, n)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+y = [0.2208743223267208, 0.29413120911461504, 0.22261804092173967]
+eigenvalues = [1.0, 1.0, 1.0]
+basis = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]], n = 3
+
+    def _inverse_sqrt(
+        y: Sequence[float], eigenvalues: list[float], basis: list[list[float]], n: int
+    ) -> list[float]:
+        """Return ``C**(-1/2) * y`` from the eigendecomposition of C."""
+        # B^T * y
+        byt = [sum(basis[i][k] * float(y[i]) for i in range(n)) for k in range(n)]
+    
+        # diag(1 / sqrt(d)) * B^T * y, clamping eigenvalues away from zero or below
+        bd: list[float] = []
+        for value in byt:
+            if value != 0.0:
+>               ev = math.sqrt(max(eigenvalue, 1e-20))
+                                   ^^^^^^^^^^
+E               NameError: name 'eigenvalue' is not defined
+
+src/cmaregen/update.py:213: NameError
+_____ test_the_covariance_matrix_stays_symmetric_and_positive_definite[5] ______
+
+dimension = 5
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_the_covariance_matrix_stays_symmetric_and_positive_definite(dimension):
+>       state, _reference = run(dimension)
+                            ^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:134: in run
+    state = tell(state, solutions, [rosenbrock(x) for x in solutions], parameters)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/update.py:142: in tell
+    path_sigma_vec = _path_sigma(state.path_sigma, y, s, eigenvalues, basis, p.cs, p.mueff)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/update.py:234: in _path_sigma
+    z = _inverse_sqrt(y, eigenvalues, basis, n)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+y = [0.09847412972893332, 0.25425490452737554, 0.28489256167312693, 0.17530738445464344, -0.020563296986358948]
+eigenvalues = [1.0, 1.0, 1.0, 1.0, 1.0]
+basis = [[1.0, 0.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 0.0, 1.0, 0.0], [0.0, 0.0, 0.0, 0.0, 1.0]]
+n = 5
+
+    def _inverse_sqrt(
+        y: Sequence[float], eigenvalues: list[float], basis: list[list[float]], n: int
+    ) -> list[float]:
+        """Return ``C**(-1/2) * y`` from the eigendecomposition of C."""
+        # B^T * y
+        byt = [sum(basis[i][k] * float(y[i]) for i in range(n)) for k in range(n)]
+    
+        # diag(1 / sqrt(d)) * B^T * y, clamping eigenvalues away from zero or below
+        bd: list[float] = []
+        for value in byt:
+            if value != 0.0:
+>               ev = math.sqrt(max(eigenvalue, 1e-20))
+                                   ^^^^^^^^^^
+E               NameError: name 'eigenvalue' is not defined
+
+src/cmaregen/update.py:213: NameError
+10 failed, 3 passed in <time>
+babregen: failing evaluations
+FAILED tests/test_regen_eval_update.py::test_a_state_cannot_be_changed_and_tell_returns_a_new_one
+    src/cmaregen/update.py:213: NameError: name 'eigenvalue' is not defined
+FAILED tests/test_regen_eval_update.py::test_a_step_counts_the_evaluations_and_moves_the_mean_to_the_best_points
+    src/cmaregen/update.py:213: NameError: name 'eigenvalue' is not defined
+FAILED tests/test_regen_eval_update.py::test_the_first_step_from_the_identity_follows_the_formulas
+    src/cmaregen/update.py:213: NameError: name 'eigenvalue' is not defined
+FAILED tests/test_regen_eval_update.py::test_a_very_long_step_stalls_the_path_of_the_covariance_matrix
+    src/cmaregen/update.py:213: NameError: name 'eigenvalue' is not defined
+FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[2]
+    src/cmaregen/update.py:213: NameError: name 'eigenvalue' is not defined
+FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[3]
+    src/cmaregen/update.py:213: NameError: name 'eigenvalue' is not defined
+FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[5]
+    src/cmaregen/update.py:213: NameError: name 'eigenvalue' is not defined
+FAILED tests/test_regen_eval_update.py::test_the_covariance_matrix_stays_symmetric_and_positive_definite[2]
+    src/cmaregen/update.py:213: NameError: name 'eigenvalue' is not defined
+FAILED tests/test_regen_eval_update.py::test_the_covariance_matrix_stays_symmetric_and_positive_definite[3]
+    src/cmaregen/update.py:213: NameError: name 'eigenvalue' is not defined
+FAILED tests/test_regen_eval_update.py::test_the_covariance_matrix_stays_symmetric_and_positive_definite[5]
+    src/cmaregen/update.py:213: NameError: name 'eigenvalue' is not defined

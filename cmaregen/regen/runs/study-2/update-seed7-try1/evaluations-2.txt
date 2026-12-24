@@ -1,0 +1,58 @@
+......FFF....                                                            [100%]
+=================================== FAILURES ===================================
+_______________ test_several_steps_reach_the_reference_state[2] ________________
+
+dimension = 2
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_several_steps_reach_the_reference_state(dimension):
+        state, reference = run(dimension)
+        assert state.evaluations == reference["evaluations"]
+>       assert close(state.sigma, reference["sigma"])
+E       assert False
+E        +  where False = close(0.25699004481215554, 0.2742243786821375)
+E        +    where 0.25699004481215554 = State(mean=(0.302893860654948, 0.1610469528689916), sigma=0.25699004481215554, covariance=((0.6015655822942622, 0.1281...th_sigma=(-1.2017791168326917, 0.42891614353175483), path_c=(-0.9386913162551417, 0.16999621433305512), evaluations=36).sigma
+
+tests/test_regen_eval_update.py:243: AssertionError
+_______________ test_several_steps_reach_the_reference_state[3] ________________
+
+dimension = 3
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_several_steps_reach_the_reference_state(dimension):
+        state, reference = run(dimension)
+        assert state.evaluations == reference["evaluations"]
+>       assert close(state.sigma, reference["sigma"])
+E       assert False
+E        +  where False = close(0.22371426036745576, 0.1962437823642613)
+E        +    where 0.22371426036745576 = State(mean=(0.0025919445232527854, 0.01109208237212311, 0.014132747288157737), sigma=0.22371426036745576, covariance=(...5808438840487, 0.35189912896995), path_c=(-1.4050046836021042, -0.7580794529754257, 0.261969066463079), evaluations=42).sigma
+
+tests/test_regen_eval_update.py:243: AssertionError
+_______________ test_several_steps_reach_the_reference_state[5] ________________
+
+dimension = 5
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_several_steps_reach_the_reference_state(dimension):
+        state, reference = run(dimension)
+        assert state.evaluations == reference["evaluations"]
+>       assert close(state.sigma, reference["sigma"])
+E       assert False
+E        +  where False = close(0.4225904280345938, 0.38079050383685314)
+E        +    where 0.4225904280345938 = State(mean=(0.6278442573526324, 0.269139900263116, -0.22203390226844175, 1.403880889501856, 2.5849095827750026), sigma...-1.3242505076280335, -0.029784887433041418, 1.2793407200657705, 1.9587805932945854, 1.674117490031636), evaluations=32).sigma
+
+tests/test_regen_eval_update.py:243: AssertionError
+3 failed, 10 passed in <time>
+babregen: failing evaluations
+FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[2]
+    tests/test_regen_eval_update.py:243: assert False
+     +  where False = close(0.25699004481215554, 0.2742243786821375)
+     +    where 0.25699004481215554 = State(mean=(0.302893860654948, 0.1610469528689916), sigma=0.25699004481215554, covariance=((0.6015655822942622, 0.1281...th_sigma=(-1.2017791168326917, 0.42891614353175483), path_c=(-0.9386913162551417, 0.1
+FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[3]
+    tests/test_regen_eval_update.py:243: assert False
+     +  where False = close(0.22371426036745576, 0.1962437823642613)
+     +    where 0.22371426036745576 = State(mean=(0.0025919445232527854, 0.01109208237212311, 0.014132747288157737), sigma=0.22371426036745576, covariance=(...5808438840487, 0.35189912896995), path_c=(-1.4050046836021042, -0.7580794529754257, 0
+FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[5]
+    tests/test_regen_eval_update.py:243: assert False
+     +  where False = close(0.4225904280345938, 0.38079050383685314)
+     +    where 0.4225904280345938 = State(mean=(0.6278442573526324, 0.269139900263116, -0.22203390226844175, 1.403880889501856, 2.5849095827750026), sigma...-1.3242505076280335, -0.029784887433041418, 1.2793407200657705, 1.9587805932945854, 1.

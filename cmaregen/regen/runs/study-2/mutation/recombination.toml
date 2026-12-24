@@ -1,0 +1,114 @@
+format = 1
+unit = "cmaregen.recombination"
+module = "src/cmaregen/recombination.py"
+module_sha256 = "95f2513e6c83c6986a697ff331e2fa03008040c11a6909eed8a4bb2d4504a2c9"
+babregen_version = "3.0.0"
+base = "cacf1bf232a2fd22f38fea2211f66baff1c18726"
+dirty = false
+python = "3.14.2"
+pytest = "9.2.0"
+packages_sha256 = "922e619bc9f3013340c3074beb79734a445a1f2a5189fea3486385b8fd635cb4"
+timeout_s = 20.0
+evaluations = ["tests/test_regen_eval_recombination.py"]
+baseline_passed = 12
+planted = 9
+killed = 9
+
+[[mutant]]
+id = "M001"
+line = 36
+end_line = 36
+operator = "compare"
+original = "len(solutions) != len(fitnesses)"
+mutated = "len(solutions) == len(fitnesses)"
+diff = "--- original\n+++ M001\n@@ -28,5 +28,5 @@\n         ```\n     \"\"\"\n-    if len(solutions) != len(fitnesses):\n+    if len(solutions) == len(fitnesses):\n         raise ValueError(f'{len(solutions)} solutions do not fit {len(fitnesses)} fitness values')\n     order = sorted(range(len(fitnesses)), key=lambda k: fitnesses[k])\n"
+killed = true
+detail = "12 failed"
+
+[[mutant]]
+id = "M002"
+line = 37
+end_line = 39
+operator = "raise"
+original = "raise ValueError(f'{len(solutions)} solutions do not fit {len(fitne..."
+mutated = "pass"
+diff = "--- original\n+++ M002\n@@ -29,5 +29,5 @@\n     \"\"\"\n     if len(solutions) != len(fitnesses):\n-        raise ValueError(f'{len(solutions)} solutions do not fit {len(fitnesses)} fitness values')\n+        pass\n     order = sorted(range(len(fitnesses)), key=lambda k: fitnesses[k])\n     return [solutions[k] for k in order]\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M003"
+line = 41
+end_line = 41
+operator = "return"
+original = "return [solutions[k] for k in order]"
+mutated = "return None"
+diff = "--- original\n+++ M003\n@@ -31,5 +31,5 @@\n         raise ValueError(f'{len(solutions)} solutions do not fit {len(fitnesses)} fitness values')\n     order = sorted(range(len(fitnesses)), key=lambda k: fitnesses[k])\n-    return [solutions[k] for k in order]\n+    return None\n \n def new_mean(solutions: Sequence[Sequence[float]], fitnesses: Sequence[float], parameters: StrategyParameters) -> list[float]:\n"
+killed = true
+detail = "12 failed"
+
+[[mutant]]
+id = "M004"
+line = 81
+end_line = 81
+operator = "compare"
+original = "len(best) != parameters.popsize"
+mutated = "len(best) == parameters.popsize"
+diff = "--- original\n+++ M004\n@@ -66,5 +66,5 @@\n     \"\"\"\n     best = ranked(solutions, fitnesses)\n-    if len(best) != parameters.popsize:\n+    if len(best) == parameters.popsize:\n         raise ValueError(f'{len(best)} solutions, but the population size is {parameters.popsize}')\n     for solution in best:\n"
+killed = true
+detail = "9 failed"
+
+[[mutant]]
+id = "M005"
+line = 82
+end_line = 84
+operator = "raise"
+original = "raise ValueError(f'{len(best)} solutions, but the population size i..."
+mutated = "pass"
+diff = "--- original\n+++ M005\n@@ -67,5 +67,5 @@\n     best = ranked(solutions, fitnesses)\n     if len(best) != parameters.popsize:\n-        raise ValueError(f'{len(best)} solutions, but the population size is {parameters.popsize}')\n+        pass\n     for solution in best:\n         if len(solution) != parameters.dimension:\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M006"
+line = 86
+end_line = 86
+operator = "compare"
+original = "len(solution) != parameters.dimension"
+mutated = "len(solution) == parameters.dimension"
+diff = "--- original\n+++ M006\n@@ -69,5 +69,5 @@\n         raise ValueError(f'{len(best)} solutions, but the population size is {parameters.popsize}')\n     for solution in best:\n-        if len(solution) != parameters.dimension:\n+        if len(solution) == parameters.dimension:\n             raise ValueError(f'a solution has {len(solution)} coordinates, but the dimension is {parameters.dimension}')\n     return [sum((parameters.weights[k] * best[k][i] for k in range(parameters.mu))) for i in range(parameters.dimension)]\n"
+killed = true
+detail = "8 failed"
+
+[[mutant]]
+id = "M007"
+line = 87
+end_line = 90
+operator = "raise"
+original = "raise ValueError(f'a solution has {len(solution)} coordinates, but ..."
+mutated = "pass"
+diff = "--- original\n+++ M007\n@@ -70,4 +70,4 @@\n     for solution in best:\n         if len(solution) != parameters.dimension:\n-            raise ValueError(f'a solution has {len(solution)} coordinates, but the dimension is {parameters.dimension}')\n+            pass\n     return [sum((parameters.weights[k] * best[k][i] for k in range(parameters.mu))) for i in range(parameters.dimension)]\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M008"
+line = 91
+end_line = 94
+operator = "return"
+original = "return [sum((parameters.weights[k] * best[k][i] for k in range(para..."
+mutated = "return None"
+diff = "--- original\n+++ M008\n@@ -71,3 +71,3 @@\n         if len(solution) != parameters.dimension:\n             raise ValueError(f'a solution has {len(solution)} coordinates, but the dimension is {parameters.dimension}')\n-    return [sum((parameters.weights[k] * best[k][i] for k in range(parameters.mu))) for i in range(parameters.dimension)]\n+    return None\n"
+killed = true
+detail = "7 failed"
+
+[[mutant]]
+id = "M009"
+line = 92
+end_line = 92
+operator = "operator"
+original = "parameters.weights[k] * best[k][i]"
+mutated = "parameters.weights[k] / best[k][i]"
+diff = "--- original\n+++ M009\n@@ -71,3 +71,3 @@\n         if len(solution) != parameters.dimension:\n             raise ValueError(f'a solution has {len(solution)} coordinates, but the dimension is {parameters.dimension}')\n-    return [sum((parameters.weights[k] * best[k][i] for k in range(parameters.mu))) for i in range(parameters.dimension)]\n+    return [sum((parameters.weights[k] / best[k][i] for k in range(parameters.mu))) for i in range(parameters.dimension)]\n"
+killed = true
+detail = "8 failed"

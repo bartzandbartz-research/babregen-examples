@@ -1,0 +1,868 @@
+..FFFFFFFFFF.                                                            [100%]
+=================================== FAILURES ===================================
+__________ test_a_state_cannot_be_changed_and_tell_returns_a_new_one ___________
+
+    def test_a_state_cannot_be_changed_and_tell_returns_a_new_one():
+        parameters = strategy_parameters(2, popsize=4)
+        before = initial_state([0, 0], 0.5)
+        solutions = [[1.0, 0.0], [0.0, 1.0], [-1.0, 0.0], [0.0, -1.0]]
+>       after = tell(before, solutions, [1.0, 2.0, 3.0, 4.0], parameters)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+state = State(mean=(0.0, 0.0), sigma=0.5, covariance=((1.0, 0.0), (0.0, 1.0)), path_sigma=(0.0, 0.0), path_c=(0.0, 0.0), evaluations=0)
+solutions = [[1.0, 0.0], [0.0, 1.0], [-1.0, 0.0], [0.0, -1.0]]
+fitnesses = [1.0, 2.0, 3.0, 4.0]
+parameters = StrategyParameters(dimension=2, popsize=4, mu=2, weights=(0.8041628599327295, 0.19583714006727054), mueff=1.4597898888...=0.6340520329526083, cs=0.4089687727837697, c1=0.16194607503446515, cmu=0.016588971631321035, damps=1.4388637172100627)
+
+    def tell(state: State, solutions: Sequence[Sequence[float]], fitnesses: Sequence[float], parameters: StrategyParameters) -> State:
+        """Return the state after one step: the points were sampled from `state` and evaluated.
+    
+        With N for the dimension, ``p`` for `parameters`, ``m`` for the old mean, ``s`` for the
+        old step size and ``C`` for the old covariance matrix, the new state is:
+    
+        1. ``evaluations``: the old number plus ``p.popsize``.
+        2. ``mean``: ``new_mean(solutions, fitnesses, p)``. Let ``y = mean - m``.
+        3. ``path_sigma``: ``(1 - p.cs) * path_sigma + sqrt(p.cs * (2 - p.cs) * p.mueff) / s
+           * z``, where ``z`` is ``C**(-1/2) * y``. With the eigenvalues ``d`` and the basis
+           ``B`` of ``C``, ``C**(-1/2)`` is ``B * diag(1 / sqrt(d)) * B^T``.
+        4. ``hsig`` is 1 if ``sum(path_sigma**2) / N / (1 - (1 - p.cs)**(2 * evaluations /
+           p.popsize))`` is smaller than ``2 + 4 / (N + 1)``, and else 0; it uses the new
+           path and the new number of evaluations.
+        5. ``path_c``: ``(1 - p.cc) * path_c + hsig * sqrt(p.cc * (2 - p.cc) * p.mueff) / s
+           * y``.
+        6. ``covariance``: ``(1 - c1a - p.cmu) * C + p.c1 * path_c * path_c^T + p.cmu *
+           sum(p.weights[k] * d_k * d_k^T) / s**2``, where ``c1a = p.c1 * (1 - (1 - hsig) *
+           p.cc * (2 - p.cc))``, ``d_k`` is the solution of rank ``k`` minus ``m``, and the
+           sum runs over the ``p.mu`` best solutions.
+        7. ``sigma``: ``s * exp(min(1, p.cs / p.damps * (sum(path_sigma**2) / N - 1) / 2))``.
+    
+        Args:
+            state: The state from which the solutions were sampled.
+            solutions: The points of the step, ``p.popsize`` sequences of N numbers.
+            fitnesses: The value of the objective function for each point, in the same order.
+            parameters: The strategy parameters for N coordinates.
+    
+        Returns:
+            State: The new state. `state` is not changed.
+    
+        Raises:
+            ValueError: If the number of solutions, the number of fitness values or the length
+                of a solution does not fit `parameters`, or if ``parameters.dimension`` is not
+                the length of ``state.mean``.
+    
+        Examples:
+            ```{python}
+            from cmaregen.parameters import strategy_parameters
+            from cmaregen.update import initial_state, tell
+    
+            parameters = strategy_parameters(2, popsize=4)
+            points = [[1.0, 0.0], [0.0, 1.0], [-1.0, 0.0], [0.0, -1.0]]
+            state = tell(initial_state([0, 0], 1), points, [1.0, 2.0, 3.0, 4.0], parameters)
+            print([round(value, 4) for value in state.mean], state.evaluations)
+            ```
+        """
+        dimension = len(state.mean)
+        _check_fit(dimension, solutions, fitnesses, parameters)
+    
+        old_mean = [float(value) for value in state.mean]
+        sigma = float(state.sigma)
+        evaluations = state.evaluations + parameters.popsize
+    
+        new_mean_value = new_mean(solutions, fitnesses, parameters)
+        y = minus(new_mean_value, old_mean)
+    
+        eigenvalues, basis = eigh([list(row) for row in state.covariance])
+        inverse_sqrt_diagonal = [1.0 / math.sqrt(value) for value in eigenvalues]
+    
+>       z = _apply_basis(basis, inverse_sqrt_diagonal, y, transpose_first=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _apply_basis() got multiple values for argument 'transpose_first'
+
+src/cmaregen/update.py:141: TypeError
+___ test_a_step_counts_the_evaluations_and_moves_the_mean_to_the_best_points ___
+
+    def test_a_step_counts_the_evaluations_and_moves_the_mean_to_the_best_points():
+>       parameters, state = first_step()
+                            ^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:185: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:146: in first_step
+    state = tell(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+state = State(mean=(0.0, 0.0), sigma=0.5, covariance=((1.0, 0.0), (0.0, 1.0)), path_sigma=(0.0, 0.0), path_c=(0.0, 0.0), evaluations=0)
+solutions = [[1.0, 0.0], [0.0, 1.0], [-1.0, 0.0], [0.0, -1.0]]
+fitnesses = [1.0, 2.0, 3.0, 4.0]
+parameters = StrategyParameters(dimension=2, popsize=4, mu=2, weights=(0.8041628599327295, 0.19583714006727054), mueff=1.4597898888...=0.6340520329526083, cs=0.4089687727837697, c1=0.16194607503446515, cmu=0.016588971631321035, damps=1.4388637172100627)
+
+    def tell(state: State, solutions: Sequence[Sequence[float]], fitnesses: Sequence[float], parameters: StrategyParameters) -> State:
+        """Return the state after one step: the points were sampled from `state` and evaluated.
+    
+        With N for the dimension, ``p`` for `parameters`, ``m`` for the old mean, ``s`` for the
+        old step size and ``C`` for the old covariance matrix, the new state is:
+    
+        1. ``evaluations``: the old number plus ``p.popsize``.
+        2. ``mean``: ``new_mean(solutions, fitnesses, p)``. Let ``y = mean - m``.
+        3. ``path_sigma``: ``(1 - p.cs) * path_sigma + sqrt(p.cs * (2 - p.cs) * p.mueff) / s
+           * z``, where ``z`` is ``C**(-1/2) * y``. With the eigenvalues ``d`` and the basis
+           ``B`` of ``C``, ``C**(-1/2)`` is ``B * diag(1 / sqrt(d)) * B^T``.
+        4. ``hsig`` is 1 if ``sum(path_sigma**2) / N / (1 - (1 - p.cs)**(2 * evaluations /
+           p.popsize))`` is smaller than ``2 + 4 / (N + 1)``, and else 0; it uses the new
+           path and the new number of evaluations.
+        5. ``path_c``: ``(1 - p.cc) * path_c + hsig * sqrt(p.cc * (2 - p.cc) * p.mueff) / s
+           * y``.
+        6. ``covariance``: ``(1 - c1a - p.cmu) * C + p.c1 * path_c * path_c^T + p.cmu *
+           sum(p.weights[k] * d_k * d_k^T) / s**2``, where ``c1a = p.c1 * (1 - (1 - hsig) *
+           p.cc * (2 - p.cc))``, ``d_k`` is the solution of rank ``k`` minus ``m``, and the
+           sum runs over the ``p.mu`` best solutions.
+        7. ``sigma``: ``s * exp(min(1, p.cs / p.damps * (sum(path_sigma**2) / N - 1) / 2))``.
+    
+        Args:
+            state: The state from which the solutions were sampled.
+            solutions: The points of the step, ``p.popsize`` sequences of N numbers.
+            fitnesses: The value of the objective function for each point, in the same order.
+            parameters: The strategy parameters for N coordinates.
+    
+        Returns:
+            State: The new state. `state` is not changed.
+    
+        Raises:
+            ValueError: If the number of solutions, the number of fitness values or the length
+                of a solution does not fit `parameters`, or if ``parameters.dimension`` is not
+                the length of ``state.mean``.
+    
+        Examples:
+            ```{python}
+            from cmaregen.parameters import strategy_parameters
+            from cmaregen.update import initial_state, tell
+    
+            parameters = strategy_parameters(2, popsize=4)
+            points = [[1.0, 0.0], [0.0, 1.0], [-1.0, 0.0], [0.0, -1.0]]
+            state = tell(initial_state([0, 0], 1), points, [1.0, 2.0, 3.0, 4.0], parameters)
+            print([round(value, 4) for value in state.mean], state.evaluations)
+            ```
+        """
+        dimension = len(state.mean)
+        _check_fit(dimension, solutions, fitnesses, parameters)
+    
+        old_mean = [float(value) for value in state.mean]
+        sigma = float(state.sigma)
+        evaluations = state.evaluations + parameters.popsize
+    
+        new_mean_value = new_mean(solutions, fitnesses, parameters)
+        y = minus(new_mean_value, old_mean)
+    
+        eigenvalues, basis = eigh([list(row) for row in state.covariance])
+        inverse_sqrt_diagonal = [1.0 / math.sqrt(value) for value in eigenvalues]
+    
+>       z = _apply_basis(basis, inverse_sqrt_diagonal, y, transpose_first=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _apply_basis() got multiple values for argument 'transpose_first'
+
+src/cmaregen/update.py:141: TypeError
+__________ test_the_first_step_from_the_identity_follows_the_formulas __________
+
+    def test_the_first_step_from_the_identity_follows_the_formulas():
+>       p, state = first_step()
+                   ^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:195: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:146: in first_step
+    state = tell(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+state = State(mean=(0.0, 0.0), sigma=0.5, covariance=((1.0, 0.0), (0.0, 1.0)), path_sigma=(0.0, 0.0), path_c=(0.0, 0.0), evaluations=0)
+solutions = [[1.0, 0.0], [0.0, 1.0], [-1.0, 0.0], [0.0, -1.0]]
+fitnesses = [1.0, 2.0, 3.0, 4.0]
+parameters = StrategyParameters(dimension=2, popsize=4, mu=2, weights=(0.8041628599327295, 0.19583714006727054), mueff=1.4597898888...=0.6340520329526083, cs=0.4089687727837697, c1=0.16194607503446515, cmu=0.016588971631321035, damps=1.4388637172100627)
+
+    def tell(state: State, solutions: Sequence[Sequence[float]], fitnesses: Sequence[float], parameters: StrategyParameters) -> State:
+        """Return the state after one step: the points were sampled from `state` and evaluated.
+    
+        With N for the dimension, ``p`` for `parameters`, ``m`` for the old mean, ``s`` for the
+        old step size and ``C`` for the old covariance matrix, the new state is:
+    
+        1. ``evaluations``: the old number plus ``p.popsize``.
+        2. ``mean``: ``new_mean(solutions, fitnesses, p)``. Let ``y = mean - m``.
+        3. ``path_sigma``: ``(1 - p.cs) * path_sigma + sqrt(p.cs * (2 - p.cs) * p.mueff) / s
+           * z``, where ``z`` is ``C**(-1/2) * y``. With the eigenvalues ``d`` and the basis
+           ``B`` of ``C``, ``C**(-1/2)`` is ``B * diag(1 / sqrt(d)) * B^T``.
+        4. ``hsig`` is 1 if ``sum(path_sigma**2) / N / (1 - (1 - p.cs)**(2 * evaluations /
+           p.popsize))`` is smaller than ``2 + 4 / (N + 1)``, and else 0; it uses the new
+           path and the new number of evaluations.
+        5. ``path_c``: ``(1 - p.cc) * path_c + hsig * sqrt(p.cc * (2 - p.cc) * p.mueff) / s
+           * y``.
+        6. ``covariance``: ``(1 - c1a - p.cmu) * C + p.c1 * path_c * path_c^T + p.cmu *
+           sum(p.weights[k] * d_k * d_k^T) / s**2``, where ``c1a = p.c1 * (1 - (1 - hsig) *
+           p.cc * (2 - p.cc))``, ``d_k`` is the solution of rank ``k`` minus ``m``, and the
+           sum runs over the ``p.mu`` best solutions.
+        7. ``sigma``: ``s * exp(min(1, p.cs / p.damps * (sum(path_sigma**2) / N - 1) / 2))``.
+    
+        Args:
+            state: The state from which the solutions were sampled.
+            solutions: The points of the step, ``p.popsize`` sequences of N numbers.
+            fitnesses: The value of the objective function for each point, in the same order.
+            parameters: The strategy parameters for N coordinates.
+    
+        Returns:
+            State: The new state. `state` is not changed.
+    
+        Raises:
+            ValueError: If the number of solutions, the number of fitness values or the length
+                of a solution does not fit `parameters`, or if ``parameters.dimension`` is not
+                the length of ``state.mean``.
+    
+        Examples:
+            ```{python}
+            from cmaregen.parameters import strategy_parameters
+            from cmaregen.update import initial_state, tell
+    
+            parameters = strategy_parameters(2, popsize=4)
+            points = [[1.0, 0.0], [0.0, 1.0], [-1.0, 0.0], [0.0, -1.0]]
+            state = tell(initial_state([0, 0], 1), points, [1.0, 2.0, 3.0, 4.0], parameters)
+            print([round(value, 4) for value in state.mean], state.evaluations)
+            ```
+        """
+        dimension = len(state.mean)
+        _check_fit(dimension, solutions, fitnesses, parameters)
+    
+        old_mean = [float(value) for value in state.mean]
+        sigma = float(state.sigma)
+        evaluations = state.evaluations + parameters.popsize
+    
+        new_mean_value = new_mean(solutions, fitnesses, parameters)
+        y = minus(new_mean_value, old_mean)
+    
+        eigenvalues, basis = eigh([list(row) for row in state.covariance])
+        inverse_sqrt_diagonal = [1.0 / math.sqrt(value) for value in eigenvalues]
+    
+>       z = _apply_basis(basis, inverse_sqrt_diagonal, y, transpose_first=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _apply_basis() got multiple values for argument 'transpose_first'
+
+src/cmaregen/update.py:141: TypeError
+________ test_a_very_long_step_stalls_the_path_of_the_covariance_matrix ________
+
+    def test_a_very_long_step_stalls_the_path_of_the_covariance_matrix():
+>       p, state = first_step(far=100.0)
+                   ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:222: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:146: in first_step
+    state = tell(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+state = State(mean=(0.0, 0.0), sigma=0.5, covariance=((1.0, 0.0), (0.0, 1.0)), path_sigma=(0.0, 0.0), path_c=(0.0, 0.0), evaluations=0)
+solutions = [[100.0, 0.0], [0.0, 100.0], [-100.0, 0.0], [0.0, -100.0]]
+fitnesses = [1.0, 2.0, 3.0, 4.0]
+parameters = StrategyParameters(dimension=2, popsize=4, mu=2, weights=(0.8041628599327295, 0.19583714006727054), mueff=1.4597898888...=0.6340520329526083, cs=0.4089687727837697, c1=0.16194607503446515, cmu=0.016588971631321035, damps=1.4388637172100627)
+
+    def tell(state: State, solutions: Sequence[Sequence[float]], fitnesses: Sequence[float], parameters: StrategyParameters) -> State:
+        """Return the state after one step: the points were sampled from `state` and evaluated.
+    
+        With N for the dimension, ``p`` for `parameters`, ``m`` for the old mean, ``s`` for the
+        old step size and ``C`` for the old covariance matrix, the new state is:
+    
+        1. ``evaluations``: the old number plus ``p.popsize``.
+        2. ``mean``: ``new_mean(solutions, fitnesses, p)``. Let ``y = mean - m``.
+        3. ``path_sigma``: ``(1 - p.cs) * path_sigma + sqrt(p.cs * (2 - p.cs) * p.mueff) / s
+           * z``, where ``z`` is ``C**(-1/2) * y``. With the eigenvalues ``d`` and the basis
+           ``B`` of ``C``, ``C**(-1/2)`` is ``B * diag(1 / sqrt(d)) * B^T``.
+        4. ``hsig`` is 1 if ``sum(path_sigma**2) / N / (1 - (1 - p.cs)**(2 * evaluations /
+           p.popsize))`` is smaller than ``2 + 4 / (N + 1)``, and else 0; it uses the new
+           path and the new number of evaluations.
+        5. ``path_c``: ``(1 - p.cc) * path_c + hsig * sqrt(p.cc * (2 - p.cc) * p.mueff) / s
+           * y``.
+        6. ``covariance``: ``(1 - c1a - p.cmu) * C + p.c1 * path_c * path_c^T + p.cmu *
+           sum(p.weights[k] * d_k * d_k^T) / s**2``, where ``c1a = p.c1 * (1 - (1 - hsig) *
+           p.cc * (2 - p.cc))``, ``d_k`` is the solution of rank ``k`` minus ``m``, and the
+           sum runs over the ``p.mu`` best solutions.
+        7. ``sigma``: ``s * exp(min(1, p.cs / p.damps * (sum(path_sigma**2) / N - 1) / 2))``.
+    
+        Args:
+            state: The state from which the solutions were sampled.
+            solutions: The points of the step, ``p.popsize`` sequences of N numbers.
+            fitnesses: The value of the objective function for each point, in the same order.
+            parameters: The strategy parameters for N coordinates.
+    
+        Returns:
+            State: The new state. `state` is not changed.
+    
+        Raises:
+            ValueError: If the number of solutions, the number of fitness values or the length
+                of a solution does not fit `parameters`, or if ``parameters.dimension`` is not
+                the length of ``state.mean``.
+    
+        Examples:
+            ```{python}
+            from cmaregen.parameters import strategy_parameters
+            from cmaregen.update import initial_state, tell
+    
+            parameters = strategy_parameters(2, popsize=4)
+            points = [[1.0, 0.0], [0.0, 1.0], [-1.0, 0.0], [0.0, -1.0]]
+            state = tell(initial_state([0, 0], 1), points, [1.0, 2.0, 3.0, 4.0], parameters)
+            print([round(value, 4) for value in state.mean], state.evaluations)
+            ```
+        """
+        dimension = len(state.mean)
+        _check_fit(dimension, solutions, fitnesses, parameters)
+    
+        old_mean = [float(value) for value in state.mean]
+        sigma = float(state.sigma)
+        evaluations = state.evaluations + parameters.popsize
+    
+        new_mean_value = new_mean(solutions, fitnesses, parameters)
+        y = minus(new_mean_value, old_mean)
+    
+        eigenvalues, basis = eigh([list(row) for row in state.covariance])
+        inverse_sqrt_diagonal = [1.0 / math.sqrt(value) for value in eigenvalues]
+    
+>       z = _apply_basis(basis, inverse_sqrt_diagonal, y, transpose_first=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _apply_basis() got multiple values for argument 'transpose_first'
+
+src/cmaregen/update.py:141: TypeError
+_______________ test_several_steps_reach_the_reference_state[2] ________________
+
+dimension = 2
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_several_steps_reach_the_reference_state(dimension):
+>       state, reference = run(dimension)
+                           ^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:241: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:134: in run
+    state = tell(state, solutions, [rosenbrock(x) for x in solutions], parameters)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+state = State(mean=(0.5, -0.5), sigma=0.3, covariance=((1.0, 0.0), (0.0, 1.0)), path_sigma=(0.0, 0.0), path_c=(0.0, 0.0), evaluations=0)
+solutions = [[0.7524412954423689, -0.20319252601298549], [0.2729592514076215, -0.799997061965211], [0.6970959796156367, -0.2028177...6667331891, -0.788419247563867], [0.6260501110479922, -0.22611642478171173], [0.4136290050004804, -0.7538661212525513]]
+fitnesses = [59.25283229869215, 77.00428047656821, 47.53086699339458, 81.77304447528817, 38.33905738153908, 85.89802002619616]
+parameters = StrategyParameters(dimension=2, popsize=6, mu=3, weights=(0.6370425712412167, 0.2845702574380329, 0.07838717132075033)...c=0.6245545390268264, cs=0.44620498737831715, c1=0.1548153998964136, cmu=0.05785908507191638, damps=1.4224088089150047)
+
+    def tell(state: State, solutions: Sequence[Sequence[float]], fitnesses: Sequence[float], parameters: StrategyParameters) -> State:
+        """Return the state after one step: the points were sampled from `state` and evaluated.
+    
+        With N for the dimension, ``p`` for `parameters`, ``m`` for the old mean, ``s`` for the
+        old step size and ``C`` for the old covariance matrix, the new state is:
+    
+        1. ``evaluations``: the old number plus ``p.popsize``.
+        2. ``mean``: ``new_mean(solutions, fitnesses, p)``. Let ``y = mean - m``.
+        3. ``path_sigma``: ``(1 - p.cs) * path_sigma + sqrt(p.cs * (2 - p.cs) * p.mueff) / s
+           * z``, where ``z`` is ``C**(-1/2) * y``. With the eigenvalues ``d`` and the basis
+           ``B`` of ``C``, ``C**(-1/2)`` is ``B * diag(1 / sqrt(d)) * B^T``.
+        4. ``hsig`` is 1 if ``sum(path_sigma**2) / N / (1 - (1 - p.cs)**(2 * evaluations /
+           p.popsize))`` is smaller than ``2 + 4 / (N + 1)``, and else 0; it uses the new
+           path and the new number of evaluations.
+        5. ``path_c``: ``(1 - p.cc) * path_c + hsig * sqrt(p.cc * (2 - p.cc) * p.mueff) / s
+           * y``.
+        6. ``covariance``: ``(1 - c1a - p.cmu) * C + p.c1 * path_c * path_c^T + p.cmu *
+           sum(p.weights[k] * d_k * d_k^T) / s**2``, where ``c1a = p.c1 * (1 - (1 - hsig) *
+           p.cc * (2 - p.cc))``, ``d_k`` is the solution of rank ``k`` minus ``m``, and the
+           sum runs over the ``p.mu`` best solutions.
+        7. ``sigma``: ``s * exp(min(1, p.cs / p.damps * (sum(path_sigma**2) / N - 1) / 2))``.
+    
+        Args:
+            state: The state from which the solutions were sampled.
+            solutions: The points of the step, ``p.popsize`` sequences of N numbers.
+            fitnesses: The value of the objective function for each point, in the same order.
+            parameters: The strategy parameters for N coordinates.
+    
+        Returns:
+            State: The new state. `state` is not changed.
+    
+        Raises:
+            ValueError: If the number of solutions, the number of fitness values or the length
+                of a solution does not fit `parameters`, or if ``parameters.dimension`` is not
+                the length of ``state.mean``.
+    
+        Examples:
+            ```{python}
+            from cmaregen.parameters import strategy_parameters
+            from cmaregen.update import initial_state, tell
+    
+            parameters = strategy_parameters(2, popsize=4)
+            points = [[1.0, 0.0], [0.0, 1.0], [-1.0, 0.0], [0.0, -1.0]]
+            state = tell(initial_state([0, 0], 1), points, [1.0, 2.0, 3.0, 4.0], parameters)
+            print([round(value, 4) for value in state.mean], state.evaluations)
+            ```
+        """
+        dimension = len(state.mean)
+        _check_fit(dimension, solutions, fitnesses, parameters)
+    
+        old_mean = [float(value) for value in state.mean]
+        sigma = float(state.sigma)
+        evaluations = state.evaluations + parameters.popsize
+    
+        new_mean_value = new_mean(solutions, fitnesses, parameters)
+        y = minus(new_mean_value, old_mean)
+    
+        eigenvalues, basis = eigh([list(row) for row in state.covariance])
+        inverse_sqrt_diagonal = [1.0 / math.sqrt(value) for value in eigenvalues]
+    
+>       z = _apply_basis(basis, inverse_sqrt_diagonal, y, transpose_first=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _apply_basis() got multiple values for argument 'transpose_first'
+
+src/cmaregen/update.py:141: TypeError
+_______________ test_several_steps_reach_the_reference_state[3] ________________
+
+dimension = 3
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_several_steps_reach_the_reference_state(dimension):
+>       state, reference = run(dimension)
+                           ^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:241: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:134: in run
+    state = tell(state, solutions, [rosenbrock(x) for x in solutions], parameters)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+state = State(mean=(0.0, 0.0, 0.0), sigma=0.3, covariance=((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)), path_sigma=(0.0, 0.0, 0.0), path_c=(0.0, 0.0, 0.0), evaluations=0)
+solutions = [[0.25244129544236893, 0.2968074739870145, 0.19508635204713504], [-0.2270407485923785, -0.29999706196521103, -0.225296...9227, 0.27388357521828827, 0.2869127785213509], [-0.08637099499951958, -0.2538661212525512, -0.29640948722785854], ...]
+fitnesses = [7.630714632079572, 25.49503594613272, 10.458784267097148, 25.531576513120644, 12.437357597393191, 22.6033268280777, ...]
+parameters = StrategyParameters(dimension=3, popsize=7, mu=3, weights=(0.5856451065097651, 0.29282255325488254, 0.12153234023535246...c=0.5588013228860189, cs=0.4149090010980616, c1=0.09640963257927214, cmu=0.05124308701358615, damps=1.3591418817270915)
+
+    def tell(state: State, solutions: Sequence[Sequence[float]], fitnesses: Sequence[float], parameters: StrategyParameters) -> State:
+        """Return the state after one step: the points were sampled from `state` and evaluated.
+    
+        With N for the dimension, ``p`` for `parameters`, ``m`` for the old mean, ``s`` for the
+        old step size and ``C`` for the old covariance matrix, the new state is:
+    
+        1. ``evaluations``: the old number plus ``p.popsize``.
+        2. ``mean``: ``new_mean(solutions, fitnesses, p)``. Let ``y = mean - m``.
+        3. ``path_sigma``: ``(1 - p.cs) * path_sigma + sqrt(p.cs * (2 - p.cs) * p.mueff) / s
+           * z``, where ``z`` is ``C**(-1/2) * y``. With the eigenvalues ``d`` and the basis
+           ``B`` of ``C``, ``C**(-1/2)`` is ``B * diag(1 / sqrt(d)) * B^T``.
+        4. ``hsig`` is 1 if ``sum(path_sigma**2) / N / (1 - (1 - p.cs)**(2 * evaluations /
+           p.popsize))`` is smaller than ``2 + 4 / (N + 1)``, and else 0; it uses the new
+           path and the new number of evaluations.
+        5. ``path_c``: ``(1 - p.cc) * path_c + hsig * sqrt(p.cc * (2 - p.cc) * p.mueff) / s
+           * y``.
+        6. ``covariance``: ``(1 - c1a - p.cmu) * C + p.c1 * path_c * path_c^T + p.cmu *
+           sum(p.weights[k] * d_k * d_k^T) / s**2``, where ``c1a = p.c1 * (1 - (1 - hsig) *
+           p.cc * (2 - p.cc))``, ``d_k`` is the solution of rank ``k`` minus ``m``, and the
+           sum runs over the ``p.mu`` best solutions.
+        7. ``sigma``: ``s * exp(min(1, p.cs / p.damps * (sum(path_sigma**2) / N - 1) / 2))``.
+    
+        Args:
+            state: The state from which the solutions were sampled.
+            solutions: The points of the step, ``p.popsize`` sequences of N numbers.
+            fitnesses: The value of the objective function for each point, in the same order.
+            parameters: The strategy parameters for N coordinates.
+    
+        Returns:
+            State: The new state. `state` is not changed.
+    
+        Raises:
+            ValueError: If the number of solutions, the number of fitness values or the length
+                of a solution does not fit `parameters`, or if ``parameters.dimension`` is not
+                the length of ``state.mean``.
+    
+        Examples:
+            ```{python}
+            from cmaregen.parameters import strategy_parameters
+            from cmaregen.update import initial_state, tell
+    
+            parameters = strategy_parameters(2, popsize=4)
+            points = [[1.0, 0.0], [0.0, 1.0], [-1.0, 0.0], [0.0, -1.0]]
+            state = tell(initial_state([0, 0], 1), points, [1.0, 2.0, 3.0, 4.0], parameters)
+            print([round(value, 4) for value in state.mean], state.evaluations)
+            ```
+        """
+        dimension = len(state.mean)
+        _check_fit(dimension, solutions, fitnesses, parameters)
+    
+        old_mean = [float(value) for value in state.mean]
+        sigma = float(state.sigma)
+        evaluations = state.evaluations + parameters.popsize
+    
+        new_mean_value = new_mean(solutions, fitnesses, parameters)
+        y = minus(new_mean_value, old_mean)
+    
+        eigenvalues, basis = eigh([list(row) for row in state.covariance])
+        inverse_sqrt_diagonal = [1.0 / math.sqrt(value) for value in eigenvalues]
+    
+>       z = _apply_basis(basis, inverse_sqrt_diagonal, y, transpose_first=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _apply_basis() got multiple values for argument 'transpose_first'
+
+src/cmaregen/update.py:141: TypeError
+_______________ test_several_steps_reach_the_reference_state[5] ________________
+
+dimension = 5
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_several_steps_reach_the_reference_state(dimension):
+>       state, reference = run(dimension)
+                           ^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:241: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:134: in run
+    state = tell(state, solutions, [rosenbrock(x) for x in solutions], parameters)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+state = State(mean=(1.0, 0.0, -1.0, 0.5, 2.0), sigma=0.3, covariance=((1.0, 0.0, 0.0, 0.0, 0.0), (0.0, 1.0, 0.0, 0.0, 0.0), (0....0), (0.0, 0.0, 0.0, 0.0, 1.0)), path_sigma=(0.0, 0.0, 0.0, 0.0, 0.0), path_c=(0.0, 0.0, 0.0, 0.0, 0.0), evaluations=0)
+solutions = [[1.252441295442369, 0.2968074739870145, -0.8049136479528649, 0.4973446072128788, 1.8009098347361097], [0.772959251407...93585874], [0.9136290050004804, -0.2538661212525512, -1.2964094872278586, 0.30693855999290015, 2.005310577531624], ...]
+fitnesses = [489.18350274804175, 750.547004128967, 438.1496725535173, 820.3632848069518, 397.368475056394, 864.9742491960067, ...]
+parameters = StrategyParameters(dimension=5, popsize=8, mu=4, weights=(0.5299301844787793, 0.28571428571428575, 0.14285714285714285... cc=0.4501995579928079, cs=0.3650883760934854, c1=0.047292304159400896, cmu=0.0381691607038578, damps=1.31513308262178)
+
+    def tell(state: State, solutions: Sequence[Sequence[float]], fitnesses: Sequence[float], parameters: StrategyParameters) -> State:
+        """Return the state after one step: the points were sampled from `state` and evaluated.
+    
+        With N for the dimension, ``p`` for `parameters`, ``m`` for the old mean, ``s`` for the
+        old step size and ``C`` for the old covariance matrix, the new state is:
+    
+        1. ``evaluations``: the old number plus ``p.popsize``.
+        2. ``mean``: ``new_mean(solutions, fitnesses, p)``. Let ``y = mean - m``.
+        3. ``path_sigma``: ``(1 - p.cs) * path_sigma + sqrt(p.cs * (2 - p.cs) * p.mueff) / s
+           * z``, where ``z`` is ``C**(-1/2) * y``. With the eigenvalues ``d`` and the basis
+           ``B`` of ``C``, ``C**(-1/2)`` is ``B * diag(1 / sqrt(d)) * B^T``.
+        4. ``hsig`` is 1 if ``sum(path_sigma**2) / N / (1 - (1 - p.cs)**(2 * evaluations /
+           p.popsize))`` is smaller than ``2 + 4 / (N + 1)``, and else 0; it uses the new
+           path and the new number of evaluations.
+        5. ``path_c``: ``(1 - p.cc) * path_c + hsig * sqrt(p.cc * (2 - p.cc) * p.mueff) / s
+           * y``.
+        6. ``covariance``: ``(1 - c1a - p.cmu) * C + p.c1 * path_c * path_c^T + p.cmu *
+           sum(p.weights[k] * d_k * d_k^T) / s**2``, where ``c1a = p.c1 * (1 - (1 - hsig) *
+           p.cc * (2 - p.cc))``, ``d_k`` is the solution of rank ``k`` minus ``m``, and the
+           sum runs over the ``p.mu`` best solutions.
+        7. ``sigma``: ``s * exp(min(1, p.cs / p.damps * (sum(path_sigma**2) / N - 1) / 2))``.
+    
+        Args:
+            state: The state from which the solutions were sampled.
+            solutions: The points of the step, ``p.popsize`` sequences of N numbers.
+            fitnesses: The value of the objective function for each point, in the same order.
+            parameters: The strategy parameters for N coordinates.
+    
+        Returns:
+            State: The new state. `state` is not changed.
+    
+        Raises:
+            ValueError: If the number of solutions, the number of fitness values or the length
+                of a solution does not fit `parameters`, or if ``parameters.dimension`` is not
+                the length of ``state.mean``.
+    
+        Examples:
+            ```{python}
+            from cmaregen.parameters import strategy_parameters
+            from cmaregen.update import initial_state, tell
+    
+            parameters = strategy_parameters(2, popsize=4)
+            points = [[1.0, 0.0], [0.0, 1.0], [-1.0, 0.0], [0.0, -1.0]]
+            state = tell(initial_state([0, 0], 1), points, [1.0, 2.0, 3.0, 4.0], parameters)
+            print([round(value, 4) for value in state.mean], state.evaluations)
+            ```
+        """
+        dimension = len(state.mean)
+        _check_fit(dimension, solutions, fitnesses, parameters)
+    
+        old_mean = [float(value) for value in state.mean]
+        sigma = float(state.sigma)
+        evaluations = state.evaluations + parameters.popsize
+    
+        new_mean_value = new_mean(solutions, fitnesses, parameters)
+        y = minus(new_mean_value, old_mean)
+    
+        eigenvalues, basis = eigh([list(row) for row in state.covariance])
+        inverse_sqrt_diagonal = [1.0 / math.sqrt(value) for value in eigenvalues]
+    
+>       z = _apply_basis(basis, inverse_sqrt_diagonal, y, transpose_first=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _apply_basis() got multiple values for argument 'transpose_first'
+
+src/cmaregen/update.py:141: TypeError
+_____ test_the_covariance_matrix_stays_symmetric_and_positive_definite[2] ______
+
+dimension = 2
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_the_covariance_matrix_stays_symmetric_and_positive_definite(dimension):
+>       state, _reference = run(dimension)
+                            ^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:134: in run
+    state = tell(state, solutions, [rosenbrock(x) for x in solutions], parameters)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+state = State(mean=(0.5, -0.5), sigma=0.3, covariance=((1.0, 0.0), (0.0, 1.0)), path_sigma=(0.0, 0.0), path_c=(0.0, 0.0), evaluations=0)
+solutions = [[0.7524412954423689, -0.20319252601298549], [0.2729592514076215, -0.799997061965211], [0.6970959796156367, -0.2028177...6667331891, -0.788419247563867], [0.6260501110479922, -0.22611642478171173], [0.4136290050004804, -0.7538661212525513]]
+fitnesses = [59.25283229869215, 77.00428047656821, 47.53086699339458, 81.77304447528817, 38.33905738153908, 85.89802002619616]
+parameters = StrategyParameters(dimension=2, popsize=6, mu=3, weights=(0.6370425712412167, 0.2845702574380329, 0.07838717132075033)...c=0.6245545390268264, cs=0.44620498737831715, c1=0.1548153998964136, cmu=0.05785908507191638, damps=1.4224088089150047)
+
+    def tell(state: State, solutions: Sequence[Sequence[float]], fitnesses: Sequence[float], parameters: StrategyParameters) -> State:
+        """Return the state after one step: the points were sampled from `state` and evaluated.
+    
+        With N for the dimension, ``p`` for `parameters`, ``m`` for the old mean, ``s`` for the
+        old step size and ``C`` for the old covariance matrix, the new state is:
+    
+        1. ``evaluations``: the old number plus ``p.popsize``.
+        2. ``mean``: ``new_mean(solutions, fitnesses, p)``. Let ``y = mean - m``.
+        3. ``path_sigma``: ``(1 - p.cs) * path_sigma + sqrt(p.cs * (2 - p.cs) * p.mueff) / s
+           * z``, where ``z`` is ``C**(-1/2) * y``. With the eigenvalues ``d`` and the basis
+           ``B`` of ``C``, ``C**(-1/2)`` is ``B * diag(1 / sqrt(d)) * B^T``.
+        4. ``hsig`` is 1 if ``sum(path_sigma**2) / N / (1 - (1 - p.cs)**(2 * evaluations /
+           p.popsize))`` is smaller than ``2 + 4 / (N + 1)``, and else 0; it uses the new
+           path and the new number of evaluations.
+        5. ``path_c``: ``(1 - p.cc) * path_c + hsig * sqrt(p.cc * (2 - p.cc) * p.mueff) / s
+           * y``.
+        6. ``covariance``: ``(1 - c1a - p.cmu) * C + p.c1 * path_c * path_c^T + p.cmu *
+           sum(p.weights[k] * d_k * d_k^T) / s**2``, where ``c1a = p.c1 * (1 - (1 - hsig) *
+           p.cc * (2 - p.cc))``, ``d_k`` is the solution of rank ``k`` minus ``m``, and the
+           sum runs over the ``p.mu`` best solutions.
+        7. ``sigma``: ``s * exp(min(1, p.cs / p.damps * (sum(path_sigma**2) / N - 1) / 2))``.
+    
+        Args:
+            state: The state from which the solutions were sampled.
+            solutions: The points of the step, ``p.popsize`` sequences of N numbers.
+            fitnesses: The value of the objective function for each point, in the same order.
+            parameters: The strategy parameters for N coordinates.
+    
+        Returns:
+            State: The new state. `state` is not changed.
+    
+        Raises:
+            ValueError: If the number of solutions, the number of fitness values or the length
+                of a solution does not fit `parameters`, or if ``parameters.dimension`` is not
+                the length of ``state.mean``.
+    
+        Examples:
+            ```{python}
+            from cmaregen.parameters import strategy_parameters
+            from cmaregen.update import initial_state, tell
+    
+            parameters = strategy_parameters(2, popsize=4)
+            points = [[1.0, 0.0], [0.0, 1.0], [-1.0, 0.0], [0.0, -1.0]]
+            state = tell(initial_state([0, 0], 1), points, [1.0, 2.0, 3.0, 4.0], parameters)
+            print([round(value, 4) for value in state.mean], state.evaluations)
+            ```
+        """
+        dimension = len(state.mean)
+        _check_fit(dimension, solutions, fitnesses, parameters)
+    
+        old_mean = [float(value) for value in state.mean]
+        sigma = float(state.sigma)
+        evaluations = state.evaluations + parameters.popsize
+    
+        new_mean_value = new_mean(solutions, fitnesses, parameters)
+        y = minus(new_mean_value, old_mean)
+    
+        eigenvalues, basis = eigh([list(row) for row in state.covariance])
+        inverse_sqrt_diagonal = [1.0 / math.sqrt(value) for value in eigenvalues]
+    
+>       z = _apply_basis(basis, inverse_sqrt_diagonal, y, transpose_first=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _apply_basis() got multiple values for argument 'transpose_first'
+
+src/cmaregen/update.py:141: TypeError
+_____ test_the_covariance_matrix_stays_symmetric_and_positive_definite[3] ______
+
+dimension = 3
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_the_covariance_matrix_stays_symmetric_and_positive_definite(dimension):
+>       state, _reference = run(dimension)
+                            ^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:134: in run
+    state = tell(state, solutions, [rosenbrock(x) for x in solutions], parameters)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+state = State(mean=(0.0, 0.0, 0.0), sigma=0.3, covariance=((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)), path_sigma=(0.0, 0.0, 0.0), path_c=(0.0, 0.0, 0.0), evaluations=0)
+solutions = [[0.25244129544236893, 0.2968074739870145, 0.19508635204713504], [-0.2270407485923785, -0.29999706196521103, -0.225296...9227, 0.27388357521828827, 0.2869127785213509], [-0.08637099499951958, -0.2538661212525512, -0.29640948722785854], ...]
+fitnesses = [7.630714632079572, 25.49503594613272, 10.458784267097148, 25.531576513120644, 12.437357597393191, 22.6033268280777, ...]
+parameters = StrategyParameters(dimension=3, popsize=7, mu=3, weights=(0.5856451065097651, 0.29282255325488254, 0.12153234023535246...c=0.5588013228860189, cs=0.4149090010980616, c1=0.09640963257927214, cmu=0.05124308701358615, damps=1.3591418817270915)
+
+    def tell(state: State, solutions: Sequence[Sequence[float]], fitnesses: Sequence[float], parameters: StrategyParameters) -> State:
+        """Return the state after one step: the points were sampled from `state` and evaluated.
+    
+        With N for the dimension, ``p`` for `parameters`, ``m`` for the old mean, ``s`` for the
+        old step size and ``C`` for the old covariance matrix, the new state is:
+    
+        1. ``evaluations``: the old number plus ``p.popsize``.
+        2. ``mean``: ``new_mean(solutions, fitnesses, p)``. Let ``y = mean - m``.
+        3. ``path_sigma``: ``(1 - p.cs) * path_sigma + sqrt(p.cs * (2 - p.cs) * p.mueff) / s
+           * z``, where ``z`` is ``C**(-1/2) * y``. With the eigenvalues ``d`` and the basis
+           ``B`` of ``C``, ``C**(-1/2)`` is ``B * diag(1 / sqrt(d)) * B^T``.
+        4. ``hsig`` is 1 if ``sum(path_sigma**2) / N / (1 - (1 - p.cs)**(2 * evaluations /
+           p.popsize))`` is smaller than ``2 + 4 / (N + 1)``, and else 0; it uses the new
+           path and the new number of evaluations.
+        5. ``path_c``: ``(1 - p.cc) * path_c + hsig * sqrt(p.cc * (2 - p.cc) * p.mueff) / s
+           * y``.
+        6. ``covariance``: ``(1 - c1a - p.cmu) * C + p.c1 * path_c * path_c^T + p.cmu *
+           sum(p.weights[k] * d_k * d_k^T) / s**2``, where ``c1a = p.c1 * (1 - (1 - hsig) *
+           p.cc * (2 - p.cc))``, ``d_k`` is the solution of rank ``k`` minus ``m``, and the
+           sum runs over the ``p.mu`` best solutions.
+        7. ``sigma``: ``s * exp(min(1, p.cs / p.damps * (sum(path_sigma**2) / N - 1) / 2))``.
+    
+        Args:
+            state: The state from which the solutions were sampled.
+            solutions: The points of the step, ``p.popsize`` sequences of N numbers.
+            fitnesses: The value of the objective function for each point, in the same order.
+            parameters: The strategy parameters for N coordinates.
+    
+        Returns:
+            State: The new state. `state` is not changed.
+    
+        Raises:
+            ValueError: If the number of solutions, the number of fitness values or the length
+                of a solution does not fit `parameters`, or if ``parameters.dimension`` is not
+                the length of ``state.mean``.
+    
+        Examples:
+            ```{python}
+            from cmaregen.parameters import strategy_parameters
+            from cmaregen.update import initial_state, tell
+    
+            parameters = strategy_parameters(2, popsize=4)
+            points = [[1.0, 0.0], [0.0, 1.0], [-1.0, 0.0], [0.0, -1.0]]
+            state = tell(initial_state([0, 0], 1), points, [1.0, 2.0, 3.0, 4.0], parameters)
+            print([round(value, 4) for value in state.mean], state.evaluations)
+            ```
+        """
+        dimension = len(state.mean)
+        _check_fit(dimension, solutions, fitnesses, parameters)
+    
+        old_mean = [float(value) for value in state.mean]
+        sigma = float(state.sigma)
+        evaluations = state.evaluations + parameters.popsize
+    
+        new_mean_value = new_mean(solutions, fitnesses, parameters)
+        y = minus(new_mean_value, old_mean)
+    
+        eigenvalues, basis = eigh([list(row) for row in state.covariance])
+        inverse_sqrt_diagonal = [1.0 / math.sqrt(value) for value in eigenvalues]
+    
+>       z = _apply_basis(basis, inverse_sqrt_diagonal, y, transpose_first=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _apply_basis() got multiple values for argument 'transpose_first'
+
+src/cmaregen/update.py:141: TypeError
+_____ test_the_covariance_matrix_stays_symmetric_and_positive_definite[5] ______
+
+dimension = 5
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_the_covariance_matrix_stays_symmetric_and_positive_definite(dimension):
+>       state, _reference = run(dimension)
+                            ^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:134: in run
+    state = tell(state, solutions, [rosenbrock(x) for x in solutions], parameters)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+state = State(mean=(1.0, 0.0, -1.0, 0.5, 2.0), sigma=0.3, covariance=((1.0, 0.0, 0.0, 0.0, 0.0), (0.0, 1.0, 0.0, 0.0, 0.0), (0....0), (0.0, 0.0, 0.0, 0.0, 1.0)), path_sigma=(0.0, 0.0, 0.0, 0.0, 0.0), path_c=(0.0, 0.0, 0.0, 0.0, 0.0), evaluations=0)
+solutions = [[1.252441295442369, 0.2968074739870145, -0.8049136479528649, 0.4973446072128788, 1.8009098347361097], [0.772959251407...93585874], [0.9136290050004804, -0.2538661212525512, -1.2964094872278586, 0.30693855999290015, 2.005310577531624], ...]
+fitnesses = [489.18350274804175, 750.547004128967, 438.1496725535173, 820.3632848069518, 397.368475056394, 864.9742491960067, ...]
+parameters = StrategyParameters(dimension=5, popsize=8, mu=4, weights=(0.5299301844787793, 0.28571428571428575, 0.14285714285714285... cc=0.4501995579928079, cs=0.3650883760934854, c1=0.047292304159400896, cmu=0.0381691607038578, damps=1.31513308262178)
+
+    def tell(state: State, solutions: Sequence[Sequence[float]], fitnesses: Sequence[float], parameters: StrategyParameters) -> State:
+        """Return the state after one step: the points were sampled from `state` and evaluated.
+    
+        With N for the dimension, ``p`` for `parameters`, ``m`` for the old mean, ``s`` for the
+        old step size and ``C`` for the old covariance matrix, the new state is:
+    
+        1. ``evaluations``: the old number plus ``p.popsize``.
+        2. ``mean``: ``new_mean(solutions, fitnesses, p)``. Let ``y = mean - m``.
+        3. ``path_sigma``: ``(1 - p.cs) * path_sigma + sqrt(p.cs * (2 - p.cs) * p.mueff) / s
+           * z``, where ``z`` is ``C**(-1/2) * y``. With the eigenvalues ``d`` and the basis
+           ``B`` of ``C``, ``C**(-1/2)`` is ``B * diag(1 / sqrt(d)) * B^T``.
+        4. ``hsig`` is 1 if ``sum(path_sigma**2) / N / (1 - (1 - p.cs)**(2 * evaluations /
+           p.popsize))`` is smaller than ``2 + 4 / (N + 1)``, and else 0; it uses the new
+           path and the new number of evaluations.
+        5. ``path_c``: ``(1 - p.cc) * path_c + hsig * sqrt(p.cc * (2 - p.cc) * p.mueff) / s
+           * y``.
+        6. ``covariance``: ``(1 - c1a - p.cmu) * C + p.c1 * path_c * path_c^T + p.cmu *
+           sum(p.weights[k] * d_k * d_k^T) / s**2``, where ``c1a = p.c1 * (1 - (1 - hsig) *
+           p.cc * (2 - p.cc))``, ``d_k`` is the solution of rank ``k`` minus ``m``, and the
+           sum runs over the ``p.mu`` best solutions.
+        7. ``sigma``: ``s * exp(min(1, p.cs / p.damps * (sum(path_sigma**2) / N - 1) / 2))``.
+    
+        Args:
+            state: The state from which the solutions were sampled.
+            solutions: The points of the step, ``p.popsize`` sequences of N numbers.
+            fitnesses: The value of the objective function for each point, in the same order.
+            parameters: The strategy parameters for N coordinates.
+    
+        Returns:
+            State: The new state. `state` is not changed.
+    
+        Raises:
+            ValueError: If the number of solutions, the number of fitness values or the length
+                of a solution does not fit `parameters`, or if ``parameters.dimension`` is not
+                the length of ``state.mean``.
+    
+        Examples:
+            ```{python}
+            from cmaregen.parameters import strategy_parameters
+            from cmaregen.update import initial_state, tell
+    
+            parameters = strategy_parameters(2, popsize=4)
+            points = [[1.0, 0.0], [0.0, 1.0], [-1.0, 0.0], [0.0, -1.0]]
+            state = tell(initial_state([0, 0], 1), points, [1.0, 2.0, 3.0, 4.0], parameters)
+            print([round(value, 4) for value in state.mean], state.evaluations)
+            ```
+        """
+        dimension = len(state.mean)
+        _check_fit(dimension, solutions, fitnesses, parameters)
+    
+        old_mean = [float(value) for value in state.mean]
+        sigma = float(state.sigma)
+        evaluations = state.evaluations + parameters.popsize
+    
+        new_mean_value = new_mean(solutions, fitnesses, parameters)
+        y = minus(new_mean_value, old_mean)
+    
+        eigenvalues, basis = eigh([list(row) for row in state.covariance])
+        inverse_sqrt_diagonal = [1.0 / math.sqrt(value) for value in eigenvalues]
+    
+>       z = _apply_basis(basis, inverse_sqrt_diagonal, y, transpose_first=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _apply_basis() got multiple values for argument 'transpose_first'
+
+src/cmaregen/update.py:141: TypeError
+10 failed, 3 passed in <time>
+babregen: failing evaluations
+FAILED tests/test_regen_eval_update.py::test_a_state_cannot_be_changed_and_tell_returns_a_new_one
+    src/cmaregen/update.py:141: TypeError: _apply_basis() got multiple values for argument 'transpose_first'
+FAILED tests/test_regen_eval_update.py::test_a_step_counts_the_evaluations_and_moves_the_mean_to_the_best_points
+    src/cmaregen/update.py:141: TypeError: _apply_basis() got multiple values for argument 'transpose_first'
+FAILED tests/test_regen_eval_update.py::test_the_first_step_from_the_identity_follows_the_formulas
+    src/cmaregen/update.py:141: TypeError: _apply_basis() got multiple values for argument 'transpose_first'
+FAILED tests/test_regen_eval_update.py::test_a_very_long_step_stalls_the_path_of_the_covariance_matrix
+    src/cmaregen/update.py:141: TypeError: _apply_basis() got multiple values for argument 'transpose_first'
+FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[2]
+    src/cmaregen/update.py:141: TypeError: _apply_basis() got multiple values for argument 'transpose_first'
+FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[3]
+    src/cmaregen/update.py:141: TypeError: _apply_basis() got multiple values for argument 'transpose_first'
+FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[5]
+    src/cmaregen/update.py:141: TypeError: _apply_basis() got multiple values for argument 'transpose_first'
+FAILED tests/test_regen_eval_update.py::test_the_covariance_matrix_stays_symmetric_and_positive_definite[2]
+    src/cmaregen/update.py:141: TypeError: _apply_basis() got multiple values for argument 'transpose_first'
+FAILED tests/test_regen_eval_update.py::test_the_covariance_matrix_stays_symmetric_and_positive_definite[3]
+    src/cmaregen/update.py:141: TypeError: _apply_basis() got multiple values for argument 'transpose_first'
+FAILED tests/test_regen_eval_update.py::test_the_covariance_matrix_stays_symmetric_and_positive_definite[5]
+    src/cmaregen/update.py:141: TypeError: _apply_basis() got multiple values for argument 'transpose_first'

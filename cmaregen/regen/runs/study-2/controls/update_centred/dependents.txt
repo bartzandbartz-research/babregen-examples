@@ -1,0 +1,5 @@
+PASS import cmaregen
+PASS import cmaregen.strategy
+PASS docstring example State #1
+PASS docstring example initial_state #1
+PASS docstring example tell #1

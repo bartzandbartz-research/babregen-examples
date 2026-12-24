@@ -1,0 +1,17 @@
+PASS import cmaregen
+PASS import cmaregen.strategy
+PASS docstring example State #1
+PASS docstring example initial_state #1
+FAIL docstring example tell #1
+    Traceback (most recent call last):
+      File "<string>", line 6, in <module>
+        state = tell(initial_state([0, 0], 1), points, [1.0, 2.0, 3.0, 4.0], parameters)
+      File "<worktree>/src/cmaregen/update.py", line 142, in tell
+        path_sigma_vec = _path_sigma(state.path_sigma, y, s, eigenvalues, basis, p.cs, p.mueff)
+      File "<worktree>/src/cmaregen/update.py", line 234, in _path_sigma
+        z = _inverse_sqrt(y, eigenvalues, basis, n)
+      File "<worktree>/src/cmaregen/update.py", line 213, in _inverse_sqrt
+        ev = math.sqrt(max(eigenvalue, 1e-20))
+                           ^^^^^^^^^^
+    NameError: name 'eigenvalue' is not defined. Did you mean: 'eigenvalues'?
+

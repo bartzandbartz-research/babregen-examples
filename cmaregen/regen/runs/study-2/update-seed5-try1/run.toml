@@ -1,0 +1,117 @@
+unit = "update"
+protocol = "regeneration"
+protocol_record = "my-study-2"
+babregen_version = "3.0.0"
+host = ""
+started = "2026-12-24T12:16:53Z"
+status = "completed"
+accepted = true
+rule = "accept/2"
+finished = "2026-12-24T12:20:26Z"
+
+[base]
+commit = "cacf1bf232a2fd22f38fea2211f66baff1c18726"
+
+[tool]
+python = "3.14.2"
+pytest = "9.2.0"
+packages_sha256 = "922e619bc9f3013340c3074beb79734a445a1f2a5189fea3486385b8fd635cb4"
+scoring_timeout_s = 120.0
+requires = []
+requires_sha256 = []
+
+[generator]
+model = "qwen4-35b-a3b"
+model_sha256 = "f471cd0986419792f35f7f8459f710490375c91eec7960a3a72bbde8fd50b88b"
+context_length = 65536
+endpoint = "http://127.0.0.1:1234/v1/completions"
+harness = "babregen 3.0.0 local (standard-library HTTP, no tools)"
+reasoning = "off: empty think block prefilled"
+template = "qwen4"
+max_tokens = 16384
+report_tokens = 4096
+session_timeout_s = 900.0
+temperature = 0.7
+top_p = 0.8
+top_k = 20
+seed = 5
+attempts = 3
+failure_chars = 12000
+
+[control]
+evaluations_passed = 13
+evaluations_failed = 0
+evaluations_errors = 0
+evaluations_skipped = 0
+dependents_passed = 5
+dependents_failed = 0
+
+[inputs]
+bundle_sha256 = "540f2b784b05b7c40ed55bee14c113e3a8b44fa22ba1f6c2fc8884644119f7b7"
+module_sha256 = "70aa0ae1147915ca238b2164b56ffecf87831394fd7ec0076977b243ef5c945b"
+allowed = []
+allowed_sha256 = []
+nodes = ["unit:cmaregen.update", "pace:fast", "allowed:update", "imports:cmaregen.update", "conventions", "open-choices", "intent:cmaregen.update#UPD-1", "intent:cmaregen.update#UPD-2", "intent:cmaregen.update#UPD-3", "intent:cmaregen.update#UPD-4", "intent:cmaregen.update#UPD-5", "intent:cmaregen.update#UPD-6", "decision:argument-errors", "decision:floats-with-tolerance", "decision:follows-purecma", "contract:cmaregen.update", "dependency:cmaregen.linalg", "dependency:cmaregen.parameters", "dependency:cmaregen.recombination", "evaluation:tests/test_regen_eval_update.py", "consumers:cmaregen.update", "bundle:cmaregen.update", "module:src/cmaregen/update.py"]
+nodes_sha256 = ["d30634e0b9a6bf2b308352556a6dc3ea1e2bf5eb7c30b5fc447ef416c896fd65", "35ad165833613e06bc9d8d6e76765849a49358b1ef3e71dc98d0ce0f4f641f61", "70859621f1cd4c6d01a5f872dcc328b6a8768262153507bea93d8996a7e903da", "248456189c21cf4e21132f9ae5b76935154d7aebb6be19c019b649f5b8d8cd1e", "26ca8ea915026cb00bcace33a6ee4c1b316d1a6ccc38a6a3cc8d8fd033c9c548", "053e3bce4e973cbbcc3a1adf257e34a37a28920c5c7cf948867221e74b4985e6", "b2a34faef4e85fa9770e01e4e1c85cba910f4ff6b62e682760c27c4d47b2db0a", "23467f0d4538a377c19c4adcf771117a8f572782e3d8d6bbc73eed230dbf6f56", "599049d7de403cfe7cf52c5abec9ffbdbb50a4b4a0ef6d21240aaadb461c3a89", "7f90f34a2e454a370441cf34b251c7a68983317294887b99fc9e41488bfa9cbd", "18aae7bed256d9ba4ca451b0ca4ba488d057ec06fb182396fdc5cd99091b9a3b", "b7be98d0c5436d7987c706e6e47632fe568b7452864b25ca6e9c3a0c91a5a2da", "9c0c746ef4389ead0e80c3d01d92d5bc06815f397a2177966a54def8880f16a3", "eafd7205a6eb903cf8c1b30a2a2d7b14f9e9d4cb7d5950e83d057131dc1165eb", "4234c4e5d1072ab11e67aa073f1c989e3244fd559df69f80e10b3c26935555a8", "3d42a483e7594b2335fde6eae71876273ec6d2300fd0c67042f4490fa9e0bfd9", "1d958477b785fd508fba2179c7d3f74e9eed3d1c2236967fe362a394182d1780", "f5d03f553356ed19bde741ca388a7130d89cd0ba4f40c70d634f1ed6ea4911c7", "c63c5271385054838e3fba101ebb02dfe96214da206e92ec516035d19b00cb81", "c0f3ad7aa2f3726082295fbdf0dff627107de36c1b205d91e7972341a5411ad0", "f94284e07765d08f2a75fb8890fed45ea85ec2466077fcb0d174f5961c534af5", "540f2b784b05b7c40ed55bee14c113e3a8b44fa22ba1f6c2fc8884644119f7b7", "70aa0ae1147915ca238b2164b56ffecf87831394fd7ec0076977b243ef5c945b"]
+
+[final]
+attempt = 2
+sha256 = "90047b77adeae498a3b372d7c560060f606de7f1a3032a5767ff8989a918c3ca"
+unit_tests_passed = 1
+unit_tests_failed = 0
+unit_tests_errors = 0
+unit_tests_skipped = 0
+dependents_passed = 5
+dependents_failed = 0
+
+[egress]
+lsof_period_s = 0.25
+lsof_samples = 685
+remotes = ["127.0.0.1:1234"]
+
+[[session]]
+n = 1
+kind = "generate"
+seed = 5
+prompt_sha256 = "a6d8bdec14b558ac853e43a091fd573219f4f60acd3046db4c433b8a4c75c559"
+prompt_tokens = 11243
+completion_tokens = 12350
+finish_reason = "stop"
+seconds = 132.4
+
+[[session]]
+n = 2
+kind = "repair"
+seed = 6
+prompt_sha256 = "a7172c843e87e94a4bccf5e97ad9656765175ec78c913f781fb2be36f8b344f5"
+prompt_tokens = 23772
+completion_tokens = 2771
+finish_reason = "stop"
+seconds = 42.9
+
+[[session]]
+n = 3
+kind = "report"
+seed = 5
+prompt_sha256 = "c44c04131d0510c6cebb74ba789a5b4e00638a76b5796f00e71eca449f1e46eb"
+prompt_tokens = 14027
+completion_tokens = 2654
+finish_reason = "stop"
+seconds = 35.4
+
+[[attempt]]
+n = 1
+session = 1
+wrote_module = false
+candidate_class = "syntax_error"
+candidate_error = "The module does not compile (SyntaxError: invalid character '—' (U+2014), line 396); it was not evaluated."
+
+[[attempt]]
+n = 2
+session = 2
+wrote_module = true
+sha256 = "90047b77adeae498a3b372d7c560060f606de7f1a3032a5767ff8989a918c3ca"
+evaluations_passed = 13
+evaluations_failed = 0
+evaluations_errors = 0
+evaluations_skipped = 0
