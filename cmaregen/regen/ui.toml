@@ -1,7 +1,7 @@
 # Written by `babregen plan` and by `babregen-slm start`; no line is typed by hand.
 format = 1
-protocol = "my-study"
-study = "study"
+protocol = "my-study-2"
+study = "study-2"
 
 # The plan of the study as data. The protocol record states it in words.
 [plan]
@@ -22,6 +22,10 @@ score_timeout = 120
 temperature = 0.7
 top_p = 0.8
 top_k = 20
+
+[plan.follows]
+study = "study"
+improve = "study-improve"
 
 [[plan.controls]]
 name = "recombination-positive"
@@ -65,19 +69,3 @@ expected = "rejected"
 [[plan.repetitions]]
 unit = "cmaregen.recombination"
 seed = 1
-
-[[plan.changes]]
-name = "1-outside"
-stale = []
-
-[[plan.changes]]
-name = "2-unit"
-stale = ["cmaregen.recombination"]
-
-[[plan.changes]]
-name = "3-contract"
-stale = ["cmaregen.recombination", "cmaregen.update"]
-
-[[plan.changes]]
-name = "4-shared"
-stale = ["cmaregen.recombination", "cmaregen.update"]
