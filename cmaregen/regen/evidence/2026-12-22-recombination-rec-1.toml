@@ -1,0 +1,5 @@
+unit = "cmaregen.recombination"
+intent = "REC-1"
+date = 2026-12-22
+origin = "a caller, in a review of the package"
+statement = "ranked puts a solution with the fitness nan where it stood, and the solutions after it are not in order."
