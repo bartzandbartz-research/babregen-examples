@@ -1,0 +1,47 @@
+### test_a_very_long_step_stalls_the_path_of_the_covariance_matrix
+intent: UPD-4
+file: regen/units/update.toml
+reason: The record only says the rank-one term is "corrected", which does not say that with `hsig` 0 nothing enters the path at all; naming what becomes of the coefficient of the old covariance matrix tells the generator what to write.
+```old
+damped length of the path, and the covariance matrix is the sum of its three terms. A
+very long step sets `hsig` to 0: the path of the covariance matrix stays zero, the
+rank-one term is corrected, and the step size grows by the factor `e` at most."""
+```
+```new
+damped length of the path, and the covariance matrix is the sum of its three terms. A
+very long step sets `hsig` to 0: nothing enters the path of the covariance matrix, so no outer product is added to it, the coefficient of the old covariance matrix loses the whole damping factor of the rank-one update, and the exponent of the step size reaches its cap."""
+```
+
+### test_several_steps_reach_the_reference_state
+intent: UPD-5
+file: regen/units/update.toml
+reason: The record promises positive definiteness only of the state after the last step; saying that every intermediate step must keep a positive step size and eigenvalues away from zero explains why nothing in the update may divide by them.
+```old
+After four to six steps in 2, 3 and 5 dimensions from fixed points, every field of the
+state equals the state of purecma within 1e-9. The covariance matrix is symmetric and
+positive definite."""
+```
+```new
+After four to six steps in 2, 3 and 5 dimensions from fixed points, every field of the
+state equals the state of purecma within 1e-9. Every step must leave a positive step size
+and a covariance matrix that is symmetric with strictly positive eigenvalues, because the
+next step divides by both."""
+```
+
+### test_the_first_step_from_the_identity_follows_the_formulas
+intent: UPD-4
+file: regen/units/update.toml
+reason: Calling the three terms "its three terms" leaves open which points and which mean they are taken from; naming each term says what it is built from.
+```old
+The first step from the identity follows the formulas of the docstring: both paths are
+the move of the mean times their factor, the step size changes by the exponential of the
+damped length of the path, and the covariance matrix is the sum of its three terms. A
+```
+```new
+The first step from the identity follows the formulas of the docstring: both paths are the
+same move of the mean times their own factor, the step size changes by the exponential of
+the damped length of the path, and the covariance matrix is the old one scaled by one minus
+both learning rates, plus the outer product of the new path of the covariance matrix, plus
+the weighted sum over the mu best points of the step measured from the mean before the step
+and divided by the square of the step size before the step. A
+```
