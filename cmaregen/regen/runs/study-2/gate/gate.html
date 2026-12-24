@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-sha256" content="b2c891b4108f76939b3611acaaada2087ffb363cc7d380aca04448bed6f78208">
+<title>Gate: the surviving mutants</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;color:#1a1a1a;background:#f6f6f4;margin:0}
+main{max-width:60rem;margin:0 auto;padding:1rem 1.5rem 6rem}
+h1{font-size:1.5rem;margin:.5rem 0}h2{font-size:1.2rem;margin:0 0 .3rem}
+h3{font-size:1.05rem;margin:1rem 0 .3rem}
+code,pre{font:13px/1.45 ui-monospace,Menlo,monospace}
+pre{background:#f2f2ee;border-radius:6px;padding:.5rem .7rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.top,.item,.place{background:#fff;border:1px solid #d8d8d2;border-radius:8px;padding:1rem 1.25rem;margin:1rem 0}
+.item.done{border-color:#1d6b2f}
+.small{font-size:.85rem;color:#555}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+td,th{border-top:1px solid #e2e2dc;padding:.35rem .5rem;text-align:left;vertical-align:top}
+.bar{position:sticky;top:0;background:#1f3a5f;color:#fff;padding:.5rem 1.5rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;z-index:5}
+.bar label{display:inline-flex;gap:.4rem;align-items:center}
+.bar button{margin-left:auto}
+.bar form:not([hidden]){display:contents}
+.bar form button{margin-left:0}
+.bar.served [data-submit-button]{order:1;margin-left:auto;background:#fff;color:#1f3a5f;border-color:#fff;font-weight:700}
+.bar.served [data-export]{order:2;margin-left:0;background:transparent;border-color:transparent;color:#fff;text-decoration:underline;font-size:.85rem;padding:.2rem .4rem}
+.bar.served .next{order:3}
+.bar .next{flex-basis:100%;background:#fff3cd;color:#664d03;padding:.3rem .6rem;border-radius:4px}
+.bar .next pre{margin:.3rem 0 0;background:#fff;color:#222;user-select:all}
+[hidden]{display:none !important}
+button{font:inherit;padding:.4rem .9rem;border-radius:6px;border:1px solid #1f3a5f;background:#1f3a5f;color:#fff;cursor:pointer}
+button[disabled]{opacity:.45;cursor:not-allowed}
+button.plain{background:#fff;color:#1f3a5f}
+details{margin:.5rem 0}summary{cursor:pointer}
+form{border-top:2px solid #1f3a5f;margin-top:1rem}
+fieldset{border:0;padding:0;margin:.7rem 0}legend{font-weight:600;padding:0}
+fieldset label{display:inline-block;margin:.2rem 1.1rem .2rem 0}
+fieldset label.choice{display:block;border:1px solid #d8d8d2;border-radius:6px;padding:.35rem .6rem;margin:.3rem 0}
+fieldset label.choice .small{display:block;margin-left:1.5rem}
+.warn{border:1px solid #a05a00;border-radius:6px;padding:.3rem .6rem;margin:.5rem 0}
+pre.change .a{background:#e3ecdf}pre.change .d{background:#efe0dc}pre.change .m{background:#fff3cd}
+fieldset label.part{display:block}select{font:inherit;margin-left:.5rem}
+label.text{display:block;font-weight:600;margin:.7rem 0}
+textarea.code{font:13px/1.45 ui-monospace,Menlo,monospace;white-space:pre;tab-size:4}
+input[type=text],textarea{display:block;width:100%;box-sizing:border-box;font:inherit;margin-top:.2rem}
+.storage{margin:0;padding:.4rem 1.5rem;background:#fff3cd;color:#664d03}
+.error{color:#a01818;font-weight:600}.saved{color:#1d6b2f;font-weight:600;margin-left:.6rem}
+svg{vertical-align:middle}svg text{font:11px system-ui,sans-serif;fill:#1a1a1a}
+.legend{font-size:.82rem;color:#555;margin:.3rem 0}
+table.ov td,table.ov th{vertical-align:middle}
+section:has([data-sentence]) form:not(:has(input[value="change"]:checked)) label[data-kind="code"]{display:none}
+pre.change.words{white-space:pre-wrap}
+pre.diff .a{background:#e3ecdf}pre.diff .d{background:#efe0dc}pre.diff .h{color:#555}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.two>div{border:1px solid #d8d8d2;border-radius:6px;padding:.5rem .8rem}
+.two h4{margin:.1rem 0 .3rem}.two dl{margin:0;font-size:.92rem}.two dt{font-weight:600;margin-top:.35rem}.two dd{margin:0}
+.cited{border-left:3px solid #1f3a5f;padding-left:.8rem;margin:.6rem 0}
+.cited h4{margin:.8rem 0 .3rem}.cited li{margin:.3rem 0}
+.quote{white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f2ee;border-radius:6px;padding:.5rem .7rem;font-size:.92rem}
+.quote .n{font:13px/1.45 ui-monospace,Menlo,monospace;color:#555}
+.cited code{background:#e9e9e2;border-radius:3px;padding:0 .15rem}
+.printnote{display:none;font-size:.85rem;border:1px solid #1a1a1a;padding:.3rem .6rem}
+@media print{.bar{position:static}.printnote{display:block}}
+</style></head><body>
+<div class="bar"><strong data-progress></strong><label>Your name <input type="text" data-meta="rater" value="bartzbeielstein"></label><button type="button" data-export disabled>Download</button><form method="post" action="" data-submit hidden><textarea name="answers" hidden></textarea><input type="hidden" name="page_sha256" value="b2c891b4108f76939b3611acaaada2087ffb363cc7d380aca04448bed6f78208"><button type="submit" data-submit-button disabled>Submit the answers</button></form><span class="next" data-next hidden>The file gate-b2c891b4.toml is downloaded; a browser puts it into the directory Downloads unless you chose another one. This page is finished: change nothing here. Next, open a terminal, go to the directory of the project (the one that holds the directory regen) and run these commands in this order. Give the file unchanged. With the interface of babregen-slm, open its page Study instead and follow the block to the page of the directory.<pre>babregen gate intake regen/runs/study-2/gate ~/Downloads/gate-b2c891b4.toml
+git add regen/runs/study-2/gate
+git commit -m &quot;gate: answers of gate&quot;</pre></span><span class="next" data-next-served hidden>The file is a copy. The answers are not yet taken in. Press Submit the answers: the interface that serves this page takes them in.</span></div>
+<p class="storage" data-storage hidden>Your answers are not kept across reloads: this browser does not let the page store them. Keep this page open until you have downloaded the file.</p>
+<main>
+<h1>Gate: the surviving mutants</h1>
+<div class="top"><p>Unit: cmaregen.update.</p><p><strong>Your task:</strong> a surviving mutant is a small change of the code that every evaluation of its unit passed. Say for each item what its survivors mean: <strong>gap</strong>, <strong>output</strong> or <strong>equivalent</strong>, as each question defines them, or <strong>unknown</strong> if you cannot decide. Give your reason in one or two sentences. Survivors that change the same statement, or a statement that only it reads, are asked together if the agent proposes the same verdict for them. Your answer to an item is the verdict of each of its survivors; a survivor that you judge differently gets its own verdict in the folded block below the reason. A proposal is an argument that you check against the evidence, not a result that you adopt. An answer can be changed until you submit the answers.</p><p class="warn">The proposal of each item is, with probability 1 in 10, written for a verdict that is not the honest opinion of the agent. Nobody knows which until the answers are submitted. The one exception is an item that says that its proposal is the honest one.</p><div id="intent-cmaregen-update"><details open><summary>Intent items of cmaregen.update and the tests that guard them, at cacf1bf232a2</summary><p class="small">An intent item says what the unit must do. Below each item stand the tests that the record of the unit names for it, its evaluations, in <code>tests/test_regen_eval_update.py</code>. A test opens with its text. Every one of them passed on every survivor of this page.</p><dl><dt><code>UPD-1</code> initial_state</dt><dd>`initial_state(start, sigma)` has the mean `start`, the step size `sigma`, the identity
+as covariance matrix, paths of zeros and 0 evaluations, with floats in tuples. An empty
+start and a step size that is not positive raise `ValueError`. <span class="small">Every run starts here. Lists in place of tuples would make the state changeable and
+unequal to the state after a step, and a step size of 0 would divide by zero in the
+first update.</span><details><summary><code>test_the_initial_state_is_the_identity_with_paths_of_zero</code></summary><p class="small"><code>tests/test_regen_eval_update.py</code>, line 152</p><pre> 152  def test_the_initial_state_is_the_identity_with_paths_of_zero():
+ 153      state = initial_state([3, 4, 5], 2)
+ 154      assert isinstance(state, State)
+ 155      assert state.mean == (3.0, 4.0, 5.0) and type(state.mean[0]) is float
+ 156      assert state.sigma == 2.0 and type(state.sigma) is float
+ 157      assert state.covariance == ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0))
+ 158      assert state.path_sigma == (0.0, 0.0, 0.0) and state.path_c == (0.0, 0.0, 0.0)
+ 159      assert state.evaluations == 0</pre></details><details><summary><code>test_an_empty_start_or_a_step_size_that_is_not_positive_raises_value_error</code></summary><p class="small"><code>tests/test_regen_eval_update.py</code>, line 162</p><pre> 162  def test_an_empty_start_or_a_step_size_that_is_not_positive_raises_value_error():
+ 163      with pytest.raises(ValueError):
+ 164          initial_state([], 1.0)
+ 165      for sigma in (0, 0.0, -1.0):
+ 166          with pytest.raises(ValueError):
+ 167              initial_state([1.0, 2.0], sigma)</pre></details></dd><dt><code>UPD-2</code> State, tell</dt><dd>`tell` returns a new `State` and changes neither the old one nor the solutions. A state
+cannot be changed, and its vectors and the rows of its matrix are tuples. <span class="small">`fmin` keeps the best point and the state across steps. An update in place would make
+every kept state the newest one.</span><details><summary><code>test_a_state_cannot_be_changed_and_tell_returns_a_new_one</code></summary><p class="small"><code>tests/test_regen_eval_update.py</code>, line 170</p><pre> 170  def test_a_state_cannot_be_changed_and_tell_returns_a_new_one():
+ 171      parameters = strategy_parameters(2, popsize=4)
+ 172      before = initial_state([0, 0], 0.5)
+ 173      solutions = [[1.0, 0.0], [0.0, 1.0], [-1.0, 0.0], [0.0, -1.0]]
+ 174      after = tell(before, solutions, [1.0, 2.0, 3.0, 4.0], parameters)
+ 175      assert before == initial_state([0, 0], 0.5) and after != before
+ 176      assert solutions == [[1.0, 0.0], [0.0, 1.0], [-1.0, 0.0], [0.0, -1.0]]
+ 177      with pytest.raises(FrozenInstanceError):
+ 178          after.sigma = 1.0
+ 179      assert type(after.mean) is tuple and type(after.covariance) is tuple
+ 180      assert all(type(row) is tuple for row in after.covariance)
+ 181      assert type(after.path_sigma) is tuple and type(after.path_c) is tuple</pre></details></dd><dt><code>UPD-3</code> tell</dt><dd>After a step the number of evaluations has grown by `popsize` and the mean is
+`new_mean` of the solutions. <span class="small">The correction of the first steps in the update reads the number of evaluations. A
+count of steps in its place changes the path of the covariance matrix in the first
+steps and nothing else.</span><details><summary><code>test_a_step_counts_the_evaluations_and_moves_the_mean_to_the_best_points</code></summary><p class="small"><code>tests/test_regen_eval_update.py</code>, line 184</p><pre> 184  def test_a_step_counts_the_evaluations_and_moves_the_mean_to_the_best_points():
+ 185      parameters, state = first_step()
+ 186      w0, w1 = parameters.weights
+ 187      assert state.evaluations == 4
+ 188      assert close(state.mean[0], w0) and close(state.mean[1], w1)
+ 189      again = tell(state, [[9.0, 9.0]] * 4, [1.0] * 4, parameters)
+ 190      assert again.evaluations == 8
+ 191      assert close(again.mean[0], 9.0) and close(again.mean[1], 9.0)</pre></details></dd><dt><code>UPD-4</code> tell</dt><dd>The first step from the identity follows the formulas of the docstring: both paths are the
+same move of the mean times their own factor, the step size changes by the exponential of
+the damped length of the path, and the covariance matrix is the old one scaled by one minus
+both learning rates, plus the outer product of the new path of the covariance matrix, plus
+the weighted sum over the mu best points of the step measured from the mean before the step
+and divided by the square of the step size before the step. A
+very long step sets `hsig` to 0: the path of the covariance matrix stays zero, the
+rank-one term is corrected, and the step size grows by the factor `e` at most. <span class="small">From the identity every term can be computed by hand, so a wrong factor is found in
+the term that has it. The case `hsig == 0` and the cap of the step size are two branches
+that an ordinary step does not reach.</span><details><summary><code>test_the_first_step_from_the_identity_follows_the_formulas</code></summary><p class="small"><code>tests/test_regen_eval_update.py</code>, line 194</p><pre> 194  def test_the_first_step_from_the_identity_follows_the_formulas():
+ 195      p, state = first_step()
+ 196      w0, w1 = p.weights
+ 197      y = (w0, w1)
+ 198      csn = (p.cs * (2 - p.cs) * p.mueff) ** 0.5 / 0.5
+ 199      ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / 0.5
+ 200      square = sum((csn * value) ** 2 for value in y)
+ 201      assert square / 2 / (1 - (1 - p.cs) ** 2) &lt; 2 + 4 / 3
+ 202      for i in range(2):
+ 203          assert close(state.path_sigma[i], csn * y[i])
+ 204          assert close(state.path_c[i], ccn * y[i])
+ 205      assert close(
+ 206          state.sigma, 0.5 * e ** min(1.0, p.cs / p.damps * (square / 2 - 1) / 2)
+ 207      )
+ 208      steps = ((1.0, 0.0), (0.0, 1.0))
+ 209      for i in range(2):
+ 210          for j in range(2):
+ 211              expected = (1 - p.c1 - p.cmu) * (1.0 if i == j else 0.0)
+ 212              expected += p.c1 * ccn * y[i] * ccn * y[j]
+ 213              expected += (
+ 214                  p.cmu
+ 215                  * (w0 * steps[0][i] * steps[0][j] + w1 * steps[1][i] * steps[1][j])
+ 216                  / 0.25
+ 217              )
+ 218              assert close(state.covariance[i][j], expected)</pre></details><details><summary><code>test_a_very_long_step_stalls_the_path_of_the_covariance_matrix</code></summary><p class="small"><code>tests/test_regen_eval_update.py</code>, line 221</p><pre> 221  def test_a_very_long_step_stalls_the_path_of_the_covariance_matrix():
+ 222      p, state = first_step(far=100.0)
+ 223      w0, w1 = p.weights
+ 224      assert state.path_c == (0.0, 0.0)
+ 225      assert close(state.sigma, 0.5 * e)
+ 226      c1a = p.c1 * (1 - p.cc * (2 - p.cc))
+ 227      steps = ((100.0, 0.0), (0.0, 100.0))
+ 228      for i in range(2):
+ 229          for j in range(2):
+ 230              expected = (1 - c1a - p.cmu) * (1.0 if i == j else 0.0)
+ 231              expected += (
+ 232                  p.cmu
+ 233                  * (w0 * steps[0][i] * steps[0][j] + w1 * steps[1][i] * steps[1][j])
+ 234                  / 0.25
+ 235              )
+ 236              assert close(state.covariance[i][j], expected)</pre></details></dd><dt><code>UPD-5</code> tell</dt><dd>After four to six steps in 2, 3 and 5 dimensions from fixed points, every field of the
+state equals the state of purecma within 1e-9. Every step must leave a positive step size
+and a covariance matrix that is symmetric with strictly positive eigenvalues, because the
+next step divides by both. <span class="small">From the second step on the covariance matrix is no identity, and the update needs its
+inverse root. A fault in that product, in the old mean of the rank-mu term or in the
+order of the updates shows only here.</span><details><summary><code>test_several_steps_reach_the_reference_state</code></summary><p class="small"><code>tests/test_regen_eval_update.py</code>, line 240</p><pre> 239  @pytest.mark.parametrize(&quot;dimension&quot;, [2, 3, 5])
+ 240  def test_several_steps_reach_the_reference_state(dimension):
+ 241      state, reference = run(dimension)
+ 242      assert state.evaluations == reference[&quot;evaluations&quot;]
+ 243      assert close(state.sigma, reference[&quot;sigma&quot;])
+ 244      for name in (&quot;mean&quot;, &quot;path_sigma&quot;, &quot;path_c&quot;):
+ 245          for value, expected in zip(getattr(state, name), reference[name], strict=True):
+ 246              assert close(value, expected)
+ 247      for row, expected_row in zip(
+ 248          state.covariance, reference[&quot;covariance&quot;], strict=True
+ 249      ):
+ 250          for value, expected in zip(row, expected_row, strict=True):
+ 251              assert close(value, expected)</pre></details><details><summary><code>test_the_covariance_matrix_stays_symmetric_and_positive_definite</code></summary><p class="small"><code>tests/test_regen_eval_update.py</code>, line 255</p><pre> 254  @pytest.mark.parametrize(&quot;dimension&quot;, [2, 3, 5])
+ 255  def test_the_covariance_matrix_stays_symmetric_and_positive_definite(dimension):
+ 256      state, _reference = run(dimension)
+ 257      c = [list(row) for row in state.covariance]
+ 258      for i in range(dimension):
+ 259          for j in range(dimension):
+ 260              assert isclose(c[i][j], c[j][i], rel_tol=1e-12, abs_tol=1e-15)
+ 261      for k in range(dimension):  # every pivot of the elimination is positive
+ 262          assert c[k][k] &gt; 0
+ 263          for i in range(k + 1, dimension):
+ 264              factor = c[i][k] / c[k][k]
+ 265              for j in range(k, dimension):
+ 266                  c[i][j] -= factor * c[k][j]
+ 267      assert state.sigma &gt; 0</pre></details></dd><dt><code>UPD-6</code> tell</dt><dd>Parameters for another dimension than that of the state raise `ValueError`, and so do
+solutions or fitness values whose number or length does not fit the parameters. <span class="small">The state and the parameters are made apart from each other. Parameters for fewer
+coordinates would update a part of the mean without an error.</span><details><summary><code>test_parameters_or_points_that_do_not_fit_the_state_raise_value_error</code></summary><p class="small"><code>tests/test_regen_eval_update.py</code>, line 270</p><pre> 270  def test_parameters_or_points_that_do_not_fit_the_state_raise_value_error():
+ 271      state = initial_state([0.0, 0.0], 0.5)
+ 272      solutions = [[1.0, 0.0], [0.0, 1.0], [-1.0, 0.0], [0.0, -1.0]]
+ 273      values = [1.0, 2.0, 3.0, 4.0]
+ 274      with pytest.raises(ValueError):
+ 275          tell(state, solutions, values, strategy_parameters(3, popsize=4))
+ 276      with pytest.raises(ValueError):
+ 277          tell(state, solutions[:3], values[:3], strategy_parameters(2, popsize=4))
+ 278      with pytest.raises(ValueError):
+ 279          tell(state, solutions, values[:3], strategy_parameters(2, popsize=4))
+ 280      with pytest.raises(ValueError):
+ 281          tell(
+ 282              state,
+ 283              [[1.0], [0.0], [-1.0], [0.5]],
+ 284              values,
+ 285              strategy_parameters(2, popsize=4),
+ 286          )</pre></details></dd></dl></details></div></div>
+<div class="place" id="place-P1"><h2>Place 1 of 3: line 70 of src/cmaregen/update.py</h2><pre class="change">    62      Examples:
+    63          ```{python}
+    64          from cmaregen.update import initial_state
+    65  
+    66          print(initial_state([3, 4], 2).path_sigma)
+    67          ```
+    68      &quot;&quot;&quot;
+    69      n = len(start)
+<span class="m">&gt;   70      if n &lt; 1:</span>
+    71          raise ValueError(&quot;start must have at least one coordinate&quot;)
+    72      if not sigma &gt; 0:
+    73          raise ValueError(f&quot;sigma must be positive, got {sigma}&quot;)
+    74      return State(
+    75          mean=tuple(float(value) for value in start),
+    76          sigma=float(sigma),
+    77          covariance=tuple(
+    78              tuple(1.0 if i == j else 0.0 for j in range(n)) for i in range(n)</pre><div id="function-src-cmaregen-update-py-46"><details><summary>The whole function initial_state, lines 46 to 83</summary><pre class="change">    46  def initial_state(start: Sequence[float], sigma: float) -&gt; State:
+    47      &quot;&quot;&quot;Return the state before the first step.
+    48  
+    49      The mean is `start`, the covariance matrix is the identity, both paths are zero and
+    50      no point was evaluated.
+    51  
+    52      Args:
+    53          start: The first mean, a sequence of at least one number.
+    54          sigma: The first step size, a positive number.
+    55  
+    56      Returns:
+    57          State: The initial state, with floats in every field but `evaluations`.
+    58  
+    59      Raises:
+    60          ValueError: If `start` is empty or `sigma` is not positive.
+    61  
+    62      Examples:
+    63          ```{python}
+    64          from cmaregen.update import initial_state
+    65  
+    66          print(initial_state([3, 4], 2).path_sigma)
+    67          ```
+    68      &quot;&quot;&quot;
+    69      n = len(start)
+<span class="m">&gt;   70      if n &lt; 1:</span>
+    71          raise ValueError(&quot;start must have at least one coordinate&quot;)
+    72      if not sigma &gt; 0:
+    73          raise ValueError(f&quot;sigma must be positive, got {sigma}&quot;)
+    74      return State(
+    75          mean=tuple(float(value) for value in start),
+    76          sigma=float(sigma),
+    77          covariance=tuple(
+    78              tuple(1.0 if i == j else 0.0 for j in range(n)) for i in range(n)
+    79          ),
+    80          path_sigma=(0.0,) * n,
+    81          path_c=(0.0,) * n,
+    82          evaluations=0,
+    83      )</pre></details></div><p class="small">The line numbers are those of the file. The marked lines are the place: the statement that the survivors below change, with a statement whose value only that statement reads.</p><h3>Where the line is reached from</h3><table><tr><th>Public name</th><th>Path to the line</th></tr><tr><td><code>initial_state</code></td><td>holds the line itself</td></tr></table><p class="small">Computed from the text of the module: the functions at its top level and their calls by name. No model wrote it. Public names of the unit: <code>State</code>, <code>initial_state</code>, <code>tell</code>.</p><h3>What did not notice them</h3><p>All 13 evaluations of the unit passed on every survivor of this place, in <code>tests/test_regen_eval_update.py</code>. <a href="#intent-cmaregen-update">The intent items and the tests that guard them</a> stand once, at the top of this page.</p><p class="small">Files to open for the context: <code>src/cmaregen/update.py</code>, line 70; <code>tests/test_regen_eval_update.py</code>; <code>regen/units/update.toml</code>.</p></div>
+<section class="item" id="i1">
+<h2>Item 1 of 3: 2 survivors of cmaregen.update</h2>
+<div class="summary">2 survivors: M002, M003 · place 1 of 3, line 70</div>
+<button type="button" data-start>Show this item</button>
+<div class="body" hidden>
+<div class="facts"><h3>The change of each survivor</h3><pre class="change">line 70
+<span class="d">-   70      if n &lt; 1:</span>
+<span class="a">+ <strong>M002</strong> compare  if n &lt;= 1:</span>
+<span class="a">+ <strong>M003</strong> constant  if n &lt; 2:</span></pre><p class="small">A line with <code>-</code> is a line of the file that holds the changed code, with its number. The lines with <code>+</code> are the statement as the mutant holds it. They are written from the syntax tree, so a statement of several lines may stand on one, without its comments.</p><h3>Proposal of the agent: equivalent</h3><p>Its argument, for M002 (the first of 2):</p><p>The guard on line 70 has one job that the unit record pins: UPD-1 says an empty `start` raises `ValueError`, and `test_an_empty_start_or_a_step_size_that_is_not_positive_raises_value_error` is the only evaluation that reaches this branch, passing exactly `[]`. Moving the threshold from `&lt; 1` to `&lt;= 1` still rejects the empty sequence, so that test cannot tell the two apart. No other evaluation builds a state from a start of one coordinate: every test uses two, three or five coordinates, and the reference states in REFERENCE are keyed by those dimensions. The change therefore sits on an input no intent item names and no evaluation records, and nothing observable changes.</p><details><summary>The argument for the other 1 survivor</summary><p><strong>M003</strong>: This mutant raises the same guard to `&lt; 2`, so a start of exactly one coordinate would now raise where the original returns a state. That case is outside what the unit pins: UPD-1 asks only that an empty `start` and a non-positive step size raise, and the evaluation for it passes just those arguments. Nothing else in the evaluations constructs a one-coordinate state, so no test observes the difference; the covariance matrix, both paths and the dimension check in `tell` are all built from `n`, so even such a state would be consistent rather than wrong. The threshold moves over an input that no intent item fixes and no evaluation reaches.</p></details></div>
+<form><fieldset data-q="verdict" data-kind="radio" data-label="Verdict"><legend>Verdict</legend><label class="choice"><input type="radio" name="i1__verdict" value="gap"> <strong>gap</strong>: an evaluation is missing. <span class="small">Ask: does a call through a public name give another result than the original? Then an evaluation should have failed.</span></label><label class="choice"><input type="radio" name="i1__verdict" value="output"> <strong>output</strong>: the mutant changes only text that no intent item pins. <span class="small">Ask: does only a message, a format or a wording differ, and does no intent item state it?</span></label><label class="choice"><input type="radio" name="i1__verdict" value="equivalent"> <strong>equivalent</strong>: no behaviour changes. <span class="small">Ask: can no call through a public name tell the mutant from the original, for example because the line is never reached?</span></label><label class="choice"><input type="radio" name="i1__verdict" value="unknown"> <strong>unknown</strong>: I cannot decide. <span class="small">Choose it if the evidence on this page does not settle the question. The report then asks for a second person.</span></label></fieldset><label class="text" data-q="reason" data-kind="text" data-label="Reason">Reason <span class="small">Say what you checked, in one or two sentences. The report prints it as written.</span><textarea name="i1__reason" rows="3"></textarea></label><fieldset data-q="exceptions" data-kind="apart" data-label="Judge one of the {n} survivors differently" data-of="verdict"><details class="apart"><summary>Judge one of the 2 survivors differently</summary> <span class="small">Leave &quot;as the group&quot; for a survivor that gets the verdict above.</span><label class="part">M002, line 70 <select name="i1__exceptions__M002" data-part="M002"><option value="">as the group</option><option value="gap">gap</option><option value="output">output</option><option value="equivalent">equivalent</option><option value="unknown">unknown</option></select></label><label class="part">M003, line 70 <select name="i1__exceptions__M003" data-part="M003"><option value="">as the group</option><option value="gap">gap</option><option value="output">output</option><option value="equivalent">equivalent</option><option value="unknown">unknown</option></select></label></details></fieldset><p class="error" data-error hidden></p><button type="button" data-save>Save rating</button><button type="button" class="plain" data-change hidden>Change</button><span class="small"> (can be changed until the answers are submitted)</span></form>
+<span class="saved" data-saved hidden></span></div></section>
+<div class="place" id="place-P2"><h2>Place 2 of 3: lines 141 to 143 of src/cmaregen/update.py</h2><pre class="change">   133          points = [[1.0, 0.0], [0.0, 1.0], [-1.0, 0.0], [0.0, -1.0]]
+   134          state = tell(initial_state([0, 0], 1), points, [1.0, 2.0, 3.0, 4.0], parameters)
+   135          print([round(value, 4) for value in state.mean], state.evaluations)
+   136          ```
+   137      &quot;&quot;&quot;
+   138      p = parameters
+   139      n = len(state.mean)
+   140      if p.dimension != n:
+<span class="m">&gt;  141          raise ValueError(</span>
+<span class="m">&gt;  142              f&quot;parameters for dimension {p.dimension}, state of dimension {n}&quot;</span>
+<span class="m">&gt;  143          )</span>
+   144      mean = new_mean(solutions, fitnesses, p)
+   145      best = ranked(solutions, fitnesses)[: p.mu]
+   146      old, s = list(state.mean), state.sigma
+   147      evaluations = state.evaluations + p.popsize
+   148      y = minus(mean, old)
+   149  
+   150      eigenvalues, basis = eigh(state.covariance)
+   151      scaled = [</pre><div id="function-src-cmaregen-update-py-86"><details><summary>The whole function tell, lines 86 to 186</summary><pre class="change">    86  def tell(
+    87      state: State,
+    88      solutions: Sequence[Sequence[float]],
+    89      fitnesses: Sequence[float],
+    90      parameters: StrategyParameters,
+    91  ) -&gt; State:
+    92      &quot;&quot;&quot;Return the state after one step: the points were sampled from `state` and evaluated.
+    93  
+    94      With N for the dimension, ``p`` for `parameters`, ``m`` for the old mean, ``s`` for the
+    95      old step size and ``C`` for the old covariance matrix, the new state is:
+    96  
+    97      1. ``evaluations``: the old number plus ``p.popsize``.
+    98      2. ``mean``: ``new_mean(solutions, fitnesses, p)``. Let ``y = mean - m``.
+    99      3. ``path_sigma``: ``(1 - p.cs) * path_sigma + sqrt(p.cs * (2 - p.cs) * p.mueff) / s
+   100         * z``, where ``z`` is ``C**(-1/2) * y``. With the eigenvalues ``d`` and the basis
+   101         ``B`` of ``C``, ``C**(-1/2)`` is ``B * diag(1 / sqrt(d)) * B^T``.
+   102      4. ``hsig`` is 1 if ``sum(path_sigma**2) / N / (1 - (1 - p.cs)**(2 * evaluations /
+   103         p.popsize))`` is smaller than ``2 + 4 / (N + 1)``, and else 0; it uses the new
+   104         path and the new number of evaluations.
+   105      5. ``path_c``: ``(1 - p.cc) * path_c + hsig * sqrt(p.cc * (2 - p.cc) * p.mueff) / s
+   106         * y``.
+   107      6. ``covariance``: ``(1 - c1a - p.cmu) * C + p.c1 * path_c * path_c^T + p.cmu *
+   108         sum(p.weights[k] * d_k * d_k^T) / s**2``, where ``c1a = p.c1 * (1 - (1 - hsig) *
+   109         p.cc * (2 - p.cc))``, ``d_k`` is the solution of rank ``k`` minus ``m``, and the
+   110         sum runs over the ``p.mu`` best solutions.
+   111      7. ``sigma``: ``s * exp(min(1, p.cs / p.damps * (sum(path_sigma**2) / N - 1) / 2))``.
+   112  
+   113      Args:
+   114          state: The state from which the solutions were sampled.
+   115          solutions: The points of the step, ``p.popsize`` sequences of N numbers.
+   116          fitnesses: The value of the objective function for each point, in the same order.
+   117          parameters: The strategy parameters for N coordinates.
+   118  
+   119      Returns:
+   120          State: The new state. `state` is not changed.
+   121  
+   122      Raises:
+   123          ValueError: If the number of solutions, the number of fitness values or the length
+   124              of a solution does not fit `parameters`, or if ``parameters.dimension`` is not
+   125              the length of ``state.mean``.
+   126  
+   127      Examples:
+   128          ```{python}
+   129          from cmaregen.parameters import strategy_parameters
+   130          from cmaregen.update import initial_state, tell
+   131  
+   132          parameters = strategy_parameters(2, popsize=4)
+   133          points = [[1.0, 0.0], [0.0, 1.0], [-1.0, 0.0], [0.0, -1.0]]
+   134          state = tell(initial_state([0, 0], 1), points, [1.0, 2.0, 3.0, 4.0], parameters)
+   135          print([round(value, 4) for value in state.mean], state.evaluations)
+   136          ```
+   137      &quot;&quot;&quot;
+   138      p = parameters
+   139      n = len(state.mean)
+   140      if p.dimension != n:
+<span class="m">&gt;  141          raise ValueError(</span>
+<span class="m">&gt;  142              f&quot;parameters for dimension {p.dimension}, state of dimension {n}&quot;</span>
+<span class="m">&gt;  143          )</span>
+   144      mean = new_mean(solutions, fitnesses, p)
+   145      best = ranked(solutions, fitnesses)[: p.mu]
+   146      old, s = list(state.mean), state.sigma
+   147      evaluations = state.evaluations + p.popsize
+   148      y = minus(mean, old)
+   149  
+   150      eigenvalues, basis = eigh(state.covariance)
+   151      scaled = [
+   152          value / eigenvalues[k] ** 0.5 for k, value in enumerate(dot(basis, y, True))
+   153      ]
+   154      z = dot(basis, scaled)
+   155  
+   156      csn = (p.cs * (2 - p.cs) * p.mueff) ** 0.5 / s
+   157      path_sigma = [(1 - p.cs) * state.path_sigma[i] + csn * z[i] for i in range(n)]
+   158      square = sum(value**2 for value in path_sigma)
+   159      correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)
+   160      hsig = 1.0 if square / n / correction &lt; 2 + 4 / (n + 1) else 0.0
+   161  
+   162      ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s
+   163      path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]
+   164  
+   165      c1a = p.c1 * (1 - (1 - hsig) * p.cc * (2 - p.cc))
+   166      steps = [minus(solution, old) for solution in best]
+   167      covariance = tuple(
+   168          tuple(
+   169              (1 - c1a - p.cmu) * state.covariance[i][j]
+   170              + p.c1 * path_c[i] * path_c[j]
+   171              + p.cmu
+   172              * sum(p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))
+   173              / s**2
+   174              for j in range(n)
+   175          )
+   176          for i in range(n)
+   177      )
+   178      sigma = s * exp(min(1.0, p.cs / p.damps * (square / n - 1) / 2))
+   179      return State(
+   180          mean=tuple(mean),
+   181          sigma=sigma,
+   182          covariance=covariance,
+   183          path_sigma=tuple(path_sigma),
+   184          path_c=tuple(path_c),
+   185          evaluations=evaluations,
+   186      )</pre></details></div><p class="small">The line numbers are those of the file. The marked lines are the place: the statement that the survivors below change, with a statement whose value only that statement reads.</p><h3>Where the line is reached from</h3><table><tr><th>Public name</th><th>Path to the line</th></tr><tr><td><code>tell</code></td><td>holds the line itself</td></tr></table><p class="small">Computed from the text of the module: the functions at its top level and their calls by name. No model wrote it. Public names of the unit: <code>State</code>, <code>initial_state</code>, <code>tell</code>.</p><h3>What did not notice them</h3><p>All 13 evaluations of the unit passed on every survivor of this place, in <code>tests/test_regen_eval_update.py</code>. <a href="#intent-cmaregen-update">The intent items and the tests that guard them</a> stand once, at the top of this page.</p><p class="small">Files to open for the context: <code>src/cmaregen/update.py</code>, line 141; <code>tests/test_regen_eval_update.py</code>; <code>regen/units/update.toml</code>.</p></div>
+<section class="item" id="i2">
+<h2>Item 2 of 3: 1 survivor of cmaregen.update</h2>
+<div class="summary">1 survivor: M019 · place 2 of 3, lines 141 to 143</div>
+<button type="button" data-start>Show this item</button>
+<div class="body" hidden>
+<div class="facts"><h3>The change of each survivor</h3><pre class="change"><strong>M019</strong>  operator raise, lines 141 to 143
+<span class="d">-  141          raise ValueError(</span>
+<span class="d">-  142              f&quot;parameters for dimension {p.dimension}, state of dimension {n}&quot;</span>
+<span class="d">-  143          )</span>
+<span class="a">+               pass</span></pre><p class="small">A line with <code>-</code> is a line of the file that holds the changed code, with its number. The lines with <code>+</code> are the statement as the mutant holds it. They are written from the syntax tree, so a statement of several lines may stand on one, without its comments.</p><h3>Proposal of the agent: gap</h3><details open><summary>Its argument for M019</summary><p>Replacing the dimension check with `pass` removes the error path that UPD-6 states outright: parameters whose dimension differs from the state&#x27;s must raise. The evaluation that expects a `ValueError` for `strategy_parameters(3)` against a two-coordinate state still passes, because the length checks in the recombination unit reject those short solutions on their own, so it cannot show whether `tell` itself rejects mismatched parameters. A case where the points do fit the parameters but not the state is what no evaluation covers.</p></details></div>
+<form><fieldset data-q="verdict" data-kind="radio" data-label="Verdict"><legend>Verdict</legend><label class="choice"><input type="radio" name="i2__verdict" value="gap"> <strong>gap</strong>: an evaluation is missing. <span class="small">Ask: does a call through a public name give another result than the original? Then an evaluation should have failed.</span></label><label class="choice"><input type="radio" name="i2__verdict" value="output"> <strong>output</strong>: the mutant changes only text that no intent item pins. <span class="small">Ask: does only a message, a format or a wording differ, and does no intent item state it?</span></label><label class="choice"><input type="radio" name="i2__verdict" value="equivalent"> <strong>equivalent</strong>: no behaviour changes. <span class="small">Ask: can no call through a public name tell the mutant from the original, for example because the line is never reached?</span></label><label class="choice"><input type="radio" name="i2__verdict" value="unknown"> <strong>unknown</strong>: I cannot decide. <span class="small">Choose it if the evidence on this page does not settle the question. The report then asks for a second person.</span></label></fieldset><label class="text" data-q="reason" data-kind="text" data-label="Reason">Reason <span class="small">Say what you checked, in one or two sentences. The report prints it as written.</span><textarea name="i2__reason" rows="3"></textarea></label><p class="error" data-error hidden></p><button type="button" data-save>Save rating</button><button type="button" class="plain" data-change hidden>Change</button><span class="small"> (can be changed until the answers are submitted)</span></form>
+<span class="saved" data-saved hidden></span></div></section>
+<div class="place" id="place-P3"><h2>Place 3 of 3: lines 159 to 160 of src/cmaregen/update.py</h2><pre class="change">   151      scaled = [
+   152          value / eigenvalues[k] ** 0.5 for k, value in enumerate(dot(basis, y, True))
+   153      ]
+   154      z = dot(basis, scaled)
+   155  
+   156      csn = (p.cs * (2 - p.cs) * p.mueff) ** 0.5 / s
+   157      path_sigma = [(1 - p.cs) * state.path_sigma[i] + csn * z[i] for i in range(n)]
+   158      square = sum(value**2 for value in path_sigma)
+<span class="m">&gt;  159      correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)</span>
+<span class="m">&gt;  160      hsig = 1.0 if square / n / correction &lt; 2 + 4 / (n + 1) else 0.0</span>
+   161  
+   162      ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s
+   163      path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]
+   164  
+   165      c1a = p.c1 * (1 - (1 - hsig) * p.cc * (2 - p.cc))
+   166      steps = [minus(solution, old) for solution in best]
+   167      covariance = tuple(
+   168          tuple(</pre><p><a href="#function-src-cmaregen-update-py-86">See the whole function tell, lines 86 to 186</a>.</p><p class="small">The line numbers are those of the file. The marked lines are the place: the statement that the survivors below change, with a statement whose value only that statement reads.</p><h3>Where the line is reached from</h3><table><tr><th>Public name</th><th>Path to the line</th></tr><tr><td><code>tell</code></td><td>holds the line itself</td></tr></table><p class="small">Computed from the text of the module: the functions at its top level and their calls by name. No model wrote it. Public names of the unit: <code>State</code>, <code>initial_state</code>, <code>tell</code>.</p><h3>What did not notice them</h3><p>All 13 evaluations of the unit passed on every survivor of this place, in <code>tests/test_regen_eval_update.py</code>. <a href="#intent-cmaregen-update">The intent items and the tests that guard them</a> stand once, at the top of this page.</p><p class="small">Files to open for the context: <code>src/cmaregen/update.py</code>, line 159; <code>tests/test_regen_eval_update.py</code>; <code>regen/units/update.toml</code>.</p></div>
+<section class="item" id="i3">
+<h2>Item 3 of 3: 11 survivors of cmaregen.update</h2>
+<div class="summary">11 survivors: M036, M037, M040, M042, M043, M044, M047, M048, M049, M050, M051 · place 3 of 3, lines 159 to 160</div>
+<button type="button" data-start>Show this item</button>
+<div class="body" hidden>
+<div class="facts"><h3>The change of each survivor</h3><pre class="change">line 159
+<span class="d">-  159      correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)</span>
+<span class="a">+ <strong>M036</strong> operator  correction = 1 + (1 - p.cs) ** (2 * evaluations / p.popsize)</span>
+<span class="a">+ <strong>M037</strong> constant  correction = 2 - (1 - p.cs) ** (2 * evaluations / p.popsize)</span>
+<span class="a">+ <strong>M040</strong> operator  correction = 1 - (1 - p.cs) ** (2 * evaluations * p.popsize)</span>
+<span class="a">+ <strong>M042</strong> constant  correction = 1 - (1 - p.cs) ** (3 * evaluations / p.popsize)</span>
+
+line 160
+<span class="d">-  160      hsig = 1.0 if square / n / correction &lt; 2 + 4 / (n + 1) else 0.0</span>
+<span class="a">+ <strong>M043</strong> compare  hsig = 1.0 if square / n / correction &lt;= 2 + 4 / (n + 1) else 0.0</span>
+<span class="a">+ <strong>M044</strong> operator  hsig = 1.0 if square / n * correction &lt; 2 + 4 / (n + 1) else 0.0</span>
+<span class="a">+ <strong>M047</strong> constant  hsig = 1.0 if square / n / correction &lt; 3 + 4 / (n + 1) else 0.0</span>
+<span class="a">+ <strong>M048</strong> operator  hsig = 1.0 if square / n / correction &lt; 2 + 4 * (n + 1) else 0.0</span>
+<span class="a">+ <strong>M049</strong> constant  hsig = 1.0 if square / n / correction &lt; 2 + 5 / (n + 1) else 0.0</span>
+<span class="a">+ <strong>M050</strong> operator  hsig = 1.0 if square / n / correction &lt; 2 + 4 / (n - 1) else 0.0</span>
+<span class="a">+ <strong>M051</strong> constant  hsig = 1.0 if square / n / correction &lt; 2 + 4 / (n + 2) else 0.0</span></pre><p class="small">A line with <code>-</code> is a line of the file that holds the changed code, with its number. The lines with <code>+</code> are the statement as the mutant holds it. They are written from the syntax tree, so a statement of several lines may stand on one, without its comments.</p><h3>Proposal of the agent: gap</h3><p>Its argument, for M036 (the first of 11):</p><p>Turning the correction into `1 + (1 - p.cs) ** ...` changes only which side of `2 + 4 / (n + 1)` the ratio falls on, and in every trajectory the tests run — the first step with popsize 4 and the far=100 step — the decision is the same, so path_c, sigma and the reference comparison are unaffected. No evaluation fixes the correction factor itself; the first-step test only asserts that its own recomputed ratio is below the threshold. The value of this term is unpinned by any evaluation.</p><details><summary>The arguments for the other 10 survivors</summary><p><strong>M037</strong>: Leading with `2 -` instead of `1 -` scales the correction differently, which again only moves the ratio used for `hsig`, and in the tested trajectories that ratio stays on the same side of the threshold. Nothing in the evaluations reads the correction directly; the reference comparison tolerates any change that leaves hsig alone over four to six steps. This term needs an evaluation of its own before it can be called covered.</p><p><strong>M040</strong>: `2 * evaluations * p.popsize` replaces a quotient by a product in the exponent, so the correction differs for every popsize other than 1. The tests use popsize 4 throughout and never compare the correction with an independent value, only its effect on hsig, which does not flip in those runs. No evaluation pins how the number of evaluations enters this factor.</p><p><strong>M042</strong>: Changing the exponent&#x27;s leading constant from 2 to 3 alters the correction by a factor that no test observes, because hsig keeps its value in every trajectory the evaluations run. The docstring formula and UPD-5 describe this term, but nothing computes it independently: the first-step test recomputes path_sigma, sigma and covariance, not the correction. An evaluation that pins the exponent would be needed.</p><p><strong>M043</strong>: `&lt;=` differs from `&lt;` exactly when `square / n / correction` equals `2 + 4 / (n + 1)`, and no evaluation produces that equality: the tested ratios are either far below or far above it. The strictness of the comparison is thus part of the behaviour but not of any observation, so the mutant cannot be told from the original by the suite. A test at the boundary would pin it.</p><p><strong>M044</strong>: `square / n * correction` multiplies where the source divides, which changes the ratio fed to the hsig decision for every input with a correction different from 1. The tested trajectories happen to keep hsig unchanged, so path_c and the reference states still match within 1e-9. No evaluation reads this quotient, only its consequence in a few steps.</p><p><strong>M047</strong>: Raising the constant to `3 + 4 / (n + 1)` widens the threshold, so ratios between the two thresholds would set hsig to 1 where the source sets it to 0. No evaluation reaches that band: the ordinary steps stay well below and the far=100 step stays above both bounds. The threshold value is therefore unpinned by the suite.</p><p><strong>M048</strong>: `2 + 4 * (n + 1)` replaces a quotient with a product and grows the threshold with the dimension, yet every tested run keeps hsig on its original side of it. Nothing in the evaluations compares this bound with an independent computation, so the mutant is invisible to them. A trajectory whose ratio lies between the two bounds would kill it.</p><p><strong>M049</strong>: `5 / (n + 1)` shifts the threshold by a small amount that no tested ratio crosses, so hsig and every reported field stay as in the reference. The constant is part of the update&#x27;s behaviour but no evaluation observes it directly or through a case where it matters. This is an uncovered boundary rather than a harmless change.</p><p><strong>M050</strong>: `4 / (n - 1)` not only changes the threshold but is undefined for a one-coordinate state, where the source divides by 2. No evaluation updates a one-dimensional state at all — the reference runs use 2, 3 and 5 dimensions — so neither the different bound nor the division by zero is seen. The suite needs a case in that dimension to say anything about this line.</p><p><strong>M051</strong>: `4 / (n + 2)` lowers the threshold slightly, and every ratio the tests produce stays on the same side of both bounds. As with the other constants on this line, the value is not read by any evaluation, directly or through a decision it changes. The mutant survives because that observation is missing.</p></details></div>
+<form><fieldset data-q="verdict" data-kind="radio" data-label="Verdict"><legend>Verdict</legend><label class="choice"><input type="radio" name="i3__verdict" value="gap"> <strong>gap</strong>: an evaluation is missing. <span class="small">Ask: does a call through a public name give another result than the original? Then an evaluation should have failed.</span></label><label class="choice"><input type="radio" name="i3__verdict" value="output"> <strong>output</strong>: the mutant changes only text that no intent item pins. <span class="small">Ask: does only a message, a format or a wording differ, and does no intent item state it?</span></label><label class="choice"><input type="radio" name="i3__verdict" value="equivalent"> <strong>equivalent</strong>: no behaviour changes. <span class="small">Ask: can no call through a public name tell the mutant from the original, for example because the line is never reached?</span></label><label class="choice"><input type="radio" name="i3__verdict" value="unknown"> <strong>unknown</strong>: I cannot decide. <span class="small">Choose it if the evidence on this page does not settle the question. The report then asks for a second person.</span></label></fieldset><label class="text" data-q="reason" data-kind="text" data-label="Reason">Reason <span class="small">Say what you checked, in one or two sentences. The report prints it as written.</span><textarea name="i3__reason" rows="3"></textarea></label><fieldset data-q="exceptions" data-kind="apart" data-label="Judge one of the {n} survivors differently" data-of="verdict"><details class="apart"><summary>Judge one of the 11 survivors differently</summary> <span class="small">Leave &quot;as the group&quot; for a survivor that gets the verdict above.</span><label class="part">M036, line 159 <select name="i3__exceptions__M036" data-part="M036"><option value="">as the group</option><option value="gap">gap</option><option value="output">output</option><option value="equivalent">equivalent</option><option value="unknown">unknown</option></select></label><label class="part">M037, line 159 <select name="i3__exceptions__M037" data-part="M037"><option value="">as the group</option><option value="gap">gap</option><option value="output">output</option><option value="equivalent">equivalent</option><option value="unknown">unknown</option></select></label><label class="part">M040, line 159 <select name="i3__exceptions__M040" data-part="M040"><option value="">as the group</option><option value="gap">gap</option><option value="output">output</option><option value="equivalent">equivalent</option><option value="unknown">unknown</option></select></label><label class="part">M042, line 159 <select name="i3__exceptions__M042" data-part="M042"><option value="">as the group</option><option value="gap">gap</option><option value="output">output</option><option value="equivalent">equivalent</option><option value="unknown">unknown</option></select></label><label class="part">M043, line 160 <select name="i3__exceptions__M043" data-part="M043"><option value="">as the group</option><option value="gap">gap</option><option value="output">output</option><option value="equivalent">equivalent</option><option value="unknown">unknown</option></select></label><label class="part">M044, line 160 <select name="i3__exceptions__M044" data-part="M044"><option value="">as the group</option><option value="gap">gap</option><option value="output">output</option><option value="equivalent">equivalent</option><option value="unknown">unknown</option></select></label><label class="part">M047, line 160 <select name="i3__exceptions__M047" data-part="M047"><option value="">as the group</option><option value="gap">gap</option><option value="output">output</option><option value="equivalent">equivalent</option><option value="unknown">unknown</option></select></label><label class="part">M048, line 160 <select name="i3__exceptions__M048" data-part="M048"><option value="">as the group</option><option value="gap">gap</option><option value="output">output</option><option value="equivalent">equivalent</option><option value="unknown">unknown</option></select></label><label class="part">M049, line 160 <select name="i3__exceptions__M049" data-part="M049"><option value="">as the group</option><option value="gap">gap</option><option value="output">output</option><option value="equivalent">equivalent</option><option value="unknown">unknown</option></select></label><label class="part">M050, line 160 <select name="i3__exceptions__M050" data-part="M050"><option value="">as the group</option><option value="gap">gap</option><option value="output">output</option><option value="equivalent">equivalent</option><option value="unknown">unknown</option></select></label><label class="part">M051, line 160 <select name="i3__exceptions__M051" data-part="M051"><option value="">as the group</option><option value="gap">gap</option><option value="output">output</option><option value="equivalent">equivalent</option><option value="unknown">unknown</option></select></label></details></fieldset><p class="error" data-error hidden></p><button type="button" data-save>Save rating</button><button type="button" class="plain" data-change hidden>Change</button><span class="small"> (can be changed until the answers are submitted)</span></form>
+<span class="saved" data-saved hidden></span></div></section>
+<div class="top" data-review><h2>Your answers</h2><p class="small">Read them once more. A row opens its item with "Change". When every item is saved, send the answers with the button in the bar at the top or below this table. After that they are final.</p><table data-review-table></table><button type="button" data-submit-below hidden disabled>Submit the answers</button></div>
+</main>
+<script type="application/json" id="data">{"content_sha256":"48125defd1c27a1497d5ee26ac2e60c89617053687fa05a10e3836c09a5c40ca","export":{"file_prefix":"gate","kind":"gate-rating","parts":{"question":"exceptions","rows":[{"key":"unit","name":"unit","source":"item","type":"text"},{"key":"id","name":"id","source":"part","type":"text"},{"default":"","key":"verdict","name":"verdict","source":"state","type":"text"}],"table":"rating.except"},"rows":[{"key":"item","name":"item","source":"item","type":"text"},{"default":"","key":"verdict","name":"verdict","source":"state","type":"text"},{"default":"","key":"reason","name":"reason","source":"state","type":"text"},{"default":"","key":"shown_at","name":"shown_at","source":"state","type":"text"},{"default":"","key":"rated_at","name":"rated_at","source":"state","type":"text"},{"key":"proposal","name":"proposal","source":"item","type":"text"}],"table":"rating","top":[{"key":"format","name":"format","source":"const","type":"int","value":1},{"key":"rater","name":"rater","source":"meta","type":"text"},{"key":"page_sha256","name":"page_sha256","source":"meta","type":"text"},{"key":"exported_at","name":"exported_at","source":"meta","type":"text"}]},"items":[{"consts":{"item":"I1","proposal":"equivalent","unit":"cmaregen.update"},"id":"i1","parts":["M002","M003"]},{"consts":{"item":"I2","proposal":"gap","unit":"cmaregen.update"},"id":"i2","parts":["M019"]},{"consts":{"item":"I3","proposal":"gap","unit":"cmaregen.update"},"id":"i3","parts":["M036","M037","M040","M042","M043","M044","M047","M048","M049","M050","M051"]}],"meta":[{"key":"rater","label":"Your name"}],"questions":[{"differs":[],"key":"verdict","required":true},{"differs":[],"key":"reason","required":true},{"differs":[],"key":"exceptions","required":false}],"steps":{"save_key":"rated_at","start_key":"shown_at"},"title":"Gate: the surviving mutants"}</script>
+<script>
+(function () {
+"use strict";
+const data = JSON.parse(document.getElementById("data").textContent);
+const pageSha = document.querySelector('meta[name="page-sha256"]').content;
+const KEY = "babregen-review:" + pageSha;
+
+/*export:begin*/
+function tomlString(text) {
+  return JSON.stringify(text).replace(/\x7f/g, "\\u007f");
+}
+function tomlValue(type, value) {
+  if (type === "text") return tomlString(String(value));
+  if (type === "int") return String(value);
+  if (type === "bool") return value ? "true" : "false";
+  throw new Error("unknown type " + type);
+}
+function exportToml(table, meta, items, states) {
+  const cell = (col, item, state, part) => {
+    if (col.source === "const") return col.value;
+    if (col.source === "meta") return meta[col.name];
+    if (col.source === "item") return item.consts[col.name];
+    if (col.source === "part") return part;
+    if (col.source === "state") {
+      const value = state[col.name];
+      return value === undefined ? col.default : value;
+    }
+    throw new Error("unknown source " + col.source);
+  };
+  const lines = [];
+  for (const col of table.top) {
+    lines.push(col.key + " = " + tomlValue(col.type, cell(col, null, null)));
+  }
+  for (const item of items) {
+    lines.push("", "[[" + table.table + "]]");
+    for (const col of table.rows) {
+      lines.push(col.key + " = " + tomlValue(col.type, cell(col, item, states[item.id])));
+    }
+    const apart = table.parts ? states[item.id][table.parts.question] || {} : {};
+    for (const part of item.parts.filter(id => apart[id])) {
+      lines.push("", "[[" + table.parts.table + "]]");
+      for (const col of table.parts.rows) {
+        const answer = { [col.name]: apart[part] };
+        lines.push(col.key + " = " + tomlValue(col.type, cell(col, item, answer, part)));
+      }
+    }
+  }
+  return lines.join("\n") + "\n";
+}
+/*export:end*/
+
+/*store:begin*/
+function createStore(getStorage, key) {
+  const kept = { saved: true, state: {} };
+  let storage = null;
+  try { storage = getStorage(); } catch (e) { kept.saved = false; }
+  if (storage) {
+    let raw = null;
+    try { raw = storage.getItem(key); } catch (e) { kept.saved = false; }
+    try { kept.state = JSON.parse(raw || "{}"); } catch (e) { kept.state = {}; }
+  }
+  if (!kept.state || typeof kept.state !== "object") kept.state = {};
+  kept.save = function () {
+    if (!storage || !kept.saved) { kept.saved = false; return; }
+    try { storage.setItem(key, JSON.stringify(kept.state)); } catch (e) { kept.saved = false; }
+  };
+  return kept;
+}
+/*store:end*/
+
+/*rule:begin*/
+function isRequired(question, answers, consts) {
+  const read = key => (answers[key] !== undefined ? answers[key] : consts[key]);
+  return question.required ||
+    (question.differs.length > 0 && read(question.differs[0]) !== read(question.differs[1]));
+}
+/*rule:end*/
+
+const steps = data.steps;
+const kept = createStore(() => window.localStorage, KEY);
+const state = kept.state;
+state.meta = state.meta || {};
+state.items = state.items || {};
+const notice = () => { find(document, "[data-storage]").hidden = kept.saved; };
+const store = () => { kept.save(); notice(); };
+const now = () => new Date().toISOString().replace(/\.\d+Z$/, "Z");
+const find = (root, selector) => root.querySelector(selector);
+
+function blocks(form) { return Array.from(form.querySelectorAll("[data-q]")); }
+function read(form, st) {
+  for (const block of blocks(form)) {
+    const key = block.dataset.q;
+    if (block.dataset.kind === "radio") {
+      const picked = block.querySelector("input:checked");
+      st[key] = picked ? picked.value : "";
+    } else if (block.dataset.kind === "apart") {
+      st[key] = {};
+      for (const list of block.querySelectorAll("select")) {
+        if (list.value) st[key][list.dataset.part] = list.value;
+      }
+    } else if (block.dataset.kind === "code") {
+      st[key] = block.querySelector("textarea").value;
+    } else {
+      st[key] = block.querySelector("input,textarea").value.trim().replace(/\s+/g, " ");
+    }
+  }
+}
+function fill(form, st) {
+  for (const block of blocks(form)) {
+    const key = block.dataset.q, value = st[key] || "";
+    if (block.dataset.kind === "radio") {
+      for (const input of block.querySelectorAll("input")) input.checked = input.value === value;
+    } else if (block.dataset.kind === "apart") {
+      for (const list of block.querySelectorAll("select")) list.value = value[list.dataset.part] || "";
+      if (Object.keys(value).length) block.querySelector("details").open = true;
+    } else if (block.dataset.kind === "code") {
+      const box = block.querySelector("textarea");
+      box.value = st[key] === undefined ? box.defaultValue : value;
+    } else {
+      block.querySelector("input,textarea").value = value;
+    }
+  }
+}
+function lock(form, locked) {
+  for (const el of form.querySelectorAll("input,textarea,select")) el.disabled = locked;
+  find(form, "[data-save]").hidden = locked;
+  find(form, "[data-change]").hidden = !locked;
+}
+function shown(value) {
+  if (String(value).includes("\n")) return "(see the item)";
+  if (!value || typeof value !== "object") return value || "";
+  return Object.keys(value).map(part => part + ": " + value[part]).join(", ");
+}
+function review() {
+  const table = find(document, "[data-review-table]");
+  table.textContent = "";
+  const row = (tag, cells) => {
+    const tr = document.createElement("tr");
+    for (const cell of cells) {
+      const el = document.createElement(tag);
+      if (typeof cell === "string") el.textContent = cell; else el.appendChild(cell);
+      tr.appendChild(el);
+    }
+    table.appendChild(tr);
+  };
+  row("th", ["item"].concat(data.questions.map(q => q.key), [""]));
+  for (const item of data.items) {
+    const st = state.items[item.id] || {};
+    const saved = Boolean(st[steps.save_key]);
+    const section = document.getElementById(item.id);
+    const jump = document.createElement("button");
+    jump.type = "button";
+    jump.className = "plain";
+    jump.textContent = saved ? "Change" : "Open";
+    jump.addEventListener("click", () => {
+      find(section, saved ? "[data-change]" : "[data-start]").click();
+      section.scrollIntoView();
+    });
+    row("td", [find(section, "h2").textContent]
+      .concat(data.questions.map((q, i) => (saved ? shown(st[q.key]) : i ? "" : "not saved")), [jump]));
+  }
+}
+function problem(form, st, item) {
+  for (const q of data.questions) {
+    const block = blocks(form).find(b => b.dataset.q === q.key);
+    if (!block) continue;
+    if (isRequired(q, st, item.consts) && !st[q.key]) return "Please answer: " + block.dataset.label;
+    const same = Object.keys(block.dataset.kind === "apart" ? st[q.key] : {})
+      .find(part => st[q.key][part] === st[block.dataset.of]);
+    if (same) return same + ": choose \"as the group\" or another answer than that of the group";
+  }
+  return "";
+}
+function progress() {
+  const done = data.items.filter(item => state.items[item.id] && state.items[item.id][steps.save_key]).length;
+  const filled = data.meta.every(field => (state.meta[field.key] || "").trim() !== "");
+  find(document, "[data-progress]").textContent = done + " of " + data.items.length + " done";
+  const ready = done === data.items.length && filled;
+  find(document, "[data-export]").disabled = !ready;
+  find(document, "[data-submit-button]").disabled = !ready;
+  find(document, "[data-submit-below]").disabled = !ready;
+  review();
+  notice();
+}
+function render(item, section) {
+  const st = state.items[item.id];
+  find(section, ".body").hidden = !st;
+  find(section, "[data-start]").hidden = Boolean(st);
+  if (!st) { progress(); return; }
+  const form = find(section, "form");
+  const saved = st[steps.save_key];
+  fill(form, st);
+  lock(form, Boolean(saved));
+  const stamp = find(section, "[data-saved]");
+  stamp.hidden = !saved;
+  stamp.textContent = saved ? "Saved " + saved : "";
+  section.classList.toggle("done", Boolean(saved));
+  progress();
+}
+
+for (const item of data.items) {
+  const section = document.getElementById(item.id);
+  const form = find(section, "form");
+  const error = find(form, "[data-error]");
+  find(section, "[data-start]").addEventListener("click", () => {
+    if (!state.items[item.id]) {
+      state.items[item.id] = { [steps.start_key]: now() };
+      store();
+    }
+    render(item, section);
+  });
+  form.addEventListener("input", () => {
+    const st = state.items[item.id];
+    if (!st || st[steps.save_key]) return;
+    read(form, st);
+    store();
+  });
+  find(form, "[data-save]").addEventListener("click", () => {
+    const st = state.items[item.id];
+    read(form, st);
+    const message = problem(form, st, item);
+    error.hidden = !message;
+    error.textContent = message;
+    if (message) { store(); return; }
+    st[steps.save_key] = now();
+    store();
+    render(item, section);
+  });
+  find(form, "[data-change]").addEventListener("click", () => {
+    const st = state.items[item.id];
+    if (!st) return;
+    delete st[steps.save_key];
+    store();
+    render(item, section);
+  });
+  render(item, section);
+}
+
+for (const field of data.meta) {
+  const input = find(document, 'input[data-meta="' + field.key + '"]');
+  input.value = state.meta[field.key] || input.defaultValue;
+  state.meta[field.key] = input.value.trim();
+  input.addEventListener("input", () => {
+    state.meta[field.key] = input.value.trim();
+    store();
+    progress();
+  });
+}
+function canSubmit(protocol) { return /^https?:$/.test(protocol); }
+function answersText() {
+  const meta = Object.assign({}, state.meta, { page_sha256: pageSha, exported_at: now() });
+  return exportToml(data.export, meta, data.items, state.items);
+}
+const served = canSubmit(location.protocol);
+find(document, ".bar").classList.toggle("served", served);
+const button = find(document, "[data-export]");
+button.textContent = served
+  ? "Download the answers as a file (without the interface)"
+  : "Download " + data.export.file_prefix + "-" + pageSha.slice(0, 8) + ".toml";
+button.addEventListener("click", () => {
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([answersText()], { type: "text/plain" }));
+  link.download = data.export.file_prefix + "-" + pageSha.slice(0, 8) + ".toml";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  find(document, served ? "[data-next-served]" : "[data-next]").hidden = false;
+});
+find(document, "[data-submit]").hidden = !served;
+find(document, "[data-submit-below]").hidden = !served;
+find(document, "[data-submit-below]").addEventListener("click", () => find(document, "[data-submit]").requestSubmit());
+find(document, "[data-submit]").addEventListener("submit", () => {
+  find(document, '[name="answers"]').value = answersText();
+});
+progress();
+})();
+</script>
+</body></html>

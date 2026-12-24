@@ -1,0 +1,15 @@
+format = 1
+salt = "c5ffd09540a28645df54e114560b6ddb08cefdd61b7bf3302be6659dfb157db1"
+proposed_by = "qwen4-35b-a3b through propose_gate.py"
+
+[[proposal]]
+unit = "cmaregen.update"
+id = "M002"
+verdict = "equivalent"
+reason = "The guard on line 70 has one job that the unit record pins: UPD-1 says an empty `start` raises `ValueError`, and `test_an_empty_start_or_a_step_size_that_is_not_positive_raises_value_error` is the only evaluation that reaches this branch, passing exactly `[]`. Moving the threshold from `< 1` to `<= 1` still rejects the empty sequence, so that test cannot tell the two apart. No other evaluation builds a state from a start of one coordinate: every test uses two, three or five coordinates, and the reference states in REFERENCE are keyed by those dimensions. The change therefore sits on an input no intent item names and no evaluation records, and nothing observable changes."
+
+[[proposal]]
+unit = "cmaregen.update"
+id = "M003"
+verdict = "equivalent"
+reason = "This mutant raises the same guard to `< 2`, so a start of exactly one coordinate would now raise where the original returns a state. That case is outside what the unit pins: UPD-1 asks only that an empty `start` and a non-positive step size raise, and the evaluation for it passes just those arguments. Nothing else in the evaluations constructs a one-coordinate state, so no test observes the difference; the covariance matrix, both paths and the dimension check in `tell` are all built from `n`, so even such a state would be consistent rather than wrong. The threshold moves over an input that no intent item fixes and no evaluation reaches."

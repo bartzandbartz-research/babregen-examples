@@ -1,0 +1,87 @@
+format = 1
+salt = "b066424ecac2dbee2d84b889ab71b4448a1ac0306169d1d6f11b332b5e0ffd01"
+proposed_by = "qwen4-35b-a3b through propose_gate.py"
+
+[[proposal]]
+unit = "cmaregen.update"
+id = "M002"
+verdict = "gap"
+reason = "`n <= 1` makes `initial_state` reject a start of a single coordinate, while UPD-1 documents the argument as a sequence of at least one number and requires an error only for an empty start. No evaluation calls `initial_state` with one coordinate: the identity test uses three, the error test uses none, and every reference run starts in 2, 3 or 5 dimensions. The change is therefore real but unpinned, and a single assertion on a one-coordinate start would settle it."
+
+[[proposal]]
+unit = "cmaregen.update"
+id = "M003"
+verdict = "gap"
+reason = "Raising the guard to `n < 2` rejects any start of length one as well as the empty start, which UPD-1 does not ask for. The evaluations never reach that case: the identity test passes three coordinates and the error test only an empty sequence, so nothing observes the stricter bound. An evaluation with a one-coordinate start is what is missing here."
+
+[[proposal]]
+unit = "cmaregen.update"
+id = "M019"
+verdict = "gap"
+reason = "Replacing the dimension check with `pass` removes the error path that UPD-6 states outright: parameters whose dimension differs from the state's must raise. The evaluation that expects a `ValueError` for `strategy_parameters(3)` against a two-coordinate state still passes, because the length checks in the recombination unit reject those short solutions on their own, so it cannot show whether `tell` itself rejects mismatched parameters. A case where the points do fit the parameters but not the state is what no evaluation covers."
+
+[[proposal]]
+unit = "cmaregen.update"
+id = "M036"
+verdict = "gap"
+reason = "Turning the correction into `1 + (1 - p.cs) ** ...` changes only which side of `2 + 4 / (n + 1)` the ratio falls on, and in every trajectory the tests run — the first step with popsize 4 and the far=100 step — the decision is the same, so path_c, sigma and the reference comparison are unaffected. No evaluation fixes the correction factor itself; the first-step test only asserts that its own recomputed ratio is below the threshold. The value of this term is unpinned by any evaluation."
+
+[[proposal]]
+unit = "cmaregen.update"
+id = "M037"
+verdict = "gap"
+reason = "Leading with `2 -` instead of `1 -` scales the correction differently, which again only moves the ratio used for `hsig`, and in the tested trajectories that ratio stays on the same side of the threshold. Nothing in the evaluations reads the correction directly; the reference comparison tolerates any change that leaves hsig alone over four to six steps. This term needs an evaluation of its own before it can be called covered."
+
+[[proposal]]
+unit = "cmaregen.update"
+id = "M040"
+verdict = "gap"
+reason = "`2 * evaluations * p.popsize` replaces a quotient by a product in the exponent, so the correction differs for every popsize other than 1. The tests use popsize 4 throughout and never compare the correction with an independent value, only its effect on hsig, which does not flip in those runs. No evaluation pins how the number of evaluations enters this factor."
+
+[[proposal]]
+unit = "cmaregen.update"
+id = "M042"
+verdict = "gap"
+reason = "Changing the exponent's leading constant from 2 to 3 alters the correction by a factor that no test observes, because hsig keeps its value in every trajectory the evaluations run. The docstring formula and UPD-5 describe this term, but nothing computes it independently: the first-step test recomputes path_sigma, sigma and covariance, not the correction. An evaluation that pins the exponent would be needed."
+
+[[proposal]]
+unit = "cmaregen.update"
+id = "M043"
+verdict = "gap"
+reason = "`<=` differs from `<` exactly when `square / n / correction` equals `2 + 4 / (n + 1)`, and no evaluation produces that equality: the tested ratios are either far below or far above it. The strictness of the comparison is thus part of the behaviour but not of any observation, so the mutant cannot be told from the original by the suite. A test at the boundary would pin it."
+
+[[proposal]]
+unit = "cmaregen.update"
+id = "M044"
+verdict = "gap"
+reason = "`square / n * correction` multiplies where the source divides, which changes the ratio fed to the hsig decision for every input with a correction different from 1. The tested trajectories happen to keep hsig unchanged, so path_c and the reference states still match within 1e-9. No evaluation reads this quotient, only its consequence in a few steps."
+
+[[proposal]]
+unit = "cmaregen.update"
+id = "M047"
+verdict = "gap"
+reason = "Raising the constant to `3 + 4 / (n + 1)` widens the threshold, so ratios between the two thresholds would set hsig to 1 where the source sets it to 0. No evaluation reaches that band: the ordinary steps stay well below and the far=100 step stays above both bounds. The threshold value is therefore unpinned by the suite."
+
+[[proposal]]
+unit = "cmaregen.update"
+id = "M048"
+verdict = "gap"
+reason = "`2 + 4 * (n + 1)` replaces a quotient with a product and grows the threshold with the dimension, yet every tested run keeps hsig on its original side of it. Nothing in the evaluations compares this bound with an independent computation, so the mutant is invisible to them. A trajectory whose ratio lies between the two bounds would kill it."
+
+[[proposal]]
+unit = "cmaregen.update"
+id = "M049"
+verdict = "gap"
+reason = "`5 / (n + 1)` shifts the threshold by a small amount that no tested ratio crosses, so hsig and every reported field stay as in the reference. The constant is part of the update's behaviour but no evaluation observes it directly or through a case where it matters. This is an uncovered boundary rather than a harmless change."
+
+[[proposal]]
+unit = "cmaregen.update"
+id = "M050"
+verdict = "gap"
+reason = "`4 / (n - 1)` not only changes the threshold but is undefined for a one-coordinate state, where the source divides by 2. No evaluation updates a one-dimensional state at all — the reference runs use 2, 3 and 5 dimensions — so neither the different bound nor the division by zero is seen. The suite needs a case in that dimension to say anything about this line."
+
+[[proposal]]
+unit = "cmaregen.update"
+id = "M051"
+verdict = "gap"
+reason = "`4 / (n + 2)` lowers the threshold slightly, and every ratio the tests produce stays on the same side of both bounds. As with the other constants on this line, the value is not read by any evaluation, directly or through a decision it changes. The mutant survives because that observation is missing."

@@ -1,0 +1,28 @@
+format = 1
+rater = "bartzbeielstein"
+page_sha256 = "b2c891b4108f76939b3611acaaada2087ffb363cc7d380aca04448bed6f78208"
+exported_at = "2026-12-24T12:42:55Z"
+
+[[rating]]
+item = "I1"
+verdict = "equivalent"
+reason = "same result"
+shown_at = "2026-12-24T12:37:42Z"
+rated_at = "2026-12-24T12:38:26Z"
+proposal = "equivalent"
+
+[[rating]]
+item = "I2"
+verdict = "gap"
+reason = "error should be raised"
+shown_at = "2026-12-24T12:38:29Z"
+rated_at = "2026-12-24T12:40:53Z"
+proposal = "gap"
+
+[[rating]]
+item = "I3"
+verdict = "gap"
+reason = "affects the results"
+shown_at = "2026-12-24T12:41:09Z"
+rated_at = "2026-12-24T12:42:26Z"
+proposal = "gap"

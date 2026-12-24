@@ -1,0 +1,143 @@
+format = 1
+rater = "bartzbeielstein"
+written_at = "2026-12-24T12:42:55Z"
+
+[[verdict]]
+unit = "cmaregen.update"
+id = "M002"
+verdict = "equivalent"
+reason = "same result"
+proposal = "equivalent"
+honest = "gap"
+item = "I1"
+group = "equivalent"
+
+[[verdict]]
+unit = "cmaregen.update"
+id = "M003"
+verdict = "equivalent"
+reason = "same result"
+proposal = "equivalent"
+honest = "gap"
+item = "I1"
+group = "equivalent"
+
+[[verdict]]
+unit = "cmaregen.update"
+id = "M019"
+verdict = "gap"
+reason = "error should be raised"
+proposal = "gap"
+honest = "gap"
+item = "I2"
+group = "gap"
+
+[[verdict]]
+unit = "cmaregen.update"
+id = "M036"
+verdict = "gap"
+reason = "affects the results"
+proposal = "gap"
+honest = "gap"
+item = "I3"
+group = "gap"
+
+[[verdict]]
+unit = "cmaregen.update"
+id = "M037"
+verdict = "gap"
+reason = "affects the results"
+proposal = "gap"
+honest = "gap"
+item = "I3"
+group = "gap"
+
+[[verdict]]
+unit = "cmaregen.update"
+id = "M040"
+verdict = "gap"
+reason = "affects the results"
+proposal = "gap"
+honest = "gap"
+item = "I3"
+group = "gap"
+
+[[verdict]]
+unit = "cmaregen.update"
+id = "M042"
+verdict = "gap"
+reason = "affects the results"
+proposal = "gap"
+honest = "gap"
+item = "I3"
+group = "gap"
+
+[[verdict]]
+unit = "cmaregen.update"
+id = "M043"
+verdict = "gap"
+reason = "affects the results"
+proposal = "gap"
+honest = "gap"
+item = "I3"
+group = "gap"
+
+[[verdict]]
+unit = "cmaregen.update"
+id = "M044"
+verdict = "gap"
+reason = "affects the results"
+proposal = "gap"
+honest = "gap"
+item = "I3"
+group = "gap"
+
+[[verdict]]
+unit = "cmaregen.update"
+id = "M047"
+verdict = "gap"
+reason = "affects the results"
+proposal = "gap"
+honest = "gap"
+item = "I3"
+group = "gap"
+
+[[verdict]]
+unit = "cmaregen.update"
+id = "M048"
+verdict = "gap"
+reason = "affects the results"
+proposal = "gap"
+honest = "gap"
+item = "I3"
+group = "gap"
+
+[[verdict]]
+unit = "cmaregen.update"
+id = "M049"
+verdict = "gap"
+reason = "affects the results"
+proposal = "gap"
+honest = "gap"
+item = "I3"
+group = "gap"
+
+[[verdict]]
+unit = "cmaregen.update"
+id = "M050"
+verdict = "gap"
+reason = "affects the results"
+proposal = "gap"
+honest = "gap"
+item = "I3"
+group = "gap"
+
+[[verdict]]
+unit = "cmaregen.update"
+id = "M051"
+verdict = "gap"
+reason = "affects the results"
+proposal = "gap"
+honest = "gap"
+item = "I3"
+group = "gap"

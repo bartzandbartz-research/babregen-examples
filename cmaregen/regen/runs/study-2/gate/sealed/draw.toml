@@ -1,0 +1,14 @@
+format = 1
+salt = "b7a76979e07f25f863d80fe0a444db0491fbe5564c4bd8d3d5539ebd53df8676"
+seed = "ebb69900d4baf52380068051ca06d71a5b6ebb33159d1bb9c7edfd9a3ef1f13a"
+probability = 0.1
+
+[[drawn]]
+unit = "cmaregen.update"
+id = "M002"
+verdict = "equivalent"
+
+[[drawn]]
+unit = "cmaregen.update"
+id = "M003"
+verdict = "equivalent"
