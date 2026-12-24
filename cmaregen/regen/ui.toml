@@ -1,0 +1,83 @@
+# Written by `babregen plan` and by `babregen-slm start`; no line is typed by hand.
+format = 1
+protocol = "my-study"
+study = "study"
+
+# The plan of the study as data. The protocol record states it in words.
+[plan]
+units = ["cmaregen.recombination", "cmaregen.update"]
+seeds = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+mutate_timeout = 20
+attempts = 3
+tries = 3
+setup = ["model-sha256.txt", "pytest.log"]
+
+[plan.generator]
+model = "qwen4-35b-a3b"
+model_sha256 = "f471cd0986419792f35f7f8459f710490375c91eec7960a3a72bbde8fd50b88b"
+context_length = 65536
+template = "qwen4"
+reasoning = "off"
+score_timeout = 120
+temperature = 0.7
+top_p = 0.8
+top_k = 20
+
+[[plan.controls]]
+name = "recombination-positive"
+unit = "cmaregen.recombination"
+expected = "accepted"
+source = "module"
+
+[[plan.controls]]
+name = "recombination-negative"
+unit = "cmaregen.recombination"
+expected = "rejected"
+source = "docstring"
+
+[[plan.controls]]
+name = "update-positive"
+unit = "cmaregen.update"
+expected = "accepted"
+source = "module"
+
+[[plan.controls]]
+name = "update-negative"
+unit = "cmaregen.update"
+expected = "rejected"
+source = "docstring"
+
+[[plan.controls]]
+name = "recombination_pairs"
+unit = "cmaregen.recombination"
+expected = "accepted"
+
+[[plan.controls]]
+name = "recombination_maximise"
+unit = "cmaregen.recombination"
+expected = "rejected"
+
+[[plan.controls]]
+name = "update_centred"
+unit = "cmaregen.update"
+expected = "rejected"
+
+[[plan.repetitions]]
+unit = "cmaregen.recombination"
+seed = 1
+
+[[plan.changes]]
+name = "1-outside"
+stale = []
+
+[[plan.changes]]
+name = "2-unit"
+stale = ["cmaregen.recombination"]
+
+[[plan.changes]]
+name = "3-contract"
+stale = ["cmaregen.recombination", "cmaregen.update"]
+
+[[plan.changes]]
+name = "4-shared"
+stale = ["cmaregen.recombination", "cmaregen.update"]

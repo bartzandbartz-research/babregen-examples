@@ -1,0 +1,24 @@
+# regen/agents.toml of the study of the tutorial "The full workflow": the commands that
+# the buttons of the interface babregen-slm run for the gate, for the coding and for the
+# suggestions after the report. Copy the
+# file to regen/agents.toml. A command runs only after you approved it once in a terminal.
+#
+# {model} is the model of the plan ([plan.generator] of regen/ui.toml), so the file names
+# no model. {pass} and {dir} are filled in by `babregen gate prepare`,
+# `babregen coding prepare` and `babregen improve prepare`.
+format = 1
+
+[[agent]]
+role = "gate-propose"
+argv = ["uv", "run", "python", "regen/runs/study/propose_gate.py", "{pass}", "{dir}", "--model", "{model}"]
+timeout_s = 3600
+
+[[agent]]
+role = "coding-propose"
+argv = ["uv", "run", "python", "regen/runs/study/propose_coding.py", "{pass}", "{dir}", "--model", "{model}"]
+timeout_s = 3600
+
+[[agent]]
+role = "improve-propose"
+argv = ["uv", "run", "python", "regen/runs/study/propose_improve.py", "{pass}", "{dir}", "--model", "{model}"]
+timeout_s = 3600
