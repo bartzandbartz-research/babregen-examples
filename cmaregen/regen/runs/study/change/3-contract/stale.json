@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "stale": [
+    {
+      "unit": "cmaregen.recombination",
+      "run": "regen/runs/study/change/2-unit/recombination/run.toml",
+      "changes": [
+        {
+          "node": "contract:cmaregen.recombination",
+          "state": "changed"
+        },
+        {
+          "node": "module:src/cmaregen/recombination.py",
+          "state": "changed"
+        }
+      ]
+    },
+    {
+      "unit": "cmaregen.update",
+      "run": "regen/runs/study/rescore/update-seed9-try1/run.toml",
+      "changes": [
+        {
+          "node": "dependency:cmaregen.recombination",
+          "state": "changed"
+        }
+      ]
+    }
+  ],
+  "current": [],
+  "no_run": [
+    "cmaregen.linalg",
+    "cmaregen.objectives",
+    "cmaregen.parameters",
+    "cmaregen.strategy"
+  ]
+}
