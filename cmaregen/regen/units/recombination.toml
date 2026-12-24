@@ -91,3 +91,14 @@ note = "takes the new mean and the best points from here"
 ref = "README.md"
 kind = "doc"
 note = "names the unit in the table"
+
+[[intent]]
+id = "REC-5"
+scope = "new_mean"
+invariant = """
+The coordinates of `new_mean` are floats also when every solution holds ints."""
+reason = """
+The state keeps the mean as floats, and a caller compares the type. A mean that is built
+with integer arithmetic for integer points would return ints for weights such as 1."""
+evaluations = ["test_the_mean_of_integer_points_holds_floats"]
+decisions = ["floats-with-tolerance"]

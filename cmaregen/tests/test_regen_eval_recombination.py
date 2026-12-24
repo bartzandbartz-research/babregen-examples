@@ -150,3 +150,11 @@ def test_numbers_that_do_not_fit_raise_value_error():
         new_mean([[4.0, 0.0], [0.0, 8.0], [9.0, 9.0], [2.0]], VALUES, parameters)
     with pytest.raises(ValueError):
         new_mean([[9.0, 9.0, 9.0]] + POINTS[1:], [9.0] + VALUES[1:], parameters)
+
+
+def test_the_mean_of_integer_points_holds_floats():
+    result = new_mean(
+        [[4, 0], [0, 8], [9, 9], [2, 2]], [3, 1, 9, 2], made(2, 4, [0.75, 0.25])
+    )
+    assert result == [0.5, 6.5]
+    assert all(type(value) is float for value in result)
