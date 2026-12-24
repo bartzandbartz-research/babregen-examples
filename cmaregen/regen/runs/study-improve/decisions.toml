@@ -1,0 +1,48 @@
+format = 1
+rater = "bartzbeielstein"
+written_at = "2026-12-24T11:40:07Z"
+
+[[suggestion]]
+item = "I1"
+unit = "cmaregen.update"
+kind = "sentence"
+intent = "UPD-4"
+path = "regen/units/update.toml"
+function = "test_a_very_long_step_stalls_the_path_of_the_covariance_matrix"
+decision = "refuse"
+reason = "Changes the same field as I3; only one of the two can be applied"
+kills = []
+passes = 0
+rebuilds = 0
+patch = ""
+patch_sha256 = ""
+
+[[suggestion]]
+item = "I2"
+unit = "cmaregen.update"
+kind = "sentence"
+intent = "UPD-5"
+path = "regen/units/update.toml"
+function = "test_several_steps_reach_the_reference_state"
+decision = "accept"
+reason = "improvement"
+kills = []
+passes = 0
+rebuilds = 0
+patch = "patches/1-sentence-several_steps_reach_the_reference_state.patch"
+patch_sha256 = "06708ba341f88422d664601367c9c43f84e3962dc19e6aaa6bb0a502b83af125"
+
+[[suggestion]]
+item = "I3"
+unit = "cmaregen.update"
+kind = "sentence"
+intent = "UPD-4"
+path = "regen/units/update.toml"
+function = "test_the_first_step_from_the_identity_follows_the_formulas"
+decision = "accept"
+reason = "better description"
+kills = []
+passes = 0
+rebuilds = 0
+patch = "patches/2-sentence-the_first_step_from_the_identity_follows_the_formul.patch"
+patch_sha256 = "f5b2cc79e4235c73fecf39c15b1263193149d1fef4dccc66bc9a93ba82519630"

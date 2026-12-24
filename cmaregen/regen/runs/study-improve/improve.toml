@@ -1,0 +1,479 @@
+format = 1
+babregen_version = "3.0.0"
+created = "2026-12-24T11:08:12Z"
+study = "regen/runs/study"
+commit = "319c3ee4ced8a0614e12dae6c12a0df0502689f1"
+
+[[input]]
+path = "regen/runs/study/gate/verdicts.toml"
+sha256 = "5033a446b1046318b425fc0b27116cb1c258a8b13d02763e61f1e0830ff6462d"
+
+[[input]]
+path = "regen/runs/study/mutation/update.toml"
+sha256 = "32d11e93cb48b4351d7a1ee775519d3fdbd9cc8a430beebc8ee186ff30f1ef7b"
+
+[[input]]
+path = "regen/units/update.toml"
+sha256 = "230e7f5e774e1e10bb49ae4a94c891219ed4f9b600874f948bd0e37225fafbb8"
+
+[[input]]
+path = "src/cmaregen/update.py"
+sha256 = "70aa0ae1147915ca238b2164b56ffecf87831394fd7ec0076977b243ef5c945b"
+
+[[input]]
+path = "tests/test_regen_eval_update.py"
+sha256 = "42d6188e9073a73a1dd8770e54fadc658a18cdcf8f4146c2eb1157062f33f3e6"
+
+[[intent]]
+unit = "cmaregen.update"
+id = "UPD-1"
+invariant = "`initial_state(start, sigma)` has the mean `start`, the step size `sigma`, the identity as covariance matrix, paths of zeros and 0 evaluations, with floats in tuples. An empty start and a step size that is not positive raise `ValueError`."
+path = "tests/test_regen_eval_update.py"
+
+[[intent]]
+unit = "cmaregen.update"
+id = "UPD-2"
+invariant = "`tell` returns a new `State` and changes neither the old one nor the solutions. A state cannot be changed, and its vectors and the rows of its matrix are tuples."
+path = "tests/test_regen_eval_update.py"
+
+[[intent]]
+unit = "cmaregen.update"
+id = "UPD-3"
+invariant = "After a step the number of evaluations has grown by `popsize` and the mean is `new_mean` of the solutions."
+path = "tests/test_regen_eval_update.py"
+
+[[intent]]
+unit = "cmaregen.update"
+id = "UPD-4"
+invariant = "The first step from the identity follows the formulas of the docstring: both paths are the move of the mean times their factor, the step size changes by the exponential of the damped length of the path, and the covariance matrix is the sum of its three terms. A very long step sets `hsig` to 0: the path of the covariance matrix stays zero, the rank-one term is corrected, and the step size grows by the factor `e` at most."
+path = "tests/test_regen_eval_update.py"
+
+[[intent]]
+unit = "cmaregen.update"
+id = "UPD-5"
+invariant = "After four to six steps in 2, 3 and 5 dimensions from fixed points, every field of the state equals the state of purecma within 1e-9. The covariance matrix is symmetric and positive definite."
+path = "tests/test_regen_eval_update.py"
+
+[[intent]]
+unit = "cmaregen.update"
+id = "UPD-6"
+invariant = "Parameters for another dimension than that of the state raise `ValueError`, and so do solutions or fitness values whose number or length does not fit the parameters."
+path = "tests/test_regen_eval_update.py"
+
+[[mutant]]
+unit = "cmaregen.update"
+id = "M002"
+module = "src/cmaregen/update.py"
+line = 70
+end_line = 70
+operator = "compare"
+original = "n < 1"
+mutated = "n <= 1"
+diff = "--- original\n+++ M002\n@@ -62,5 +62,5 @@\n     \"\"\"\n     n = len(start)\n-    if n < 1:\n+    if n <= 1:\n         raise ValueError('start must have at least one coordinate')\n     if not sigma > 0:\n"
+reason = "evaluation for n=1 is missing, although the one-dim case is meaningful"
+
+[[mutant]]
+unit = "cmaregen.update"
+id = "M003"
+module = "src/cmaregen/update.py"
+line = 70
+end_line = 70
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M003\n@@ -62,5 +62,5 @@\n     \"\"\"\n     n = len(start)\n-    if n < 1:\n+    if n < 2:\n         raise ValueError('start must have at least one coordinate')\n     if not sigma > 0:\n"
+reason = "evaluation for n=1 is missing, although the one-dim case is meaningful"
+
+[[mutant]]
+unit = "cmaregen.update"
+id = "M019"
+module = "src/cmaregen/update.py"
+line = 141
+end_line = 143
+operator = "raise"
+original = "raise ValueError(f'parameters for dimension {p.dimension}, state of..."
+mutated = "pass"
+diff = "--- original\n+++ M019\n@@ -118,5 +118,5 @@\n     n = len(state.mean)\n     if p.dimension != n:\n-        raise ValueError(f'parameters for dimension {p.dimension}, state of dimension {n}')\n+        pass\n     mean = new_mean(solutions, fitnesses, p)\n     best = ranked(solutions, fitnesses)[:p.mu]\n"
+reason = "p.dimension must be equal to length"
+
+[[mutant]]
+unit = "cmaregen.update"
+id = "M036"
+module = "src/cmaregen/update.py"
+line = 159
+end_line = 159
+operator = "operator"
+original = "1 - (1 - p.cs) ** (2 * evaluations / p.popsize)"
+mutated = "1 + (1 - p.cs) ** (2 * evaluations / p.popsize)"
+diff = "--- original\n+++ M036\n@@ -130,5 +130,5 @@\n     path_sigma = [(1 - p.cs) * state.path_sigma[i] + csn * z[i] for i in range(n)]\n     square = sum((value ** 2 for value in path_sigma))\n-    correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n+    correction = 1 + (1 - p.cs) ** (2 * evaluations / p.popsize)\n     hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n"
+reason = "hsig result is affected"
+
+[[mutant]]
+unit = "cmaregen.update"
+id = "M037"
+module = "src/cmaregen/update.py"
+line = 159
+end_line = 159
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M037\n@@ -130,5 +130,5 @@\n     path_sigma = [(1 - p.cs) * state.path_sigma[i] + csn * z[i] for i in range(n)]\n     square = sum((value ** 2 for value in path_sigma))\n-    correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n+    correction = 2 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n     hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n"
+reason = "hsig result is affected"
+
+[[mutant]]
+unit = "cmaregen.update"
+id = "M040"
+module = "src/cmaregen/update.py"
+line = 159
+end_line = 159
+operator = "operator"
+original = "2 * evaluations / p.popsize"
+mutated = "2 * evaluations * p.popsize"
+diff = "--- original\n+++ M040\n@@ -130,5 +130,5 @@\n     path_sigma = [(1 - p.cs) * state.path_sigma[i] + csn * z[i] for i in range(n)]\n     square = sum((value ** 2 for value in path_sigma))\n-    correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n+    correction = 1 - (1 - p.cs) ** (2 * evaluations * p.popsize)\n     hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n"
+reason = "hsig result is affected"
+
+[[mutant]]
+unit = "cmaregen.update"
+id = "M042"
+module = "src/cmaregen/update.py"
+line = 159
+end_line = 159
+operator = "constant"
+original = "2"
+mutated = "3"
+diff = "--- original\n+++ M042\n@@ -130,5 +130,5 @@\n     path_sigma = [(1 - p.cs) * state.path_sigma[i] + csn * z[i] for i in range(n)]\n     square = sum((value ** 2 for value in path_sigma))\n-    correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n+    correction = 1 - (1 - p.cs) ** (3 * evaluations / p.popsize)\n     hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n"
+reason = "hsig result is affected"
+
+[[mutant]]
+unit = "cmaregen.update"
+id = "M043"
+module = "src/cmaregen/update.py"
+line = 160
+end_line = 160
+operator = "compare"
+original = "square / n / correction < 2 + 4 / (n + 1)"
+mutated = "square / n / correction <= 2 + 4 / (n + 1)"
+diff = "--- original\n+++ M043\n@@ -131,5 +131,5 @@\n     square = sum((value ** 2 for value in path_sigma))\n     correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n-    hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n+    hsig = 1.0 if square / n / correction <= 2 + 4 / (n + 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n     path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n"
+reason = "hsig result is affected"
+
+[[mutant]]
+unit = "cmaregen.update"
+id = "M044"
+module = "src/cmaregen/update.py"
+line = 160
+end_line = 160
+operator = "operator"
+original = "square / n / correction"
+mutated = "square / n * correction"
+diff = "--- original\n+++ M044\n@@ -131,5 +131,5 @@\n     square = sum((value ** 2 for value in path_sigma))\n     correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n-    hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n+    hsig = 1.0 if square / n * correction < 2 + 4 / (n + 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n     path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n"
+reason = "hsig result is affected"
+
+[[mutant]]
+unit = "cmaregen.update"
+id = "M047"
+module = "src/cmaregen/update.py"
+line = 160
+end_line = 160
+operator = "constant"
+original = "2"
+mutated = "3"
+diff = "--- original\n+++ M047\n@@ -131,5 +131,5 @@\n     square = sum((value ** 2 for value in path_sigma))\n     correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n-    hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n+    hsig = 1.0 if square / n / correction < 3 + 4 / (n + 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n     path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n"
+reason = "hsig result is affected"
+
+[[mutant]]
+unit = "cmaregen.update"
+id = "M048"
+module = "src/cmaregen/update.py"
+line = 160
+end_line = 160
+operator = "operator"
+original = "4 / (n + 1)"
+mutated = "4 * (n + 1)"
+diff = "--- original\n+++ M048\n@@ -131,5 +131,5 @@\n     square = sum((value ** 2 for value in path_sigma))\n     correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n-    hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n+    hsig = 1.0 if square / n / correction < 2 + 4 * (n + 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n     path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n"
+reason = "hsig result is affected"
+
+[[mutant]]
+unit = "cmaregen.update"
+id = "M049"
+module = "src/cmaregen/update.py"
+line = 160
+end_line = 160
+operator = "constant"
+original = "4"
+mutated = "5"
+diff = "--- original\n+++ M049\n@@ -131,5 +131,5 @@\n     square = sum((value ** 2 for value in path_sigma))\n     correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n-    hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n+    hsig = 1.0 if square / n / correction < 2 + 5 / (n + 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n     path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n"
+reason = "hsig result is affected"
+
+[[mutant]]
+unit = "cmaregen.update"
+id = "M050"
+module = "src/cmaregen/update.py"
+line = 160
+end_line = 160
+operator = "operator"
+original = "n + 1"
+mutated = "n - 1"
+diff = "--- original\n+++ M050\n@@ -131,5 +131,5 @@\n     square = sum((value ** 2 for value in path_sigma))\n     correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n-    hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n+    hsig = 1.0 if square / n / correction < 2 + 4 / (n - 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n     path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n"
+reason = "hsig result is affected"
+
+[[mutant]]
+unit = "cmaregen.update"
+id = "M051"
+module = "src/cmaregen/update.py"
+line = 160
+end_line = 160
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M051\n@@ -131,5 +131,5 @@\n     square = sum((value ** 2 for value in path_sigma))\n     correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n-    hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n+    hsig = 1.0 if square / n / correction < 2 + 4 / (n + 2) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n     path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n"
+reason = "hsig result is affected"
+
+[[rebuild]]
+unit = "cmaregen.update"
+run = "update-seed4-try1"
+path = "regen/runs/study/update-seed4-try1/update-3.py"
+sha256 = "e245041f414d7638975bedb370685234f04710011a2e2074a67442e120c2dee6"
+
+[[failing]]
+unit = "cmaregen.update"
+evaluation = "test_a_very_long_step_stalls_the_path_of_the_covariance_matrix"
+file = "tests/test_regen_eval_update.py"
+count = 10
+scored = 10
+text = "+  where False = close(105.46226134140775, 534.5711183631663)"
+runs = ["update-seed1-try1", "update-seed10-try1", "update-seed2-try1", "update-seed3-try1", "update-seed4-try1", "update-seed5-try1", "update-seed6-try1", "update-seed7-try1", "update-seed8-try1", "update-seed9-try1"]
+attempts = ["1", "1", "2", "1", "1", "1", "1", "1", "1", "1"]
+shows = ["src/cmaregen/update.py:193: ZeroDivisionError: division by zero", "tests/test_regen_eval_update.py:236: where False = close(537.4562890063403, 534.5711183631663)", "tests/test_regen_eval_update.py:236: where False = close(105.46226134140775, 534.5711183631663)", "src/cmaregen/update.py:174: NameError: name 'csn' is not defined", "tests/test_regen_eval_update.py:236: where False = close(105.46226134140775, 534.5711183631663)", "src/cmaregen/recombination.py:82: ValueError: 2 solutions, but the population size is 4", "tests/test_regen_eval_update.py:236: where False = close(105.46226134140775, 534.5711183631663)", "tests/test_regen_eval_update.py:236: where False = close(105.46226134140777, 534.5711183631663)", "tests/test_regen_eval_update.py:236: where False = close(105.46226134140775, 534.5711183631663)", "tests/test_regen_eval_update.py:236: where False = close(6300.359909049436, 534.5711183631663)"]
+intents = ["UPD-4"]
+
+[[failing]]
+unit = "cmaregen.update"
+evaluation = "test_several_steps_reach_the_reference_state"
+file = "tests/test_regen_eval_update.py"
+count = 10
+scored = 10
+text = "ZeroDivisionError: division by zero"
+runs = ["update-seed1-try1", "update-seed10-try1", "update-seed2-try1", "update-seed3-try1", "update-seed4-try1", "update-seed5-try1", "update-seed6-try1", "update-seed7-try1", "update-seed8-try1", "update-seed9-try1"]
+attempts = ["1", "1", "2", "1", "1", "1", "1", "1", "1", "1"]
+shows = ["src/cmaregen/update.py:193: ZeroDivisionError: division by zero", "src/cmaregen/update.py:209: IndexError: tuple index out of range", "tests/test_regen_eval_update.py:243: where False = close(0.25062263863641565, 0.2742243786821375)", "src/cmaregen/update.py:174: NameError: name 'csn' is not defined", "tests/test_regen_eval_update.py:243: where False = close(0.28363978971528436, 0.2742243786821375)", "src/cmaregen/recombination.py:82: ValueError: 3 solutions, but the population size is 6", "tests/test_regen_eval_update.py:243: where False = close(0.28363978971528436, 0.2742243786821375)", "tests/test_regen_eval_update.py:243: where False = close(0.28363978971528436, 0.2742243786821375)", "tests/test_regen_eval_update.py:243: where False = close(0.2836397897152844, 0.2742243786821375)", "tests/test_regen_eval_update.py:243: where False = close(0.273411823917655, 0.2742243786821375)"]
+intents = ["UPD-5"]
+
+[[failing]]
+unit = "cmaregen.update"
+evaluation = "test_the_first_step_from_the_identity_follows_the_formulas"
+file = "tests/test_regen_eval_update.py"
+count = 10
+scored = 10
+text = "+  where False = close(1.3615392396729167, 1.4044501253750925)"
+runs = ["update-seed1-try1", "update-seed10-try1", "update-seed2-try1", "update-seed3-try1", "update-seed4-try1", "update-seed5-try1", "update-seed6-try1", "update-seed7-try1", "update-seed8-try1", "update-seed9-try1"]
+attempts = ["1", "1", "2", "1", "1", "1", "1", "1", "1", "1"]
+shows = ["src/cmaregen/update.py:193: ZeroDivisionError: division by zero", "tests/test_regen_eval_update.py:218: where False = close(5.457717683055737, 1.4044501253750925)", "tests/test_regen_eval_update.py:218: where False = close(1.3615392396729167, 1.4044501253750925)", "src/cmaregen/update.py:174: NameError: name 'csn' is not defined", "tests/test_regen_eval_update.py:218: where False = close(1.361539239672917, 1.4044501253750925)", "src/cmaregen/recombination.py:82: ValueError: 2 solutions, but the population size is 4", "tests/test_regen_eval_update.py:218: where False = close(1.3615392396729167, 1.4044501253750925)", "tests/test_regen_eval_update.py:218: where False = close(1.3615392396729167, 1.4044501253750925)", "tests/test_regen_eval_update.py:218: where False = close(1.3615392396729167, 1.4044501253750925)", "tests/test_regen_eval_update.py:218: where False = close(1.9810290044437195, 1.4044501253750925)"]
+intents = ["UPD-4"]
+
+[[candidate]]
+unit = "cmaregen.update"
+run = "update-seed1-try1"
+path = "regen/runs/study/update-seed1-try1/update-1.py"
+sha256 = "01bb35bec97740adadf4f84059ac5011f34517bbf51b70ad20f8f8d9a33d23bd"
+
+[[candidate]]
+unit = "cmaregen.update"
+run = "update-seed1-try1"
+path = "regen/runs/study/update-seed1-try1/update-2.py"
+sha256 = "a24020da41ad7e435b52ff5fa5ca6ceffbaa3d31554e8b8d9bf946c2eacb1cac"
+
+[[candidate]]
+unit = "cmaregen.update"
+run = "update-seed2-try1"
+path = "regen/runs/study/update-seed2-try1/update-2.py"
+sha256 = "74f2aa4a4d5cd8d6edd77028a0f685eb072f6b1d912e88180b1146e7ef4fbe18"
+
+[[candidate]]
+unit = "cmaregen.update"
+run = "update-seed2-try1"
+path = "regen/runs/study/update-seed2-try1/update-3.py"
+sha256 = "c2f652e70acb7995d5dbd6900df77c59eda62949e971719f0986a94d9abe95c5"
+
+[[candidate]]
+unit = "cmaregen.update"
+run = "update-seed3-try1"
+path = "regen/runs/study/update-seed3-try1/update-1.py"
+sha256 = "cada4f140cc297ddce509e7ca5c2e0c8227218cd20c100ef7168e63d89f95e81"
+
+[[candidate]]
+unit = "cmaregen.update"
+run = "update-seed3-try1"
+path = "regen/runs/study/update-seed3-try1/update-2.py"
+sha256 = "b0ad021e8a432ec3e4b7fcc31eaa6d6153cb6a1492d49e01ac3a1e742093701f"
+
+[[candidate]]
+unit = "cmaregen.update"
+run = "update-seed3-try1"
+path = "regen/runs/study/update-seed3-try1/update-3.py"
+sha256 = "ea3c23c6dc1396baa3ffd0691493aa825b3f9217d02f0271b02755ac5a4c818f"
+
+[[candidate]]
+unit = "cmaregen.update"
+run = "update-seed4-try1"
+path = "regen/runs/study/update-seed4-try1/update-1.py"
+sha256 = "41522e991cc2fd69a78e30ce2ecfdd801abac6f915396a40e38c350ea5e579a0"
+
+[[candidate]]
+unit = "cmaregen.update"
+run = "update-seed4-try1"
+path = "regen/runs/study/update-seed4-try1/update-2.py"
+sha256 = "4b147f539f0e74b48e1cee3f8db641bf89502d06ab0bc05702bb2833575089ab"
+
+[[candidate]]
+unit = "cmaregen.update"
+run = "update-seed4-try1"
+path = "regen/runs/study/update-seed4-try1/update-3.py"
+sha256 = "e245041f414d7638975bedb370685234f04710011a2e2074a67442e120c2dee6"
+
+[[candidate]]
+unit = "cmaregen.update"
+run = "update-seed5-try1"
+path = "regen/runs/study/update-seed5-try1/update-1.py"
+sha256 = "7afec2fa7ec32e7aaf82ed7a02214e0ebd61684d1c675807579121805e467c24"
+
+[[candidate]]
+unit = "cmaregen.update"
+run = "update-seed5-try1"
+path = "regen/runs/study/update-seed5-try1/update-3.py"
+sha256 = "8afa5be1440c9492b66f20122c5de878fa27643d4cdd35144cd199ff2f961878"
+
+[[candidate]]
+unit = "cmaregen.update"
+run = "update-seed6-try1"
+path = "regen/runs/study/update-seed6-try1/update-1.py"
+sha256 = "6e303d8ad60dc12734f1fd81c56a9b3c64606036ef70a272d88470065f451cb2"
+
+[[candidate]]
+unit = "cmaregen.update"
+run = "update-seed6-try1"
+path = "regen/runs/study/update-seed6-try1/update-2.py"
+sha256 = "a4bdaa580a32748adf5f89cf0f729787118b60e9f2691aee972d654847e919bc"
+
+[[candidate]]
+unit = "cmaregen.update"
+run = "update-seed6-try1"
+path = "regen/runs/study/update-seed6-try1/update-3.py"
+sha256 = "c1f39ebbfa23c3550e1bb52ba459c25de7cd5a4d4730351ccba154702f33f890"
+
+[[candidate]]
+unit = "cmaregen.update"
+run = "update-seed7-try1"
+path = "regen/runs/study/update-seed7-try1/update-1.py"
+sha256 = "8afa5be1440c9492b66f20122c5de878fa27643d4cdd35144cd199ff2f961878"
+
+[[candidate]]
+unit = "cmaregen.update"
+run = "update-seed7-try1"
+path = "regen/runs/study/update-seed7-try1/update-3.py"
+sha256 = "5a5146cd90d9036cae32d4496150619028f709815418b5688325d6070d213e6a"
+
+[[candidate]]
+unit = "cmaregen.update"
+run = "update-seed8-try1"
+path = "regen/runs/study/update-seed8-try1/update-1.py"
+sha256 = "c52d58c61049f6957cfd19a2940a02e0ad54306a34695e00f1a7afb25af8d368"
+
+[[candidate]]
+unit = "cmaregen.update"
+run = "update-seed8-try1"
+path = "regen/runs/study/update-seed8-try1/update-2.py"
+sha256 = "649b1971bf80435a261f3cea91f4be4ce8ae3496c5ae296f47487e48e3428e61"
+
+[[candidate]]
+unit = "cmaregen.update"
+run = "update-seed8-try1"
+path = "regen/runs/study/update-seed8-try1/update-3.py"
+sha256 = "9a6f47d686c898e8c0fd6795efcbc0ae54844558ad72dc2d307ea2952938aa4c"
+
+[[candidate]]
+unit = "cmaregen.update"
+run = "update-seed9-try1"
+path = "regen/runs/study/update-seed9-try1/update-1.py"
+sha256 = "5a5146cd90d9036cae32d4496150619028f709815418b5688325d6070d213e6a"
+
+[[candidate]]
+unit = "cmaregen.update"
+run = "update-seed9-try1"
+path = "regen/runs/study/update-seed9-try1/update-3.py"
+sha256 = "c790e7ccad8e5426f5f94506242e4b59e33c2fbe6713b7cff2a3a1680cf9f3ca"
+
+[[candidate]]
+unit = "cmaregen.update"
+run = "update-seed10-try1"
+path = "regen/runs/study/update-seed10-try1/update-1.py"
+sha256 = "792d0f5103c4ebebfb021c1c2777b833bc5d95a20cc756194cdee413b984413c"
+
+[[candidate]]
+unit = "cmaregen.update"
+run = "update-seed10-try1"
+path = "regen/runs/study/update-seed10-try1/update-2.py"
+sha256 = "6af47cfc13ec64e66526c7dc7245dcbae709677914d0367118f1cf6b25a13753"
+
+[[candidate]]
+unit = "cmaregen.update"
+run = "update-seed10-try1"
+path = "regen/runs/study/update-seed10-try1/update-3.py"
+sha256 = "d425e339914cfd26b5b18e54d8b8128490d723914f90c58a4edb819c752166be"
+
+[[item]]
+id = "I1"
+unit = "cmaregen.update"
+kind = "sentence"
+intent = "UPD-4"
+path = "regen/units/update.toml"
+function = "test_a_very_long_step_stalls_the_path_of_the_covariance_matrix"
+code = "--- a/regen/units/update.toml\n+++ b/regen/units/update.toml\n@@ -59,8 +59,7 @@\n The first step from the identity follows the formulas of the docstring: both paths are\n the move of the mean times their factor, the step size changes by the exponential of the\n damped length of the path, and the covariance matrix is the sum of its three terms. A\n-very long step sets `hsig` to 0: the path of the covariance matrix stays zero, the\n-rank-one term is corrected, and the step size grows by the factor `e` at most.\"\"\"\n+very long step sets `hsig` to 0: nothing enters the path of the covariance matrix, so no outer product is added to it, the coefficient of the old covariance matrix loses the whole damping factor of the rank-one update, and the exponent of the step size reaches its cap.\"\"\"\n reason = \"\"\"\n From the identity every term can be computed by hand, so a wrong factor is found in\n the term that has it. The case `hsig == 0` and the cap of the step size are two branches\n"
+reason = "The record only says the rank-one term is \"corrected\", which does not say that with `hsig` 0 nothing enters the path at all; naming what becomes of the coefficient of the old covariance matrix tells the generator what to write."
+kills = []
+passes = 0
+rebuilds = 0
+fails_on = []
+fails_with = []
+stale = ["cmaregen.update"]
+
+[[item]]
+id = "I2"
+unit = "cmaregen.update"
+kind = "sentence"
+intent = "UPD-5"
+path = "regen/units/update.toml"
+function = "test_several_steps_reach_the_reference_state"
+code = "--- a/regen/units/update.toml\n+++ b/regen/units/update.toml\n@@ -76,8 +76,9 @@\n scope = \"tell\"\n invariant = \"\"\"\n After four to six steps in 2, 3 and 5 dimensions from fixed points, every field of the\n-state equals the state of purecma within 1e-9. The covariance matrix is symmetric and\n-positive definite.\"\"\"\n+state equals the state of purecma within 1e-9. Every step must leave a positive step size\n+and a covariance matrix that is symmetric with strictly positive eigenvalues, because the\n+next step divides by both.\"\"\"\n reason = \"\"\"\n From the second step on the covariance matrix is no identity, and the update needs its\n inverse root. A fault in that product, in the old mean of the rank-mu term or in the\n"
+reason = "The record promises positive definiteness only of the state after the last step; saying that every intermediate step must keep a positive step size and eigenvalues away from zero explains why nothing in the update may divide by them."
+kills = []
+passes = 0
+rebuilds = 0
+fails_on = []
+fails_with = []
+stale = ["cmaregen.update"]
+
+[[item]]
+id = "I3"
+unit = "cmaregen.update"
+kind = "sentence"
+intent = "UPD-4"
+path = "regen/units/update.toml"
+function = "test_the_first_step_from_the_identity_follows_the_formulas"
+code = "--- a/regen/units/update.toml\n+++ b/regen/units/update.toml\n@@ -56,9 +56,12 @@\n id = \"UPD-4\"\n scope = \"tell\"\n invariant = \"\"\"\n-The first step from the identity follows the formulas of the docstring: both paths are\n-the move of the mean times their factor, the step size changes by the exponential of the\n-damped length of the path, and the covariance matrix is the sum of its three terms. A\n+The first step from the identity follows the formulas of the docstring: both paths are the\n+same move of the mean times their own factor, the step size changes by the exponential of\n+the damped length of the path, and the covariance matrix is the old one scaled by one minus\n+both learning rates, plus the outer product of the new path of the covariance matrix, plus\n+the weighted sum over the mu best points of the step measured from the mean before the step\n+and divided by the square of the step size before the step. A\n very long step sets `hsig` to 0: the path of the covariance matrix stays zero, the\n rank-one term is corrected, and the step size grows by the factor `e` at most.\"\"\"\n reason = \"\"\"\n"
+reason = "Calling the three terms \"its three terms\" leaves open which points and which mean they are taken from; naming each term says what it is built from."
+kills = []
+passes = 0
+rebuilds = 0
+fails_on = []
+fails_with = []
+stale = ["cmaregen.update"]
+
+[[dropped]]
+unit = "cmaregen.update"
+id = "M002"
+why = "fails with the original module"
+
+[[dropped]]
+unit = "cmaregen.update"
+id = "M019"
+why = "does not kill M019"

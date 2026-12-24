@@ -1,0 +1,18 @@
+--- a/cmaregen/regen/units/update.toml
++++ b/cmaregen/regen/units/update.toml
+@@ -56,9 +56,12 @@
+ id = "UPD-4"
+ scope = "tell"
+ invariant = """
+-The first step from the identity follows the formulas of the docstring: both paths are
+-the move of the mean times their factor, the step size changes by the exponential of the
+-damped length of the path, and the covariance matrix is the sum of its three terms. A
++The first step from the identity follows the formulas of the docstring: both paths are the
++same move of the mean times their own factor, the step size changes by the exponential of
++the damped length of the path, and the covariance matrix is the old one scaled by one minus
++both learning rates, plus the outer product of the new path of the covariance matrix, plus
++the weighted sum over the mu best points of the step measured from the mean before the step
++and divided by the square of the step size before the step. A
+ very long step sets `hsig` to 0: the path of the covariance matrix stays zero, the
+ rank-one term is corrected, and the step size grows by the factor `e` at most."""
+ reason = """

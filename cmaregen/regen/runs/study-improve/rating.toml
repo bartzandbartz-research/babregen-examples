@@ -1,0 +1,31 @@
+format = 1
+rater = "bartzbeielstein"
+page_sha256 = "89a567bcbe6db5edb11f2911e702707f123c9e957974ae99f29a5da705afea30"
+exported_at = "2026-12-24T11:40:06Z"
+
+[[rating]]
+item = "I1"
+decision = "refuse"
+reason = "Changes the same field as I3; only one of the two can be applied"
+code = "--- a/regen/units/update.toml\n+++ b/regen/units/update.toml\n@@ -59,8 +59,7 @@\n The first step from the identity follows the formulas of the docstring: both paths are\n the move of the mean times their factor, the step size changes by the exponential of the\n damped length of the path, and the covariance matrix is the sum of its three terms. A\n-very long step sets `hsig` to 0: the path of the covariance matrix stays zero, the\n-rank-one term is corrected, and the step size grows by the factor `e` at most.\"\"\"\n+very long step sets `hsig` to 0: nothing enters the path of the covariance matrix, so no outer product is added to it, the coefficient of the old covariance matrix loses the whole damping factor of the rank-one update, and the exponent of the step size reaches its cap.\"\"\"\n reason = \"\"\"\n From the identity every term can be computed by hand, so a wrong factor is found in\n the term that has it. The case `hsig == 0` and the cap of the step size are two branches\n"
+shown_at = "2026-12-24T11:28:52Z"
+rated_at = "2026-12-24T11:39:41Z"
+proposal = "sentence"
+
+[[rating]]
+item = "I2"
+decision = "accept"
+reason = "improvement"
+code = "--- a/regen/units/update.toml\n+++ b/regen/units/update.toml\n@@ -76,8 +76,9 @@\n scope = \"tell\"\n invariant = \"\"\"\n After four to six steps in 2, 3 and 5 dimensions from fixed points, every field of the\n-state equals the state of purecma within 1e-9. The covariance matrix is symmetric and\n-positive definite.\"\"\"\n+state equals the state of purecma within 1e-9. Every step must leave a positive step size\n+and a covariance matrix that is symmetric with strictly positive eigenvalues, because the\n+next step divides by both.\"\"\"\n reason = \"\"\"\n From the second step on the covariance matrix is no identity, and the update needs its\n inverse root. A fault in that product, in the old mean of the rank-mu term or in the\n"
+shown_at = "2026-12-24T11:32:33Z"
+rated_at = "2026-12-24T11:33:53Z"
+proposal = "sentence"
+
+[[rating]]
+item = "I3"
+decision = "accept"
+reason = "better description"
+code = "--- a/regen/units/update.toml\n+++ b/regen/units/update.toml\n@@ -56,9 +56,12 @@\n id = \"UPD-4\"\n scope = \"tell\"\n invariant = \"\"\"\n-The first step from the identity follows the formulas of the docstring: both paths are\n-the move of the mean times their factor, the step size changes by the exponential of the\n-damped length of the path, and the covariance matrix is the sum of its three terms. A\n+The first step from the identity follows the formulas of the docstring: both paths are the\n+same move of the mean times their own factor, the step size changes by the exponential of\n+the damped length of the path, and the covariance matrix is the old one scaled by one minus\n+both learning rates, plus the outer product of the new path of the covariance matrix, plus\n+the weighted sum over the mu best points of the step measured from the mean before the step\n+and divided by the square of the step size before the step. A\n very long step sets `hsig` to 0: the path of the covariance matrix stays zero, the\n rank-one term is corrected, and the step size grows by the factor `e` at most.\"\"\"\n reason = \"\"\"\n"
+shown_at = "2026-12-24T11:33:56Z"
+rated_at = "2026-12-24T11:34:32Z"
+proposal = "sentence"

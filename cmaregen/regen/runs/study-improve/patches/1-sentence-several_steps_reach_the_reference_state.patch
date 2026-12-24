@@ -1,0 +1,14 @@
+--- a/cmaregen/regen/units/update.toml
++++ b/cmaregen/regen/units/update.toml
+@@ -76,8 +76,9 @@
+ scope = "tell"
+ invariant = """
+ After four to six steps in 2, 3 and 5 dimensions from fixed points, every field of the
+-state equals the state of purecma within 1e-9. The covariance matrix is symmetric and
+-positive definite."""
++state equals the state of purecma within 1e-9. Every step must leave a positive step size
++and a covariance matrix that is symmetric with strictly positive eigenvalues, because the
++next step divides by both."""
+ reason = """
+ From the second step on the covariance matrix is no identity, and the update needs its
+ inverse root. A fault in that product, in the old mean of the rank-mu term or in the

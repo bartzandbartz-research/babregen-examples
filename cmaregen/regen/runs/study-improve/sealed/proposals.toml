@@ -1,0 +1,45 @@
+format = 1
+salt = "71d48da2a6c0e2dbdcb5e7380aac6ae834bbc5910c6d758bb00730f0cfce75eb"
+proposed_by = "qwen4-35b-a3b through propose_improve.py"
+
+[[proposal]]
+unit = "cmaregen.update"
+id = "M002"
+kind = "evaluation"
+intent = "UPD-1"
+kills = ["M002", "M003"]
+code = "def test_a_start_of_one_coordinate_is_a_state_and_not_an_error():\n    state = initial_state([7], 3)\n    assert isinstance(state, State)\n    assert state.mean == (7.0,) and type(state.mean[0]) is float\n    assert state.sigma == 3.0 and type(state.sigma) is float\n    assert state.covariance == ((1.0,))\n    assert state.path_sigma == (0.0,) and state.path_c == (0.0,)\n    assert state.evaluations == 0\n"
+reason = "A start with a single coordinate is not empty, so the state must be built from it: mean `(7.0,)`, step size `3.0`, the one-by-one identity as covariance and both paths of one zero. Rejecting such a start turns a legal first mean into an error."
+
+[[proposal]]
+unit = "cmaregen.update"
+id = "M019"
+kind = "evaluation"
+intent = "UPD-6"
+kills = ["M019"]
+code = "def test_parameters_of_another_dimension_than_the_state_raise_value_error():\n    values = [1.0, 2.0, 3.0, 4.0]\n    wider = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]\n    with pytest.raises(ValueError):\n        tell(initial_state([0.0, 0.0], 0.5), wider, values, strategy_parameters(3, popsize=4))\n    narrower = [[1.0, 0.0], [0.0, 1.0], [-1.0, 0.0], [0.0, -1.0]]\n    with pytest.raises(ValueError):\n        tell(initial_state([0.0, 0.0, 0.0], 0.5), narrower, values, strategy_parameters(2, popsize=4))\n"
+reason = "The parameters are made apart from the state, so they must be refused whenever they describe another number of coordinates than the mean does, whether fewer or more. Without that check a step would move only part of the mean, or run on points of another length, and stay quiet."
+
+[[proposal]]
+unit = "cmaregen.update"
+id = "test_a_very_long_step_stalls_the_path_of_the_covariance_matrix"
+kind = "sentence"
+intent = "UPD-4"
+code = "--- a/regen/units/update.toml\n+++ b/regen/units/update.toml\n@@ -59,8 +59,7 @@\n The first step from the identity follows the formulas of the docstring: both paths are\n the move of the mean times their factor, the step size changes by the exponential of the\n damped length of the path, and the covariance matrix is the sum of its three terms. A\n-very long step sets `hsig` to 0: the path of the covariance matrix stays zero, the\n-rank-one term is corrected, and the step size grows by the factor `e` at most.\"\"\"\n+very long step sets `hsig` to 0: nothing enters the path of the covariance matrix, so no outer product is added to it, the coefficient of the old covariance matrix loses the whole damping factor of the rank-one update, and the exponent of the step size reaches its cap.\"\"\"\n reason = \"\"\"\n From the identity every term can be computed by hand, so a wrong factor is found in\n the term that has it. The case `hsig == 0` and the cap of the step size are two branches\n"
+reason = "The record only says the rank-one term is \"corrected\", which does not say that with `hsig` 0 nothing enters the path at all; naming what becomes of the coefficient of the old covariance matrix tells the generator what to write."
+
+[[proposal]]
+unit = "cmaregen.update"
+id = "test_several_steps_reach_the_reference_state"
+kind = "sentence"
+intent = "UPD-5"
+code = "--- a/regen/units/update.toml\n+++ b/regen/units/update.toml\n@@ -76,8 +76,9 @@\n scope = \"tell\"\n invariant = \"\"\"\n After four to six steps in 2, 3 and 5 dimensions from fixed points, every field of the\n-state equals the state of purecma within 1e-9. The covariance matrix is symmetric and\n-positive definite.\"\"\"\n+state equals the state of purecma within 1e-9. Every step must leave a positive step size\n+and a covariance matrix that is symmetric with strictly positive eigenvalues, because the\n+next step divides by both.\"\"\"\n reason = \"\"\"\n From the second step on the covariance matrix is no identity, and the update needs its\n inverse root. A fault in that product, in the old mean of the rank-mu term or in the\n"
+reason = "The record promises positive definiteness only of the state after the last step; saying that every intermediate step must keep a positive step size and eigenvalues away from zero explains why nothing in the update may divide by them."
+
+[[proposal]]
+unit = "cmaregen.update"
+id = "test_the_first_step_from_the_identity_follows_the_formulas"
+kind = "sentence"
+intent = "UPD-4"
+code = "--- a/regen/units/update.toml\n+++ b/regen/units/update.toml\n@@ -56,9 +56,12 @@\n id = \"UPD-4\"\n scope = \"tell\"\n invariant = \"\"\"\n-The first step from the identity follows the formulas of the docstring: both paths are\n-the move of the mean times their factor, the step size changes by the exponential of the\n-damped length of the path, and the covariance matrix is the sum of its three terms. A\n+The first step from the identity follows the formulas of the docstring: both paths are the\n+same move of the mean times their own factor, the step size changes by the exponential of\n+the damped length of the path, and the covariance matrix is the old one scaled by one minus\n+both learning rates, plus the outer product of the new path of the covariance matrix, plus\n+the weighted sum over the mu best points of the step measured from the mean before the step\n+and divided by the square of the step size before the step. A\n very long step sets `hsig` to 0: the path of the covariance matrix stays zero, the\n rank-one term is corrected, and the step size grows by the factor `e` at most.\"\"\"\n reason = \"\"\"\n"
+reason = "Calling the three terms \"its three terms\" leaves open which points and which mean they are taken from; naming each term says what it is built from."
