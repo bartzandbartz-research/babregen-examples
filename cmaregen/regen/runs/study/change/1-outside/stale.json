@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "stale": [],
+  "current": [
+    "cmaregen.recombination",
+    "cmaregen.update"
+  ],
+  "no_run": [
+    "cmaregen.linalg",
+    "cmaregen.objectives",
+    "cmaregen.parameters",
+    "cmaregen.strategy"
+  ]
+}
