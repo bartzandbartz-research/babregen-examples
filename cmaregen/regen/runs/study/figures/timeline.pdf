@@ -6,47 +6,52 @@ endobj
 << /Type /Pages /Kids [3 0 R] /Count 1 >>
 endobj
 3 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 480 214] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 480 236] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
 endobj
 4 0 obj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
 endobj
 5 0 obj
-<< /Length 1719 >>
+<< /Length 1982 >>
 stream
 0.6 w
-BT /F1 12 Tf 0 0 0 rg 1 0 0 1 169.3 196 Tm (Stages of the study in time) Tj ET
+BT /F1 12 Tf 0 0 0 rg 1 0 0 1 169.3 218 Tm (Stages of the study in time) Tj ET
 BT /F1 9 Tf 0 0 0 rg 1 0 0 1 90.04 28 Tm (0) Tj ET
-0.82 0.82 0.82 RG 158.73 40 m 158.73 176 l S
-BT /F1 9 Tf 0 0 0 rg 1 0 0 1 153.73 28 Tm (20) Tj ET
-0.82 0.82 0.82 RG 224.92 40 m 224.92 176 l S
-BT /F1 9 Tf 0 0 0 rg 1 0 0 1 219.92 28 Tm (40) Tj ET
-0.82 0.82 0.82 RG 291.11 40 m 291.11 176 l S
-BT /F1 9 Tf 0 0 0 rg 1 0 0 1 286.11 28 Tm (60) Tj ET
-0.82 0.82 0.82 RG 357.3 40 m 357.3 176 l S
-BT /F1 9 Tf 0 0 0 rg 1 0 0 1 352.29 28 Tm (80) Tj ET
-0.82 0.82 0.82 RG 423.49 40 m 423.49 176 l S
-BT /F1 9 Tf 0 0 0 rg 1 0 0 1 415.98 28 Tm (100) Tj ET
+0.82 0.82 0.82 RG 147.7 40 m 147.7 198 l S
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 142.7 28 Tm (20) Tj ET
+0.82 0.82 0.82 RG 202.86 40 m 202.86 198 l S
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 197.85 28 Tm (40) Tj ET
+0.82 0.82 0.82 RG 258.01 40 m 258.01 198 l S
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 253.01 28 Tm (60) Tj ET
+0.82 0.82 0.82 RG 313.17 40 m 313.17 198 l S
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 308.17 28 Tm (80) Tj ET
+0.82 0.82 0.82 RG 368.33 40 m 368.33 198 l S
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 360.82 28 Tm (100) Tj ET
+0.82 0.82 0.82 RG 423.49 40 m 423.49 198 l S
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 415.98 28 Tm (120) Tj ET
 0 0 0 RG 92.55 40 m 423.49 40 l S
 BT /F1 10 Tf 0 0 0 rg 1 0 0 1 195.77 12 Tm (minutes after the first record) Tj ET
-BT /F1 9 Tf 0 0 0 rg 1 0 0 1 53.04 160 Tm (controls) Tj ET
-0.6 0.6 0.6 rg 0 0 0 RG 92.55 157 2 12 re B
-BT /F1 9 Tf 0 0 0 rg 1 0 0 1 99.55 160 Tm (7 s) Tj ET
-BT /F1 9 Tf 0 0 0 rg 1 0 0 1 57.54 138 Tm (canary) Tj ET
-0.6 0.6 0.6 rg 0 0 0 RG 93.65 135 2 12 re B
-BT /F1 9 Tf 0 0 0 rg 1 0 0 1 100.65 138 Tm (4 s) Tj ET
-BT /F1 9 Tf 0 0 0 rg 1 0 0 1 67.04 116 Tm (runs) Tj ET
-0.6 0.6 0.6 rg 0 0 0 RG 94.81 113 116.71 12 re B
-BT /F1 9 Tf 0 0 0 rg 1 0 0 1 216.52 116 Tm (35.3 min) Tj ET
-BT /F1 9 Tf 0 0 0 rg 1 0 0 1 34.52 94 Tm (reproduction) Tj ET
-0.6 0.6 0.6 rg 0 0 0 RG 216.92 91 2 12 re B
-BT /F1 9 Tf 0 0 0 rg 1 0 0 1 223.92 94 Tm (18 s) Tj ET
-BT /F1 9 Tf 0 0 0 rg 1 0 0 1 17 72 Tm (rating of the gate) Tj ET
-0.6 0.6 0.6 rg 0 0 0 RG 265.3 69 6.62 12 re B
-BT /F1 9 Tf 0 0 0 rg 1 0 0 1 276.91 72 Tm (2.0 min) Tj ET
-BT /F1 9 Tf 0 0 0 rg 1 0 0 1 8 50 Tm (rating of the coding) Tj ET
-0.6 0.6 0.6 rg 0 0 0 RG 386.81 47 18.42 12 re B
-BT /F1 9 Tf 0 0 0 rg 1 0 0 1 410.23 50 Tm (5.6 min) Tj ET
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 53.04 182 Tm (controls) Tj ET
+0.6 0.6 0.6 rg 0 0 0 RG 92.55 179 2 12 re B
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 99.55 182 Tm (7 s) Tj ET
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 57.54 160 Tm (canary) Tj ET
+0.6 0.6 0.6 rg 0 0 0 RG 93.46 157 2 12 re B
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 100.46 160 Tm (4 s) Tj ET
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 67.04 138 Tm (runs) Tj ET
+0.6 0.6 0.6 rg 0 0 0 RG 94.43 135 97.26 12 re B
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 196.69 138 Tm (35.3 min) Tj ET
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 34.52 116 Tm (reproduction) Tj ET
+0.6 0.6 0.6 rg 0 0 0 RG 196.19 113 2 12 re B
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 203.19 116 Tm (18 s) Tj ET
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 17 94 Tm (rating of the gate) Tj ET
+0.6 0.6 0.6 rg 0 0 0 RG 236.5 91 5.52 12 re B
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 247.02 94 Tm (2.0 min) Tj ET
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 8 72 Tm (rating of the coding) Tj ET
+0.6 0.6 0.6 rg 0 0 0 RG 337.76 69 15.35 12 re B
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 358.11 72 Tm (5.6 min) Tj ET
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 50.52 50 Tm (changes) Tj ET
+0.6 0.6 0.6 rg 0 0 0 RG 360.56 47 22.25 12 re B
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 387.81 50 Tm (8.1 min) Tj ET
 endstream
 endobj
 6 0 obj
@@ -60,9 +65,9 @@ xref
 0000000115 00000 n 
 0000000241 00000 n 
 0000000338 00000 n 
-0000002109 00000 n 
+0000002372 00000 n 
 trailer
 << /Size 7 /Root 1 0 R /Info 6 0 R >>
 startxref
-2188
+2451
 %%EOF

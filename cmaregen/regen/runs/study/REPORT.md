@@ -2,7 +2,7 @@
 
 ## Summary
 
-12 of 21 completed runs were accepted. 3 parts need a look: RQ2: strength of the evaluations, RQ3: regeneration, and RQ4: rejected runs. 1 part is not done: RQ5: changes of the records. The report gives 8 recommendations, 6 of them with the priority high, which is the highest that occurs.
+12 of 21 completed runs were accepted. 4 parts need a look: RQ2: strength of the evaluations, RQ3: regeneration, RQ4: rejected runs, and RQ5: changes of the records. The report gives 8 recommendations, 6 of them with the priority high, which is the highest that occurs.
 
 ### What needs a decision
 
@@ -21,7 +21,7 @@ The section Recommendations gives the evidence and the check of each.
 | RQ2: strength of the evaluations | look at this | The evaluations kill 92 of 106 mutants. 14 mutants survive: 14 gap. | RQ2 |
 | RQ3: regeneration | look at this | 12 of 21 completed runs were accepted, 11 at the first attempt and 1 after a repair. 9 runs were rejected. | RQ3 |
 | RQ4: rejected runs | look at this | 9 rejected runs were coded: 9 generator. | RQ4 |
-| RQ5: changes of the records | not done | No change of the records was made after the runs. | RQ5 |
+| RQ5: changes of the records | look at this | In 4 of 4 changes the tool named the expected units as stale. 3 of 5 regenerated candidates were accepted. The part needs a look because 2 rebuilds were rejected. | RQ5 |
 | Controls | clear | 7 of 7 controls behave as expected. | RQ3 |
 | Unit tests of the project | clear | 12 of 12 accepted runs pass the unit tests of the project, 0 fail them. Unit tests never affect acceptance. | RQ3 |
 | Reproduction | clear | 21 of 21 verdicts were reproduced, 0 differ, 0 were not scored again. | RQ3 |
@@ -362,10 +362,10 @@ A change is made on the records after the runs. `babregen stale` then names the 
 
 | change | expected stale | named stale | changed nodes | regenerated | as expected |
 |:--|:--|:--|:--|:--|:--|
-| 1-outside | none | - | - | - | not done |
-| 2-unit | recombination | - | - | - | not done |
-| 3-contract | recombination, update | - | - | - | not done |
-| 4-shared | recombination, update | - | - | - | not done |
+| 1-outside | none | none | none | none | yes |
+| 2-unit | recombination | recombination | `evaluation:tests/test_regen_eval_recombination.py (changed)`, `intent:cmaregen.recombination#REC-5 (added)` | recombination accepted | yes |
+| 3-contract | recombination, update | recombination, update | `contract:cmaregen.recombination (changed)`, `dependency:cmaregen.recombination (changed)`, `module:src/cmaregen/recombination.py (changed)` | recombination accepted, update rejected | yes |
+| 4-shared | recombination, update | recombination, update | `conventions (changed)` | recombination accepted, update rejected | yes |
 
 ## The archive
 
@@ -402,7 +402,7 @@ No difference was found.
 | reproduction | 21 | 2026-12-24T09:42:30Z | 2026-12-24T09:42:48Z |
 | rating of the gate | 3 | 2026-12-24T09:57:07Z | 2026-12-24T09:59:07Z |
 | rating of the coding | 2 | 2026-12-24T10:33:50Z | 2026-12-24T10:39:24Z |
-| changes | 0 | - | - |
+| changes | 5 | 2026-12-24T10:42:06Z | 2026-12-24T10:50:10Z |
 
 For a rating, the records are the answers, and the columns give the earliest and the latest time of a saved answer. The stages are in the order that the report expects: the controls and the canary before the first run, the runs before the reproduction, and the reproduction before the first rating of the gate.
 
@@ -423,7 +423,13 @@ For a rating, the records are the answers, and the columns give the earliest and
 | context length | `65536` |
 | first and last time of a run | 2026-12-24T09:04:55Z to 2026-12-24T09:40:52Z |
 
-0 files outside `regen/runs/study` changed between the base commit `86a5f49f7274` and HEAD. This is a fact of the repository. The report does not know whether the protocol record allows the change.
+5 files outside `regen/runs/study` changed between the base commit `86a5f49f7274` and HEAD. 5 of them changed with a change after the runs (RQ5), in the commits between the last commit of the study directory before the change and the commit of its `stale.json` in `regen/runs/study/change/`. The list names the change. No other file changed.
+
+- regen/architecture.toml (change `4-shared`)
+- regen/evidence/2026-12-22-recombination-rec-1.toml (change `1-outside`)
+- [regen/units/recombination.toml](../../../regen/units/recombination.toml) (change `2-unit`)
+- [src/cmaregen/recombination.py](../../../src/cmaregen/recombination.py) (change `3-contract`)
+- [tests/test_regen_eval_recombination.py](../../../tests/test_regen_eval_recombination.py) (change `2-unit`)
 
 ## Appendix: tables for each run
 
