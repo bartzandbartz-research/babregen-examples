@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report of the study regen/runs/study-2</title>
+<style>
+body { font: 15px/1.5 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+       color: #111; background: #fff; max-width: 60rem; margin: 2rem auto; padding: 0 1rem; }
+h1 { font-size: 1.5rem; } h2 { font-size: 1.15rem; margin-top: 2.2rem;
+       border-bottom: 1px solid #999; padding-bottom: .2rem; }
+h3 { font-size: 1rem; margin-top: 1.6rem; }
+table { border-collapse: collapse; margin: .8rem 0; font-size: .9rem; }
+th, td { border: 1px solid #999; padding: .25rem .55rem; text-align: left;
+       vertical-align: top; }
+th { background: #eee; }
+code { font: .88em ui-monospace, Menlo, Consolas, monospace; background: #f2f2f2;
+       padding: 0 .2em; }
+figure { margin: 1rem 0; } figcaption { font-size: .88rem; color: #333; }
+svg { max-width: 100%; height: auto; border: 1px solid #ccc; }
+nav ol { columns: 2; font-size: .9rem; padding-left: 1.4rem; margin: .6rem 0 0; }
+details { margin: .8rem 0; } summary { cursor: pointer; font-weight: 600; }
+svg.mark { border: 0; vertical-align: -1px; } td.status { white-space: nowrap; }
+@media print { details > * { display: block; } nav { display: none; } }
+.model { border-left: 4px solid #666; padding-left: 1rem; }
+.note { font-size: .9rem; color: #333; }
+</style>
+</head>
+<body>
+<h1>Report of the study <code>regen/runs/study-2</code></h1>
+<nav aria-label="Sections"><ol>
+<li><a href="#s1">Summary</a></li>
+<li><a href="#s2">Comparison with the study before</a></li>
+<li><a href="#s3">Recommendations</a></li>
+<li><a href="#s4">Limits</a></li>
+<li><a href="#s5">RQ1: Drafts of the unit records</a></li>
+<li><a href="#s6">RQ2: Mutation analysis and gate</a></li>
+<li><a href="#s7">RQ3: Controls, runs and reproduction</a></li>
+<li><a href="#s8">RQ4: Coding of the rejected runs</a></li>
+<li><a href="#s9">RQ5: Changes and regeneration</a></li>
+<li><a href="#s10">The archive</a></li>
+<li><a href="#s11">Appendix: tables for each run</a></li>
+</ol></nav>
+<h2 id="s1">Summary</h2>
+<p>16 of 21 completed runs were accepted. 3 parts need a look: RQ2: strength of the evaluations, RQ3: regeneration, and RQ4: rejected runs. 1 part is not done: RQ5: changes of the records. The report gives 10 recommendations, 7 of them with the priority high, which is the highest that occurs.</p>
+<h3>What needs a decision</h3>
+<table>
+<tr><th>no.</th><th>priority</th><th>finding</th><th>where</th><th>what to do</th></tr>
+<tr><td><a href="#rec-R1">R1</a></td><td>high</td><td>Rating of 2 mutants of cmaregen.update needs a second look</td><td><a href="gate/">regen/runs/study-2/gate</a></td><td>A second rating</td></tr>
+<tr><td><a href="#rec-R2">R2</a></td><td>high</td><td>Verdict gap for 12 mutants of cmaregen.update</td><td><a href="../../../regen/units/update.toml">regen/units/update.toml</a>, <a href="../../../tests/test_regen_eval_update.py">tests/test_regen_eval_update.py</a></td><td>Add a durable evaluation for the promise</td></tr>
+<tr><td><a href="#rec-R3">R3–R5</a></td><td>high</td><td>3 evaluations of cmaregen.update fail in the first scored candidates: <a href="../../../tests/test_regen_eval_update.py#L240"><code>test_several_steps_reach_the_reference_state</code></a>, <a href="../../../tests/test_regen_eval_update.py#L221"><code>test_a_very_long_step_stalls_the_path_of_the_covariance_matrix</code></a>, <a href="../../../tests/test_regen_eval_update.py#L194"><code>test_the_first_step_from_the_identity_follows_the_formulas</code></a></td><td><a href="../../../regen/units/update.toml">regen/units/update.toml</a>, <a href="../../../tests/test_regen_eval_update.py">tests/test_regen_eval_update.py</a>, the docstring in <a href="../../../src/cmaregen/update.py">src/cmaregen/update.py</a></td><td>Keep the records and plan one repair, or state the case there</td></tr>
+<tr><td><a href="#rec-R8">R8</a></td><td>high</td><td>Category generator for 5 rejected runs of cmaregen.update</td><td>the options of <code>babregen run</code> in the protocol record</td><td>Nothing in the records</td></tr>
+<tr><td><a href="#rec-R9">R9</a></td><td>high</td><td>6 of 37 attempts gave no candidate</td><td>the options of <code>babregen run</code> in the protocol record; <code>sessions.jsonl</code> of the runs</td><td>Set the options of the next protocol record</td></tr>
+</table>
+<p>The section Recommendations gives the evidence and the check of each.</p>
+<table>
+<tr><th>part</th><th>status</th><th>finding</th><th>details in</th></tr>
+<tr><td>RQ1: drafts of the records</td><td class="status"><svg class="mark" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="#3a3a3a"/></svg> clear</td><td>The tool drafts 0 of 11 intent items and 90 of 234 lines of the 2 unit records. The rest is left to the maintainer.</td><td>RQ1</td></tr>
+<tr><td>RQ2: strength of the evaluations</td><td class="status"><svg class="mark" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 L11 11 L1 11 Z" fill="#ffffff" stroke="#000000"/></svg> look at this</td><td>The evaluations kill 92 of 106 mutants. 14 mutants survive: 12 gap, 2 equivalent. 1 of 1 planted proposals were followed.</td><td>RQ2</td></tr>
+<tr><td>RQ3: regeneration</td><td class="status"><svg class="mark" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 L11 11 L1 11 Z" fill="#ffffff" stroke="#000000"/></svg> look at this</td><td>16 of 21 completed runs were accepted, 11 at the first attempt and 5 after a repair. 5 runs were rejected.</td><td>RQ3</td></tr>
+<tr><td>RQ4: rejected runs</td><td class="status"><svg class="mark" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 L11 11 L1 11 Z" fill="#ffffff" stroke="#000000"/></svg> look at this</td><td>5 rejected runs were coded: 5 generator.</td><td>RQ4</td></tr>
+<tr><td>RQ5: changes of the records</td><td class="status"><svg class="mark" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="#ffffff" stroke="#000000"/></svg> not done</td><td>No change of the records was made after the runs.</td><td>RQ5</td></tr>
+<tr><td>Controls</td><td class="status"><svg class="mark" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="#3a3a3a"/></svg> clear</td><td>7 of 7 controls behave as expected.</td><td>RQ3</td></tr>
+<tr><td>Unit tests of the project</td><td class="status"><svg class="mark" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="#3a3a3a"/></svg> clear</td><td>16 of 16 accepted runs pass the unit tests of the project, 0 fail them. Unit tests never affect acceptance.</td><td>RQ3</td></tr>
+<tr><td>Reproduction</td><td class="status"><svg class="mark" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="#3a3a3a"/></svg> clear</td><td>21 of 21 verdicts were reproduced, 0 differ, 0 were not scored again.</td><td>RQ3</td></tr>
+<tr><td>Integrity of the archive</td><td class="status"><svg class="mark" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="#3a3a3a"/></svg> clear</td><td>268 of 268 comparisons of hashes and values agree, 0 differ.</td><td>The archive</td></tr>
+<tr><td>Deviations from the protocol</td><td class="status"><svg class="mark" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="#3a3a3a"/></svg> clear</td><td>The files show 0 deviations. A person recorded 0.</td><td>The archive</td></tr>
+</table>
+<p><code>clear</code> says that the part is done and that no rule of this report asks for a look. <code>look at this</code> says that a count of the part is not the one that a study without findings shows. <code>not done</code> says that the files of the part are missing. Every sentence of this summary comes from a fixed rule on the files, and no model wrote it.</p>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="164pt" viewBox="0 0 480 164" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>Runs by unit and seed</title>
+<rect width="480" height="164" fill="#ffffff"/>
+<text x="240" y="18" font-size="12" text-anchor="middle" fill="#000000">Runs by unit and seed</text>
+<text x="64.52" y="60" font-size="9" text-anchor="end" fill="#000000">recombination</text>
+<rect x="76.02" y="42.5" width="13" height="13" fill="#3a3a3a" stroke="#000000" stroke-width="0.6"/>
+<rect x="76.02" y="58.5" width="13" height="13" fill="#3a3a3a" stroke="#000000" stroke-width="0.6"/>
+<rect x="96.02" y="50.5" width="13" height="13" fill="#3a3a3a" stroke="#000000" stroke-width="0.6"/>
+<rect x="116.02" y="50.5" width="13" height="13" fill="#3a3a3a" stroke="#000000" stroke-width="0.6"/>
+<rect x="136.02" y="50.5" width="13" height="13" fill="#3a3a3a" stroke="#000000" stroke-width="0.6"/>
+<rect x="156.02" y="50.5" width="13" height="13" fill="#bdbdbd" stroke="#000000" stroke-width="0.6"/>
+<rect x="176.02" y="50.5" width="13" height="13" fill="#3a3a3a" stroke="#000000" stroke-width="0.6"/>
+<rect x="196.02" y="50.5" width="13" height="13" fill="#3a3a3a" stroke="#000000" stroke-width="0.6"/>
+<rect x="216.02" y="50.5" width="13" height="13" fill="#bdbdbd" stroke="#000000" stroke-width="0.6"/>
+<rect x="236.02" y="50.5" width="13" height="13" fill="#3a3a3a" stroke="#000000" stroke-width="0.6"/>
+<rect x="256.02" y="50.5" width="13" height="13" fill="#3a3a3a" stroke="#000000" stroke-width="0.6"/>
+<text x="64.52" y="90" font-size="9" text-anchor="end" fill="#000000">update</text>
+<rect x="76.02" y="80.5" width="13" height="13" fill="#ffffff" stroke="#000000" stroke-width="0.6"/>
+<line x1="76.02" y1="80.5" x2="89.02" y2="93.5" stroke="#000000" stroke-width="0.6"/>
+<line x1="76.02" y1="93.5" x2="89.02" y2="80.5" stroke="#000000" stroke-width="0.6"/>
+<rect x="96.02" y="80.5" width="13" height="13" fill="#bdbdbd" stroke="#000000" stroke-width="0.6"/>
+<rect x="116.02" y="80.5" width="13" height="13" fill="#ffffff" stroke="#000000" stroke-width="0.6"/>
+<line x1="116.02" y1="80.5" x2="129.02" y2="93.5" stroke="#000000" stroke-width="0.6"/>
+<line x1="116.02" y1="93.5" x2="129.02" y2="80.5" stroke="#000000" stroke-width="0.6"/>
+<rect x="136.02" y="80.5" width="13" height="13" fill="#ffffff" stroke="#000000" stroke-width="0.6"/>
+<line x1="136.02" y1="80.5" x2="149.02" y2="93.5" stroke="#000000" stroke-width="0.6"/>
+<line x1="136.02" y1="93.5" x2="149.02" y2="80.5" stroke="#000000" stroke-width="0.6"/>
+<rect x="156.02" y="80.5" width="13" height="13" fill="#bdbdbd" stroke="#000000" stroke-width="0.6"/>
+<rect x="176.02" y="80.5" width="13" height="13" fill="#bdbdbd" stroke="#000000" stroke-width="0.6"/>
+<rect x="196.02" y="80.5" width="13" height="13" fill="#ffffff" stroke="#000000" stroke-width="0.6"/>
+<line x1="196.02" y1="80.5" x2="209.02" y2="93.5" stroke="#000000" stroke-width="0.6"/>
+<line x1="196.02" y1="93.5" x2="209.02" y2="80.5" stroke="#000000" stroke-width="0.6"/>
+<rect x="216.02" y="80.5" width="13" height="13" fill="#3a3a3a" stroke="#000000" stroke-width="0.6"/>
+<rect x="236.02" y="80.5" width="13" height="13" fill="#3a3a3a" stroke="#000000" stroke-width="0.6"/>
+<rect x="256.02" y="80.5" width="13" height="13" fill="#ffffff" stroke="#000000" stroke-width="0.6"/>
+<line x1="256.02" y1="80.5" x2="269.02" y2="93.5" stroke="#000000" stroke-width="0.6"/>
+<line x1="256.02" y1="93.5" x2="269.02" y2="80.5" stroke="#000000" stroke-width="0.6"/>
+<line x1="72.52" y1="100" x2="272.52" y2="100" stroke="#000000" stroke-width="0.6"/>
+<text x="82.52" y="112" font-size="8" text-anchor="middle" fill="#000000">1</text>
+<text x="102.52" y="112" font-size="8" text-anchor="middle" fill="#000000">2</text>
+<text x="122.52" y="112" font-size="8" text-anchor="middle" fill="#000000">3</text>
+<text x="142.52" y="112" font-size="8" text-anchor="middle" fill="#000000">4</text>
+<text x="162.52" y="112" font-size="8" text-anchor="middle" fill="#000000">5</text>
+<text x="182.52" y="112" font-size="8" text-anchor="middle" fill="#000000">6</text>
+<text x="202.52" y="112" font-size="8" text-anchor="middle" fill="#000000">7</text>
+<text x="222.52" y="112" font-size="8" text-anchor="middle" fill="#000000">8</text>
+<text x="242.52" y="112" font-size="8" text-anchor="middle" fill="#000000">9</text>
+<text x="262.52" y="112" font-size="8" text-anchor="middle" fill="#000000">10</text>
+<text x="172.52" y="128" font-size="10" text-anchor="middle" fill="#000000">seed</text>
+<rect x="72.52" y="142" width="10" height="10" fill="#3a3a3a" stroke="#000000" stroke-width="0.6"/>
+<text x="86.52" y="150.5" font-size="9" text-anchor="start" fill="#000000">accepted at the first attempt</text>
+<rect x="213.58" y="142" width="10" height="10" fill="#bdbdbd" stroke="#000000" stroke-width="0.6"/>
+<text x="227.58" y="150.5" font-size="9" text-anchor="start" fill="#000000">accepted after a repair</text>
+<rect x="333.62" y="142" width="10" height="10" fill="#ffffff" stroke="#000000" stroke-width="0.6"/>
+<line x1="333.62" y1="142" x2="343.62" y2="152" stroke="#000000" stroke-width="0.6"/>
+<line x1="333.62" y1="152" x2="343.62" y2="142" stroke="#000000" stroke-width="0.6"/>
+<text x="347.62" y="150.5" font-size="9" text-anchor="start" fill="#000000">rejected</text>
+</svg>
+<figcaption>One mark for each run, by unit and seed. A seed with two marks was run twice. An accepted run whose module fails the unit tests of the project has a mark of its own.</figcaption>
+</figure>
+<h2 id="s2">Comparison with the study before</h2>
+<p>The plan says that this study follows <code>regen/runs/study</code>, after the suggestions of <code>regen/runs/study-improve</code> were applied. The two studies differ in their seeds and in what was applied between them, so a difference of the counts is described and not tested.</p>
+<table>
+<tr><th>unit</th><th>count</th><th><code>regen/runs/study</code></th><th><code>regen/runs/study-2</code></th></tr>
+<tr><td>cmaregen.recombination</td><td>accepted runs</td><td>11 of 11</td><td>11 of 11</td></tr>
+<tr><td>cmaregen.recombination</td><td>mutants killed</td><td>9 of 9</td><td>9 of 9</td></tr>
+<tr><td>cmaregen.recombination</td><td>survivors</td><td>0</td><td>0</td></tr>
+<tr><td>cmaregen.recombination</td><td>survivors of the study before that survive again</td><td>-</td><td>0</td></tr>
+<tr><td>cmaregen.update</td><td>accepted runs</td><td>1 of 10</td><td>5 of 10</td></tr>
+<tr><td>cmaregen.update</td><td>mutants killed</td><td>83 of 97</td><td>83 of 97</td></tr>
+<tr><td>cmaregen.update</td><td>survivors</td><td>14</td><td>14</td></tr>
+<tr><td>cmaregen.update</td><td>survivors of the study before that survive again</td><td>-</td><td>14</td></tr>
+</table>
+<p>Sentences of the records that came from accepted suggestions: I2 for <a href="../../../regen/units/update.toml#L78">UPD-5</a> of cmaregen.update in <a href="../../../regen/units/update.toml"><code>regen/units/update.toml</code></a>; I3 for <a href="../../../regen/units/update.toml#L56">UPD-4</a> of cmaregen.update in <a href="../../../regen/units/update.toml"><code>regen/units/update.toml</code></a>. The check of a sentence finds a copied line of the module and cannot find a paraphrase, and the cause of the failures that a sentence is meant for is not known. The accepted runs of this study are counted with this limit.</p>
+<h2 id="s3">Recommendations</h2>
+<p>Each recommendation comes from a fixed rule and names the finding it rests on, with counts from the files. The priority is a rule too: high if the finding puts a verdict of this study in doubt, stands behind a rejected run or names a promise that no evaluation guards; medium if a step of the study is left or the finding costs attempts without a rejected run; low if nothing is required. The tool acts on none of them: every change is a decision of the maintainer. A change of the records or of the generator is tested by a new study under a new protocol record, and the runs of this study stay as they are.</p>
+<table>
+<tr><th>no.</th><th>priority</th><th>where a change is due</th><th>files or command</th></tr>
+<tr><td><a href="#rec-R1">R1</a></td><td>high</td><td>study</td><td><a href="gate/">regen/runs/study-2/gate</a></td></tr>
+<tr><td><a href="#rec-R2">R2</a></td><td>high</td><td>specification</td><td><a href="../../../regen/units/update.toml">regen/units/update.toml</a>, <a href="../../../tests/test_regen_eval_update.py">tests/test_regen_eval_update.py</a></td></tr>
+<tr><td><a href="#rec-R3">R3–R5</a></td><td>high</td><td>specification</td><td><a href="../../../regen/units/update.toml">regen/units/update.toml</a>, <a href="../../../tests/test_regen_eval_update.py">tests/test_regen_eval_update.py</a>, the docstring in <a href="../../../src/cmaregen/update.py">src/cmaregen/update.py</a></td></tr>
+<tr><td><a href="#rec-R8">R8</a></td><td>high</td><td>generator</td><td>the options of <code>babregen run</code> in the protocol record</td></tr>
+<tr><td><a href="#rec-R9">R9</a></td><td>high</td><td>generator</td><td>the options of <code>babregen run</code> in the protocol record; <code>sessions.jsonl</code> of the runs</td></tr>
+<tr><td><a href="#rec-R6">R6</a></td><td>low</td><td>specification</td><td><a href="recombination-seed1-again-try1/report.md">regen/runs/study-2/recombination-seed1-again-try1/report.md</a>, <a href="recombination-seed5-try1/report.md">regen/runs/study-2/recombination-seed5-try1/report.md</a>, <a href="recombination-seed10-try1/report.md">regen/runs/study-2/recombination-seed10-try1/report.md</a>, <a href="../../../regen/units/recombination.toml">regen/units/recombination.toml</a></td></tr>
+<tr><td><a href="#rec-R7">R7</a></td><td>low</td><td>specification</td><td><a href="update-seed1-try1/report.md">regen/runs/study-2/update-seed1-try1/report.md</a>, <a href="update-seed2-try1/report.md">regen/runs/study-2/update-seed2-try1/report.md</a>, <a href="update-seed9-try1/report.md">regen/runs/study-2/update-seed9-try1/report.md</a>, <a href="../../../regen/units/update.toml">regen/units/update.toml</a></td></tr>
+<tr><td><a href="#rec-R10">R10</a></td><td>low</td><td>code</td><td><a href="../../../src/cmaregen/update.py">src/cmaregen/update.py</a></td></tr>
+</table>
+<p>The table lists the recommendations by priority, the parts below by place.</p>
+<h3>Study: the steps that are left</h3>
+<p><a id="rec-R1"></a>R1, priority high: the rating of 2 mutants of cmaregen.update (<a href="#mut-cmaregen.update-M002">M002</a>, <a href="#mut-cmaregen.update-M003">M003</a>) is the verdict of a planted proposal: the rating stands, and it cannot be told from the rater&#x27;s own opinion.</p>
+<ul>
+<li>Evidence: <a href="#mut-cmaregen.update-M002">M002</a>: the page showed a proposal for equivalent, the honest proposal is gap, the rating is equivalent.</li>
+<li>Evidence: <a href="#mut-cmaregen.update-M003">M003</a>: the page showed a proposal for equivalent, the honest proposal is gap, the rating is equivalent.</li>
+<li>What to do: Rate this mutant again with the honest proposal, and compare the two ratings.</li>
+<li>Files or command: <a href="gate/">regen/runs/study-2/gate</a></li>
+</ul>
+<h3>Specification: the records and the durable evaluations</h3>
+<p><a id="rec-R2"></a>R2, priority high: verdict gap for 12 mutants of cmaregen.update (12 mutants, listed below): a promise is not guarded, and an accepted rebuild may break it.</p>
+<details>
+<summary>The 12 mutants</summary><p><a href="#mut-cmaregen.update-M019">M019</a>, <a href="#mut-cmaregen.update-M036">M036</a>, <a href="#mut-cmaregen.update-M037">M037</a>, <a href="#mut-cmaregen.update-M040">M040</a>, <a href="#mut-cmaregen.update-M042">M042</a>, <a href="#mut-cmaregen.update-M043">M043</a>, <a href="#mut-cmaregen.update-M044">M044</a>, <a href="#mut-cmaregen.update-M047">M047</a>, <a href="#mut-cmaregen.update-M048">M048</a>, <a href="#mut-cmaregen.update-M049">M049</a>, <a href="#mut-cmaregen.update-M050">M050</a>, <a href="#mut-cmaregen.update-M051">M051</a></p>
+</details>
+<ul>
+<li>Evidence: <a href="#mut-cmaregen.update-M019">M019</a>, line 141: <code>raise ValueError(f&#x27;parameters for dimension {p.dimension}, state of...</code> becomes <code>pass</code>. Reason of the rater: error should be raised.</li>
+<li>Evidence: <a href="#mut-cmaregen.update-M036">M036</a>, line 159: <code>1 - (1 - p.cs) ** (2 * evaluations / p.popsize)</code> becomes <code>1 + (1 - p.cs) ** (2 * evaluations / p.popsize)</code>. Reason of the rater: affects the results.</li>
+<li>Evidence: <a href="#mut-cmaregen.update-M037">M037</a>, line 159: <code>1</code> becomes <code>2</code>. Reason of the rater: affects the results.</li>
+<li>Evidence: <a href="#mut-cmaregen.update-M040">M040</a>, line 159: <code>2 * evaluations / p.popsize</code> becomes <code>2 * evaluations * p.popsize</code>. Reason of the rater: affects the results.</li>
+<li>Evidence: <a href="#mut-cmaregen.update-M042">M042</a>, line 159: <code>2</code> becomes <code>3</code>. Reason of the rater: affects the results.</li>
+<li>Evidence: <a href="#mut-cmaregen.update-M043">M043</a>, line 160: <code>square / n / correction &lt; 2 + 4 / (n + 1)</code> becomes <code>square / n / correction &lt;= 2 + 4 / (n + 1)</code>. Reason of the rater: affects the results.</li>
+<li>Evidence: <a href="#mut-cmaregen.update-M044">M044</a>, line 160: <code>square / n / correction</code> becomes <code>square / n * correction</code>. Reason of the rater: affects the results.</li>
+<li>Evidence: <a href="#mut-cmaregen.update-M047">M047</a>, line 160: <code>2</code> becomes <code>3</code>. Reason of the rater: affects the results.</li>
+<li>Evidence: <a href="#mut-cmaregen.update-M048">M048</a>, line 160: <code>4 / (n + 1)</code> becomes <code>4 * (n + 1)</code>. Reason of the rater: affects the results.</li>
+<li>Evidence: <a href="#mut-cmaregen.update-M049">M049</a>, line 160: <code>4</code> becomes <code>5</code>. Reason of the rater: affects the results.</li>
+<li>Evidence: <a href="#mut-cmaregen.update-M050">M050</a>, line 160: <code>n + 1</code> becomes <code>n - 1</code>. Reason of the rater: affects the results.</li>
+<li>Evidence: <a href="#mut-cmaregen.update-M051">M051</a>, line 160: <code>1</code> becomes <code>2</code>. Reason of the rater: affects the results.</li>
+<li>What to do: Add a durable evaluation for the promise, then run <code>babregen mutate</code> again. Each mutant is a test case: an evaluation that fails with the changed line and passes with the original guards the promise.</li>
+<li>How to check: <code>babregen mutate cmaregen.update</code> again: <a href="#mut-cmaregen.update-M019">M019</a>, <a href="#mut-cmaregen.update-M036">M036</a>, <a href="#mut-cmaregen.update-M037">M037</a>, <a href="#mut-cmaregen.update-M040">M040</a>, <a href="#mut-cmaregen.update-M042">M042</a>, <a href="#mut-cmaregen.update-M043">M043</a>, <a href="#mut-cmaregen.update-M044">M044</a>, <a href="#mut-cmaregen.update-M047">M047</a>, <a href="#mut-cmaregen.update-M048">M048</a>, <a href="#mut-cmaregen.update-M049">M049</a>, <a href="#mut-cmaregen.update-M050">M050</a>, <a href="#mut-cmaregen.update-M051">M051</a> are killed.</li>
+<li>Files or command: <a href="../../../regen/units/update.toml">regen/units/update.toml</a>, <a href="../../../tests/test_regen_eval_update.py">tests/test_regen_eval_update.py</a></li>
+</ul>
+<p><a id="rec-R3"></a><a id="rec-R4"></a><a id="rec-R5"></a>R3–R5, priority high: 3 evaluations of cmaregen.update fail in the first scored candidates, and one repair answers them.</p>
+<ul>
+<li>R3: the evaluation <a href="../../../tests/test_regen_eval_update.py#L240"><code>test_several_steps_reach_the_reference_state</code></a> fails in the first scored candidate of 6 of 10 runs of cmaregen.update: 1 of these runs were accepted after a repair, 5 were rejected (5 runs, listed below).</li>
+<li>R4: the evaluation <a href="../../../tests/test_regen_eval_update.py#L221"><code>test_a_very_long_step_stalls_the_path_of_the_covariance_matrix</code></a> fails in the first scored candidate of 5 of 10 runs of cmaregen.update: 1 of these runs were accepted after a repair, 4 were rejected (<a href="update-seed1-try1/">update-seed1-try1</a>, <a href="update-seed3-try1/">update-seed3-try1</a>, <a href="update-seed4-try1/">update-seed4-try1</a>, <a href="update-seed10-try1/">update-seed10-try1</a>).</li>
+<li>R5: the evaluation <a href="../../../tests/test_regen_eval_update.py#L194"><code>test_the_first_step_from_the_identity_follows_the_formulas</code></a> fails in the first scored candidate of 5 of 10 runs of cmaregen.update: 1 of these runs were accepted after a repair, 4 were rejected (<a href="update-seed1-try1/">update-seed1-try1</a>, <a href="update-seed3-try1/">update-seed3-try1</a>, <a href="update-seed4-try1/">update-seed4-try1</a>, <a href="update-seed10-try1/">update-seed10-try1</a>).</li>
+</ul>
+<details>
+<summary>The 5 runs</summary><p><a href="update-seed1-try1/">update-seed1-try1</a>, <a href="update-seed3-try1/">update-seed3-try1</a>, <a href="update-seed4-try1/">update-seed4-try1</a>, <a href="update-seed7-try1/">update-seed7-try1</a>, <a href="update-seed10-try1/">update-seed10-try1</a></p>
+</details>
+<ul>
+<li>Evidence: the repairs of the 1 repaired runs change more than three lines; one of them: diff <a href="update-seed6-try1/update-1.py"><code>regen/runs/study-2/update-seed6-try1/update-1.py</code></a> <a href="update-seed6-try1/update-2.py"><code>regen/runs/study-2/update-seed6-try1/update-2.py</code></a>.</li>
+<li>Evidence of R3: the failure, in 2 of 13 candidates that fail it: <code>+    where 0.2374607855172146 = State(mean=(0.3243550952845824, 0.1440158524917839), sigma=0.2374607855172146, covariance=((0.5125198410569696, 0.0712...th_sigma=(-1.3204405900871716, 0.05478416883415094), path_c=(-0.9386913162551419, 0.16</code> (<a href="../../../tests/test_regen_eval_update.py">tests/test_regen_eval_update.py</a>).</li>
+<li>Evidence of R3: intent item <a href="../../../regen/units/update.toml#L78">UPD-5</a> names this evaluation (unit record of the base commit): After four to six steps in 2, 3 and 5 dimensions from fixed points, every field of the state equals the state of purecma within 1e-9. Every step must leave a positive step size and a covariance matrix that is symmetric with strictly positive eigenvalues, because the next step divides by both.</li>
+<li>Evidence of R3: other evaluations that a scored candidate of the unit fails: <a href="../../../tests/test_regen_eval_update.py#L170"><code>test_a_state_cannot_be_changed_and_tell_returns_a_new_one</code></a> (5), <a href="../../../tests/test_regen_eval_update.py#L184"><code>test_a_step_counts_the_evaluations_and_moves_the_mean_to_the_best_points</code></a> (5), <a href="../../../tests/test_regen_eval_update.py#L221"><code>test_a_very_long_step_stalls_the_path_of_the_covariance_matrix</code></a> (9), <a href="../../../tests/test_regen_eval_update.py#L255"><code>test_the_covariance_matrix_stays_symmetric_and_positive_definite</code></a> (5), <a href="../../../tests/test_regen_eval_update.py#L194"><code>test_the_first_step_from_the_identity_follows_the_formulas</code></a> (9).</li>
+<li>Evidence of R3: the coding gave 5 of the rejected runs the category generator: the records say it.</li>
+<li>Evidence of R3: the gap reports of 10 of 10 runs of the unit name <a href="../../../regen/units/update.toml#L78">UPD-5</a> (a statement of the generator, no finding).</li>
+<li>Evidence of R4: the failure, in 3 of 9 candidates that fail it: <code>+  where False = close(105.46226134140777, 534.5711183631663)</code> (<a href="../../../tests/test_regen_eval_update.py">tests/test_regen_eval_update.py</a>).</li>
+<li>Evidence of R4: intent item <a href="../../../regen/units/update.toml#L56">UPD-4</a> names this evaluation (unit record of the base commit): The first step from the identity follows the formulas of the docstring: both paths are the same move of the mean times their own factor, the step size changes by the exponential of the damped length of the path, and the covariance matrix is the old one scaled by one minus both learning rates, plus the outer product of the new path of the covariance matrix, plus the weighted sum over the mu best points of the step measured from the mean before the step and divided by the square of the step size before the step. A very long step sets <code>hsig</code> to 0: the path of the covariance matrix stays zero, the rank-one term is corrected, and the step size grows by the factor <code>e</code> at most.</li>
+<li>Evidence of R4: other evaluations that a scored candidate of the unit fails: <a href="../../../tests/test_regen_eval_update.py#L170"><code>test_a_state_cannot_be_changed_and_tell_returns_a_new_one</code></a> (5), <a href="../../../tests/test_regen_eval_update.py#L184"><code>test_a_step_counts_the_evaluations_and_moves_the_mean_to_the_best_points</code></a> (5), <a href="../../../tests/test_regen_eval_update.py#L240"><code>test_several_steps_reach_the_reference_state</code></a> (13), <a href="../../../tests/test_regen_eval_update.py#L255"><code>test_the_covariance_matrix_stays_symmetric_and_positive_definite</code></a> (5), <a href="../../../tests/test_regen_eval_update.py#L194"><code>test_the_first_step_from_the_identity_follows_the_formulas</code></a> (9).</li>
+<li>Evidence of R4: the coding gave 4 of the rejected runs the category generator: the records say it.</li>
+<li>Evidence of R4: the gap reports of 10 of 10 runs of the unit name <a href="../../../regen/units/update.toml#L56">UPD-4</a> (a statement of the generator, no finding).</li>
+<li>Evidence of R5: the failure, in 3 of 9 candidates that fail it: <code>+  where False = close(1.3615392396729167, 1.4044501253750925)</code> (<a href="../../../tests/test_regen_eval_update.py">tests/test_regen_eval_update.py</a>).</li>
+<li>Evidence of R5: intent item <a href="../../../regen/units/update.toml#L56">UPD-4</a> names this evaluation (unit record of the base commit): The first step from the identity follows the formulas of the docstring: both paths are the same move of the mean times their own factor, the step size changes by the exponential of the damped length of the path, and the covariance matrix is the old one scaled by one minus both learning rates, plus the outer product of the new path of the covariance matrix, plus the weighted sum over the mu best points of the step measured from the mean before the step and divided by the square of the step size before the step. A very long step sets <code>hsig</code> to 0: the path of the covariance matrix stays zero, the rank-one term is corrected, and the step size grows by the factor <code>e</code> at most.</li>
+<li>Evidence of R5: other evaluations that a scored candidate of the unit fails: <a href="../../../tests/test_regen_eval_update.py#L170"><code>test_a_state_cannot_be_changed_and_tell_returns_a_new_one</code></a> (5), <a href="../../../tests/test_regen_eval_update.py#L184"><code>test_a_step_counts_the_evaluations_and_moves_the_mean_to_the_best_points</code></a> (5), <a href="../../../tests/test_regen_eval_update.py#L221"><code>test_a_very_long_step_stalls_the_path_of_the_covariance_matrix</code></a> (9), <a href="../../../tests/test_regen_eval_update.py#L240"><code>test_several_steps_reach_the_reference_state</code></a> (13), <a href="../../../tests/test_regen_eval_update.py#L255"><code>test_the_covariance_matrix_stays_symmetric_and_positive_definite</code></a> (5).</li>
+<li>Evidence of R5: the coding gave 4 of the rejected runs the category generator: the records say it.</li>
+<li>Evidence of R5: the gap reports of 10 of 10 runs of the unit name <a href="../../../regen/units/update.toml#L56">UPD-4</a> (a statement of the generator, no finding).</li>
+<li>What to do: The finding is a cost: each of these runs spends an attempt on the repair, and a run is rejected when the repair gives no better candidate. There are two ways. (1) Keep the records and plan the attempts of the protocol for one repair in every run. (2) State the case more directly where the generator reads it: compare the invariants of the intent items that name the evaluation, the docstring of the public name and the evaluation, and add what the repairs add, as a sentence on the case or as a refused call in the Examples block of the docstring. The coding says that the records state the promise, so the records hold no error, and way (2) is a trial. Keep the evaluation as it is: it is the one that tells the candidates of this study apart.</li>
+<li>How to check: <code>babregen check</code> reports PROV08 after a change of the intent or the contract, until the unit is run again. Run the unit with new seeds and compare the count with 6 of 10 first candidates here; new runs belong to a new protocol record; the runs of this study stay as they are.</li>
+<li>How to check: <code>babregen check</code> reports PROV08 after a change of the intent or the contract, until the unit is run again. Run the unit with new seeds and compare the count with 5 of 10 first candidates here; new runs belong to a new protocol record; the runs of this study stay as they are.</li>
+<li>Files or command: <a href="../../../regen/units/update.toml">regen/units/update.toml</a>, <a href="../../../tests/test_regen_eval_update.py">tests/test_regen_eval_update.py</a>, the docstring in <a href="../../../src/cmaregen/update.py">src/cmaregen/update.py</a></li>
+</ul>
+<p><a id="rec-R6"></a>R6, priority low: the gap reports of 11 runs of cmaregen.recombination name the intent items <a href="../../../regen/units/recombination.toml#L30">REC-2</a> (11 reports), <a href="../../../regen/units/recombination.toml#L68">REC-4</a> (11 reports), <a href="../../../regen/units/recombination.toml#L96">REC-5</a> (11 reports), <a href="../../../regen/units/recombination.toml#L12">REC-1</a> (10 reports), <a href="../../../regen/units/recombination.toml#L48">REC-3</a> (7 reports).</p>
+<ul>
+<li>Evidence: a gap report is what the generator wrote about its bundle after the run: the statement of a model, no finding of the judge.</li>
+<li>What to do: Read what 3 reports say about <a href="../../../regen/units/recombination.toml#L30">REC-2</a>: <a href="recombination-seed1-again-try1/">recombination-seed1-again-try1</a>, <a href="recombination-seed5-try1/">recombination-seed5-try1</a>, <a href="recombination-seed10-try1/">recombination-seed10-try1</a>. Decide for each entry whether the bundle is silent, ambiguous or clear, and change a record only where your own reading agrees.</li>
+<li>Files or command: <a href="recombination-seed1-again-try1/report.md">regen/runs/study-2/recombination-seed1-again-try1/report.md</a>, <a href="recombination-seed5-try1/report.md">regen/runs/study-2/recombination-seed5-try1/report.md</a>, <a href="recombination-seed10-try1/report.md">regen/runs/study-2/recombination-seed10-try1/report.md</a>, <a href="../../../regen/units/recombination.toml">regen/units/recombination.toml</a></li>
+</ul>
+<p><a id="rec-R7"></a>R7, priority low: the gap reports of 10 runs of cmaregen.update name the intent items <a href="../../../regen/units/update.toml#L56">UPD-4</a> (10 reports), <a href="../../../regen/units/update.toml#L78">UPD-5</a> (10 reports), <a href="../../../regen/units/update.toml#L31">UPD-2</a> (9 reports), <a href="../../../regen/units/update.toml#L96">UPD-6</a> (8 reports), <a href="../../../regen/units/update.toml#L14">UPD-1</a> (7 reports), <a href="../../../regen/units/update.toml#L43">UPD-3</a> (5 reports).</p>
+<details>
+<summary>The 5 runs</summary><p><a href="update-seed1-try1/">update-seed1-try1</a>, <a href="update-seed3-try1/">update-seed3-try1</a>, <a href="update-seed4-try1/">update-seed4-try1</a>, <a href="update-seed7-try1/">update-seed7-try1</a>, <a href="update-seed10-try1/">update-seed10-try1</a></p>
+</details>
+<ul>
+<li>Evidence: a gap report is what the generator wrote about its bundle after the run: the statement of a model, no finding of the judge.</li>
+<li>Evidence: reports of rejected runs (5 runs, listed below).</li>
+<li>What to do: Read what 3 reports say about <a href="../../../regen/units/update.toml#L56">UPD-4</a>: <a href="update-seed1-try1/">update-seed1-try1</a>, <a href="update-seed2-try1/">update-seed2-try1</a>, <a href="update-seed9-try1/">update-seed9-try1</a>, the rejected runs first. Decide for each entry whether the bundle is silent, ambiguous or clear, and change a record only where your own reading agrees.</li>
+<li>Files or command: <a href="update-seed1-try1/report.md">regen/runs/study-2/update-seed1-try1/report.md</a>, <a href="update-seed2-try1/report.md">regen/runs/study-2/update-seed2-try1/report.md</a>, <a href="update-seed9-try1/report.md">regen/runs/study-2/update-seed9-try1/report.md</a>, <a href="../../../regen/units/update.toml">regen/units/update.toml</a></li>
+</ul>
+<h3>Generator and protocol</h3>
+<p><a id="rec-R8"></a>R8, priority high: category generator for 5 rejected runs of cmaregen.update (5 runs, listed below): the records say it.</p>
+<details>
+<summary>The 5 runs</summary><p><a href="update-seed1-try1/">update-seed1-try1</a>, <a href="update-seed10-try1/">update-seed10-try1</a>, <a href="update-seed3-try1/">update-seed3-try1</a>, <a href="update-seed4-try1/">update-seed4-try1</a>, <a href="update-seed7-try1/">update-seed7-try1</a></p>
+</details>
+<ul>
+<li>Evidence: <a href="update-seed1-try1/">update-seed1-try1</a>: attempt 1 fails <a href="../../../tests/test_regen_eval_update.py#L170"><code>test_a_state_cannot_be_changed_and_tell_returns_a_new_one</code></a>, <a href="../../../tests/test_regen_eval_update.py#L184"><code>test_a_step_counts_the_evaluations_and_moves_the_mean_to_the_best_points</code></a>, <a href="../../../tests/test_regen_eval_update.py#L194"><code>test_the_first_step_from_the_identity_follows_the_formulas</code></a>, <a href="../../../tests/test_regen_eval_update.py#L221"><code>test_a_very_long_step_stalls_the_path_of_the_covariance_matrix</code></a>, <a href="../../../tests/test_regen_eval_update.py#L240"><code>test_several_steps_reach_the_reference_state</code></a>, <a href="../../../tests/test_regen_eval_update.py#L255"><code>test_the_covariance_matrix_stays_symmetric_and_positive_definite</code></a>, attempt 2 fails <a href="../../../tests/test_regen_eval_update.py#L194"><code>test_the_first_step_from_the_identity_follows_the_formulas</code></a>, <a href="../../../tests/test_regen_eval_update.py#L221"><code>test_a_very_long_step_stalls_the_path_of_the_covariance_matrix</code></a>, <a href="../../../tests/test_regen_eval_update.py#L240"><code>test_several_steps_reach_the_reference_state</code></a>, attempt 3 fails <a href="../../../tests/test_regen_eval_update.py#L194"><code>test_the_first_step_from_the_identity_follows_the_formulas</code></a>, <a href="../../../tests/test_regen_eval_update.py#L221"><code>test_a_very_long_step_stalls_the_path_of_the_covariance_matrix</code></a>, <a href="../../../tests/test_regen_eval_update.py#L240"><code>test_several_steps_reach_the_reference_state</code></a>.</li>
+<li>Evidence: <a href="update-seed10-try1/">update-seed10-try1</a>: attempt 1 fails <a href="../../../tests/test_regen_eval_update.py#L194"><code>test_the_first_step_from_the_identity_follows_the_formulas</code></a>, <a href="../../../tests/test_regen_eval_update.py#L221"><code>test_a_very_long_step_stalls_the_path_of_the_covariance_matrix</code></a>, <a href="../../../tests/test_regen_eval_update.py#L240"><code>test_several_steps_reach_the_reference_state</code></a>, attempt 2 gave no candidate (<code>unchanged</code>), attempt 3 fails <a href="../../../tests/test_regen_eval_update.py#L194"><code>test_the_first_step_from_the_identity_follows_the_formulas</code></a>, <a href="../../../tests/test_regen_eval_update.py#L221"><code>test_a_very_long_step_stalls_the_path_of_the_covariance_matrix</code></a>, <a href="../../../tests/test_regen_eval_update.py#L240"><code>test_several_steps_reach_the_reference_state</code></a>.</li>
+<li>Evidence: <a href="update-seed3-try1/">update-seed3-try1</a>: attempt 1 fails <a href="../../../tests/test_regen_eval_update.py#L170"><code>test_a_state_cannot_be_changed_and_tell_returns_a_new_one</code></a>, <a href="../../../tests/test_regen_eval_update.py#L184"><code>test_a_step_counts_the_evaluations_and_moves_the_mean_to_the_best_points</code></a>, <a href="../../../tests/test_regen_eval_update.py#L194"><code>test_the_first_step_from_the_identity_follows_the_formulas</code></a>, <a href="../../../tests/test_regen_eval_update.py#L221"><code>test_a_very_long_step_stalls_the_path_of_the_covariance_matrix</code></a>, <a href="../../../tests/test_regen_eval_update.py#L240"><code>test_several_steps_reach_the_reference_state</code></a>, <a href="../../../tests/test_regen_eval_update.py#L255"><code>test_the_covariance_matrix_stays_symmetric_and_positive_definite</code></a>, attempt 2 fails <a href="../../../tests/test_regen_eval_update.py#L170"><code>test_a_state_cannot_be_changed_and_tell_returns_a_new_one</code></a>, <a href="../../../tests/test_regen_eval_update.py#L184"><code>test_a_step_counts_the_evaluations_and_moves_the_mean_to_the_best_points</code></a>, <a href="../../../tests/test_regen_eval_update.py#L194"><code>test_the_first_step_from_the_identity_follows_the_formulas</code></a>, <a href="../../../tests/test_regen_eval_update.py#L221"><code>test_a_very_long_step_stalls_the_path_of_the_covariance_matrix</code></a>, <a href="../../../tests/test_regen_eval_update.py#L240"><code>test_several_steps_reach_the_reference_state</code></a>, <a href="../../../tests/test_regen_eval_update.py#L255"><code>test_the_covariance_matrix_stays_symmetric_and_positive_definite</code></a>, attempt 3 gave no candidate (<code>unchanged</code>).</li>
+<li>Evidence: <a href="update-seed4-try1/">update-seed4-try1</a>: attempt 1 fails <a href="../../../tests/test_regen_eval_update.py#L170"><code>test_a_state_cannot_be_changed_and_tell_returns_a_new_one</code></a>, <a href="../../../tests/test_regen_eval_update.py#L184"><code>test_a_step_counts_the_evaluations_and_moves_the_mean_to_the_best_points</code></a>, <a href="../../../tests/test_regen_eval_update.py#L194"><code>test_the_first_step_from_the_identity_follows_the_formulas</code></a>, <a href="../../../tests/test_regen_eval_update.py#L221"><code>test_a_very_long_step_stalls_the_path_of_the_covariance_matrix</code></a>, <a href="../../../tests/test_regen_eval_update.py#L240"><code>test_several_steps_reach_the_reference_state</code></a>, <a href="../../../tests/test_regen_eval_update.py#L255"><code>test_the_covariance_matrix_stays_symmetric_and_positive_definite</code></a>, attempt 2 fails <a href="../../../tests/test_regen_eval_update.py#L240"><code>test_several_steps_reach_the_reference_state</code></a>, attempt 3 fails <a href="../../../tests/test_regen_eval_update.py#L240"><code>test_several_steps_reach_the_reference_state</code></a>.</li>
+<li>Evidence: <a href="update-seed7-try1/">update-seed7-try1</a>: attempt 1 fails <a href="../../../tests/test_regen_eval_update.py#L240"><code>test_several_steps_reach_the_reference_state</code></a>, attempt 2 fails <a href="../../../tests/test_regen_eval_update.py#L240"><code>test_several_steps_reach_the_reference_state</code></a>, attempt 3 gave no candidate (<code>unchanged</code>).</li>
+<li>Evidence: reason of the coder for <a href="update-seed1-try1/">update-seed1-try1</a>: build is not doing what records state.</li>
+<li>Evidence: reason of the coder for <a href="update-seed10-try1/">update-seed10-try1</a>: build is not doing what records state.</li>
+<li>Evidence: reason of the coder for <a href="update-seed3-try1/">update-seed3-try1</a>: records state it, but generator ignores.</li>
+<li>Evidence: reason of the coder for <a href="update-seed4-try1/">update-seed4-try1</a>: records ok.</li>
+<li>Evidence: reason of the coder for <a href="update-seed7-try1/">update-seed7-try1</a>: records ok.</li>
+<li>What to do: Nothing in the records; use more attempts or another generator.</li>
+<li>How to check: Runs under a protocol record that names the changed option; new runs belong to a new protocol record; the runs of this study stay as they are.</li>
+<li>Files or command: the options of <code>babregen run</code> in the protocol record</li>
+</ul>
+<p><a id="rec-R9"></a>R9, priority high: 6 of 37 attempts gave no candidate to score (2 <code>syntax_error</code>, 4 <code>unchanged</code>); 3 of 5 rejected runs lost an attempt this way.</p>
+<ul>
+<li>Evidence: <code>unchanged</code> (4): a repair returned the module that it was shown, byte for byte.</li>
+<li>Evidence: <code>syntax_error</code> (2): the module of the reply does not compile.</li>
+<li>Evidence: in 2 of 21 runs the first attempt gave no candidate.</li>
+<li>Evidence: the replies of the rejected runs: <a href="update-seed3-try1/sessions.jsonl"><code>regen/runs/study-2/update-seed3-try1/sessions.jsonl</code></a> <a href="update-seed7-try1/sessions.jsonl"><code>regen/runs/study-2/update-seed7-try1/sessions.jsonl</code></a> <a href="update-seed10-try1/sessions.jsonl"><code>regen/runs/study-2/update-seed10-try1/sessions.jsonl</code></a>.</li>
+<li>Evidence: <a href="update-seed3-try1/">update-seed3-try1</a> (rejected): attempt 1 fails <a href="../../../tests/test_regen_eval_update.py#L170"><code>test_a_state_cannot_be_changed_and_tell_returns_a_new_one</code></a>, <a href="../../../tests/test_regen_eval_update.py#L184"><code>test_a_step_counts_the_evaluations_and_moves_the_mean_to_the_best_points</code></a>, <a href="../../../tests/test_regen_eval_update.py#L194"><code>test_the_first_step_from_the_identity_follows_the_formulas</code></a>, <a href="../../../tests/test_regen_eval_update.py#L221"><code>test_a_very_long_step_stalls_the_path_of_the_covariance_matrix</code></a>, <a href="../../../tests/test_regen_eval_update.py#L240"><code>test_several_steps_reach_the_reference_state</code></a>, <a href="../../../tests/test_regen_eval_update.py#L255"><code>test_the_covariance_matrix_stays_symmetric_and_positive_definite</code></a>, attempt 2 fails <a href="../../../tests/test_regen_eval_update.py#L170"><code>test_a_state_cannot_be_changed_and_tell_returns_a_new_one</code></a>, <a href="../../../tests/test_regen_eval_update.py#L184"><code>test_a_step_counts_the_evaluations_and_moves_the_mean_to_the_best_points</code></a>, <a href="../../../tests/test_regen_eval_update.py#L194"><code>test_the_first_step_from_the_identity_follows_the_formulas</code></a>, <a href="../../../tests/test_regen_eval_update.py#L221"><code>test_a_very_long_step_stalls_the_path_of_the_covariance_matrix</code></a>, <a href="../../../tests/test_regen_eval_update.py#L240"><code>test_several_steps_reach_the_reference_state</code></a>, <a href="../../../tests/test_regen_eval_update.py#L255"><code>test_the_covariance_matrix_stays_symmetric_and_positive_definite</code></a>, attempt 3 gave no candidate (<code>unchanged</code>).</li>
+<li>Evidence: <a href="update-seed7-try1/">update-seed7-try1</a> (rejected): attempt 1 fails <a href="../../../tests/test_regen_eval_update.py#L240"><code>test_several_steps_reach_the_reference_state</code></a>, attempt 2 fails <a href="../../../tests/test_regen_eval_update.py#L240"><code>test_several_steps_reach_the_reference_state</code></a>, attempt 3 gave no candidate (<code>unchanged</code>).</li>
+<li>Evidence: <a href="update-seed10-try1/">update-seed10-try1</a> (rejected): attempt 1 fails <a href="../../../tests/test_regen_eval_update.py#L194"><code>test_the_first_step_from_the_identity_follows_the_formulas</code></a>, <a href="../../../tests/test_regen_eval_update.py#L221"><code>test_a_very_long_step_stalls_the_path_of_the_covariance_matrix</code></a>, <a href="../../../tests/test_regen_eval_update.py#L240"><code>test_several_steps_reach_the_reference_state</code></a>, attempt 2 gave no candidate (<code>unchanged</code>), attempt 3 fails <a href="../../../tests/test_regen_eval_update.py#L194"><code>test_the_first_step_from_the_identity_follows_the_formulas</code></a>, <a href="../../../tests/test_regen_eval_update.py#L221"><code>test_a_very_long_step_stalls_the_path_of_the_covariance_matrix</code></a>, <a href="../../../tests/test_regen_eval_update.py#L240"><code>test_several_steps_reach_the_reference_state</code></a>.</li>
+<li>What to do: An attempt without a candidate uses one of the attempts of the protocol and tests nothing. The replies are in <code>sessions.jsonl</code> of the runs. Options for the next protocol record: more attempts (<code>--attempts</code>), which gives a new generation after an <code>unchanged</code> repair, or another generator or reasoning setting. This study does not show which of them helps.</li>
+<li>How to check: The same count under the new protocol record (6 of 37 attempts here); new runs belong to a new protocol record; the runs of this study stay as they are.</li>
+<li>Files or command: the options of <code>babregen run</code> in the protocol record; <code>sessions.jsonl</code> of the runs</li>
+</ul>
+<h3>Code: the module of a unit</h3>
+<p><a id="rec-R10"></a>R10, priority low: verdict equivalent for 2 surviving mutants of cmaregen.update (<a href="#mut-cmaregen.update-M002">M002</a>, <a href="#mut-cmaregen.update-M003">M003</a>), on 1 lines of <a href="../../../src/cmaregen/update.py">src/cmaregen/update.py</a> (70).</p>
+<ul>
+<li>Evidence: <a href="#mut-cmaregen.update-M002">M002</a>, line 70: <code>n &lt; 1</code> becomes <code>n &lt;= 1</code>. Reason of the rater: same result.</li>
+<li>Evidence: <a href="#mut-cmaregen.update-M003">M003</a>, line 70: <code>1</code> becomes <code>2</code>. Reason of the rater: same result.</li>
+<li>What to do: Nothing is required: the mutation score stays as it is. Where a reason says that a line cannot be reached through the public names, no evaluation can guard the line, and it can be removed or written so that the case cannot occur. Where the mutant only behaves like the original, leave the line.</li>
+<li>How to check: <code>babregen mutate cmaregen.update</code> again: the survivors of a changed line are gone, and the evaluations still pass.</li>
+<li>Files or command: <a href="../../../src/cmaregen/update.py">src/cmaregen/update.py</a></li>
+</ul>
+<p>No rule of this report names a finding for: harness, report.</p>
+<h2 id="s4">Limits</h2>
+<ul>
+<li>The study has 21 completed runs of 2 units with 1 generator. These are counts, not rates: they say nothing about another model, another unit or another setting of the generator.</li>
+<li>An accepted run passed the durable evaluations of its unit. It says that the records and the evaluations were enough for this generator and this seed, not that the module is correct beyond the evaluations.</li>
+<li>The mutation score counts the mutants that the tool planted. A survivor with the verdict <code>equivalent</code> or <code>output</code> is no gap, and a score below 100% is no defect by itself.</li>
+<li>The verdicts of the gate and the categories of the coding are the judgement of one person. The proposals of a model are proposals.</li>
+<li>This report recomputes the SHA-256 of the kept module of each attempt, of the final candidate, and of the archived <code>bundle.md</code> of each run. It compares the hashes of the inputs and the environment of the scoring across the records (part Integrity of the archive). It trusts every other number of the files. The gate, the coding, and the reproduction are verified by <code>babregen gate check</code>, <code>babregen coding check</code>, and <code>babregen rescore</code>.</li>
+</ul>
+<h2 id="s5">RQ1: Drafts of the unit records</h2>
+<p>Research question RQ1: Which part of a unit record can the tool draft from the code and which part is left to the maintainer to author or approve?</p>
+<p>The record of each unit is deleted on a temporary checkout of the base commit, <code>babregen unit</code> drafts it anew, and the draft is compared with the record field by field. No model and no person takes part, and the working tree is not changed.</p>
+<table>
+<tr><th>unit</th><th>public names</th><th>dependencies</th><th>dependent files</th><th>test files</th><th>notes</th><th>intent items</th><th>lines</th></tr>
+<tr><td>cmaregen.recombination</td><td>differ</td><td>same</td><td>5 of 5</td><td>2 of 2</td><td>0 of 3</td><td>0 of 5</td><td>40 of 104</td></tr>
+<tr><td>cmaregen.update</td><td>same</td><td>same</td><td>7 of 7</td><td>2 of 2</td><td>0 of 5</td><td>0 of 6</td><td>50 of 130</td></tr>
+</table>
+<p>A cell gives what the draft holds out of what the record holds. The lines below list the check IDs of each draft by level, with the number of findings in brackets, and the files that the draft misses or lists without the record.</p>
+<ul>
+<li>cmaregen.recombination: errors INTENT01. Warnings COMPACT05 (12), PROV08 (1).</li>
+<li>cmaregen.update: errors INTENT01. Warnings COMPACT05 (9), PROV08 (1).</li>
+</ul>
+<p>The table says what each of these check IDs reports. <code>babregen help ID</code> explains one of them with an example.</p>
+<table>
+<tr><th>check ID</th><th>level</th><th>what it reports</th></tr>
+<tr><td>INTENT01</td><td>error</td><td>a unit record declares no intent item</td></tr>
+<tr><td>PROV08</td><td>warning</td><td>the newest archived run of the unit judged a different bundle (<code>bundle_sha256</code>)</td></tr>
+<tr><td>COMPACT05</td><td>warning</td><td>a test function in an evaluation file is named by no intent item</td></tr>
+</table>
+<h2 id="s6">RQ2: Mutation analysis and gate</h2>
+<p>Research question RQ2: Do the durable evaluations of a unit notice a wrong implementation and what do the mutants that survive mean?</p>
+<table>
+<tr><th>unit</th><th>mutants</th><th>killed</th><th>survived</th><th>mutation score</th><th>survivors</th><th>baseline evaluations passed</th><th>killed by the time limit</th></tr>
+<tr><td>cmaregen.recombination</td><td>9</td><td>9</td><td>0</td><td>100.0%</td><td>-</td><td>12</td><td>0</td></tr>
+<tr><td>cmaregen.update</td><td>97</td><td>83</td><td>14</td><td>85.6%</td><td><a href="#mut-cmaregen.update-M002">M002</a>, <a href="#mut-cmaregen.update-M003">M003</a>, <a href="#mut-cmaregen.update-M019">M019</a>, <a href="#mut-cmaregen.update-M036">M036</a>, <a href="#mut-cmaregen.update-M037">M037</a>, <a href="#mut-cmaregen.update-M040">M040</a>, <a href="#mut-cmaregen.update-M042">M042</a>, <a href="#mut-cmaregen.update-M043">M043</a>, <a href="#mut-cmaregen.update-M044">M044</a>, <a href="#mut-cmaregen.update-M047">M047</a>, <a href="#mut-cmaregen.update-M048">M048</a>, <a href="#mut-cmaregen.update-M049">M049</a>, <a href="#mut-cmaregen.update-M050">M050</a>, <a href="#mut-cmaregen.update-M051">M051</a></td><td>13</td><td>0</td></tr>
+</table>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="300pt" viewBox="0 0 480 300" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>Mutants by outcome</title>
+<rect width="480" height="300" fill="#ffffff"/>
+<text x="240" y="18" font-size="12" text-anchor="middle" fill="#000000">Mutants by outcome</text>
+<text x="46" y="229" font-size="9" text-anchor="end" fill="#000000">0</text>
+<line x1="52" y1="190" x2="466" y2="190" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="46" y="193" font-size="9" text-anchor="end" fill="#000000">20</text>
+<line x1="52" y1="154" x2="466" y2="154" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="46" y="157" font-size="9" text-anchor="end" fill="#000000">40</text>
+<line x1="52" y1="118" x2="466" y2="118" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="46" y="121" font-size="9" text-anchor="end" fill="#000000">60</text>
+<line x1="52" y1="82" x2="466" y2="82" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="46" y="85" font-size="9" text-anchor="end" fill="#000000">80</text>
+<line x1="52" y1="46" x2="466" y2="46" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="46" y="49" font-size="9" text-anchor="end" fill="#000000">100</text>
+<line x1="52" y1="226" x2="466" y2="226" stroke="#000000" stroke-width="0.6"/>
+<line x1="52" y1="226" x2="52" y2="46" stroke="#000000" stroke-width="0.6"/>
+<text x="14" y="136" font-size="10" text-anchor="middle" fill="#000000" transform="rotate(-90 14 136)">mutants</text>
+<text x="259" y="264" font-size="10" text-anchor="middle" fill="#000000">unit</text>
+<rect x="120.5" y="209.8" width="70" height="16.2" fill="#3a3a3a" stroke="#000000" stroke-width="0.6"/>
+<text x="155.5" y="220.9" font-size="9" text-anchor="middle" fill="#ffffff">9</text>
+<text x="155.5" y="205.8" font-size="9" text-anchor="middle" fill="#000000">9</text>
+<text x="155.5" y="239" font-size="9" text-anchor="middle" fill="#000000">recombination</text>
+<rect x="327.5" y="76.6" width="70" height="149.4" fill="#3a3a3a" stroke="#000000" stroke-width="0.6"/>
+<text x="362.5" y="154.3" font-size="9" text-anchor="middle" fill="#ffffff">83</text>
+<rect x="327.5" y="55" width="70" height="21.6" fill="#9a9a9a" stroke="#000000" stroke-width="0.6"/>
+<text x="362.5" y="68.8" font-size="9" text-anchor="middle" fill="#000000">12</text>
+<rect x="327.5" y="51.4" width="70" height="3.6" fill="#ffffff" stroke="#000000" stroke-width="0.6"/>
+<text x="362.5" y="47.4" font-size="9" text-anchor="middle" fill="#000000">97</text>
+<text x="362.5" y="239" font-size="9" text-anchor="middle" fill="#000000">update</text>
+<rect x="52" y="278" width="10" height="10" fill="#3a3a3a" stroke="#000000" stroke-width="0.6"/>
+<text x="66" y="286.5" font-size="9" text-anchor="start" fill="#000000">killed</text>
+<rect x="102.5" y="278" width="10" height="10" fill="#9a9a9a" stroke="#000000" stroke-width="0.6"/>
+<text x="116.5" y="286.5" font-size="9" text-anchor="start" fill="#000000">survived: gap</text>
+<rect x="186.02" y="278" width="10" height="10" fill="#dcdcdc" stroke="#000000" stroke-width="0.6"/>
+<text x="200.02" y="286.5" font-size="9" text-anchor="start" fill="#000000">survived: output</text>
+<rect x="279.56" y="278" width="10" height="10" fill="#ffffff" stroke="#000000" stroke-width="0.6"/>
+<text x="293.56" y="286.5" font-size="9" text-anchor="start" fill="#000000">survived: equivalent</text>
+<rect x="389.09" y="278" width="10" height="10" fill="#6a6a6a" stroke="#000000" stroke-width="0.6"/>
+<text x="403.09" y="286.5" font-size="9" text-anchor="start" fill="#000000">survived: unknown</text>
+<rect x="493.62" y="278" width="10" height="10" fill="#bdbdbd" stroke="#000000" stroke-width="0.6"/>
+<text x="507.62" y="286.5" font-size="9" text-anchor="start" fill="#000000">survived: no verdict</text>
+</svg>
+<figcaption>Mutants of each unit: killed, and surviving by the verdict of the gate.</figcaption>
+</figure>
+<table>
+<tr><th>unit</th><th>mutant</th><th>line</th><th>operator</th><th>original</th><th>changed</th></tr>
+<tr><td>cmaregen.update</td><td><a id="mut-cmaregen.update-M002"></a>M002</td><td>70</td><td>compare</td><td><code>n &lt; 1</code></td><td><code>n &lt;= 1</code></td></tr>
+<tr><td>cmaregen.update</td><td><a id="mut-cmaregen.update-M003"></a>M003</td><td>70</td><td>constant</td><td><code>1</code></td><td><code>2</code></td></tr>
+<tr><td>cmaregen.update</td><td><a id="mut-cmaregen.update-M019"></a>M019</td><td>141</td><td>raise</td><td><code>raise ValueError(f&#x27;parameters for dimension {p.dimension}, state of...</code></td><td><code>pass</code></td></tr>
+<tr><td>cmaregen.update</td><td><a id="mut-cmaregen.update-M036"></a>M036</td><td>159</td><td>operator</td><td><code>1 - (1 - p.cs) ** (2 * evaluations / p.popsize)</code></td><td><code>1 + (1 - p.cs) ** (2 * evaluations / p.popsize)</code></td></tr>
+<tr><td>cmaregen.update</td><td><a id="mut-cmaregen.update-M037"></a>M037</td><td>159</td><td>constant</td><td><code>1</code></td><td><code>2</code></td></tr>
+<tr><td>cmaregen.update</td><td><a id="mut-cmaregen.update-M040"></a>M040</td><td>159</td><td>operator</td><td><code>2 * evaluations / p.popsize</code></td><td><code>2 * evaluations * p.popsize</code></td></tr>
+<tr><td>cmaregen.update</td><td><a id="mut-cmaregen.update-M042"></a>M042</td><td>159</td><td>constant</td><td><code>2</code></td><td><code>3</code></td></tr>
+<tr><td>cmaregen.update</td><td><a id="mut-cmaregen.update-M043"></a>M043</td><td>160</td><td>compare</td><td><code>square / n / correction &lt; 2 + 4 / (n + 1)</code></td><td><code>square / n / correction &lt;= 2 + 4 / (n + 1)</code></td></tr>
+<tr><td>cmaregen.update</td><td><a id="mut-cmaregen.update-M044"></a>M044</td><td>160</td><td>operator</td><td><code>square / n / correction</code></td><td><code>square / n * correction</code></td></tr>
+<tr><td>cmaregen.update</td><td><a id="mut-cmaregen.update-M047"></a>M047</td><td>160</td><td>constant</td><td><code>2</code></td><td><code>3</code></td></tr>
+<tr><td>cmaregen.update</td><td><a id="mut-cmaregen.update-M048"></a>M048</td><td>160</td><td>operator</td><td><code>4 / (n + 1)</code></td><td><code>4 * (n + 1)</code></td></tr>
+<tr><td>cmaregen.update</td><td><a id="mut-cmaregen.update-M049"></a>M049</td><td>160</td><td>constant</td><td><code>4</code></td><td><code>5</code></td></tr>
+<tr><td>cmaregen.update</td><td><a id="mut-cmaregen.update-M050"></a>M050</td><td>160</td><td>operator</td><td><code>n + 1</code></td><td><code>n - 1</code></td></tr>
+<tr><td>cmaregen.update</td><td><a id="mut-cmaregen.update-M051"></a>M051</td><td>160</td><td>constant</td><td><code>1</code></td><td><code>2</code></td></tr>
+</table>
+<h3>Gate on the surviving mutants</h3>
+<p>The rater answered 3 questions for 14 survivors. An item holds the survivors that change one statement, or a statement that only it reads, and for which the agent proposed the same verdict; the answer to an item is the verdict of each of its survivors. No survivor got a verdict of its own (an exception).</p>
+<table>
+<tr><th>unit</th><th>gap</th><th>output</th><th>equivalent</th><th>unknown</th></tr>
+<tr><td>cmaregen.update</td><td>12</td><td>0</td><td>2</td><td>0</td></tr>
+</table>
+<table>
+<tr><th>survivor</th><th>item</th><th>proposal shown</th><th>rating</th><th>what it says</th></tr>
+<tr><td>cmaregen.update <a href="#mut-cmaregen.update-M002">M002</a></td><td>I1</td><td>equivalent</td><td>equivalent</td><td>no evaluation through the public names can detect the mutant</td></tr>
+<tr><td>cmaregen.update <a href="#mut-cmaregen.update-M003">M003</a></td><td>I1</td><td>equivalent</td><td>equivalent</td><td>no evaluation through the public names can detect the mutant</td></tr>
+<tr><td>cmaregen.update <a href="#mut-cmaregen.update-M019">M019</a></td><td>I2</td><td>gap</td><td>gap</td><td>a promise is not guarded, and an accepted rebuild may break it</td></tr>
+<tr><td>cmaregen.update <a href="#mut-cmaregen.update-M036">M036</a></td><td>I3</td><td>gap</td><td>gap</td><td>a promise is not guarded, and an accepted rebuild may break it</td></tr>
+<tr><td>cmaregen.update <a href="#mut-cmaregen.update-M037">M037</a></td><td>I3</td><td>gap</td><td>gap</td><td>a promise is not guarded, and an accepted rebuild may break it</td></tr>
+<tr><td>cmaregen.update <a href="#mut-cmaregen.update-M040">M040</a></td><td>I3</td><td>gap</td><td>gap</td><td>a promise is not guarded, and an accepted rebuild may break it</td></tr>
+<tr><td>cmaregen.update <a href="#mut-cmaregen.update-M042">M042</a></td><td>I3</td><td>gap</td><td>gap</td><td>a promise is not guarded, and an accepted rebuild may break it</td></tr>
+<tr><td>cmaregen.update <a href="#mut-cmaregen.update-M043">M043</a></td><td>I3</td><td>gap</td><td>gap</td><td>a promise is not guarded, and an accepted rebuild may break it</td></tr>
+<tr><td>cmaregen.update <a href="#mut-cmaregen.update-M044">M044</a></td><td>I3</td><td>gap</td><td>gap</td><td>a promise is not guarded, and an accepted rebuild may break it</td></tr>
+<tr><td>cmaregen.update <a href="#mut-cmaregen.update-M047">M047</a></td><td>I3</td><td>gap</td><td>gap</td><td>a promise is not guarded, and an accepted rebuild may break it</td></tr>
+<tr><td>cmaregen.update <a href="#mut-cmaregen.update-M048">M048</a></td><td>I3</td><td>gap</td><td>gap</td><td>a promise is not guarded, and an accepted rebuild may break it</td></tr>
+<tr><td>cmaregen.update <a href="#mut-cmaregen.update-M049">M049</a></td><td>I3</td><td>gap</td><td>gap</td><td>a promise is not guarded, and an accepted rebuild may break it</td></tr>
+<tr><td>cmaregen.update <a href="#mut-cmaregen.update-M050">M050</a></td><td>I3</td><td>gap</td><td>gap</td><td>a promise is not guarded, and an accepted rebuild may break it</td></tr>
+<tr><td>cmaregen.update <a href="#mut-cmaregen.update-M051">M051</a></td><td>I3</td><td>gap</td><td>gap</td><td>a promise is not guarded, and an accepted rebuild may break it</td></tr>
+</table>
+<p>Each item was planted with probability 0.1: its proposals were written for a verdict that is not the honest opinion of the agent. 1 of 1 planted proposals were followed, and 2 of 2 honest proposals were followed, counted by item. A proposal counts as followed if the answer to its item is its verdict. No rating was made without a proposal, so a rating that follows a planted proposal cannot be told from the rater&#x27;s own opinion. The counts of one study support no estimate; they are meant to be pooled over studies.</p>
+<table>
+<tr><th>drawn item</th><th>survivors</th><th>planted</th><th>honest</th><th>answer</th><th>followed</th></tr>
+<tr><td>I1</td><td>M002, M003</td><td>equivalent</td><td>gap</td><td>equivalent</td><td>yes</td></tr>
+</table>
+<p><code>babregen gate report regen/runs/study-2/gate</code> prints every rating beside its proposal, and <code>babregen gate check regen/runs/study-2/gate</code> verifies the files.</p>
+<h3>What the results confirm</h3>
+<ul>
+<li>cmaregen.recombination: the evaluations kill 9 of 9 mutants. No mutant survives.</li>
+</ul>
+<h2 id="s7">RQ3: Controls, runs and reproduction</h2>
+<p>Research question RQ3: Can a local open-weight language model rebuild a deleted module from the records, with up to two repairs, under a protocol fixed in advance?</p>
+<h3>Controls</h3>
+<table>
+<tr><th>control</th><th>unit</th><th>expected</th><th>observed</th><th>as expected</th><th>evaluations passed of run</th></tr>
+<tr><td><a href="controls/recombination-negative/">recombination-negative</a></td><td>cmaregen.recombination</td><td>rejected</td><td>rejected</td><td>yes</td><td>0/1</td></tr>
+<tr><td><a href="controls/recombination-positive/">recombination-positive</a></td><td>cmaregen.recombination</td><td>accepted</td><td>accepted</td><td>yes</td><td>12/12</td></tr>
+<tr><td><a href="controls/recombination_maximise/">recombination_maximise</a></td><td>cmaregen.recombination</td><td>rejected</td><td>rejected</td><td>yes</td><td>2/12</td></tr>
+<tr><td><a href="controls/recombination_pairs/">recombination_pairs</a></td><td>cmaregen.recombination</td><td>accepted</td><td>accepted</td><td>yes</td><td>12/12</td></tr>
+<tr><td><a href="controls/update-negative/">update-negative</a></td><td>cmaregen.update</td><td>rejected</td><td>rejected</td><td>yes</td><td>0/1</td></tr>
+<tr><td><a href="controls/update-positive/">update-positive</a></td><td>cmaregen.update</td><td>accepted</td><td>accepted</td><td>yes</td><td>13/13</td></tr>
+<tr><td><a href="controls/update_centred/">update_centred</a></td><td>cmaregen.update</td><td>rejected</td><td>rejected</td><td>yes</td><td>8/13</td></tr>
+</table>
+<p>A control whose name ends in <code>-positive</code> must be accepted and one whose name ends in <code>-negative</code> must be rejected. For any other control the protocol record states the expectation.</p>
+<h3>Runs and reproduction</h3>
+<table>
+<tr><th>unit</th><th>runs</th><th>accepted</th><th>rejected</th><th>aborted or no module</th><th>accepted of completed</th></tr>
+<tr><td>cmaregen.recombination</td><td>11</td><td>11</td><td>0</td><td>0</td><td>11 of 11</td></tr>
+<tr><td>cmaregen.update</td><td>10</td><td>5</td><td>5</td><td>0</td><td>5 of 10</td></tr>
+<tr><td>all</td><td>21</td><td>16</td><td>5</td><td>0</td><td>16 of 21</td></tr>
+</table>
+<p>Outcome of the runs of each unit by attempt. An aborted try has no verdict. Seconds and tokens are summed over the sessions of the runs that record them, and <code>-</code> stands for a unit none of whose runs records them.</p>
+<table>
+<tr><th>unit</th><th>accepted at the first attempt</th><th>accepted after a repair</th><th>rejected</th><th>no module</th><th>aborted tries</th><th>attempts in total</th><th>seconds in total</th><th>input tokens</th><th>output tokens</th><th>distinct final modules</th></tr>
+<tr><td>cmaregen.recombination</td><td>9</td><td>2</td><td>0</td><td>0</td><td>-</td><td>14</td><td>531.2</td><td>175398</td><td>45938</td><td>9 of 11</td></tr>
+<tr><td>cmaregen.update</td><td>2</td><td>3</td><td>5</td><td>0</td><td>-</td><td>23</td><td>1377.3</td><td>458955</td><td>111269</td><td>10 of 10</td></tr>
+<tr><td>all</td><td>11</td><td>5</td><td>5</td><td>0</td><td>-</td><td>37</td><td>1908.5</td><td>634353</td><td>157207</td><td>19 of 21</td></tr>
+</table>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="126pt" viewBox="0 0 480 126" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>Seconds of each run</title>
+<rect width="480" height="126" fill="#ffffff"/>
+<text x="240" y="18" font-size="12" text-anchor="middle" fill="#000000">Seconds of each run</text>
+<text x="72.52" y="98" font-size="9" text-anchor="middle" fill="#000000">0</text>
+<line x1="130.42" y1="86" x2="130.42" y2="38" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="130.42" y="98" font-size="9" text-anchor="middle" fill="#000000">50</text>
+<line x1="188.31" y1="86" x2="188.31" y2="38" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="188.31" y="98" font-size="9" text-anchor="middle" fill="#000000">100</text>
+<line x1="246.21" y1="86" x2="246.21" y2="38" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="246.21" y="98" font-size="9" text-anchor="middle" fill="#000000">150</text>
+<line x1="304.1" y1="86" x2="304.1" y2="38" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="304.1" y="98" font-size="9" text-anchor="middle" fill="#000000">200</text>
+<line x1="362" y1="86" x2="362" y2="38" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="362" y="98" font-size="9" text-anchor="middle" fill="#000000">250</text>
+<line x1="72.52" y1="86" x2="362" y2="86" stroke="#000000" stroke-width="0.6"/>
+<text x="217.26" y="114" font-size="10" text-anchor="middle" fill="#000000">seconds</text>
+<text x="64.52" y="54" font-size="9" text-anchor="end" fill="#000000">recombination</text>
+<line x1="132.5" y1="45" x2="132.5" y2="57" stroke="#000000" stroke-width="0.6"/>
+<line x1="123.12" y1="45" x2="123.12" y2="57" stroke="#000000" stroke-width="0.6"/>
+<line x1="120.57" y1="45" x2="120.57" y2="57" stroke="#000000" stroke-width="0.6"/>
+<line x1="118.37" y1="45" x2="118.37" y2="57" stroke="#000000" stroke-width="0.6"/>
+<line x1="138.75" y1="45" x2="138.75" y2="57" stroke="#000000" stroke-width="0.6"/>
+<line x1="166.54" y1="45" x2="166.54" y2="57" stroke="#000000" stroke-width="0.6"/>
+<line x1="116.06" y1="45" x2="116.06" y2="57" stroke="#000000" stroke-width="0.6"/>
+<line x1="117.1" y1="45" x2="117.1" y2="57" stroke="#000000" stroke-width="0.6"/>
+<line x1="138.29" y1="45" x2="138.29" y2="57" stroke="#000000" stroke-width="0.6"/>
+<line x1="124.74" y1="45" x2="124.74" y2="57" stroke="#000000" stroke-width="0.6"/>
+<line x1="116.75" y1="45" x2="116.75" y2="57" stroke="#000000" stroke-width="0.6"/>
+<rect x="121.12" y="42" width="4" height="18" fill="#9a9a9a" stroke="#000000" stroke-width="0.6"/>
+<text x="370" y="54" font-size="9" text-anchor="start" fill="#000000">n = 11, median 43.7</text>
+<text x="64.52" y="76" font-size="9" text-anchor="end" fill="#000000">update</text>
+<line x1="219.23" y1="67" x2="219.23" y2="79" stroke="#000000" stroke-width="0.6"/>
+<line x1="258.48" y1="67" x2="258.48" y2="79" stroke="#000000" stroke-width="0.6"/>
+<line x1="269.95" y1="67" x2="269.95" y2="79" stroke="#000000" stroke-width="0.6"/>
+<line x1="261.96" y1="67" x2="261.96" y2="79" stroke="#000000" stroke-width="0.6"/>
+<line x1="316.49" y1="67" x2="316.49" y2="79" stroke="#000000" stroke-width="0.6"/>
+<line x1="189.35" y1="67" x2="189.35" y2="79" stroke="#000000" stroke-width="0.6"/>
+<line x1="236.48" y1="67" x2="236.48" y2="79" stroke="#000000" stroke-width="0.6"/>
+<line x1="168.97" y1="67" x2="168.97" y2="79" stroke="#000000" stroke-width="0.6"/>
+<line x1="156.01" y1="67" x2="156.01" y2="79" stroke="#000000" stroke-width="0.6"/>
+<line x1="243.08" y1="67" x2="243.08" y2="79" stroke="#000000" stroke-width="0.6"/>
+<rect x="237.78" y="64" width="4" height="18" fill="#9a9a9a" stroke="#000000" stroke-width="0.6"/>
+<text x="370" y="76" font-size="9" text-anchor="start" fill="#000000">n = 10, median 144.4</text>
+</svg>
+<figcaption>The seconds of each run, summed over its sessions. The grey bar marks the median of a unit.</figcaption>
+</figure>
+<p>Canary: <code>canary</code> completed. Reproduction of the runs with a verdict: 21 reproduced, 0 differ, 0 not scored again.</p>
+<p>The plan names 1 repetition: cmaregen.recombination seed 1. A second completed run of such a seed is no deviation.</p>
+<p>Each completed run after the first completed run of its unit and seed is compared with that first run, the one that started first. <code>yes</code> says that the two records agree and <code>no</code> that they differ. <code>-</code> says that a record does not hold the value.</p>
+<table>
+<tr><th>unit</th><th>seed</th><th>run</th><th>repetition</th><th>same first prompt</th><th>same first reply</th><th>same final module</th><th>same verdict</th></tr>
+<tr><td>cmaregen.recombination</td><td>1</td><td><a href="recombination-seed1-try1/">recombination-seed1-try1</a></td><td><a href="recombination-seed1-again-try1/">recombination-seed1-again-try1</a></td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>
+</table>
+<table>
+<tr><th>unit</th><th>accepted runs</th><th>accepted runs with failing or erroring unit tests</th><th>accepted runs with failing dependents</th></tr>
+<tr><td>cmaregen.recombination</td><td>11</td><td>0 of 11</td><td>0 of 11</td></tr>
+<tr><td>cmaregen.update</td><td>5</td><td>0 of 5</td><td>0 of 5</td></tr>
+<tr><td>all</td><td>16</td><td>0 of 16</td><td>0 of 16</td></tr>
+</table>
+<p>Unit tests never affect acceptance. A run is accepted if its evaluations pass without failure, error or skip and no dependent of the final candidate fails.</p>
+<h3>The regenerated modules</h3>
+<p>The final module of each accepted run is kept in its run directory. The first table counts the modules that differ by their bytes. The second names modules to read, chosen by fixed rules: the first run in the order of the report that fits a rule. A unit of which no module was written twice has no row of the rule <code>written most often</code>. The original is the module at the base commit.</p>
+<table>
+<tr><th>unit</th><th>accepted runs</th><th>distinct modules</th><th>lines</th><th>written most often</th></tr>
+<tr><td>recombination</td><td>11</td><td>9</td><td>102 to 113</td><td>2 of 11 runs</td></tr>
+<tr><td>update</td><td>5</td><td>5</td><td>243 to 288</td><td>none twice</td></tr>
+</table>
+<table>
+<tr><th>unit</th><th>rule</th><th>module</th><th>lines</th><th>runs with these bytes</th><th>unit tests</th></tr>
+<tr><td>recombination</td><td>written most often</td><td><a href="recombination-seed1-again-try1/recombination-1.py"><code>regen/runs/study-2/recombination-seed1-again-try1/recombination-1.py</code></a></td><td>105</td><td>2</td><td>pass</td></tr>
+<tr><td>recombination</td><td>shortest</td><td><a href="recombination-seed10-try1/recombination-1.py"><code>regen/runs/study-2/recombination-seed10-try1/recombination-1.py</code></a></td><td>102</td><td>1</td><td>pass</td></tr>
+<tr><td>recombination</td><td>longest</td><td><a href="recombination-seed9-try1/recombination-1.py"><code>regen/runs/study-2/recombination-seed9-try1/recombination-1.py</code></a></td><td>113</td><td>1</td><td>pass</td></tr>
+<tr><td>update</td><td>shortest</td><td><a href="update-seed5-try1/update-2.py"><code>regen/runs/study-2/update-seed5-try1/update-2.py</code></a></td><td>243</td><td>1</td><td>pass</td></tr>
+<tr><td>update</td><td>longest</td><td><a href="update-seed8-try1/update-1.py"><code>regen/runs/study-2/update-seed8-try1/update-1.py</code></a></td><td>288</td><td>1</td><td>pass</td></tr>
+</table>
+<p>The appendix holds the tables with one row for each run.</p>
+<h3>What the results confirm</h3>
+<ul>
+<li>The 7 controls with an expectation behave as expected: 3 accepted, 4 rejected. The evaluations and the judge tell a correct module from a faulty one.</li>
+<li>All 21 runs with a verdict are reproduced: a second scoring of the final candidate gives the same verdict and the same hash.</li>
+<li>cmaregen.recombination: 11 of 11 completed runs were accepted. For these seeds the records and the evaluations were enough to rebuild the module with this generator.</li>
+<li>cmaregen.recombination: 1 evaluation (<a href="../../../tests/test_regen_eval_recombination.py#L139"><code>test_numbers_that_do_not_fit_raise_value_error</code></a>) fails in one or more of the 13 scored candidates, and every other evaluation passes in all of them. A passing evaluation says that the generator meets its promise, not that the evaluation is strong: the mutation analysis measures that.</li>
+<li>cmaregen.update: 5 of 10 completed runs were accepted. For these seeds the records and the evaluations were enough to rebuild the module with this generator.</li>
+<li>cmaregen.update: 6 evaluations (<a href="../../../tests/test_regen_eval_update.py#L170"><code>test_a_state_cannot_be_changed_and_tell_returns_a_new_one</code></a>, <a href="../../../tests/test_regen_eval_update.py#L184"><code>test_a_step_counts_the_evaluations_and_moves_the_mean_to_the_best_points</code></a>, <a href="../../../tests/test_regen_eval_update.py#L221"><code>test_a_very_long_step_stalls_the_path_of_the_covariance_matrix</code></a>, <a href="../../../tests/test_regen_eval_update.py#L240"><code>test_several_steps_reach_the_reference_state</code></a>, <a href="../../../tests/test_regen_eval_update.py#L255"><code>test_the_covariance_matrix_stays_symmetric_and_positive_definite</code></a>, <a href="../../../tests/test_regen_eval_update.py#L194"><code>test_the_first_step_from_the_identity_follows_the_formulas</code></a>) fail in one or more of the 18 scored candidates, and every other evaluation passes in all of them. A passing evaluation says that the generator meets its promise, not that the evaluation is strong: the mutation analysis measures that.</li>
+</ul>
+<h2 id="s8">RQ4: Coding of the rejected runs</h2>
+<p>Research question RQ4: What does a rejected run show about the records and about the generator?</p>
+<table>
+<tr><th>run</th><th>unit</th><th>item</th><th>suggestion shown</th><th>category</th><th>what it says</th></tr>
+<tr><td><a href="update-seed1-try1/">update-seed1-try1</a></td><td>cmaregen.update</td><td>I1</td><td>generator</td><td>generator</td><td>the records say it</td></tr>
+<tr><td><a href="update-seed10-try1/">update-seed10-try1</a></td><td>cmaregen.update</td><td>I1</td><td>generator</td><td>generator</td><td>the records say it</td></tr>
+<tr><td><a href="update-seed3-try1/">update-seed3-try1</a></td><td>cmaregen.update</td><td>I2</td><td>generator</td><td>generator</td><td>the records say it</td></tr>
+<tr><td><a href="update-seed4-try1/">update-seed4-try1</a></td><td>cmaregen.update</td><td>I3</td><td>generator</td><td>generator</td><td>the records say it</td></tr>
+<tr><td><a href="update-seed7-try1/">update-seed7-try1</a></td><td>cmaregen.update</td><td>I3</td><td>generator</td><td>generator</td><td>the records say it</td></tr>
+</table>
+<p>An item holds the runs of one unit that fail the same evaluations in the same way and for which the agent suggested the same category; the answer to an item is the category of each of its runs. A run that the driver or the judge failed is a tool failure and was not asked. Each item was planted with probability 0.1: its suggestions were written for a category that is not the honest opinion of the agent. No suggestion was planted in this study, and 3 of 3 honest suggestions were followed, counted by item. No answer was given without a suggestion, so an answer that follows a planted suggestion cannot be told from the coder&#x27;s own opinion. The counts of one study support no estimate; they are meant to be pooled over studies.</p>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="300pt" viewBox="0 0 480 300" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>Categories of the coding of the rejected runs</title>
+<rect width="480" height="300" fill="#ffffff"/>
+<text x="240" y="18" font-size="12" text-anchor="middle" fill="#000000">Categories of the coding of the rejected runs</text>
+<text x="46" y="229" font-size="9" text-anchor="end" fill="#000000">0</text>
+<line x1="52" y1="190" x2="466" y2="190" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="46" y="193" font-size="9" text-anchor="end" fill="#000000">1</text>
+<line x1="52" y1="154" x2="466" y2="154" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="46" y="157" font-size="9" text-anchor="end" fill="#000000">2</text>
+<line x1="52" y1="118" x2="466" y2="118" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="46" y="121" font-size="9" text-anchor="end" fill="#000000">3</text>
+<line x1="52" y1="82" x2="466" y2="82" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="46" y="85" font-size="9" text-anchor="end" fill="#000000">4</text>
+<line x1="52" y1="46" x2="466" y2="46" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="46" y="49" font-size="9" text-anchor="end" fill="#000000">5</text>
+<line x1="52" y1="226" x2="466" y2="226" stroke="#000000" stroke-width="0.6"/>
+<line x1="52" y1="226" x2="52" y2="46" stroke="#000000" stroke-width="0.6"/>
+<text x="14" y="136" font-size="10" text-anchor="middle" fill="#000000" transform="rotate(-90 14 136)">rejected runs</text>
+<text x="259" y="264" font-size="10" text-anchor="middle" fill="#000000">category</text>
+<text x="93.4" y="239" font-size="9" text-anchor="middle" fill="#000000">records</text>
+<rect x="151.36" y="46" width="49.68" height="180" fill="#9a9a9a" stroke="#000000" stroke-width="0.6"/>
+<text x="176.2" y="139" font-size="9" text-anchor="middle" fill="#000000">5</text>
+<text x="176.2" y="42" font-size="9" text-anchor="middle" fill="#000000">5</text>
+<text x="176.2" y="239" font-size="9" text-anchor="middle" fill="#000000">generator</text>
+<text x="259" y="239" font-size="9" text-anchor="middle" fill="#000000">evaluation</text>
+<text x="341.8" y="239" font-size="9" text-anchor="middle" fill="#000000">unknown</text>
+<text x="424.6" y="239" font-size="9" text-anchor="middle" fill="#000000">tool failure</text>
+<rect x="52" y="278" width="10" height="10" fill="#3a3a3a" stroke="#000000" stroke-width="0.6"/>
+<text x="66" y="286.5" font-size="9" text-anchor="start" fill="#000000">recombination</text>
+<rect x="138.52" y="278" width="10" height="10" fill="#9a9a9a" stroke="#000000" stroke-width="0.6"/>
+<text x="152.52" y="286.5" font-size="9" text-anchor="start" fill="#000000">update</text>
+</svg>
+<figcaption>Categories of the coding, by unit.</figcaption>
+</figure>
+<p><code>babregen coding report regen/runs/study-2/coding</code> prints the category of every run beside its suggestion, and <code>babregen coding check regen/runs/study-2/coding</code> verifies the files.</p>
+<h2 id="s9">RQ5: Changes and regeneration</h2>
+<p>Research question RQ5: When one record changes, does the tool name exactly the units that must be regenerated, and are these units rebuilt and accepted again?</p>
+<p>Not done: there is no <code>regen/runs/study-2/change/</code>, and the plan of <code>regen/ui.toml</code> names no change.</p>
+<h2 id="s10">The archive</h2>
+<h3>Deviations</h3>
+<p>The rules of this report found no deviation in the files.</p>
+<p>The runs were compared with the plan of <code>regen/ui.toml</code>: it names 20 runs and 1 repetition. The study holds 21 completed runs.</p>
+<h3>Integrity of the archive</h3>
+<p>The report recomputes the SHA-256 of the files named below and compares the hashes that the records hold. It opens no file below a directory named <code>sealed</code> or <code>proposals</code>. A record that holds no hash or no value is counted as not recorded and is no difference. A record that holds a hash is a difference if its file is missing, if several files match, if the file is a symbolic link or lies outside the run directory, or if the file hashes to another value. Where no value is the most common of a group, every record of the group is a difference.</p>
+<table>
+<tr><th>check</th><th>checked</th><th>agree</th><th>differ</th><th>not recorded</th></tr>
+<tr><td>inputs.bundle_sha256: one value for each unit</td><td>21</td><td>21</td><td>0</td><td>0</td></tr>
+<tr><td>inputs.module_sha256: one value for each unit</td><td>21</td><td>21</td><td>0</td><td>0</td></tr>
+<tr><td>bundle.md hashes to inputs.bundle_sha256</td><td>21</td><td>21</td><td>0</td><td>0</td></tr>
+<tr><td>tool.python: one value in the study</td><td>51</td><td>51</td><td>0</td><td>0</td></tr>
+<tr><td>tool.pytest: one value in the study</td><td>51</td><td>51</td><td>0</td><td>0</td></tr>
+<tr><td>tool.packages_sha256: one value in the study</td><td>51</td><td>51</td><td>0</td><td>0</td></tr>
+<tr><td>kept module of each attempt hashes to attempt.sha256</td><td>31</td><td>31</td><td>0</td><td>0</td></tr>
+<tr><td>final candidate hashes to final.sha256</td><td>21</td><td>21</td><td>0</td><td>0</td></tr>
+</table>
+<p>No difference was found.</p>
+<h3>Order in time</h3>
+<table>
+<tr><th>stage</th><th>records</th><th>earliest started</th><th>latest finished</th></tr>
+<tr><td>controls</td><td>7</td><td>2026-12-24T11:56:48Z</td><td>2026-12-24T11:56:59Z</td></tr>
+<tr><td>canary</td><td>1</td><td>2026-12-24T11:57:13Z</td><td>2026-12-24T11:57:17Z</td></tr>
+<tr><td>runs</td><td>21</td><td>2026-12-24T11:57:59Z</td><td>2026-12-24T12:30:38Z</td></tr>
+<tr><td>reproduction</td><td>21</td><td>2026-12-24T12:34:06Z</td><td>2026-12-24T12:34:34Z</td></tr>
+<tr><td>rating of the gate</td><td>3</td><td>2026-12-24T12:38:26Z</td><td>2026-12-24T12:42:26Z</td></tr>
+<tr><td>rating of the coding</td><td>3</td><td>2026-12-24T13:49:39Z</td><td>2026-12-24T13:50:52Z</td></tr>
+<tr><td>changes</td><td>0</td><td>-</td><td>-</td></tr>
+</table>
+<p>For a rating, the records are the answers, and the columns give the earliest and the latest time of a saved answer. The stages are in the order that the report expects: the controls and the canary before the first run, the runs before the reproduction, and the reproduction before the first rating of the gate.</p>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="214pt" viewBox="0 0 480 214" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>Stages of the study in time</title>
+<rect width="480" height="214" fill="#ffffff"/>
+<text x="240" y="18" font-size="12" text-anchor="middle" fill="#000000">Stages of the study in time</text>
+<text x="92.55" y="186" font-size="9" text-anchor="middle" fill="#000000">0</text>
+<line x1="147.7" y1="174" x2="147.7" y2="38" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="147.7" y="186" font-size="9" text-anchor="middle" fill="#000000">20</text>
+<line x1="202.86" y1="174" x2="202.86" y2="38" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="202.86" y="186" font-size="9" text-anchor="middle" fill="#000000">40</text>
+<line x1="258.01" y1="174" x2="258.01" y2="38" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="258.01" y="186" font-size="9" text-anchor="middle" fill="#000000">60</text>
+<line x1="313.17" y1="174" x2="313.17" y2="38" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="313.17" y="186" font-size="9" text-anchor="middle" fill="#000000">80</text>
+<line x1="368.33" y1="174" x2="368.33" y2="38" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="368.33" y="186" font-size="9" text-anchor="middle" fill="#000000">100</text>
+<line x1="423.49" y1="174" x2="423.49" y2="38" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="423.49" y="186" font-size="9" text-anchor="middle" fill="#000000">120</text>
+<line x1="92.55" y1="174" x2="423.49" y2="174" stroke="#000000" stroke-width="0.6"/>
+<text x="258.01" y="202" font-size="10" text-anchor="middle" fill="#000000">minutes after the first record</text>
+<text x="84.55" y="54" font-size="9" text-anchor="end" fill="#000000">controls</text>
+<rect x="92.55" y="45" width="2" height="12" fill="#9a9a9a" stroke="#000000" stroke-width="0.6"/>
+<text x="99.55" y="54" font-size="9" text-anchor="start" fill="#000000">11 s</text>
+<text x="84.55" y="76" font-size="9" text-anchor="end" fill="#000000">canary</text>
+<rect x="93.69" y="67" width="2" height="12" fill="#9a9a9a" stroke="#000000" stroke-width="0.6"/>
+<text x="100.69" y="76" font-size="9" text-anchor="start" fill="#000000">4 s</text>
+<text x="84.55" y="98" font-size="9" text-anchor="end" fill="#000000">runs</text>
+<rect x="95.81" y="89" width="90.04" height="12" fill="#9a9a9a" stroke="#000000" stroke-width="0.6"/>
+<text x="190.85" y="98" font-size="9" text-anchor="start" fill="#000000">32.6 min</text>
+<text x="84.55" y="120" font-size="9" text-anchor="end" fill="#000000">reproduction</text>
+<rect x="195.41" y="111" width="2" height="12" fill="#9a9a9a" stroke="#000000" stroke-width="0.6"/>
+<text x="202.41" y="120" font-size="9" text-anchor="start" fill="#000000">28 s</text>
+<text x="84.55" y="142" font-size="9" text-anchor="end" fill="#000000">rating of the gate</text>
+<rect x="207.36" y="133" width="11.03" height="12" fill="#9a9a9a" stroke="#000000" stroke-width="0.6"/>
+<text x="223.39" y="142" font-size="9" text-anchor="start" fill="#000000">4.0 min</text>
+<text x="84.55" y="164" font-size="9" text-anchor="end" fill="#000000">rating of the coding</text>
+<rect x="403.77" y="155" width="3.36" height="12" fill="#9a9a9a" stroke="#000000" stroke-width="0.6"/>
+<text x="412.12" y="164" font-size="9" text-anchor="start" fill="#000000">73 s</text>
+</svg>
+<figcaption>The stages of the study from the first record. The text behind a bar is the time from its first start to its last end. The bar of a rating is the span of its saved answers. The report records no time of its writing and has no bar.</figcaption>
+</figure>
+<h3>Protocol and freeze</h3>
+<table>
+<tr><th>item</th><th>value</th></tr>
+<tr><td>study directory</td><td><code>regen/runs/study-2</code></td></tr>
+<tr><td>protocol record</td><td><code>my-study-2</code></td></tr>
+<tr><td>title of the record</td><td>A study on cmaregen: one local model, ten seeds for each of two units, one rater (study 2)</td></tr>
+<tr><td>approved by</td><td>bartzbeielstein</td></tr>
+<tr><td>base commit</td><td><code>cacf1bf232a2fd22f38fea2211f66baff1c18726</code></td></tr>
+<tr><td>tags on the base commit</td><td><code>my-study-2-v1</code></td></tr>
+<tr><td>babregen</td><td><code>3.0.0</code></td></tr>
+<tr><td>generator</td><td><code>qwen4-35b-a3b</code>, SHA-256 <code>f471cd0986419792f35f7f8459f710490375c91eec7960a3a72bbde8fd50b88b</code></td></tr>
+<tr><td>context length</td><td><code>65536</code></td></tr>
+<tr><td>first and last time of a run</td><td>2026-12-24T11:56:48Z to 2026-12-24T12:30:38Z</td></tr>
+</table>
+<p>0 files outside <code>regen/runs/study-2</code> changed between the base commit <code>cacf1bf232a2</code> and HEAD. This is a fact of the repository. The report does not know whether the protocol record allows the change.</p>
+<h2 id="s11">Appendix: tables for each run</h2>
+<details>
+<summary>Runs: verdict, attempts, seconds, tokens and reproduction</summary>
+<table>
+<tr><th>run</th><th>unit</th><th>seed</th><th>status</th><th>verdict</th><th>attempts</th><th>evaluations passed of run</th><th>seconds</th><th>input tokens</th><th>output tokens</th><th>reproduction</th></tr>
+<tr><td><a href="recombination-seed1-again-try1/">recombination-seed1-again-try1</a></td><td>cmaregen.recombination</td><td>1</td><td class="status">completed</td><td>accepted</td><td>1</td><td>12/12</td><td>51.8</td><td>13945</td><td>4140</td><td>reproduced</td></tr>
+<tr><td><a href="recombination-seed1-try1/">recombination-seed1-try1</a></td><td>cmaregen.recombination</td><td>1</td><td class="status">completed</td><td>accepted</td><td>1</td><td>12/12</td><td>43.7</td><td>13945</td><td>4140</td><td>reproduced</td></tr>
+<tr><td><a href="recombination-seed2-try1/">recombination-seed2-try1</a></td><td>cmaregen.recombination</td><td>2</td><td class="status">completed</td><td>accepted</td><td>1</td><td>12/12</td><td>41.5</td><td>13936</td><td>3562</td><td>reproduced</td></tr>
+<tr><td><a href="recombination-seed3-try1/">recombination-seed3-try1</a></td><td>cmaregen.recombination</td><td>3</td><td class="status">completed</td><td>accepted</td><td>1</td><td>12/12</td><td>39.6</td><td>14037</td><td>3430</td><td>reproduced</td></tr>
+<tr><td><a href="recombination-seed4-try1/">recombination-seed4-try1</a></td><td>cmaregen.recombination</td><td>4</td><td class="status">completed</td><td>accepted</td><td>1</td><td>12/12</td><td>57.2</td><td>13960</td><td>5080</td><td>reproduced</td></tr>
+<tr><td><a href="recombination-seed5-try1/">recombination-seed5-try1</a></td><td>cmaregen.recombination</td><td>5</td><td class="status">completed</td><td>accepted</td><td>3</td><td>11/12, -, 12/12</td><td>81.2</td><td>28054</td><td>7040</td><td>reproduced</td></tr>
+<tr><td><a href="recombination-seed6-try1/">recombination-seed6-try1</a></td><td>cmaregen.recombination</td><td>6</td><td class="status">completed</td><td>accepted</td><td>1</td><td>12/12</td><td>37.6</td><td>13963</td><td>3183</td><td>reproduced</td></tr>
+<tr><td><a href="recombination-seed7-try1/">recombination-seed7-try1</a></td><td>cmaregen.recombination</td><td>7</td><td class="status">completed</td><td>accepted</td><td>1</td><td>12/12</td><td>38.5</td><td>13984</td><td>3677</td><td>reproduced</td></tr>
+<tr><td><a href="recombination-seed8-try1/">recombination-seed8-try1</a></td><td>cmaregen.recombination</td><td>8</td><td class="status">completed</td><td>accepted</td><td>2</td><td>11/12, 12/12</td><td>56.8</td><td>21664</td><td>4699</td><td>reproduced</td></tr>
+<tr><td><a href="recombination-seed9-try1/">recombination-seed9-try1</a></td><td>cmaregen.recombination</td><td>9</td><td class="status">completed</td><td>accepted</td><td>1</td><td>12/12</td><td>45.1</td><td>13983</td><td>3816</td><td>reproduced</td></tr>
+<tr><td><a href="recombination-seed10-try1/">recombination-seed10-try1</a></td><td>cmaregen.recombination</td><td>10</td><td class="status">completed</td><td>accepted</td><td>1</td><td>12/12</td><td>38.2</td><td>13927</td><td>3171</td><td>reproduced</td></tr>
+<tr><td><a href="update-seed1-try1/">update-seed1-try1</a></td><td>cmaregen.update</td><td>1</td><td class="status">completed</td><td>rejected</td><td>3</td><td>3/13, 8/13, 8/13</td><td>126.7</td><td>53886</td><td>9042</td><td>reproduced</td></tr>
+<tr><td><a href="update-seed2-try1/">update-seed2-try1</a></td><td>cmaregen.update</td><td>2</td><td class="status">completed</td><td>accepted</td><td>2</td><td>-, 13/13</td><td>160.6</td><td>45077</td><td>13430</td><td>reproduced</td></tr>
+<tr><td><a href="update-seed3-try1/">update-seed3-try1</a></td><td>cmaregen.update</td><td>3</td><td class="status">completed</td><td>rejected</td><td>3</td><td>3/13, 3/13, -</td><td>170.5</td><td>56174</td><td>13674</td><td>reproduced</td></tr>
+<tr><td><a href="update-seed4-try1/">update-seed4-try1</a></td><td>cmaregen.update</td><td>4</td><td class="status">completed</td><td>rejected</td><td>3</td><td>3/13, 10/13, 10/13</td><td>163.6</td><td>56224</td><td>12859</td><td>reproduced</td></tr>
+<tr><td><a href="update-seed5-try1/">update-seed5-try1</a></td><td>cmaregen.update</td><td>5</td><td class="status">completed</td><td>accepted</td><td>2</td><td>-, 13/13</td><td>210.7</td><td>49042</td><td>17775</td><td>reproduced</td></tr>
+<tr><td><a href="update-seed6-try1/">update-seed6-try1</a></td><td>cmaregen.update</td><td>6</td><td class="status">completed</td><td>accepted</td><td>2</td><td>3/13, 13/13</td><td>100.9</td><td>40264</td><td>7995</td><td>reproduced</td></tr>
+<tr><td><a href="update-seed7-try1/">update-seed7-try1</a></td><td>cmaregen.update</td><td>7</td><td class="status">completed</td><td>rejected</td><td>3</td><td>10/13, 10/13, -</td><td>141.6</td><td>55500</td><td>11054</td><td>reproduced</td></tr>
+<tr><td><a href="update-seed8-try1/">update-seed8-try1</a></td><td>cmaregen.update</td><td>8</td><td class="status">completed</td><td>accepted</td><td>1</td><td>13/13</td><td>83.3</td><td>25605</td><td>7071</td><td>reproduced</td></tr>
+<tr><td><a href="update-seed9-try1/">update-seed9-try1</a></td><td>cmaregen.update</td><td>9</td><td class="status">completed</td><td>accepted</td><td>1</td><td>13/13</td><td>72.1</td><td>25564</td><td>6066</td><td>reproduced</td></tr>
+<tr><td><a href="update-seed10-try1/">update-seed10-try1</a></td><td>cmaregen.update</td><td>10</td><td class="status">completed</td><td>rejected</td><td>3</td><td>8/13, -, 8/13</td><td>147.3</td><td>51619</td><td>12303</td><td>reproduced</td></tr>
+</table>
+</details>
+<details>
+<summary>Runs: unit tests, dependents and the control</summary>
+<p>Unit tests, dependents and the control of each run. The counts are those of the final candidate. The control is the original module at the base commit. A value that the record does not hold is shown as <code>-</code>.</p>
+<table>
+<tr><th>run</th><th>unit</th><th>unit tests passed</th><th>unit tests failed</th><th>unit tests errors</th><th>dependents passed</th><th>dependents failed</th><th>control evaluations passed</th><th>control dependents passed</th><th>control dependents failed</th></tr>
+<tr><td><a href="recombination-seed1-again-try1/">recombination-seed1-again-try1</a></td><td>cmaregen.recombination</td><td>2</td><td>0</td><td>0</td><td>4</td><td>0</td><td>12/12</td><td>4</td><td>0</td></tr>
+<tr><td><a href="recombination-seed1-try1/">recombination-seed1-try1</a></td><td>cmaregen.recombination</td><td>2</td><td>0</td><td>0</td><td>4</td><td>0</td><td>12/12</td><td>4</td><td>0</td></tr>
+<tr><td><a href="recombination-seed2-try1/">recombination-seed2-try1</a></td><td>cmaregen.recombination</td><td>2</td><td>0</td><td>0</td><td>4</td><td>0</td><td>12/12</td><td>4</td><td>0</td></tr>
+<tr><td><a href="recombination-seed3-try1/">recombination-seed3-try1</a></td><td>cmaregen.recombination</td><td>2</td><td>0</td><td>0</td><td>4</td><td>0</td><td>12/12</td><td>4</td><td>0</td></tr>
+<tr><td><a href="recombination-seed4-try1/">recombination-seed4-try1</a></td><td>cmaregen.recombination</td><td>2</td><td>0</td><td>0</td><td>4</td><td>0</td><td>12/12</td><td>4</td><td>0</td></tr>
+<tr><td><a href="recombination-seed5-try1/">recombination-seed5-try1</a></td><td>cmaregen.recombination</td><td>2</td><td>0</td><td>0</td><td>4</td><td>0</td><td>12/12</td><td>4</td><td>0</td></tr>
+<tr><td><a href="recombination-seed6-try1/">recombination-seed6-try1</a></td><td>cmaregen.recombination</td><td>2</td><td>0</td><td>0</td><td>4</td><td>0</td><td>12/12</td><td>4</td><td>0</td></tr>
+<tr><td><a href="recombination-seed7-try1/">recombination-seed7-try1</a></td><td>cmaregen.recombination</td><td>2</td><td>0</td><td>0</td><td>4</td><td>0</td><td>12/12</td><td>4</td><td>0</td></tr>
+<tr><td><a href="recombination-seed8-try1/">recombination-seed8-try1</a></td><td>cmaregen.recombination</td><td>2</td><td>0</td><td>0</td><td>4</td><td>0</td><td>12/12</td><td>4</td><td>0</td></tr>
+<tr><td><a href="recombination-seed9-try1/">recombination-seed9-try1</a></td><td>cmaregen.recombination</td><td>2</td><td>0</td><td>0</td><td>4</td><td>0</td><td>12/12</td><td>4</td><td>0</td></tr>
+<tr><td><a href="recombination-seed10-try1/">recombination-seed10-try1</a></td><td>cmaregen.recombination</td><td>2</td><td>0</td><td>0</td><td>4</td><td>0</td><td>12/12</td><td>4</td><td>0</td></tr>
+<tr><td><a href="update-seed1-try1/">update-seed1-try1</a></td><td>cmaregen.update</td><td>1</td><td>0</td><td>0</td><td>5</td><td>0</td><td>13/13</td><td>5</td><td>0</td></tr>
+<tr><td><a href="update-seed2-try1/">update-seed2-try1</a></td><td>cmaregen.update</td><td>1</td><td>0</td><td>0</td><td>5</td><td>0</td><td>13/13</td><td>5</td><td>0</td></tr>
+<tr><td><a href="update-seed3-try1/">update-seed3-try1</a></td><td>cmaregen.update</td><td>0</td><td>1</td><td>0</td><td>4</td><td>1</td><td>13/13</td><td>5</td><td>0</td></tr>
+<tr><td><a href="update-seed4-try1/">update-seed4-try1</a></td><td>cmaregen.update</td><td>1</td><td>0</td><td>0</td><td>5</td><td>0</td><td>13/13</td><td>5</td><td>0</td></tr>
+<tr><td><a href="update-seed5-try1/">update-seed5-try1</a></td><td>cmaregen.update</td><td>1</td><td>0</td><td>0</td><td>5</td><td>0</td><td>13/13</td><td>5</td><td>0</td></tr>
+<tr><td><a href="update-seed6-try1/">update-seed6-try1</a></td><td>cmaregen.update</td><td>1</td><td>0</td><td>0</td><td>5</td><td>0</td><td>13/13</td><td>5</td><td>0</td></tr>
+<tr><td><a href="update-seed7-try1/">update-seed7-try1</a></td><td>cmaregen.update</td><td>1</td><td>0</td><td>0</td><td>5</td><td>0</td><td>13/13</td><td>5</td><td>0</td></tr>
+<tr><td><a href="update-seed8-try1/">update-seed8-try1</a></td><td>cmaregen.update</td><td>1</td><td>0</td><td>0</td><td>5</td><td>0</td><td>13/13</td><td>5</td><td>0</td></tr>
+<tr><td><a href="update-seed9-try1/">update-seed9-try1</a></td><td>cmaregen.update</td><td>1</td><td>0</td><td>0</td><td>5</td><td>0</td><td>13/13</td><td>5</td><td>0</td></tr>
+<tr><td><a href="update-seed10-try1/">update-seed10-try1</a></td><td>cmaregen.update</td><td>1</td><td>0</td><td>0</td><td>5</td><td>0</td><td>13/13</td><td>5</td><td>0</td></tr>
+</table>
+</details>
+</body>
+</html>

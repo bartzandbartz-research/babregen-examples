@@ -1,0 +1,70 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 480 214] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 1815 >>
+stream
+0.6 w
+BT /F1 12 Tf 0 0 0 rg 1 0 0 1 169.3 196 Tm (Stages of the study in time) Tj ET
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 90.04 28 Tm (0) Tj ET
+0.82 0.82 0.82 RG 147.7 40 m 147.7 176 l S
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 142.7 28 Tm (20) Tj ET
+0.82 0.82 0.82 RG 202.86 40 m 202.86 176 l S
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 197.85 28 Tm (40) Tj ET
+0.82 0.82 0.82 RG 258.01 40 m 258.01 176 l S
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 253.01 28 Tm (60) Tj ET
+0.82 0.82 0.82 RG 313.17 40 m 313.17 176 l S
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 308.17 28 Tm (80) Tj ET
+0.82 0.82 0.82 RG 368.33 40 m 368.33 176 l S
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 360.82 28 Tm (100) Tj ET
+0.82 0.82 0.82 RG 423.49 40 m 423.49 176 l S
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 415.98 28 Tm (120) Tj ET
+0 0 0 RG 92.55 40 m 423.49 40 l S
+BT /F1 10 Tf 0 0 0 rg 1 0 0 1 195.77 12 Tm (minutes after the first record) Tj ET
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 53.04 160 Tm (controls) Tj ET
+0.6 0.6 0.6 rg 0 0 0 RG 92.55 157 2 12 re B
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 99.55 160 Tm (11 s) Tj ET
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 57.54 138 Tm (canary) Tj ET
+0.6 0.6 0.6 rg 0 0 0 RG 93.69 135 2 12 re B
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 100.69 138 Tm (4 s) Tj ET
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 67.04 116 Tm (runs) Tj ET
+0.6 0.6 0.6 rg 0 0 0 RG 95.81 113 90.04 12 re B
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 190.85 116 Tm (32.6 min) Tj ET
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 34.52 94 Tm (reproduction) Tj ET
+0.6 0.6 0.6 rg 0 0 0 RG 195.41 91 2 12 re B
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 202.41 94 Tm (28 s) Tj ET
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 17 72 Tm (rating of the gate) Tj ET
+0.6 0.6 0.6 rg 0 0 0 RG 207.36 69 11.03 12 re B
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 223.39 72 Tm (4.0 min) Tj ET
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 8 50 Tm (rating of the coding) Tj ET
+0.6 0.6 0.6 rg 0 0 0 RG 403.77 47 3.36 12 re B
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 412.12 50 Tm (73 s) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Title (Stages of the study in time) /Producer (babregen) >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000338 00000 n 
+0000002205 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R /Info 6 0 R >>
+startxref
+2284
+%%EOF

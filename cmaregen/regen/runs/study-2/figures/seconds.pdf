@@ -1,0 +1,77 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 480 126] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 1763 >>
+stream
+0.6 w
+BT /F1 12 Tf 0 0 0 rg 1 0 0 1 184.97 108 Tm (Seconds of each run) Tj ET
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 70.02 28 Tm (0) Tj ET
+0.82 0.82 0.82 RG 130.42 40 m 130.42 88 l S
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 125.41 28 Tm (50) Tj ET
+0.82 0.82 0.82 RG 188.31 40 m 188.31 88 l S
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 180.81 28 Tm (100) Tj ET
+0.82 0.82 0.82 RG 246.21 40 m 246.21 88 l S
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 238.7 28 Tm (150) Tj ET
+0.82 0.82 0.82 RG 304.1 40 m 304.1 88 l S
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 296.6 28 Tm (200) Tj ET
+0.82 0.82 0.82 RG 362 40 m 362 88 l S
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 354.49 28 Tm (250) Tj ET
+0 0 0 RG 72.52 40 m 362 40 l S
+BT /F1 10 Tf 0 0 0 rg 1 0 0 1 198.64 12 Tm (seconds) Tj ET
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 8 72 Tm (recombination) Tj ET
+0 0 0 RG 132.5 81 m 132.5 69 l S
+0 0 0 RG 123.12 81 m 123.12 69 l S
+0 0 0 RG 120.57 81 m 120.57 69 l S
+0 0 0 RG 118.37 81 m 118.37 69 l S
+0 0 0 RG 138.75 81 m 138.75 69 l S
+0 0 0 RG 166.54 81 m 166.54 69 l S
+0 0 0 RG 116.06 81 m 116.06 69 l S
+0 0 0 RG 117.1 81 m 117.1 69 l S
+0 0 0 RG 138.29 81 m 138.29 69 l S
+0 0 0 RG 124.74 81 m 124.74 69 l S
+0 0 0 RG 116.75 81 m 116.75 69 l S
+0.6 0.6 0.6 rg 0 0 0 RG 121.12 66 4 18 re B
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 370 72 Tm (n = 11, median 43.7) Tj ET
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 37 50 Tm (update) Tj ET
+0 0 0 RG 219.23 59 m 219.23 47 l S
+0 0 0 RG 258.48 59 m 258.48 47 l S
+0 0 0 RG 269.95 59 m 269.95 47 l S
+0 0 0 RG 261.96 59 m 261.96 47 l S
+0 0 0 RG 316.49 59 m 316.49 47 l S
+0 0 0 RG 189.35 59 m 189.35 47 l S
+0 0 0 RG 236.48 59 m 236.48 47 l S
+0 0 0 RG 168.97 59 m 168.97 47 l S
+0 0 0 RG 156.01 59 m 156.01 47 l S
+0 0 0 RG 243.08 59 m 243.08 47 l S
+0.6 0.6 0.6 rg 0 0 0 RG 237.78 44 4 18 re B
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 370 50 Tm (n = 10, median 144.4) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Title (Seconds of each run) /Producer (babregen) >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000338 00000 n 
+0000002153 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R /Info 6 0 R >>
+startxref
+2224
+%%EOF

@@ -1,0 +1,90 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 480 164] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 2610 >>
+stream
+0.6 w
+BT /F1 12 Tf 0 0 0 rg 1 0 0 1 180.3 146 Tm (Runs by unit and seed) Tj ET
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 8 104 Tm (recombination) Tj ET
+0.23 0.23 0.23 rg 0 0 0 RG 76.02 108.5 13 13 re B
+0.23 0.23 0.23 rg 0 0 0 RG 76.02 92.5 13 13 re B
+0.23 0.23 0.23 rg 0 0 0 RG 96.02 100.5 13 13 re B
+0.23 0.23 0.23 rg 0 0 0 RG 116.02 100.5 13 13 re B
+0.23 0.23 0.23 rg 0 0 0 RG 136.02 100.5 13 13 re B
+0.74 0.74 0.74 rg 0 0 0 RG 156.02 100.5 13 13 re B
+0.23 0.23 0.23 rg 0 0 0 RG 176.02 100.5 13 13 re B
+0.23 0.23 0.23 rg 0 0 0 RG 196.02 100.5 13 13 re B
+0.74 0.74 0.74 rg 0 0 0 RG 216.02 100.5 13 13 re B
+0.23 0.23 0.23 rg 0 0 0 RG 236.02 100.5 13 13 re B
+0.23 0.23 0.23 rg 0 0 0 RG 256.02 100.5 13 13 re B
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 37 74 Tm (update) Tj ET
+1 1 1 rg 0 0 0 RG 76.02 70.5 13 13 re B
+0 0 0 RG 76.02 83.5 m 89.02 70.5 l S
+0 0 0 RG 76.02 70.5 m 89.02 83.5 l S
+0.74 0.74 0.74 rg 0 0 0 RG 96.02 70.5 13 13 re B
+1 1 1 rg 0 0 0 RG 116.02 70.5 13 13 re B
+0 0 0 RG 116.02 83.5 m 129.02 70.5 l S
+0 0 0 RG 116.02 70.5 m 129.02 83.5 l S
+1 1 1 rg 0 0 0 RG 136.02 70.5 13 13 re B
+0 0 0 RG 136.02 83.5 m 149.02 70.5 l S
+0 0 0 RG 136.02 70.5 m 149.02 83.5 l S
+0.74 0.74 0.74 rg 0 0 0 RG 156.02 70.5 13 13 re B
+0.74 0.74 0.74 rg 0 0 0 RG 176.02 70.5 13 13 re B
+1 1 1 rg 0 0 0 RG 196.02 70.5 13 13 re B
+0 0 0 RG 196.02 83.5 m 209.02 70.5 l S
+0 0 0 RG 196.02 70.5 m 209.02 83.5 l S
+0.23 0.23 0.23 rg 0 0 0 RG 216.02 70.5 13 13 re B
+0.23 0.23 0.23 rg 0 0 0 RG 236.02 70.5 13 13 re B
+1 1 1 rg 0 0 0 RG 256.02 70.5 13 13 re B
+0 0 0 RG 256.02 83.5 m 269.02 70.5 l S
+0 0 0 RG 256.02 70.5 m 269.02 83.5 l S
+0 0 0 RG 72.52 64 m 272.52 64 l S
+BT /F1 8 Tf 0 0 0 rg 1 0 0 1 80.3 52 Tm (1) Tj ET
+BT /F1 8 Tf 0 0 0 rg 1 0 0 1 100.3 52 Tm (2) Tj ET
+BT /F1 8 Tf 0 0 0 rg 1 0 0 1 120.3 52 Tm (3) Tj ET
+BT /F1 8 Tf 0 0 0 rg 1 0 0 1 140.3 52 Tm (4) Tj ET
+BT /F1 8 Tf 0 0 0 rg 1 0 0 1 160.3 52 Tm (5) Tj ET
+BT /F1 8 Tf 0 0 0 rg 1 0 0 1 180.3 52 Tm (6) Tj ET
+BT /F1 8 Tf 0 0 0 rg 1 0 0 1 200.3 52 Tm (7) Tj ET
+BT /F1 8 Tf 0 0 0 rg 1 0 0 1 220.3 52 Tm (8) Tj ET
+BT /F1 8 Tf 0 0 0 rg 1 0 0 1 240.3 52 Tm (9) Tj ET
+BT /F1 8 Tf 0 0 0 rg 1 0 0 1 258.07 52 Tm (10) Tj ET
+BT /F1 10 Tf 0 0 0 rg 1 0 0 1 161.68 36 Tm (seed) Tj ET
+0.23 0.23 0.23 rg 0 0 0 RG 72.52 12 10 10 re B
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 86.52 13.5 Tm (accepted at the first attempt) Tj ET
+0.74 0.74 0.74 rg 0 0 0 RG 213.58 12 10 10 re B
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 227.58 13.5 Tm (accepted after a repair) Tj ET
+1 1 1 rg 0 0 0 RG 333.62 12 10 10 re B
+0 0 0 RG 333.62 22 m 343.62 12 l S
+0 0 0 RG 333.62 12 m 343.62 22 l S
+BT /F1 9 Tf 0 0 0 rg 1 0 0 1 347.62 13.5 Tm (rejected) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Title (Runs by unit and seed) /Producer (babregen) >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000338 00000 n 
+0000003000 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R /Info 6 0 R >>
+startxref
+3073
+%%EOF
