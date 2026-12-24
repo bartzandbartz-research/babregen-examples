@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "stale": [
+    {
+      "unit": "cmaregen.recombination",
+      "run": "regen/runs/study/rescore/recombination-seed9-try1/run.toml",
+      "changes": [
+        {
+          "node": "evaluation:tests/test_regen_eval_recombination.py",
+          "state": "changed"
+        },
+        {
+          "node": "intent:cmaregen.recombination#REC-5",
+          "state": "added"
+        }
+      ]
+    }
+  ],
+  "current": [
+    "cmaregen.update"
+  ],
+  "no_run": [
+    "cmaregen.linalg",
+    "cmaregen.objectives",
+    "cmaregen.parameters",
+    "cmaregen.strategy"
+  ]
+}
