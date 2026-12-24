@@ -14,7 +14,7 @@ def ranked(
 
     The CMA-ES minimises, so the best solution is the first of the result. Solutions with
     equal fitness keep the order that they have in `solutions`. The arguments are not
-    changed.
+    changed. The fitness values are compared with ``<`` and nothing else.
 
     Args:
         solutions: The points of one step.
