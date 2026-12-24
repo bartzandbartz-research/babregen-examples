@@ -1,0 +1,487 @@
+..FFFFFFFFFF.                                                            [100%]
+=================================== FAILURES ===================================
+__________ test_a_state_cannot_be_changed_and_tell_returns_a_new_one ___________
+
+    def test_a_state_cannot_be_changed_and_tell_returns_a_new_one():
+        parameters = strategy_parameters(2, popsize=4)
+        before = initial_state([0, 0], 0.5)
+        solutions = [[1.0, 0.0], [0.0, 1.0], [-1.0, 0.0], [0.0, -1.0]]
+>       after = tell(before, solutions, [1.0, 2.0, 3.0, 4.0], parameters)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cmaregen/update.py:192: in tell
+    difference = minus(solution, list(old_mean))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = ([1.0, 0.0], 1.0), b = [0.0, 0.0]
+
+    def minus(a: Sequence[float], b: Sequence[float]) -> list[float]:
+        """Return the vector ``a - b``.
+    
+        Args:
+            a: A vector.
+            b: A vector of the same length.
+    
+        Returns:
+            list[float]: The differences of the coordinates.
+    
+        Raises:
+            ValueError: If the lengths differ.
+    
+        Examples:
+            ```{python}
+            from cmaregen.linalg import minus
+    
+            print(minus([10, 20], [1, 2]))
+            ```
+        """
+        if len(a) != len(b):
+            raise ValueError(f"vectors of length {len(a)} and {len(b)}")
+>       return [a[i] - b[i] for i in range(len(a))]
+                ^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for -: 'list' and 'float'
+
+src/cmaregen/linalg.py:57: TypeError
+___ test_a_step_counts_the_evaluations_and_moves_the_mean_to_the_best_points ___
+
+    def test_a_step_counts_the_evaluations_and_moves_the_mean_to_the_best_points():
+>       parameters, state = first_step()
+                            ^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:185: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:146: in first_step
+    state = tell(
+src/cmaregen/update.py:192: in tell
+    difference = minus(solution, list(old_mean))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = ([1.0, 0.0], 1.0), b = [0.0, 0.0]
+
+    def minus(a: Sequence[float], b: Sequence[float]) -> list[float]:
+        """Return the vector ``a - b``.
+    
+        Args:
+            a: A vector.
+            b: A vector of the same length.
+    
+        Returns:
+            list[float]: The differences of the coordinates.
+    
+        Raises:
+            ValueError: If the lengths differ.
+    
+        Examples:
+            ```{python}
+            from cmaregen.linalg import minus
+    
+            print(minus([10, 20], [1, 2]))
+            ```
+        """
+        if len(a) != len(b):
+            raise ValueError(f"vectors of length {len(a)} and {len(b)}")
+>       return [a[i] - b[i] for i in range(len(a))]
+                ^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for -: 'list' and 'float'
+
+src/cmaregen/linalg.py:57: TypeError
+__________ test_the_first_step_from_the_identity_follows_the_formulas __________
+
+    def test_the_first_step_from_the_identity_follows_the_formulas():
+>       p, state = first_step()
+                   ^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:195: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:146: in first_step
+    state = tell(
+src/cmaregen/update.py:192: in tell
+    difference = minus(solution, list(old_mean))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = ([1.0, 0.0], 1.0), b = [0.0, 0.0]
+
+    def minus(a: Sequence[float], b: Sequence[float]) -> list[float]:
+        """Return the vector ``a - b``.
+    
+        Args:
+            a: A vector.
+            b: A vector of the same length.
+    
+        Returns:
+            list[float]: The differences of the coordinates.
+    
+        Raises:
+            ValueError: If the lengths differ.
+    
+        Examples:
+            ```{python}
+            from cmaregen.linalg import minus
+    
+            print(minus([10, 20], [1, 2]))
+            ```
+        """
+        if len(a) != len(b):
+            raise ValueError(f"vectors of length {len(a)} and {len(b)}")
+>       return [a[i] - b[i] for i in range(len(a))]
+                ^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for -: 'list' and 'float'
+
+src/cmaregen/linalg.py:57: TypeError
+________ test_a_very_long_step_stalls_the_path_of_the_covariance_matrix ________
+
+    def test_a_very_long_step_stalls_the_path_of_the_covariance_matrix():
+>       p, state = first_step(far=100.0)
+                   ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:222: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:146: in first_step
+    state = tell(
+src/cmaregen/update.py:192: in tell
+    difference = minus(solution, list(old_mean))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = ([100.0, 0.0], 1.0), b = [0.0, 0.0]
+
+    def minus(a: Sequence[float], b: Sequence[float]) -> list[float]:
+        """Return the vector ``a - b``.
+    
+        Args:
+            a: A vector.
+            b: A vector of the same length.
+    
+        Returns:
+            list[float]: The differences of the coordinates.
+    
+        Raises:
+            ValueError: If the lengths differ.
+    
+        Examples:
+            ```{python}
+            from cmaregen.linalg import minus
+    
+            print(minus([10, 20], [1, 2]))
+            ```
+        """
+        if len(a) != len(b):
+            raise ValueError(f"vectors of length {len(a)} and {len(b)}")
+>       return [a[i] - b[i] for i in range(len(a))]
+                ^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for -: 'list' and 'float'
+
+src/cmaregen/linalg.py:57: TypeError
+_______________ test_several_steps_reach_the_reference_state[2] ________________
+
+dimension = 2
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_several_steps_reach_the_reference_state(dimension):
+>       state, reference = run(dimension)
+                           ^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:241: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:134: in run
+    state = tell(state, solutions, [rosenbrock(x) for x in solutions], parameters)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/update.py:192: in tell
+    difference = minus(solution, list(old_mean))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = ([0.6260501110479922, -0.22611642478171173], 38.33905738153908)
+b = [0.5, -0.5]
+
+    def minus(a: Sequence[float], b: Sequence[float]) -> list[float]:
+        """Return the vector ``a - b``.
+    
+        Args:
+            a: A vector.
+            b: A vector of the same length.
+    
+        Returns:
+            list[float]: The differences of the coordinates.
+    
+        Raises:
+            ValueError: If the lengths differ.
+    
+        Examples:
+            ```{python}
+            from cmaregen.linalg import minus
+    
+            print(minus([10, 20], [1, 2]))
+            ```
+        """
+        if len(a) != len(b):
+            raise ValueError(f"vectors of length {len(a)} and {len(b)}")
+>       return [a[i] - b[i] for i in range(len(a))]
+                ^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for -: 'list' and 'float'
+
+src/cmaregen/linalg.py:57: TypeError
+_______________ test_several_steps_reach_the_reference_state[3] ________________
+
+dimension = 3
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_several_steps_reach_the_reference_state(dimension):
+>       state, reference = run(dimension)
+                           ^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:241: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:134: in run
+    state = tell(state, solutions, [rosenbrock(x) for x in solutions], parameters)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/update.py:192: in tell
+    difference = minus(solution, list(old_mean))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = ([0.25244129544236893, 0.2968074739870145, 0.19508635204713504], 7.630714632079572)
+b = [0.0, 0.0, 0.0]
+
+    def minus(a: Sequence[float], b: Sequence[float]) -> list[float]:
+        """Return the vector ``a - b``.
+    
+        Args:
+            a: A vector.
+            b: A vector of the same length.
+    
+        Returns:
+            list[float]: The differences of the coordinates.
+    
+        Raises:
+            ValueError: If the lengths differ.
+    
+        Examples:
+            ```{python}
+            from cmaregen.linalg import minus
+    
+            print(minus([10, 20], [1, 2]))
+            ```
+        """
+        if len(a) != len(b):
+>           raise ValueError(f"vectors of length {len(a)} and {len(b)}")
+E           ValueError: vectors of length 2 and 3
+
+src/cmaregen/linalg.py:56: ValueError
+_______________ test_several_steps_reach_the_reference_state[5] ________________
+
+dimension = 5
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_several_steps_reach_the_reference_state(dimension):
+>       state, reference = run(dimension)
+                           ^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:241: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:134: in run
+    state = tell(state, solutions, [rosenbrock(x) for x in solutions], parameters)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/update.py:192: in tell
+    difference = minus(solution, list(old_mean))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = ([1.0449631628988858, 0.2287675351438808, -0.7000264419678199, 0.7235339481438047, 2.0370719368235672], 369.2177760233276)
+b = [1.0, 0.0, -1.0, 0.5, 2.0]
+
+    def minus(a: Sequence[float], b: Sequence[float]) -> list[float]:
+        """Return the vector ``a - b``.
+    
+        Args:
+            a: A vector.
+            b: A vector of the same length.
+    
+        Returns:
+            list[float]: The differences of the coordinates.
+    
+        Raises:
+            ValueError: If the lengths differ.
+    
+        Examples:
+            ```{python}
+            from cmaregen.linalg import minus
+    
+            print(minus([10, 20], [1, 2]))
+            ```
+        """
+        if len(a) != len(b):
+>           raise ValueError(f"vectors of length {len(a)} and {len(b)}")
+E           ValueError: vectors of length 2 and 5
+
+src/cmaregen/linalg.py:56: ValueError
+_____ test_the_covariance_matrix_stays_symmetric_and_positive_definite[2] ______
+
+dimension = 2
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_the_covariance_matrix_stays_symmetric_and_positive_definite(dimension):
+>       state, _reference = run(dimension)
+                            ^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:134: in run
+    state = tell(state, solutions, [rosenbrock(x) for x in solutions], parameters)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/update.py:192: in tell
+    difference = minus(solution, list(old_mean))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = ([0.6260501110479922, -0.22611642478171173], 38.33905738153908)
+b = [0.5, -0.5]
+
+    def minus(a: Sequence[float], b: Sequence[float]) -> list[float]:
+        """Return the vector ``a - b``.
+    
+        Args:
+            a: A vector.
+            b: A vector of the same length.
+    
+        Returns:
+            list[float]: The differences of the coordinates.
+    
+        Raises:
+            ValueError: If the lengths differ.
+    
+        Examples:
+            ```{python}
+            from cmaregen.linalg import minus
+    
+            print(minus([10, 20], [1, 2]))
+            ```
+        """
+        if len(a) != len(b):
+            raise ValueError(f"vectors of length {len(a)} and {len(b)}")
+>       return [a[i] - b[i] for i in range(len(a))]
+                ^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for -: 'list' and 'float'
+
+src/cmaregen/linalg.py:57: TypeError
+_____ test_the_covariance_matrix_stays_symmetric_and_positive_definite[3] ______
+
+dimension = 3
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_the_covariance_matrix_stays_symmetric_and_positive_definite(dimension):
+>       state, _reference = run(dimension)
+                            ^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:134: in run
+    state = tell(state, solutions, [rosenbrock(x) for x in solutions], parameters)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/update.py:192: in tell
+    difference = minus(solution, list(old_mean))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = ([0.25244129544236893, 0.2968074739870145, 0.19508635204713504], 7.630714632079572)
+b = [0.0, 0.0, 0.0]
+
+    def minus(a: Sequence[float], b: Sequence[float]) -> list[float]:
+        """Return the vector ``a - b``.
+    
+        Args:
+            a: A vector.
+            b: A vector of the same length.
+    
+        Returns:
+            list[float]: The differences of the coordinates.
+    
+        Raises:
+            ValueError: If the lengths differ.
+    
+        Examples:
+            ```{python}
+            from cmaregen.linalg import minus
+    
+            print(minus([10, 20], [1, 2]))
+            ```
+        """
+        if len(a) != len(b):
+>           raise ValueError(f"vectors of length {len(a)} and {len(b)}")
+E           ValueError: vectors of length 2 and 3
+
+src/cmaregen/linalg.py:56: ValueError
+_____ test_the_covariance_matrix_stays_symmetric_and_positive_definite[5] ______
+
+dimension = 5
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_the_covariance_matrix_stays_symmetric_and_positive_definite(dimension):
+>       state, _reference = run(dimension)
+                            ^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:134: in run
+    state = tell(state, solutions, [rosenbrock(x) for x in solutions], parameters)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/update.py:192: in tell
+    difference = minus(solution, list(old_mean))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = ([1.0449631628988858, 0.2287675351438808, -0.7000264419678199, 0.7235339481438047, 2.0370719368235672], 369.2177760233276)
+b = [1.0, 0.0, -1.0, 0.5, 2.0]
+
+    def minus(a: Sequence[float], b: Sequence[float]) -> list[float]:
+        """Return the vector ``a - b``.
+    
+        Args:
+            a: A vector.
+            b: A vector of the same length.
+    
+        Returns:
+            list[float]: The differences of the coordinates.
+    
+        Raises:
+            ValueError: If the lengths differ.
+    
+        Examples:
+            ```{python}
+            from cmaregen.linalg import minus
+    
+            print(minus([10, 20], [1, 2]))
+            ```
+        """
+        if len(a) != len(b):
+>           raise ValueError(f"vectors of length {len(a)} and {len(b)}")
+E           ValueError: vectors of length 2 and 5
+
+src/cmaregen/linalg.py:56: ValueError
+10 failed, 3 passed in <time>
+babregen: failing evaluations
+FAILED tests/test_regen_eval_update.py::test_a_state_cannot_be_changed_and_tell_returns_a_new_one
+    src/cmaregen/linalg.py:57: TypeError: unsupported operand type(s) for -: 'list' and 'float'
+FAILED tests/test_regen_eval_update.py::test_a_step_counts_the_evaluations_and_moves_the_mean_to_the_best_points
+    src/cmaregen/linalg.py:57: TypeError: unsupported operand type(s) for -: 'list' and 'float'
+FAILED tests/test_regen_eval_update.py::test_the_first_step_from_the_identity_follows_the_formulas
+    src/cmaregen/linalg.py:57: TypeError: unsupported operand type(s) for -: 'list' and 'float'
+FAILED tests/test_regen_eval_update.py::test_a_very_long_step_stalls_the_path_of_the_covariance_matrix
+    src/cmaregen/linalg.py:57: TypeError: unsupported operand type(s) for -: 'list' and 'float'
+FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[2]
+    src/cmaregen/linalg.py:57: TypeError: unsupported operand type(s) for -: 'list' and 'float'
+FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[3]
+    src/cmaregen/linalg.py:56: ValueError: vectors of length 2 and 3
+FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[5]
+    src/cmaregen/linalg.py:56: ValueError: vectors of length 2 and 5
+FAILED tests/test_regen_eval_update.py::test_the_covariance_matrix_stays_symmetric_and_positive_definite[2]
+    src/cmaregen/linalg.py:57: TypeError: unsupported operand type(s) for -: 'list' and 'float'
+FAILED tests/test_regen_eval_update.py::test_the_covariance_matrix_stays_symmetric_and_positive_definite[3]
+    src/cmaregen/linalg.py:56: ValueError: vectors of length 2 and 3
+FAILED tests/test_regen_eval_update.py::test_the_covariance_matrix_stays_symmetric_and_positive_definite[5]
+    src/cmaregen/linalg.py:56: ValueError: vectors of length 2 and 5

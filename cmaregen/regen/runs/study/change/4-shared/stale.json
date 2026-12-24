@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "stale": [
+    {
+      "unit": "cmaregen.recombination",
+      "run": "regen/runs/study/change/3-contract/recombination/run.toml",
+      "changes": [
+        {
+          "node": "conventions",
+          "state": "changed"
+        }
+      ]
+    },
+    {
+      "unit": "cmaregen.update",
+      "run": "regen/runs/study/change/3-contract/update/run.toml",
+      "changes": [
+        {
+          "node": "conventions",
+          "state": "changed"
+        }
+      ]
+    }
+  ],
+  "current": [],
+  "no_run": [
+    "cmaregen.linalg",
+    "cmaregen.objectives",
+    "cmaregen.parameters",
+    "cmaregen.strategy"
+  ]
+}

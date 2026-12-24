@@ -1,0 +1,15 @@
+PASS import cmaregen
+PASS import cmaregen.strategy
+PASS docstring example State #1
+PASS docstring example initial_state #1
+FAIL docstring example tell #1
+    Traceback (most recent call last):
+      File "<string>", line 6, in <module>
+        state = tell(initial_state([0, 0], 1), points, [1.0, 2.0, 3.0, 4.0], parameters)
+      File "<worktree>/src/cmaregen/update.py", line 192, in tell
+        difference = minus(list(solution), list(old_mean))
+      File "<worktree>/src/cmaregen/linalg.py", line 57, in minus
+        return [a[i] - b[i] for i in range(len(a))]
+                ~~~~~^~~~~~
+    TypeError: unsupported operand type(s) for -: 'list' and 'float'
+

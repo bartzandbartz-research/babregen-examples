@@ -1,0 +1,50 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________ test_a_step_keeps_the_dimension_of_every_field ________________
+
+    def test_a_step_keeps_the_dimension_of_every_field():
+        parameters = strategy_parameters(3)
+        state = initial_state([0.0, 0.0, 0.0], 1.0)
+        points = [[float(k), float(-k), 0.5 * k] for k in range(parameters.popsize)]
+>       state = tell(
+            state, points, [float(k) for k in range(parameters.popsize)], parameters
+        )
+
+tests/test_update.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cmaregen/update.py:192: in tell
+    difference = minus(list(solution), list(old_mean))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = [[0.0, 0.0, 0.0], 0.0], b = [0.0, 0.0, 0.0]
+
+    def minus(a: Sequence[float], b: Sequence[float]) -> list[float]:
+        """Return the vector ``a - b``.
+    
+        Args:
+            a: A vector.
+            b: A vector of the same length.
+    
+        Returns:
+            list[float]: The differences of the coordinates.
+    
+        Raises:
+            ValueError: If the lengths differ.
+    
+        Examples:
+            ```{python}
+            from cmaregen.linalg import minus
+    
+            print(minus([10, 20], [1, 2]))
+            ```
+        """
+        if len(a) != len(b):
+>           raise ValueError(f"vectors of length {len(a)} and {len(b)}")
+E           ValueError: vectors of length 2 and 3
+
+src/cmaregen/linalg.py:56: ValueError
+1 failed in <time>
+babregen: failing evaluations
+FAILED tests/test_update.py::test_a_step_keeps_the_dimension_of_every_field
+    src/cmaregen/linalg.py:56: ValueError: vectors of length 2 and 3
