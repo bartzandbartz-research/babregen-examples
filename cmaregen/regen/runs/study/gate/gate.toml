@@ -1,0 +1,219 @@
+format = 1
+babregen_version = "3.0.0"
+created = "2026-12-24T09:45:14Z"
+vocabulary = "gate/3"
+
+[[report]]
+path = "regen/runs/study/mutation/update.toml"
+sha256 = "32d11e93cb48b4351d7a1ee775519d3fdbd9cc8a430beebc8ee186ff30f1ef7b"
+unit = "cmaregen.update"
+base = "86a5f49f7274fa1d873b36a8bb09e2e85de2c0ad"
+planted = 97
+killed = 83
+
+[[place]]
+id = "P1"
+unit = "cmaregen.update"
+line = 70
+end_line = 70
+excerpt = "    46  def initial_state(start: Sequence[float], sigma: float) -> State:\n    47      \"\"\"Return the state before the first step.\n    48  \n    49      The mean is `start`, the covariance matrix is the identity, both paths are zero and\n    50      no point was evaluated.\n    51  \n    52      Args:\n    53          start: The first mean, a sequence of at least one number.\n    54          sigma: The first step size, a positive number.\n    55  \n    56      Returns:\n    57          State: The initial state, with floats in every field but `evaluations`.\n    58  \n    59      Raises:\n    60          ValueError: If `start` is empty or `sigma` is not positive.\n    61  \n    62      Examples:\n    63          ```{python}\n    64          from cmaregen.update import initial_state\n    65  \n    66          print(initial_state([3, 4], 2).path_sigma)\n    67          ```\n    68      \"\"\"\n    69      n = len(start)\n>   70      if n < 1:\n    71          raise ValueError(\"start must have at least one coordinate\")\n    72      if not sigma > 0:\n    73          raise ValueError(f\"sigma must be positive, got {sigma}\")\n    74      return State(\n    75          mean=tuple(float(value) for value in start),\n    76          sigma=float(sigma),\n    77          covariance=tuple(\n    78              tuple(1.0 if i == j else 0.0 for j in range(n)) for i in range(n)\n    79          ),\n    80          path_sigma=(0.0,) * n,\n    81          path_c=(0.0,) * n,\n    82          evaluations=0,\n    83      )"
+
+[[place]]
+id = "P2"
+unit = "cmaregen.update"
+line = 141
+end_line = 143
+excerpt = "    86  def tell(\n    87      state: State,\n    88      solutions: Sequence[Sequence[float]],\n    89      fitnesses: Sequence[float],\n    90      parameters: StrategyParameters,\n    91  ) -> State:\n    92      \"\"\"Return the state after one step: the points were sampled from `state` and evaluated.\n    93  \n    94      With N for the dimension, ``p`` for `parameters`, ``m`` for the old mean, ``s`` for the\n    95      old step size and ``C`` for the old covariance matrix, the new state is:\n    96  \n    97      1. ``evaluations``: the old number plus ``p.popsize``.\n    98      2. ``mean``: ``new_mean(solutions, fitnesses, p)``. Let ``y = mean - m``.\n    99      3. ``path_sigma``: ``(1 - p.cs) * path_sigma + sqrt(p.cs * (2 - p.cs) * p.mueff) / s\n   100         * z``, where ``z`` is ``C**(-1/2) * y``. With the eigenvalues ``d`` and the basis\n   101         ``B`` of ``C``, ``C**(-1/2)`` is ``B * diag(1 / sqrt(d)) * B^T``.\n   102      4. ``hsig`` is 1 if ``sum(path_sigma**2) / N / (1 - (1 - p.cs)**(2 * evaluations /\n   103         p.popsize))`` is smaller than ``2 + 4 / (N + 1)``, and else 0; it uses the new\n   104         path and the new number of evaluations.\n   105      5. ``path_c``: ``(1 - p.cc) * path_c + hsig * sqrt(p.cc * (2 - p.cc) * p.mueff) / s\n   106         * y``.\n   107      6. ``covariance``: ``(1 - c1a - p.cmu) * C + p.c1 * path_c * path_c^T + p.cmu *\n   108         sum(p.weights[k] * d_k * d_k^T) / s**2``, where ``c1a = p.c1 * (1 - (1 - hsig) *\n   109         p.cc * (2 - p.cc))``, ``d_k`` is the solution of rank ``k`` minus ``m``, and the\n   110         sum runs over the ``p.mu`` best solutions.\n   111      7. ``sigma``: ``s * exp(min(1, p.cs / p.damps * (sum(path_sigma**2) / N - 1) / 2))``.\n   112  \n   113      Args:\n   114          state: The state from which the solutions were sampled.\n   115          solutions: The points of the step, ``p.popsize`` sequences of N numbers.\n   116          fitnesses: The value of the objective function for each point, in the same order.\n   117          parameters: The strategy parameters for N coordinates.\n   118  \n   119      Returns:\n   120          State: The new state. `state` is not changed.\n   121  \n   122      Raises:\n   123          ValueError: If the number of solutions, the number of fitness values or the length\n   124              of a solution does not fit `parameters`, or if ``parameters.dimension`` is not\n   125              the length of ``state.mean``.\n   126  \n   127      Examples:\n   128          ```{python}\n   129          from cmaregen.parameters import strategy_parameters\n   130          from cmaregen.update import initial_state, tell\n   131  \n   132          parameters = strategy_parameters(2, popsize=4)\n   133          points = [[1.0, 0.0], [0.0, 1.0], [-1.0, 0.0], [0.0, -1.0]]\n   134          state = tell(initial_state([0, 0], 1), points, [1.0, 2.0, 3.0, 4.0], parameters)\n   135          print([round(value, 4) for value in state.mean], state.evaluations)\n   136          ```\n   137      \"\"\"\n   138      p = parameters\n   139      n = len(state.mean)\n   140      if p.dimension != n:\n>  141          raise ValueError(\n>  142              f\"parameters for dimension {p.dimension}, state of dimension {n}\"\n>  143          )\n   144      mean = new_mean(solutions, fitnesses, p)\n   145      best = ranked(solutions, fitnesses)[: p.mu]\n   146      old, s = list(state.mean), state.sigma\n   147      evaluations = state.evaluations + p.popsize\n   148      y = minus(mean, old)\n   149  \n   150      eigenvalues, basis = eigh(state.covariance)\n   151      scaled = [\n   152          value / eigenvalues[k] ** 0.5 for k, value in enumerate(dot(basis, y, True))\n   153      ]\n   154      z = dot(basis, scaled)\n   155  \n   156      csn = (p.cs * (2 - p.cs) * p.mueff) ** 0.5 / s\n   157      path_sigma = [(1 - p.cs) * state.path_sigma[i] + csn * z[i] for i in range(n)]\n   158      square = sum(value**2 for value in path_sigma)\n   159      correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n   160      hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n   161  \n   162      ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n   163      path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n   164  \n   165      c1a = p.c1 * (1 - (1 - hsig) * p.cc * (2 - p.cc))\n   166      steps = [minus(solution, old) for solution in best]\n   167      covariance = tuple(\n   168          tuple(\n   169              (1 - c1a - p.cmu) * state.covariance[i][j]\n   170              + p.c1 * path_c[i] * path_c[j]\n   171              + p.cmu\n   172              * sum(p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))\n   173              / s**2\n   174              for j in range(n)\n   175          )\n   176          for i in range(n)\n   177      )\n   178      sigma = s * exp(min(1.0, p.cs / p.damps * (square / n - 1) / 2))\n   179      return State(\n   180          mean=tuple(mean),\n   181          sigma=sigma,\n   182          covariance=covariance,\n   183          path_sigma=tuple(path_sigma),\n   184          path_c=tuple(path_c),\n   185          evaluations=evaluations,\n   186      )"
+
+[[place]]
+id = "P3"
+unit = "cmaregen.update"
+line = 159
+end_line = 160
+excerpt = "    86  def tell(\n    87      state: State,\n    88      solutions: Sequence[Sequence[float]],\n    89      fitnesses: Sequence[float],\n    90      parameters: StrategyParameters,\n    91  ) -> State:\n    92      \"\"\"Return the state after one step: the points were sampled from `state` and evaluated.\n    93  \n    94      With N for the dimension, ``p`` for `parameters`, ``m`` for the old mean, ``s`` for the\n    95      old step size and ``C`` for the old covariance matrix, the new state is:\n    96  \n    97      1. ``evaluations``: the old number plus ``p.popsize``.\n    98      2. ``mean``: ``new_mean(solutions, fitnesses, p)``. Let ``y = mean - m``.\n    99      3. ``path_sigma``: ``(1 - p.cs) * path_sigma + sqrt(p.cs * (2 - p.cs) * p.mueff) / s\n   100         * z``, where ``z`` is ``C**(-1/2) * y``. With the eigenvalues ``d`` and the basis\n   101         ``B`` of ``C``, ``C**(-1/2)`` is ``B * diag(1 / sqrt(d)) * B^T``.\n   102      4. ``hsig`` is 1 if ``sum(path_sigma**2) / N / (1 - (1 - p.cs)**(2 * evaluations /\n   103         p.popsize))`` is smaller than ``2 + 4 / (N + 1)``, and else 0; it uses the new\n   104         path and the new number of evaluations.\n   105      5. ``path_c``: ``(1 - p.cc) * path_c + hsig * sqrt(p.cc * (2 - p.cc) * p.mueff) / s\n   106         * y``.\n   107      6. ``covariance``: ``(1 - c1a - p.cmu) * C + p.c1 * path_c * path_c^T + p.cmu *\n   108         sum(p.weights[k] * d_k * d_k^T) / s**2``, where ``c1a = p.c1 * (1 - (1 - hsig) *\n   109         p.cc * (2 - p.cc))``, ``d_k`` is the solution of rank ``k`` minus ``m``, and the\n   110         sum runs over the ``p.mu`` best solutions.\n   111      7. ``sigma``: ``s * exp(min(1, p.cs / p.damps * (sum(path_sigma**2) / N - 1) / 2))``.\n   112  \n   113      Args:\n   114          state: The state from which the solutions were sampled.\n   115          solutions: The points of the step, ``p.popsize`` sequences of N numbers.\n   116          fitnesses: The value of the objective function for each point, in the same order.\n   117          parameters: The strategy parameters for N coordinates.\n   118  \n   119      Returns:\n   120          State: The new state. `state` is not changed.\n   121  \n   122      Raises:\n   123          ValueError: If the number of solutions, the number of fitness values or the length\n   124              of a solution does not fit `parameters`, or if ``parameters.dimension`` is not\n   125              the length of ``state.mean``.\n   126  \n   127      Examples:\n   128          ```{python}\n   129          from cmaregen.parameters import strategy_parameters\n   130          from cmaregen.update import initial_state, tell\n   131  \n   132          parameters = strategy_parameters(2, popsize=4)\n   133          points = [[1.0, 0.0], [0.0, 1.0], [-1.0, 0.0], [0.0, -1.0]]\n   134          state = tell(initial_state([0, 0], 1), points, [1.0, 2.0, 3.0, 4.0], parameters)\n   135          print([round(value, 4) for value in state.mean], state.evaluations)\n   136          ```\n   137      \"\"\"\n   138      p = parameters\n   139      n = len(state.mean)\n   140      if p.dimension != n:\n   141          raise ValueError(\n   142              f\"parameters for dimension {p.dimension}, state of dimension {n}\"\n   143          )\n   144      mean = new_mean(solutions, fitnesses, p)\n   145      best = ranked(solutions, fitnesses)[: p.mu]\n   146      old, s = list(state.mean), state.sigma\n   147      evaluations = state.evaluations + p.popsize\n   148      y = minus(mean, old)\n   149  \n   150      eigenvalues, basis = eigh(state.covariance)\n   151      scaled = [\n   152          value / eigenvalues[k] ** 0.5 for k, value in enumerate(dot(basis, y, True))\n   153      ]\n   154      z = dot(basis, scaled)\n   155  \n   156      csn = (p.cs * (2 - p.cs) * p.mueff) ** 0.5 / s\n   157      path_sigma = [(1 - p.cs) * state.path_sigma[i] + csn * z[i] for i in range(n)]\n   158      square = sum(value**2 for value in path_sigma)\n>  159      correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n>  160      hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n   161  \n   162      ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n   163      path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n   164  \n   165      c1a = p.c1 * (1 - (1 - hsig) * p.cc * (2 - p.cc))\n   166      steps = [minus(solution, old) for solution in best]\n   167      covariance = tuple(\n   168          tuple(\n   169              (1 - c1a - p.cmu) * state.covariance[i][j]\n   170              + p.c1 * path_c[i] * path_c[j]\n   171              + p.cmu\n   172              * sum(p.weights[k] * steps[k][i] * steps[k][j] for k in range(p.mu))\n   173              / s**2\n   174              for j in range(n)\n   175          )\n   176          for i in range(n)\n   177      )\n   178      sigma = s * exp(min(1.0, p.cs / p.damps * (square / n - 1) / 2))\n   179      return State(\n   180          mean=tuple(mean),\n   181          sigma=sigma,\n   182          covariance=covariance,\n   183          path_sigma=tuple(path_sigma),\n   184          path_c=tuple(path_c),\n   185          evaluations=evaluations,\n   186      )"
+
+[[survivor]]
+unit = "cmaregen.update"
+id = "M002"
+module = "src/cmaregen/update.py"
+line = 70
+end_line = 70
+operator = "compare"
+original = "n < 1"
+mutated = "n <= 1"
+diff = "--- original\n+++ M002\n@@ -62,5 +62,5 @@\n     \"\"\"\n     n = len(start)\n-    if n < 1:\n+    if n <= 1:\n         raise ValueError('start must have at least one coordinate')\n     if not sigma > 0:\n"
+place = "P1"
+
+[[survivor]]
+unit = "cmaregen.update"
+id = "M003"
+module = "src/cmaregen/update.py"
+line = 70
+end_line = 70
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M003\n@@ -62,5 +62,5 @@\n     \"\"\"\n     n = len(start)\n-    if n < 1:\n+    if n < 2:\n         raise ValueError('start must have at least one coordinate')\n     if not sigma > 0:\n"
+place = "P1"
+
+[[survivor]]
+unit = "cmaregen.update"
+id = "M019"
+module = "src/cmaregen/update.py"
+line = 141
+end_line = 143
+operator = "raise"
+original = "raise ValueError(f'parameters for dimension {p.dimension}, state of..."
+mutated = "pass"
+diff = "--- original\n+++ M019\n@@ -118,5 +118,5 @@\n     n = len(state.mean)\n     if p.dimension != n:\n-        raise ValueError(f'parameters for dimension {p.dimension}, state of dimension {n}')\n+        pass\n     mean = new_mean(solutions, fitnesses, p)\n     best = ranked(solutions, fitnesses)[:p.mu]\n"
+place = "P2"
+
+[[survivor]]
+unit = "cmaregen.update"
+id = "M036"
+module = "src/cmaregen/update.py"
+line = 159
+end_line = 159
+operator = "operator"
+original = "1 - (1 - p.cs) ** (2 * evaluations / p.popsize)"
+mutated = "1 + (1 - p.cs) ** (2 * evaluations / p.popsize)"
+diff = "--- original\n+++ M036\n@@ -130,5 +130,5 @@\n     path_sigma = [(1 - p.cs) * state.path_sigma[i] + csn * z[i] for i in range(n)]\n     square = sum((value ** 2 for value in path_sigma))\n-    correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n+    correction = 1 + (1 - p.cs) ** (2 * evaluations / p.popsize)\n     hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n"
+place = "P3"
+
+[[survivor]]
+unit = "cmaregen.update"
+id = "M037"
+module = "src/cmaregen/update.py"
+line = 159
+end_line = 159
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M037\n@@ -130,5 +130,5 @@\n     path_sigma = [(1 - p.cs) * state.path_sigma[i] + csn * z[i] for i in range(n)]\n     square = sum((value ** 2 for value in path_sigma))\n-    correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n+    correction = 2 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n     hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n"
+place = "P3"
+
+[[survivor]]
+unit = "cmaregen.update"
+id = "M040"
+module = "src/cmaregen/update.py"
+line = 159
+end_line = 159
+operator = "operator"
+original = "2 * evaluations / p.popsize"
+mutated = "2 * evaluations * p.popsize"
+diff = "--- original\n+++ M040\n@@ -130,5 +130,5 @@\n     path_sigma = [(1 - p.cs) * state.path_sigma[i] + csn * z[i] for i in range(n)]\n     square = sum((value ** 2 for value in path_sigma))\n-    correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n+    correction = 1 - (1 - p.cs) ** (2 * evaluations * p.popsize)\n     hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n"
+place = "P3"
+
+[[survivor]]
+unit = "cmaregen.update"
+id = "M042"
+module = "src/cmaregen/update.py"
+line = 159
+end_line = 159
+operator = "constant"
+original = "2"
+mutated = "3"
+diff = "--- original\n+++ M042\n@@ -130,5 +130,5 @@\n     path_sigma = [(1 - p.cs) * state.path_sigma[i] + csn * z[i] for i in range(n)]\n     square = sum((value ** 2 for value in path_sigma))\n-    correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n+    correction = 1 - (1 - p.cs) ** (3 * evaluations / p.popsize)\n     hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n"
+place = "P3"
+
+[[survivor]]
+unit = "cmaregen.update"
+id = "M043"
+module = "src/cmaregen/update.py"
+line = 160
+end_line = 160
+operator = "compare"
+original = "square / n / correction < 2 + 4 / (n + 1)"
+mutated = "square / n / correction <= 2 + 4 / (n + 1)"
+diff = "--- original\n+++ M043\n@@ -131,5 +131,5 @@\n     square = sum((value ** 2 for value in path_sigma))\n     correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n-    hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n+    hsig = 1.0 if square / n / correction <= 2 + 4 / (n + 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n     path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n"
+place = "P3"
+
+[[survivor]]
+unit = "cmaregen.update"
+id = "M044"
+module = "src/cmaregen/update.py"
+line = 160
+end_line = 160
+operator = "operator"
+original = "square / n / correction"
+mutated = "square / n * correction"
+diff = "--- original\n+++ M044\n@@ -131,5 +131,5 @@\n     square = sum((value ** 2 for value in path_sigma))\n     correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n-    hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n+    hsig = 1.0 if square / n * correction < 2 + 4 / (n + 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n     path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n"
+place = "P3"
+
+[[survivor]]
+unit = "cmaregen.update"
+id = "M047"
+module = "src/cmaregen/update.py"
+line = 160
+end_line = 160
+operator = "constant"
+original = "2"
+mutated = "3"
+diff = "--- original\n+++ M047\n@@ -131,5 +131,5 @@\n     square = sum((value ** 2 for value in path_sigma))\n     correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n-    hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n+    hsig = 1.0 if square / n / correction < 3 + 4 / (n + 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n     path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n"
+place = "P3"
+
+[[survivor]]
+unit = "cmaregen.update"
+id = "M048"
+module = "src/cmaregen/update.py"
+line = 160
+end_line = 160
+operator = "operator"
+original = "4 / (n + 1)"
+mutated = "4 * (n + 1)"
+diff = "--- original\n+++ M048\n@@ -131,5 +131,5 @@\n     square = sum((value ** 2 for value in path_sigma))\n     correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n-    hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n+    hsig = 1.0 if square / n / correction < 2 + 4 * (n + 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n     path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n"
+place = "P3"
+
+[[survivor]]
+unit = "cmaregen.update"
+id = "M049"
+module = "src/cmaregen/update.py"
+line = 160
+end_line = 160
+operator = "constant"
+original = "4"
+mutated = "5"
+diff = "--- original\n+++ M049\n@@ -131,5 +131,5 @@\n     square = sum((value ** 2 for value in path_sigma))\n     correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n-    hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n+    hsig = 1.0 if square / n / correction < 2 + 5 / (n + 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n     path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n"
+place = "P3"
+
+[[survivor]]
+unit = "cmaregen.update"
+id = "M050"
+module = "src/cmaregen/update.py"
+line = 160
+end_line = 160
+operator = "operator"
+original = "n + 1"
+mutated = "n - 1"
+diff = "--- original\n+++ M050\n@@ -131,5 +131,5 @@\n     square = sum((value ** 2 for value in path_sigma))\n     correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n-    hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n+    hsig = 1.0 if square / n / correction < 2 + 4 / (n - 1) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n     path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n"
+place = "P3"
+
+[[survivor]]
+unit = "cmaregen.update"
+id = "M051"
+module = "src/cmaregen/update.py"
+line = 160
+end_line = 160
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M051\n@@ -131,5 +131,5 @@\n     square = sum((value ** 2 for value in path_sigma))\n     correction = 1 - (1 - p.cs) ** (2 * evaluations / p.popsize)\n-    hsig = 1.0 if square / n / correction < 2 + 4 / (n + 1) else 0.0\n+    hsig = 1.0 if square / n / correction < 2 + 4 / (n + 2) else 0.0\n     ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / s\n     path_c = [(1 - p.cc) * state.path_c[i] + hsig * ccn * y[i] for i in range(n)]\n"
+place = "P3"
+
+[[item]]
+id = "I1"
+unit = "cmaregen.update"
+place = "P1"
+survivors = ["M002", "M003"]
+
+[[item]]
+id = "I2"
+unit = "cmaregen.update"
+place = "P2"
+survivors = ["M019"]
+
+[[item]]
+id = "I3"
+unit = "cmaregen.update"
+place = "P3"
+survivors = ["M036", "M037", "M040", "M042", "M043", "M044", "M047", "M048", "M049", "M050", "M051"]

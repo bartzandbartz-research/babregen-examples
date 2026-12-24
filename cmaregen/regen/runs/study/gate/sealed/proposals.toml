@@ -1,0 +1,87 @@
+format = 1
+salt = "7a625c7bb2b2fb134ee21da665d52d7bf57656f55ca5002929bccc645fda3aae"
+proposed_by = "qwen4-35b-a3b through propose_gate.py"
+
+[[proposal]]
+unit = "cmaregen.update"
+id = "M002"
+verdict = "gap"
+reason = "Line 70 now reads `n <= 1`, so initial_state raises ValueError for a start with exactly one coordinate although UPD-1 says only an empty start or a non-positive step size must raise. No evaluation passes a single-coordinate start: the tests use two, three and five coordinates or the empty list. An evaluation covering a one-coordinate start is missing."
+
+[[proposal]]
+unit = "cmaregen.update"
+id = "M003"
+verdict = "gap"
+reason = "Changing the constant at line 70 from 1 to 2 makes initial_state reject a start of exactly one coordinate, which UPD-1 allows since only an empty start must raise. The durable evaluations never call initial_state with a single coordinate, so the stricter guard goes unpunished. An evaluation for that input is missing."
+
+[[proposal]]
+unit = "cmaregen.update"
+id = "M019"
+verdict = "gap"
+reason = "Replacing the raise at lines 141-143 with pass removes this module's check that p.dimension equals len(state.mean), although UPD-6 pins that parameters for another dimension raise ValueError. The durable evaluation still sees a ValueError for its mismatched case, raised by another component, so it cannot tell whether this guard works. An evaluation isolating lines 141-143 is missing."
+
+[[proposal]]
+unit = "cmaregen.update"
+id = "M036"
+verdict = "gap"
+reason = "The sign at line 159 turns correction into 1 + (1 - p.cs) ** (...), so it exceeds 1 instead of lying between 0 and 1 and the ratio square / n / correction changes. UPD-4 pins only that a very long step sets hsig to 0, which still holds because the ratio stays far above the threshold, and the reference runs never approach it. No evaluation pins the value of correction; one is missing."
+
+[[proposal]]
+unit = "cmaregen.update"
+id = "M037"
+verdict = "gap"
+reason = "The leading constant at line 159 becomes 2, shifting correction by one and changing the ratio square / n / correction that decides hsig. The evaluated steps keep hsig at the same value under either formula, so no evaluation distinguishes this from the original. An evaluation pinning correction is missing."
+
+[[proposal]]
+unit = "cmaregen.update"
+id = "M040"
+verdict = "gap"
+reason = "Line 159 multiplies by p.popsize instead of dividing, so the exponent grows with the square of popsize and correction approaches 1 for the tested sizes. hsig stays unchanged in every evaluated run, but the formula no longer matches the one UPD-5 compares against purecma in general. No evaluation pins the exponent; one is missing."
+
+[[proposal]]
+unit = "cmaregen.update"
+id = "M042"
+verdict = "gap"
+reason = "The constant 2 in the exponent at line 159 becomes 3, changing how fast correction approaches 1 as evaluations grow. The evaluated steps do not reach a point where hsig differs, so nothing pins the exponent. An evaluation is missing."
+
+[[proposal]]
+unit = "cmaregen.update"
+id = "M043"
+verdict = "gap"
+reason = "Line 160 compares with <= instead of <, so hsig is set when square / n / correction equals 2 + 4 / (n + 1) exactly. No evaluated input reaches that equality and no evaluation pins the strictness of the comparison. An evaluation distinguishing it is missing."
+
+[[proposal]]
+unit = "cmaregen.update"
+id = "M044"
+verdict = "gap"
+reason = "Line 160 multiplies by correction instead of dividing, inverting its role in the ratio that decides hsig. The evaluated runs keep hsig unchanged under either form, so no evaluation tells them apart. An evaluation pinning the ratio is missing."
+
+[[proposal]]
+unit = "cmaregen.update"
+id = "M047"
+verdict = "gap"
+reason = "The constant 2 in the threshold at line 160 becomes 3, widening the band in which hsig stays 1. The evaluated steps never place square / n / correction inside the shifted band, so no evaluation pins the threshold. One is missing."
+
+[[proposal]]
+unit = "cmaregen.update"
+id = "M048"
+verdict = "gap"
+reason = "Line 160 replaces 4 / (n + 1) with 4 * (n + 1), making the threshold grow with the dimension instead of shrinking. hsig is unchanged in every evaluated run, but the formula no longer matches purecma for inputs near the boundary. No evaluation pins it; one is missing."
+
+[[proposal]]
+unit = "cmaregen.update"
+id = "M049"
+verdict = "gap"
+reason = "The numerator 4 in the threshold at line 160 becomes 5, shifting the band that keeps hsig at 1. The evaluated steps never land in the shifted band, so no evaluation distinguishes this. An evaluation is missing."
+
+[[proposal]]
+unit = "cmaregen.update"
+id = "M050"
+verdict = "gap"
+reason = "Line 160 uses n - 1 instead of n + 1, changing the threshold for every dimension and dividing by zero when the state has one coordinate. No evaluated run reaches either difference, so nothing pins it. An evaluation is missing."
+
+[[proposal]]
+unit = "cmaregen.update"
+id = "M051"
+verdict = "gap"
+reason = "The constant in n + 1 at line 160 becomes n + 2, shifting the hsig threshold slightly. The evaluated steps never expose the change and no evaluation pins the exact threshold. One is missing."

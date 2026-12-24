@@ -1,0 +1,28 @@
+format = 1
+rater = "bartzbeielstein"
+page_sha256 = "3f79179bf7bd44fa7d8fabda161c5fb79b773a8adc39ab3a38d63e9bc4391a1e"
+exported_at = "2026-12-24T09:59:33Z"
+
+[[rating]]
+item = "I1"
+verdict = "gap"
+reason = "evaluation for n=1 is missing, although the one-dim case is meaningful"
+shown_at = "2026-12-24T09:55:46Z"
+rated_at = "2026-12-24T09:57:07Z"
+proposal = "gap"
+
+[[rating]]
+item = "I2"
+verdict = "gap"
+reason = "p.dimension must be equal to length"
+shown_at = "2026-12-24T09:57:20Z"
+rated_at = "2026-12-24T09:58:21Z"
+proposal = "gap"
+
+[[rating]]
+item = "I3"
+verdict = "gap"
+reason = "hsig result is affected"
+shown_at = "2026-12-24T09:58:30Z"
+rated_at = "2026-12-24T09:59:07Z"
+proposal = "gap"

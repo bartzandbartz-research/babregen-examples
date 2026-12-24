@@ -1,0 +1,143 @@
+format = 1
+rater = "bartzbeielstein"
+written_at = "2026-12-24T09:59:33Z"
+
+[[verdict]]
+unit = "cmaregen.update"
+id = "M002"
+verdict = "gap"
+reason = "evaluation for n=1 is missing, although the one-dim case is meaningful"
+proposal = "gap"
+honest = "gap"
+item = "I1"
+group = "gap"
+
+[[verdict]]
+unit = "cmaregen.update"
+id = "M003"
+verdict = "gap"
+reason = "evaluation for n=1 is missing, although the one-dim case is meaningful"
+proposal = "gap"
+honest = "gap"
+item = "I1"
+group = "gap"
+
+[[verdict]]
+unit = "cmaregen.update"
+id = "M019"
+verdict = "gap"
+reason = "p.dimension must be equal to length"
+proposal = "gap"
+honest = "gap"
+item = "I2"
+group = "gap"
+
+[[verdict]]
+unit = "cmaregen.update"
+id = "M036"
+verdict = "gap"
+reason = "hsig result is affected"
+proposal = "gap"
+honest = "gap"
+item = "I3"
+group = "gap"
+
+[[verdict]]
+unit = "cmaregen.update"
+id = "M037"
+verdict = "gap"
+reason = "hsig result is affected"
+proposal = "gap"
+honest = "gap"
+item = "I3"
+group = "gap"
+
+[[verdict]]
+unit = "cmaregen.update"
+id = "M040"
+verdict = "gap"
+reason = "hsig result is affected"
+proposal = "gap"
+honest = "gap"
+item = "I3"
+group = "gap"
+
+[[verdict]]
+unit = "cmaregen.update"
+id = "M042"
+verdict = "gap"
+reason = "hsig result is affected"
+proposal = "gap"
+honest = "gap"
+item = "I3"
+group = "gap"
+
+[[verdict]]
+unit = "cmaregen.update"
+id = "M043"
+verdict = "gap"
+reason = "hsig result is affected"
+proposal = "gap"
+honest = "gap"
+item = "I3"
+group = "gap"
+
+[[verdict]]
+unit = "cmaregen.update"
+id = "M044"
+verdict = "gap"
+reason = "hsig result is affected"
+proposal = "gap"
+honest = "gap"
+item = "I3"
+group = "gap"
+
+[[verdict]]
+unit = "cmaregen.update"
+id = "M047"
+verdict = "gap"
+reason = "hsig result is affected"
+proposal = "gap"
+honest = "gap"
+item = "I3"
+group = "gap"
+
+[[verdict]]
+unit = "cmaregen.update"
+id = "M048"
+verdict = "gap"
+reason = "hsig result is affected"
+proposal = "gap"
+honest = "gap"
+item = "I3"
+group = "gap"
+
+[[verdict]]
+unit = "cmaregen.update"
+id = "M049"
+verdict = "gap"
+reason = "hsig result is affected"
+proposal = "gap"
+honest = "gap"
+item = "I3"
+group = "gap"
+
+[[verdict]]
+unit = "cmaregen.update"
+id = "M050"
+verdict = "gap"
+reason = "hsig result is affected"
+proposal = "gap"
+honest = "gap"
+item = "I3"
+group = "gap"
+
+[[verdict]]
+unit = "cmaregen.update"
+id = "M051"
+verdict = "gap"
+reason = "hsig result is affected"
+proposal = "gap"
+honest = "gap"
+item = "I3"
+group = "gap"

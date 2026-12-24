@@ -1,0 +1,8 @@
+format = 1
+sealed_at = "2026-12-24T09:51:55Z"
+gate_sha256 = "0b18001f42a5b711b4c8df439a3e5b7f75a714420ec7a5d07bd7692784f4de7a"
+items = 3
+proposals_sha256 = "db62d23b8be2bf752724d9e2af0398ee894611d906c0bafafb1d7eb976a9f9ff"
+planted_sha256 = "81518ff793ddb66aa9c64ca25514f009b3e3a4fb57a33db7dcee42e569bd6a33"
+draw_sha256 = "5e42ac3382b6ed20fb4147b8977d3e0149f9dd01f64be74ea0ee44af1f94f09d"
+page_sha256 = "3f79179bf7bd44fa7d8fabda161c5fb79b773a8adc39ab3a38d63e9bc4391a1e"
