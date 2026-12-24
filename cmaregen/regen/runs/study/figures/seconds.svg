@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="126pt" viewBox="0 0 480 126" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>Seconds of each run</title>
+<rect width="480" height="126" fill="#ffffff"/>
+<text x="240" y="18" font-size="12" text-anchor="middle" fill="#000000">Seconds of each run</text>
+<text x="72.52" y="98" font-size="9" text-anchor="middle" fill="#000000">0</text>
+<line x1="130.42" y1="86" x2="130.42" y2="38" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="130.42" y="98" font-size="9" text-anchor="middle" fill="#000000">50</text>
+<line x1="188.31" y1="86" x2="188.31" y2="38" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="188.31" y="98" font-size="9" text-anchor="middle" fill="#000000">100</text>
+<line x1="246.21" y1="86" x2="246.21" y2="38" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="246.21" y="98" font-size="9" text-anchor="middle" fill="#000000">150</text>
+<line x1="304.1" y1="86" x2="304.1" y2="38" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="304.1" y="98" font-size="9" text-anchor="middle" fill="#000000">200</text>
+<line x1="362" y1="86" x2="362" y2="38" stroke="#d0d0d0" stroke-width="0.6"/>
+<text x="362" y="98" font-size="9" text-anchor="middle" fill="#000000">250</text>
+<line x1="72.52" y1="86" x2="362" y2="86" stroke="#000000" stroke-width="0.6"/>
+<text x="217.26" y="114" font-size="10" text-anchor="middle" fill="#000000">seconds</text>
+<text x="64.52" y="54" font-size="9" text-anchor="end" fill="#000000">recombination</text>
+<line x1="132.85" y1="45" x2="132.85" y2="57" stroke="#000000" stroke-width="0.6"/>
+<line x1="132.96" y1="45" x2="132.96" y2="57" stroke="#000000" stroke-width="0.6"/>
+<line x1="129.03" y1="45" x2="129.03" y2="57" stroke="#000000" stroke-width="0.6"/>
+<line x1="114.09" y1="45" x2="114.09" y2="57" stroke="#000000" stroke-width="0.6"/>
+<line x1="107.95" y1="45" x2="107.95" y2="57" stroke="#000000" stroke-width="0.6"/>
+<line x1="130.65" y1="45" x2="130.65" y2="57" stroke="#000000" stroke-width="0.6"/>
+<line x1="122.08" y1="45" x2="122.08" y2="57" stroke="#000000" stroke-width="0.6"/>
+<line x1="115.13" y1="45" x2="115.13" y2="57" stroke="#000000" stroke-width="0.6"/>
+<line x1="124.16" y1="45" x2="124.16" y2="57" stroke="#000000" stroke-width="0.6"/>
+<line x1="116.41" y1="45" x2="116.41" y2="57" stroke="#000000" stroke-width="0.6"/>
+<line x1="128.79" y1="45" x2="128.79" y2="57" stroke="#000000" stroke-width="0.6"/>
+<rect x="122.16" y="42" width="4" height="18" fill="#9a9a9a" stroke="#000000" stroke-width="0.6"/>
+<text x="370" y="54" font-size="9" text-anchor="start" fill="#000000">n = 11, median 44.6</text>
+<text x="64.52" y="76" font-size="9" text-anchor="end" fill="#000000">update</text>
+<line x1="256.51" y1="67" x2="256.51" y2="79" stroke="#000000" stroke-width="0.6"/>
+<line x1="313.71" y1="67" x2="313.71" y2="79" stroke="#000000" stroke-width="0.6"/>
+<line x1="287.89" y1="67" x2="287.89" y2="79" stroke="#000000" stroke-width="0.6"/>
+<line x1="239.03" y1="67" x2="239.03" y2="79" stroke="#000000" stroke-width="0.6"/>
+<line x1="256.75" y1="67" x2="256.75" y2="79" stroke="#000000" stroke-width="0.6"/>
+<line x1="256.51" y1="67" x2="256.51" y2="79" stroke="#000000" stroke-width="0.6"/>
+<line x1="222.24" y1="67" x2="222.24" y2="79" stroke="#000000" stroke-width="0.6"/>
+<line x1="246.79" y1="67" x2="246.79" y2="79" stroke="#000000" stroke-width="0.6"/>
+<line x1="238.33" y1="67" x2="238.33" y2="79" stroke="#000000" stroke-width="0.6"/>
+<line x1="258.13" y1="67" x2="258.13" y2="79" stroke="#000000" stroke-width="0.6"/>
+<rect x="254.51" y="64" width="4" height="18" fill="#9a9a9a" stroke="#000000" stroke-width="0.6"/>
+<text x="370" y="76" font-size="9" text-anchor="start" fill="#000000">n = 10, median 158.9</text>
+</svg>
