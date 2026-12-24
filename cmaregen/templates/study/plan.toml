@@ -73,7 +73,7 @@ expected = "rejected"
 unit = "cmaregen.recombination"
 seed = 1
 
-# Clause (14): the four changes after the report, each with the units that it should make
+# Clause (14): the four changes before the report, each with the units that it should make
 # stale. `babregen report` compares them with what `babregen stale` named after the change.
 [[plan.changes]]
 name = "1-outside"

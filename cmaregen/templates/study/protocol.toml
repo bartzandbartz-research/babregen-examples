@@ -51,8 +51,9 @@ the model may have seen that module. (12) Analysis: counts only. (13) Deviations
 deviation from this record is entered in regen/runs/study/deviations.toml when it occurs. A defect
 of the tool that is found after the freeze is entered there and is not fixed before the last run.
 If the study is published, the branch of the study and the tag are pushed after the freeze, and the
-branch again after every later commit. (14) Changes: after the report of the study is written, four
-changes are made, one after the other, each in one commit. An evidence record about REC-1 of
+branch again after every later commit. (14) Changes: after the coding, or after the gate if no run
+was rejected, and before the report of the study is written, four changes are made, one after the
+other, each in one commit. An evidence record about REC-1 of
 recombination is added, which should leave both units current. The intent item REC-5 of
 recombination is added to its record with one evaluation, which should make recombination stale and
 update not, because the bundle of update takes the contract of recombination from the module and not
@@ -61,7 +62,7 @@ recombination, which should make both units stale. One convention is added to
 regen/architecture.toml, which should make both units stale. After each change the output of
 babregen stale is stored below regen/runs/study/change/, and every unit that it names is regenerated
 once with the generator of clause (6) and seed 1. These runs are no part of the 21 runs of clause
-(8). After the fourth change the report of the study is written once more, so that it states what
+(8). The report of the study is written once, after the fourth change, so that it states what
 babregen stale named. (15) Suggestions: after the report
 of the study is written, the model of the generator clause may suggest evaluations for gaps that
 the gate found and sentences for evaluations that first candidates fail, through

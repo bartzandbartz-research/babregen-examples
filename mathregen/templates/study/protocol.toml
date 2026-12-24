@@ -49,14 +49,15 @@ verdicts when the page of the gate asks, and the report of the study says so. (1
 regen/runs/study/deviations.toml when it occurs. A defect of the tool that is found after the freeze
 is entered there and is not fixed before the last run. If the study is published, the branch of the
 study and the tag are pushed after the freeze, and the branch again after every later commit. (14)
-Changes: after the report of the study is written, three changes are made, one after the other, each
-in one commit. An evidence record about FIB-3 of fibonacci is added, which should leave both units
+Changes: after the coding, or after the gate if no run was rejected, and before the report of the
+study is written, three changes are made, one after the other, each in one commit. An evidence
+record about FIB-3 of fibonacci is added, which should leave both units
 current. The intent item FIB-4 of fibonacci is added with one evaluation, which should make
 fibonacci stale and primes not. One convention is added to regen/architecture.toml, which should
 make both units stale. After each change the output of babregen stale is stored below
 regen/runs/study/change/, and every unit that it names is regenerated once with the generator of
-clause (6) and seed 1. These runs are no part of the 41 runs of clause (8). After the third change
-the report of the study is written once more, so that it states what babregen stale named. (15) Suggestions: after the report
+clause (6) and seed 1. These runs are no part of the 41 runs of clause (8). The report of the study
+is written once, after the third change, so that it states what babregen stale named. (15) Suggestions: after the report
 of the study is written, the model of the generator clause may suggest evaluations for gaps that
 the gate found and sentences for evaluations that first candidates fail, through
 regen/runs/study/propose_improve.py and babregen improve. No suggestion is planted. A person
