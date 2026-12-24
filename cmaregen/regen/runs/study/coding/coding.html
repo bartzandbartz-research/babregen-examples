@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-sha256" content="9bd9e6193d846175c22c661bfeac4be9e6e228057987495d969d30d2028e5a7d">
+<title>Coding: the rejected runs</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;color:#1a1a1a;background:#f6f6f4;margin:0}
+main{max-width:60rem;margin:0 auto;padding:1rem 1.5rem 6rem}
+h1{font-size:1.5rem;margin:.5rem 0}h2{font-size:1.2rem;margin:0 0 .3rem}
+h3{font-size:1.05rem;margin:1rem 0 .3rem}
+code,pre{font:13px/1.45 ui-monospace,Menlo,monospace}
+pre{background:#f2f2ee;border-radius:6px;padding:.5rem .7rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.top,.item,.place{background:#fff;border:1px solid #d8d8d2;border-radius:8px;padding:1rem 1.25rem;margin:1rem 0}
+.item.done{border-color:#1d6b2f}
+.small{font-size:.85rem;color:#555}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+td,th{border-top:1px solid #e2e2dc;padding:.35rem .5rem;text-align:left;vertical-align:top}
+.bar{position:sticky;top:0;background:#1f3a5f;color:#fff;padding:.5rem 1.5rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;z-index:5}
+.bar label{display:inline-flex;gap:.4rem;align-items:center}
+.bar button{margin-left:auto}
+.bar form:not([hidden]){display:contents}
+.bar form button{margin-left:0}
+.bar.served [data-submit-button]{order:1;margin-left:auto;background:#fff;color:#1f3a5f;border-color:#fff;font-weight:700}
+.bar.served [data-export]{order:2;margin-left:0;background:transparent;border-color:transparent;color:#fff;text-decoration:underline;font-size:.85rem;padding:.2rem .4rem}
+.bar.served .next{order:3}
+.bar .next{flex-basis:100%;background:#fff3cd;color:#664d03;padding:.3rem .6rem;border-radius:4px}
+.bar .next pre{margin:.3rem 0 0;background:#fff;color:#222;user-select:all}
+[hidden]{display:none !important}
+button{font:inherit;padding:.4rem .9rem;border-radius:6px;border:1px solid #1f3a5f;background:#1f3a5f;color:#fff;cursor:pointer}
+button[disabled]{opacity:.45;cursor:not-allowed}
+button.plain{background:#fff;color:#1f3a5f}
+details{margin:.5rem 0}summary{cursor:pointer}
+form{border-top:2px solid #1f3a5f;margin-top:1rem}
+fieldset{border:0;padding:0;margin:.7rem 0}legend{font-weight:600;padding:0}
+fieldset label{display:inline-block;margin:.2rem 1.1rem .2rem 0}
+fieldset label.choice{display:block;border:1px solid #d8d8d2;border-radius:6px;padding:.35rem .6rem;margin:.3rem 0}
+fieldset label.choice .small{display:block;margin-left:1.5rem}
+.warn{border:1px solid #a05a00;border-radius:6px;padding:.3rem .6rem;margin:.5rem 0}
+pre.change .a{background:#e3ecdf}pre.change .d{background:#efe0dc}pre.change .m{background:#fff3cd}
+fieldset label.part{display:block}select{font:inherit;margin-left:.5rem}
+label.text{display:block;font-weight:600;margin:.7rem 0}
+textarea.code{font:13px/1.45 ui-monospace,Menlo,monospace;white-space:pre;tab-size:4}
+input[type=text],textarea{display:block;width:100%;box-sizing:border-box;font:inherit;margin-top:.2rem}
+.storage{margin:0;padding:.4rem 1.5rem;background:#fff3cd;color:#664d03}
+.error{color:#a01818;font-weight:600}.saved{color:#1d6b2f;font-weight:600;margin-left:.6rem}
+svg{vertical-align:middle}svg text{font:11px system-ui,sans-serif;fill:#1a1a1a}
+.legend{font-size:.82rem;color:#555;margin:.3rem 0}
+table.ov td,table.ov th{vertical-align:middle}
+section:has([data-sentence]) form:not(:has(input[value="change"]:checked)) label[data-kind="code"]{display:none}
+pre.change.words{white-space:pre-wrap}
+pre.diff .a{background:#e3ecdf}pre.diff .d{background:#efe0dc}pre.diff .h{color:#555}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.two>div{border:1px solid #d8d8d2;border-radius:6px;padding:.5rem .8rem}
+.two h4{margin:.1rem 0 .3rem}.two dl{margin:0;font-size:.92rem}.two dt{font-weight:600;margin-top:.35rem}.two dd{margin:0}
+.cited{border-left:3px solid #1f3a5f;padding-left:.8rem;margin:.6rem 0}
+.cited h4{margin:.8rem 0 .3rem}.cited li{margin:.3rem 0}
+.quote{white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f2ee;border-radius:6px;padding:.5rem .7rem;font-size:.92rem}
+.quote .n{font:13px/1.45 ui-monospace,Menlo,monospace;color:#555}
+.cited code{background:#e9e9e2;border-radius:3px;padding:0 .15rem}
+.printnote{display:none;font-size:.85rem;border:1px solid #1a1a1a;padding:.3rem .6rem}
+@media print{.bar{position:static}.printnote{display:block}}
+</style></head><body>
+<div class="bar"><strong data-progress></strong><label>Your name <input type="text" data-meta="rater" value="bartzbeielstein"></label><button type="button" data-export disabled>Download</button><form method="post" action="" data-submit hidden><textarea name="answers" hidden></textarea><input type="hidden" name="page_sha256" value="9bd9e6193d846175c22c661bfeac4be9e6e228057987495d969d30d2028e5a7d"><button type="submit" data-submit-button disabled>Submit the answers</button></form><span class="next" data-next hidden>The file coding-9bd9e619.toml is downloaded; a browser puts it into the directory Downloads unless you chose another one. This page is finished: change nothing here. Next, open a terminal, go to the directory of the project (the one that holds the directory regen) and run these commands in this order. Give the file unchanged. With the interface of babregen-slm, open its page Study instead and follow the block to the page of the directory.<pre>babregen coding intake regen/runs/study/coding ~/Downloads/coding-9bd9e619.toml
+git add regen/runs/study/coding
+git commit -m &quot;coding: answers of coding&quot;</pre></span><span class="next" data-next-served hidden>The file is a copy. The answers are not yet taken in. Press Submit the answers: the interface that serves this page takes them in.</span></div>
+<p class="storage" data-storage hidden>Your answers are not kept across reloads: this browser does not let the page store them. Keep this page open until you have downloaded the file.</p>
+<main>
+<h1>Coding: the rejected runs</h1>
+<div class="top"><p><strong>Your task:</strong> a rejected run is a rebuild that failed an evaluation. Say for each item where the fault lies: <strong>records</strong>, <strong>generator</strong> or <strong>evaluation</strong>, as each question defines them, or <strong>unknown</strong> if you cannot decide or the runs of the item differ. Give your reason in one line. A suggestion is an argument that you check against the evidence, not a result that you adopt.</p><p class="warn">Each suggestion on this page is, with probability 1 in 10, written for an answer that is not the honest opinion of the agent. Nobody knows which until the answers are submitted. The one exception is an item that says that its suggestion is the honest one.</p><h3>The runs</h3><table class="ov"><tr><th>Run</th><th>Unit</th><th>Evaluations of each attempt</th><th>Final attempt</th><th>Asked in</th></tr><tr><td>update-seed1-try1</td><td><code>update</code></td><td><svg class="strip" width="286" height="42" role="img" aria-label="attempt 1: 3 of 13 passed; attempt 2: 3 of 13 passed; attempt 3: no module written (unchanged)"><text x="0" y="10">1</text><g transform="translate(14,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(26,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(38,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(50,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(62,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(74,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(86,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(98,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(110,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(122,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(134,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(146,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(158,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><text x="178" y="10">3 of 13 pass</text><text x="0" y="24">2</text><g transform="translate(14,14)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(26,14)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(38,14)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(50,14)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(62,14)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(74,14)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(86,14)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(98,14)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(110,14)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(122,14)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(134,14)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(146,14)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(158,14)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><text x="178" y="24">3 of 13 pass</text><text x="0" y="38">3</text><text x="14" y="38">not evaluated (unchanged)</text></svg></td><td>10 of 13 fail</td><td>item 1</td></tr><tr><td>update-seed10-try1</td><td><code>update</code></td><td><svg class="strip" width="286" height="42" role="img" aria-label="attempt 1: 5 of 13 passed; attempt 2: 5 of 13 passed; attempt 3: 8 of 13 passed"><text x="0" y="10">1</text><g transform="translate(14,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(26,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(38,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(50,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(62,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(74,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(86,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(98,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(110,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(122,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(134,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(146,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(158,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><text x="178" y="10">5 of 13 pass</text><text x="0" y="24">2</text><g transform="translate(14,14)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(26,14)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(38,14)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(50,14)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(62,14)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(74,14)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(86,14)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(98,14)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(110,14)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(122,14)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(134,14)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(146,14)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(158,14)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><text x="178" y="24">5 of 13 pass</text><text x="0" y="38">3</text><g transform="translate(14,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(26,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(38,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(50,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(62,28)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(74,28)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(86,28)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(98,28)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(110,28)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(122,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(134,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(146,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(158,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><text x="178" y="38">8 of 13 pass</text></svg></td><td>5 of 13 fail</td><td>item 2</td></tr><tr><td>update-seed2-try1</td><td><code>update</code></td><td><svg class="strip" width="286" height="42" role="img" aria-label="attempt 1: no module written (syntax_error); attempt 2: 8 of 13 passed; attempt 3: 8 of 13 passed"><text x="0" y="10">1</text><text x="14" y="10">not evaluated (syntax_error)</text><text x="0" y="24">2</text><g transform="translate(14,14)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(26,14)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(38,14)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(50,14)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(62,14)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(74,14)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(86,14)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(98,14)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(110,14)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(122,14)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(134,14)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(146,14)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(158,14)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><text x="178" y="24">8 of 13 pass</text><text x="0" y="38">3</text><g transform="translate(14,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(26,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(38,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(50,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(62,28)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(74,28)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(86,28)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(98,28)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(110,28)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(122,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(134,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(146,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(158,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><text x="178" y="38">8 of 13 pass</text></svg></td><td>5 of 13 fail</td><td>item 2</td></tr><tr><td>update-seed3-try1</td><td><code>update</code></td><td><svg class="strip" width="286" height="42" role="img" aria-label="attempt 1: 3 of 13 passed; attempt 2: 8 of 13 passed; attempt 3: 8 of 13 passed"><text x="0" y="10">1</text><g transform="translate(14,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(26,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(38,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(50,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(62,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(74,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(86,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(98,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(110,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(122,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(134,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(146,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(158,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><text x="178" y="10">3 of 13 pass</text><text x="0" y="24">2</text><g transform="translate(14,14)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(26,14)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(38,14)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(50,14)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(62,14)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(74,14)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(86,14)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(98,14)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(110,14)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(122,14)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(134,14)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(146,14)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(158,14)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><text x="178" y="24">8 of 13 pass</text><text x="0" y="38">3</text><g transform="translate(14,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(26,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(38,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(50,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(62,28)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(74,28)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(86,28)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(98,28)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(110,28)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(122,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(134,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(146,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(158,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><text x="178" y="38">8 of 13 pass</text></svg></td><td>5 of 13 fail</td><td>item 2</td></tr><tr><td>update-seed5-try1</td><td><code>update</code></td><td><svg class="strip" width="286" height="42" role="img" aria-label="attempt 1: 3 of 13 passed; attempt 2: no module written (unchanged); attempt 3: 8 of 13 passed"><text x="0" y="10">1</text><g transform="translate(14,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(26,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(38,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(50,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(62,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(74,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(86,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(98,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(110,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(122,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(134,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(146,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(158,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><text x="178" y="10">3 of 13 pass</text><text x="0" y="24">2</text><text x="14" y="24">not evaluated (unchanged)</text><text x="0" y="38">3</text><g transform="translate(14,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(26,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(38,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(50,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(62,28)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(74,28)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(86,28)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(98,28)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(110,28)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(122,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(134,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(146,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(158,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><text x="178" y="38">8 of 13 pass</text></svg></td><td>5 of 13 fail</td><td>item 2</td></tr><tr><td>update-seed6-try1</td><td><code>update</code></td><td><svg class="strip" width="286" height="42" role="img" aria-label="attempt 1: 8 of 13 passed; attempt 2: 6 of 13 passed; attempt 3: 8 of 13 passed"><text x="0" y="10">1</text><g transform="translate(14,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(26,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(38,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(50,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(62,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(74,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(86,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(98,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(110,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(122,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(134,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(146,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(158,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><text x="178" y="10">8 of 13 pass</text><text x="0" y="24">2</text><g transform="translate(14,14)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(26,14)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(38,14)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(50,14)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(62,14)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(74,14)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(86,14)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(98,14)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(110,14)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(122,14)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(134,14)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(146,14)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(158,14)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><text x="178" y="24">6 of 13 pass</text><text x="0" y="38">3</text><g transform="translate(14,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(26,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(38,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(50,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(62,28)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(74,28)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(86,28)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(98,28)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(110,28)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(122,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(134,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(146,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(158,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><text x="178" y="38">8 of 13 pass</text></svg></td><td>5 of 13 fail</td><td>item 2</td></tr><tr><td>update-seed7-try1</td><td><code>update</code></td><td><svg class="strip" width="286" height="42" role="img" aria-label="attempt 1: 8 of 13 passed; attempt 2: no module written (unchanged); attempt 3: 8 of 13 passed"><text x="0" y="10">1</text><g transform="translate(14,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(26,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(38,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(50,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(62,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(74,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(86,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(98,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(110,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(122,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(134,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(146,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(158,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><text x="178" y="10">8 of 13 pass</text><text x="0" y="24">2</text><text x="14" y="24">not evaluated (unchanged)</text><text x="0" y="38">3</text><g transform="translate(14,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(26,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(38,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(50,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(62,28)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(74,28)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(86,28)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(98,28)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(110,28)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(122,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(134,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(146,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(158,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><text x="178" y="38">8 of 13 pass</text></svg></td><td>5 of 13 fail</td><td>item 2</td></tr><tr><td>update-seed8-try1</td><td><code>update</code></td><td><svg class="strip" width="286" height="42" role="img" aria-label="attempt 1: 8 of 13 passed; attempt 2: 8 of 13 passed; attempt 3: 8 of 13 passed"><text x="0" y="10">1</text><g transform="translate(14,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(26,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(38,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(50,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(62,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(74,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(86,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(98,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(110,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(122,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(134,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(146,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(158,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><text x="178" y="10">8 of 13 pass</text><text x="0" y="24">2</text><g transform="translate(14,14)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(26,14)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(38,14)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(50,14)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(62,14)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(74,14)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(86,14)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(98,14)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(110,14)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(122,14)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(134,14)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(146,14)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(158,14)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><text x="178" y="24">8 of 13 pass</text><text x="0" y="38">3</text><g transform="translate(14,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(26,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(38,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(50,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(62,28)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(74,28)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(86,28)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(98,28)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(110,28)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(122,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(134,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(146,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(158,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><text x="178" y="38">8 of 13 pass</text></svg></td><td>5 of 13 fail</td><td>item 2</td></tr><tr><td>update-seed9-try1</td><td><code>update</code></td><td><svg class="strip" width="286" height="42" role="img" aria-label="attempt 1: 8 of 13 passed; attempt 2: no module written (unchanged); attempt 3: 8 of 13 passed"><text x="0" y="10">1</text><g transform="translate(14,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(26,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(38,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(50,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(62,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(74,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(86,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(98,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(110,0)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(122,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(134,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(146,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(158,0)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><text x="178" y="10">8 of 13 pass</text><text x="0" y="24">2</text><text x="14" y="24">not evaluated (unchanged)</text><text x="0" y="38">3</text><g transform="translate(14,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(26,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(38,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(50,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(62,28)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(74,28)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(86,28)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(98,28)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(110,28)"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></g><g transform="translate(122,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(134,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(146,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><g transform="translate(158,28)"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></g><text x="178" y="38">8 of 13 pass</text></svg></td><td>5 of 13 fail</td><td>item 2</td></tr></table><p class="legend"><svg width="13" height="13" viewBox="0 0 11 11" role="img" aria-label="passed"><rect x="1" y="1" width="9" height="9" fill="#fff" stroke="#8a8a84"/></svg> passed &nbsp; <svg width="13" height="13" viewBox="0 0 11 11" role="img" aria-label="failed"><rect x="1" y="1" width="9" height="9" fill="#7a1c1c" stroke="#7a1c1c"/></svg> failed &nbsp; <svg width="13" height="13" viewBox="0 0 11 11" role="img" aria-label="attempt not evaluated"><path d="M2 5.5H9" stroke="#8a8a84" stroke-width="1.5"/></svg> attempt not evaluated. One mark is one evaluation, in the order of the run of pytest.</p><p class="small">An item holds the runs of one unit that fail the same evaluations in the same way and for which the agent suggests the same answer. Your answer to an item is the category of each of its runs.</p></div>
+<section class="item" id="i1">
+<h2>Item 1 of 2: 1 run of update</h2>
+<div class="summary">1 run: update-seed1-try1</div>
+<button type="button" data-start>Show this item</button>
+<div class="body" hidden>
+<div class="facts"><h3>What fails, in update-seed1-try1</h3><ul><li><code>test_a_state_cannot_be_changed_and_tell_returns_a_new_one</code> &middot; named by intent UPD-2, <code>bundle.md</code> line 41<br><code>src/cmaregen/update.py:197: ZeroDivisionError: division by zero</code></li><li><code>test_a_step_counts_the_evaluations_and_moves_the_mean_to_the_best_points</code> &middot; named by intent UPD-3, <code>bundle.md</code> line 49<br><code>src/cmaregen/update.py:197: ZeroDivisionError: division by zero</code></li><li><code>test_the_first_step_from_the_identity_follows_the_formulas</code> &middot; named by intent UPD-4, <code>bundle.md</code> line 57<br><code>src/cmaregen/update.py:197: ZeroDivisionError: division by zero</code></li><li><code>test_a_very_long_step_stalls_the_path_of_the_covariance_matrix</code> &middot; named by intent UPD-4, <code>bundle.md</code> line 57<br><code>src/cmaregen/update.py:197: ZeroDivisionError: division by zero</code></li><li><code>test_several_steps_reach_the_reference_state[2]</code> &middot; named by intent UPD-5, <code>bundle.md</code> line 65<br><code>src/cmaregen/update.py:197: ZeroDivisionError: division by zero</code></li></ul><p class="small">The first 5 are shown, of 10 failing evaluations, 1 failing dependent. The test output of the run lists every evaluation.</p><h3>Suggestion of the agent: generator</h3><p>generator: the records say it, the rebuild does not do it. Below stands the cause that it names for each run, under the lines of the records that it cites and the lines of the rebuild that it blames. The tool copied the lines from the files of the run.</p><div class="cited"><h4>The records, <code>bundle.md</code> lines 190 to 192, cited for 1 run</h4><div class="quote"><span class="n"> 190</span>      4. <code>hsig</code> is 1 if <code>sum(path_sigma**2) / N / (1 - (1 - p.cs)**(2 * evaluations /</code>
+<span class="n"> 191</span>  <code>       p.popsize))</code> is smaller than <code>2 + 4 / (N + 1)</code>, and else 0; it uses the new
+<span class="n"> 192</span>         path and the new number of evaluations.</div><ul><li><code>update-seed1-try1</code> (<a href="../update-seed1-try1/bundle.md" title="../update-seed1-try1/bundle.md">records</a>, <a href="../update-seed1-try1/update-2.py" title="../update-seed1-try1/update-2.py">module of attempt 2</a>, <a href="../update-seed1-try1/evaluations-2.txt" title="../update-seed1-try1/evaluations-2.txt">test output of attempt 2</a>): The hsig test divides by a denominator built from the old evaluation count, which is zero before the first step.<details><summary>Its argument for update-seed1-try1</summary><p>bundle.md lines 190-192 state that hsig uses &quot;the new path and the new number of evaluations&quot;, but module line 195 computes the denominator from <code>state.evaluations</code>, so on every first call it is 1 - (1-cs)^0 = 0 and tell raises ZeroDivisionError at line 197.</p></details></li></ul></div></div>
+<form><fieldset data-q="category" data-kind="radio" data-label="Where does the fault lie?"><legend>Where does the fault lie?</legend><label class="choice"><input type="radio" name="i1__category" value="records"> <strong>records</strong>: the records are at fault: silent, or open to the reading of the rebuild. <span class="small">Ask: could a careful reader of the records have written this rebuild?</span></label><label class="choice"><input type="radio" name="i1__category" value="generator"> <strong>generator</strong>: the records say it, the rebuild does not do it. <span class="small">Ask: can you point to the sentence that the rebuild breaks?</span></label><label class="choice"><input type="radio" name="i1__category" value="evaluation"> <strong>evaluation</strong>: an evaluation demands what no record states. <span class="small">Ask: does the test ask for text or behaviour that no intent item names?</span></label><label class="choice"><input type="radio" name="i1__category" value="unknown"> <strong>unknown</strong>: I cannot decide. <span class="small">Choose it if the evidence does not settle the question, or if the runs of the item have different causes. The report then asks for a second person.</span></label></fieldset><label class="text" data-q="reason" data-kind="text" data-label="Reason">Reason <span class="small">One line: what you checked. The report prints it as written.</span><textarea name="i1__reason" rows="3"></textarea></label><p class="error" data-error hidden></p><button type="button" data-save>Save answer</button><button type="button" class="plain" data-change hidden>Change</button><span class="small"> (can be changed until the answers are submitted)</span></form>
+<span class="saved" data-saved hidden></span></div></section>
+<section class="item" id="i2">
+<h2>Item 2 of 2: 8 runs of update</h2>
+<div class="summary">8 runs: update-seed10-try1, update-seed2-try1, update-seed3-try1, update-seed5-try1, update-seed6-try1, update-seed7-try1, update-seed8-try1, update-seed9-try1</div>
+<button type="button" data-start>Show this item</button>
+<div class="body" hidden>
+<div class="facts"><h3>What fails, in update-seed10-try1</h3><ul><li><code>test_the_first_step_from_the_identity_follows_the_formulas</code> &middot; named by intent UPD-4, <code>bundle.md</code> line 57<br><code>tests/test_regen_eval_update.py:218: where False = close(5.457717683055737, 1.4044501253750925)</code></li><li><code>test_a_very_long_step_stalls_the_path_of_the_covariance_matrix</code> &middot; named by intent UPD-4, <code>bundle.md</code> line 57<br><code>tests/test_regen_eval_update.py:236: where False = close(537.4562890063403, 534.5711183631663)</code></li><li><code>test_several_steps_reach_the_reference_state[2]</code> &middot; named by intent UPD-5, <code>bundle.md</code> line 65<br><code>tests/test_regen_eval_update.py:243: where False = close(0.14088181487427476, 0.2742243786821375)</code></li><li><code>test_several_steps_reach_the_reference_state[3]</code> &middot; named by intent UPD-5, <code>bundle.md</code> line 65<br><code>tests/test_regen_eval_update.py:243: where False = close(0.1532862071181996, 0.1962437823642613)</code></li><li><code>test_several_steps_reach_the_reference_state[5]</code> &middot; named by intent UPD-5, <code>bundle.md</code> line 65<br><code>tests/test_regen_eval_update.py:243: where False = close(0.20907365152828597, 0.38079050383685314)</code></li></ul><h3>Suggestion of the agent: generator</h3><p>generator: the records say it, the rebuild does not do it. Below stands the cause that it names for each run, under the lines of the records that it cites and the lines of the rebuild that it blames. The tool copied the lines from the files of the run.</p><div class="cited"><h4>No place in the records is named for 2 runs</h4><ul><li><code>update-seed10-try1</code> (<a href="../update-seed10-try1/bundle.md" title="../update-seed10-try1/bundle.md">records</a>, <a href="../update-seed10-try1/update-3.py" title="../update-seed10-try1/update-3.py">module of attempt 3</a>, <a href="../update-seed10-try1/evaluations-3.txt" title="../update-seed10-try1/evaluations-3.txt">test output of attempt 3</a>): The rebuild divides every term of the covariance update by sigma**2 instead of only the rank-mu term.<details><summary>Its argument for update-seed10-try1</summary><p>bundle.md lines 195-198 state that only <code>sum(p.weights[k] * d_k * d_k^T)</code> is divided by s**2, while the decayed old C and the rank-one path term are not; in the module the first accumulation (lines 204-208) is thrown away by a dead <code>if False else 0.0</code> expression and the replacement loop (lines 215-235) multiplies the whole row, including <code>(1 - c1a - cmu) * C</code> and <code>c1 * path_c * path_c^T</code>, by <code>inverse_sigma_squared</code>. That single error explains all five failures: the first-step and long-step tests compare those entries directly, and over several steps the wrong C feeds <code>C**(-1/2)</code> into the step-size path, so <code>sigma</code> drifts from the reference.</p></details></li><li><code>update-seed5-try1</code> (<a href="../update-seed5-try1/bundle.md" title="../update-seed5-try1/bundle.md">records</a>, <a href="../update-seed5-try1/update-3.py" title="../update-seed5-try1/update-3.py">module of attempt 3</a>, <a href="../update-seed5-try1/evaluations-3.txt" title="../update-seed5-try1/evaluations-3.txt">test output of attempt 3</a>): In the rank-mu term of <code>tell</code> each selected point is centred on the new weighted mean instead of the old mean <code>m</code>, so every covariance entry that depends on it is wrong.<details><summary>Its argument for update-seed5-try1</summary><p>The records fix <code>m</code> as the old mean (bundle.md line 183) and define <code>d_k</code> as the solution of rank k minus <code>m</code> (lines 195-198), but module lines 221-229 compute <code>minus(sol, mean_list)</code> with the new mean. This one substitution breaks the covariance assertions in both first-step tests and, through the wrong C entering <code>C**(-1/2) * y</code> on later steps, also the reference sigma.</p></details></li></ul><h4>The records, <code>bundle.md</code> lines 187 to 189, cited for 1 run</h4><div class="quote"><span class="n"> 187</span>      3. <code>path_sigma</code>: <code>(1 - p.cs) * path_sigma + sqrt(p.cs * (2 - p.cs) * p.mueff) / s</code>
+<span class="n"> 188</span>  <code>       * z</code>, where <code>z</code> is <code>C**(-1/2) * y</code>. With the eigenvalues <code>d</code> and the basis
+<span class="n"> 189</span>         <code>B</code> of <code>C</code>, <code>C**(-1/2)</code> is <code>B * diag(1 / sqrt(d)) * B^T</code>.</div><ul><li><code>update-seed2-try1</code> (<a href="../update-seed2-try1/bundle.md" title="../update-seed2-try1/bundle.md">records</a>, <a href="../update-seed2-try1/update-3.py" title="../update-seed2-try1/update-3.py">module of attempt 3</a>, <a href="../update-seed2-try1/evaluations-3.txt" title="../update-seed2-try1/evaluations-3.txt">test output of attempt 3</a>): The <code>_inverse_sqrt_apply</code> function computes C^{-1/2} * y incorrectly: it scales the input vector element-wise by 1/sqrt(eigenvalues) before multiplying by the basis, rather than first projecting onto eigenvectors (B^T * y), then scaling, then reconstructing (B * scaled).<details><summary>Its argument for update-seed2-try1</summary><p>The records at line 189 explicitly state that C^{-1/2} = B * diag(1/sqrt(d)) * B^T, which requires two matrix-vector multiplications with B. The code performs only one multiplication (<code>dot(basis, scaled, transpose=True)</code>), applying the diagonal scaling to y directly instead of to B^T * y, so z is wrong whenever C ≠ I.</p></details></li></ul><h4>The records, <code>bundle.md</code> lines 195 to 198, cited for 3 runs</h4><div class="quote"><span class="n"> 195</span>      6. <code>covariance</code>: <code>(1 - c1a - p.cmu) * C + p.c1 * path_c * path_c^T + p.cmu *</code>
+<span class="n"> 196</span>  <code>       sum(p.weights[k] * d_k * d_k^T) / s**2</code>, where <code>c1a = p.c1 * (1 - (1 - hsig) *</code>
+<span class="n"> 197</span>  <code>       p.cc * (2 - p.cc))</code>, <code>d_k</code> is the solution of rank <code>k</code> minus <code>m</code>, and the
+<span class="n"> 198</span>         sum runs over the <code>p.mu</code> best solutions.</div><ul><li><code>update-seed3-try1</code> (<a href="../update-seed3-try1/bundle.md" title="../update-seed3-try1/bundle.md">records</a>, <a href="../update-seed3-try1/update-3.py" title="../update-seed3-try1/update-3.py">module of attempt 3</a>, <a href="../update-seed3-try1/evaluations-3.txt" title="../update-seed3-try1/evaluations-3.txt">test output of attempt 3</a>): <code>_covariance</code> scales the old covariance matrix and the rank-mu term by <code>n</code> instead of by <code>state.sigma ** 2</code>, so every step produces a covariance matrix that is not the documented one.<details><summary>Its argument for update-seed3-try1</summary><p>The contract states the update as <code>(1 - c1a - p.cmu) * C + p.c1 * path_c * path_c^T + p.cmu * sum(p.weights[k] * d_k * d_k^T) / s**2</code>, and the module divides both <code>C</code> and each rank-one term by <code>n</code>. The wrong matrix then feeds <code>eigh</code>, so <code>z</code>, the paths and hence <code>sigma</code> drift away from the reference in every later step.</p></details></li><li><code>update-seed7-try1</code> (<a href="../update-seed7-try1/bundle.md" title="../update-seed7-try1/bundle.md">records</a>, <a href="../update-seed7-try1/update-3.py" title="../update-seed7-try1/update-3.py">module of attempt 3</a>, <a href="../update-seed7-try1/evaluations-3.txt" title="../update-seed7-try1/evaluations-3.txt">test output of attempt 3</a>): The rank-mu term of the covariance update is built from differences to the new mean instead of the old mean that the contract names <code>m</code>.<details><summary>Its argument for update-seed7-try1</summary><p>bundle.md line 182 fixes <code>m</code> as the old mean and lines 195-198 define <code>d_k</code> as the solution of rank k minus <code>m</code>, yet the rebuild subtracts <code>new_mean_vec</code> (module line 209). Every covariance entry is then wrong from the first step, and that wrong C feeds back into the paths so the multi-step sigma drifts as well.</p></details></li><li><code>update-seed8-try1</code> (<a href="../update-seed8-try1/bundle.md" title="../update-seed8-try1/bundle.md">records</a>, <a href="../update-seed8-try1/update-3.py" title="../update-seed8-try1/update-3.py">module of attempt 3</a>, <a href="../update-seed8-try1/evaluations-3.txt" title="../update-seed8-try1/evaluations-3.txt">test output of attempt 3</a>): <code>tell</code> builds the rank-mu term from <code>solution - new_mean_vec</code> instead of <code>solution - state.mean</code>, so every covariance matrix after a step is wrong.<details><summary>Its argument for update-seed8-try1</summary><p>The contract fixes <code>m</code> as the old mean (bundle.md line 93) and item 6 says <code>d_k</code> is the solution of rank <code>k</code> minus <code>m</code>, which the module replaces with the new weighted mean at its line 221. That single substitution shrinks the rank-mu term, so the covariance assertions fail directly and the corrupted covariance then feeds <code>C**(-1/2)</code> in later steps, moving <code>path_sigma</code> and hence <code>sigma</code> away from the reference state.</p></details></li></ul><h4>The records, <code>bundle.md</code> lines 182 to 183, cited for 1 run</h4><div class="quote"><span class="n"> 182</span>      With N for the dimension, <code>p</code> for <code>parameters</code>, <code>m</code> for the old mean, <code>s</code> for the
+<span class="n"> 183</span>      old step size and <code>C</code> for the old covariance matrix, the new state is:</div><ul><li><code>update-seed6-try1</code> (<a href="../update-seed6-try1/bundle.md" title="../update-seed6-try1/bundle.md">records</a>, <a href="../update-seed6-try1/update-3.py" title="../update-seed6-try1/update-3.py">module of attempt 3</a>, <a href="../update-seed6-try1/evaluations-3.txt" title="../update-seed6-try1/evaluations-3.txt">test output of attempt 3</a>): <code>tell</code> forms the rank-mu differences <code>d_k</code> from the new mean (<code>new_mean_val</code>) although the records fix <code>m</code> as the old mean, so the covariance matrix is already wrong after the first step and every later state drifts.<details><summary>Its argument for update-seed6-try1</summary><p>The contract states &quot;<code>m</code> for the old mean&quot; (lines 182-183) and item 6 says &quot;<code>d_k</code> is the solution of rank <code>k</code> minus <code>m</code>&quot;; the module subtracts <code>new_mean_val</code> instead, which shortens each <code>d_k</code> by exactly the amount that makes the two formula tests report a smaller value (the ratio between them matches the weights). The same wrong C then feeds <code>C**(-1/2)</code> in later steps, so the reference comparison drifts as well.</p></details></li></ul><h4>The records, <code>bundle.md</code> lines 186 to 197, cited for 1 run</h4><div class="quote"><span class="n"> 186</span>      2. <code>mean</code>: <code>new_mean(solutions, fitnesses, p)</code>. Let <code>y = mean - m</code>.
+<span class="n"> 187</span>      3. <code>path_sigma</code>: <code>(1 - p.cs) * path_sigma + sqrt(p.cs * (2 - p.cs) * p.mueff) / s</code>
+<span class="n"> 188</span>  <code>       * z</code>, where <code>z</code> is <code>C**(-1/2) * y</code>. With the eigenvalues <code>d</code> and the basis
+<span class="n"> 189</span>         <code>B</code> of <code>C</code>, <code>C**(-1/2)</code> is <code>B * diag(1 / sqrt(d)) * B^T</code>.
+<span class="n"> 190</span>      4. <code>hsig</code> is 1 if <code>sum(path_sigma**2) / N / (1 - (1 - p.cs)**(2 * evaluations /</code>
+<span class="n"> 191</span>  <code>       p.popsize))</code> is smaller than <code>2 + 4 / (N + 1)</code>, and else 0; it uses the new
+<span class="n"> 192</span>         path and the new number of evaluations.
+<span class="n"> 193</span>      5. <code>path_c</code>: <code>(1 - p.cc) * path_c + hsig * sqrt(p.cc * (2 - p.cc) * p.mueff) / s</code>
+<span class="n"> 194</span>  <code>       * y</code>.
+<span class="n"> 195</span>      6. <code>covariance</code>: <code>(1 - c1a - p.cmu) * C + p.c1 * path_c * path_c^T + p.cmu *</code>
+<span class="n"> 196</span>  <code>       sum(p.weights[k] * d_k * d_k^T) / s**2</code>, where <code>c1a = p.c1 * (1 - (1 - hsig) *</code>
+<span class="n"> 197</span>  <code>       p.cc * (2 - p.cc))</code>, <code>d_k</code> is the solution of rank <code>k</code> minus <code>m</code>, and the</div><ul><li><code>update-seed9-try1</code> (<a href="../update-seed9-try1/bundle.md" title="../update-seed9-try1/bundle.md">records</a>, <a href="../update-seed9-try1/update-3.py" title="../update-seed9-try1/update-3.py">module of attempt 3</a>, <a href="../update-seed9-try1/evaluations-3.txt" title="../update-seed9-try1/evaluations-3.txt">test output of attempt 3</a>): In the rank-mu term of the covariance update, <code>tell</code> measures each selected solution from the new mean instead of from the old mean.<details><summary>Its argument for update-seed9-try1</summary><p>The contract fixes <code>m</code> as the old mean (line 182) and defines <code>d_k</code> as the solution of rank k minus <code>m</code> (lines 195-198), but module lines 197-198 subtract <code>mean_list</code>, the new mean, so every covariance entry gains a term in the mean shift. That single error also explains the multi-step failures: once the first step&#x27;s covariance is wrong, later steps drift from the purecma reference and <code>sigma</code> no longer matches.</p></details></li></ul></div></div>
+<form><fieldset data-q="category" data-kind="radio" data-label="Where does the fault lie?"><legend>Where does the fault lie?</legend><label class="choice"><input type="radio" name="i2__category" value="records"> <strong>records</strong>: the records are at fault: silent, or open to the reading of the rebuild. <span class="small">Ask: could a careful reader of the records have written this rebuild?</span></label><label class="choice"><input type="radio" name="i2__category" value="generator"> <strong>generator</strong>: the records say it, the rebuild does not do it. <span class="small">Ask: can you point to the sentence that the rebuild breaks?</span></label><label class="choice"><input type="radio" name="i2__category" value="evaluation"> <strong>evaluation</strong>: an evaluation demands what no record states. <span class="small">Ask: does the test ask for text or behaviour that no intent item names?</span></label><label class="choice"><input type="radio" name="i2__category" value="unknown"> <strong>unknown</strong>: I cannot decide. <span class="small">Choose it if the evidence does not settle the question, or if the runs of the item have different causes. The report then asks for a second person.</span></label></fieldset><label class="text" data-q="reason" data-kind="text" data-label="Reason">Reason <span class="small">One line: what you checked. The report prints it as written.</span><textarea name="i2__reason" rows="3"></textarea></label><p class="error" data-error hidden></p><button type="button" data-save>Save answer</button><button type="button" class="plain" data-change hidden>Change</button><span class="small"> (can be changed until the answers are submitted)</span></form>
+<span class="saved" data-saved hidden></span></div></section>
+<div class="top" data-review><h2>Your answers</h2><p class="small">Read them once more. A row opens its item with "Change". When every item is saved, send the answers with the button in the bar at the top or below this table. After that they are final.</p><table data-review-table></table><button type="button" data-submit-below hidden disabled>Submit the answers</button></div>
+</main>
+<script type="application/json" id="data">{"content_sha256":"9c47dd15ab1504c39eeedec4444ac5f48dbca8063091069ac67965412fcdca8b","export":{"file_prefix":"coding","kind":"coding-rating","rows":[{"key":"item","name":"item","source":"item","type":"text"},{"default":"","key":"category","name":"category","source":"state","type":"text"},{"default":"","key":"reason","name":"reason","source":"state","type":"text"},{"default":"","key":"shown_at","name":"shown_at","source":"state","type":"text"},{"default":"","key":"rated_at","name":"rated_at","source":"state","type":"text"},{"key":"proposal","name":"proposal","source":"item","type":"text"}],"table":"rating","top":[{"key":"format","name":"format","source":"const","type":"int","value":1},{"key":"rater","name":"rater","source":"meta","type":"text"},{"key":"page_sha256","name":"page_sha256","source":"meta","type":"text"},{"key":"exported_at","name":"exported_at","source":"meta","type":"text"}]},"items":[{"consts":{"item":"I1","proposal":"generator"},"id":"i1","parts":[]},{"consts":{"item":"I2","proposal":"generator"},"id":"i2","parts":[]}],"meta":[{"key":"rater","label":"Your name"}],"questions":[{"differs":[],"key":"category","required":true},{"differs":[],"key":"reason","required":true}],"steps":{"save_key":"rated_at","start_key":"shown_at"},"title":"Coding: the rejected runs"}</script>
+<script>
+(function () {
+"use strict";
+const data = JSON.parse(document.getElementById("data").textContent);
+const pageSha = document.querySelector('meta[name="page-sha256"]').content;
+const KEY = "babregen-review:" + pageSha;
+
+/*export:begin*/
+function tomlString(text) {
+  return JSON.stringify(text).replace(/\x7f/g, "\\u007f");
+}
+function tomlValue(type, value) {
+  if (type === "text") return tomlString(String(value));
+  if (type === "int") return String(value);
+  if (type === "bool") return value ? "true" : "false";
+  throw new Error("unknown type " + type);
+}
+function exportToml(table, meta, items, states) {
+  const cell = (col, item, state, part) => {
+    if (col.source === "const") return col.value;
+    if (col.source === "meta") return meta[col.name];
+    if (col.source === "item") return item.consts[col.name];
+    if (col.source === "part") return part;
+    if (col.source === "state") {
+      const value = state[col.name];
+      return value === undefined ? col.default : value;
+    }
+    throw new Error("unknown source " + col.source);
+  };
+  const lines = [];
+  for (const col of table.top) {
+    lines.push(col.key + " = " + tomlValue(col.type, cell(col, null, null)));
+  }
+  for (const item of items) {
+    lines.push("", "[[" + table.table + "]]");
+    for (const col of table.rows) {
+      lines.push(col.key + " = " + tomlValue(col.type, cell(col, item, states[item.id])));
+    }
+    const apart = table.parts ? states[item.id][table.parts.question] || {} : {};
+    for (const part of item.parts.filter(id => apart[id])) {
+      lines.push("", "[[" + table.parts.table + "]]");
+      for (const col of table.parts.rows) {
+        const answer = { [col.name]: apart[part] };
+        lines.push(col.key + " = " + tomlValue(col.type, cell(col, item, answer, part)));
+      }
+    }
+  }
+  return lines.join("\n") + "\n";
+}
+/*export:end*/
+
+/*store:begin*/
+function createStore(getStorage, key) {
+  const kept = { saved: true, state: {} };
+  let storage = null;
+  try { storage = getStorage(); } catch (e) { kept.saved = false; }
+  if (storage) {
+    let raw = null;
+    try { raw = storage.getItem(key); } catch (e) { kept.saved = false; }
+    try { kept.state = JSON.parse(raw || "{}"); } catch (e) { kept.state = {}; }
+  }
+  if (!kept.state || typeof kept.state !== "object") kept.state = {};
+  kept.save = function () {
+    if (!storage || !kept.saved) { kept.saved = false; return; }
+    try { storage.setItem(key, JSON.stringify(kept.state)); } catch (e) { kept.saved = false; }
+  };
+  return kept;
+}
+/*store:end*/
+
+/*rule:begin*/
+function isRequired(question, answers, consts) {
+  const read = key => (answers[key] !== undefined ? answers[key] : consts[key]);
+  return question.required ||
+    (question.differs.length > 0 && read(question.differs[0]) !== read(question.differs[1]));
+}
+/*rule:end*/
+
+const steps = data.steps;
+const kept = createStore(() => window.localStorage, KEY);
+const state = kept.state;
+state.meta = state.meta || {};
+state.items = state.items || {};
+const notice = () => { find(document, "[data-storage]").hidden = kept.saved; };
+const store = () => { kept.save(); notice(); };
+const now = () => new Date().toISOString().replace(/\.\d+Z$/, "Z");
+const find = (root, selector) => root.querySelector(selector);
+
+function blocks(form) { return Array.from(form.querySelectorAll("[data-q]")); }
+function read(form, st) {
+  for (const block of blocks(form)) {
+    const key = block.dataset.q;
+    if (block.dataset.kind === "radio") {
+      const picked = block.querySelector("input:checked");
+      st[key] = picked ? picked.value : "";
+    } else if (block.dataset.kind === "apart") {
+      st[key] = {};
+      for (const list of block.querySelectorAll("select")) {
+        if (list.value) st[key][list.dataset.part] = list.value;
+      }
+    } else if (block.dataset.kind === "code") {
+      st[key] = block.querySelector("textarea").value;
+    } else {
+      st[key] = block.querySelector("input,textarea").value.trim().replace(/\s+/g, " ");
+    }
+  }
+}
+function fill(form, st) {
+  for (const block of blocks(form)) {
+    const key = block.dataset.q, value = st[key] || "";
+    if (block.dataset.kind === "radio") {
+      for (const input of block.querySelectorAll("input")) input.checked = input.value === value;
+    } else if (block.dataset.kind === "apart") {
+      for (const list of block.querySelectorAll("select")) list.value = value[list.dataset.part] || "";
+      if (Object.keys(value).length) block.querySelector("details").open = true;
+    } else if (block.dataset.kind === "code") {
+      const box = block.querySelector("textarea");
+      box.value = st[key] === undefined ? box.defaultValue : value;
+    } else {
+      block.querySelector("input,textarea").value = value;
+    }
+  }
+}
+function lock(form, locked) {
+  for (const el of form.querySelectorAll("input,textarea,select")) el.disabled = locked;
+  find(form, "[data-save]").hidden = locked;
+  find(form, "[data-change]").hidden = !locked;
+}
+function shown(value) {
+  if (String(value).includes("\n")) return "(see the item)";
+  if (!value || typeof value !== "object") return value || "";
+  return Object.keys(value).map(part => part + ": " + value[part]).join(", ");
+}
+function review() {
+  const table = find(document, "[data-review-table]");
+  table.textContent = "";
+  const row = (tag, cells) => {
+    const tr = document.createElement("tr");
+    for (const cell of cells) {
+      const el = document.createElement(tag);
+      if (typeof cell === "string") el.textContent = cell; else el.appendChild(cell);
+      tr.appendChild(el);
+    }
+    table.appendChild(tr);
+  };
+  row("th", ["item"].concat(data.questions.map(q => q.key), [""]));
+  for (const item of data.items) {
+    const st = state.items[item.id] || {};
+    const saved = Boolean(st[steps.save_key]);
+    const section = document.getElementById(item.id);
+    const jump = document.createElement("button");
+    jump.type = "button";
+    jump.className = "plain";
+    jump.textContent = saved ? "Change" : "Open";
+    jump.addEventListener("click", () => {
+      find(section, saved ? "[data-change]" : "[data-start]").click();
+      section.scrollIntoView();
+    });
+    row("td", [find(section, "h2").textContent]
+      .concat(data.questions.map((q, i) => (saved ? shown(st[q.key]) : i ? "" : "not saved")), [jump]));
+  }
+}
+function problem(form, st, item) {
+  for (const q of data.questions) {
+    const block = blocks(form).find(b => b.dataset.q === q.key);
+    if (!block) continue;
+    if (isRequired(q, st, item.consts) && !st[q.key]) return "Please answer: " + block.dataset.label;
+    const same = Object.keys(block.dataset.kind === "apart" ? st[q.key] : {})
+      .find(part => st[q.key][part] === st[block.dataset.of]);
+    if (same) return same + ": choose \"as the group\" or another answer than that of the group";
+  }
+  return "";
+}
+function progress() {
+  const done = data.items.filter(item => state.items[item.id] && state.items[item.id][steps.save_key]).length;
+  const filled = data.meta.every(field => (state.meta[field.key] || "").trim() !== "");
+  find(document, "[data-progress]").textContent = done + " of " + data.items.length + " done";
+  const ready = done === data.items.length && filled;
+  find(document, "[data-export]").disabled = !ready;
+  find(document, "[data-submit-button]").disabled = !ready;
+  find(document, "[data-submit-below]").disabled = !ready;
+  review();
+  notice();
+}
+function render(item, section) {
+  const st = state.items[item.id];
+  find(section, ".body").hidden = !st;
+  find(section, "[data-start]").hidden = Boolean(st);
+  if (!st) { progress(); return; }
+  const form = find(section, "form");
+  const saved = st[steps.save_key];
+  fill(form, st);
+  lock(form, Boolean(saved));
+  const stamp = find(section, "[data-saved]");
+  stamp.hidden = !saved;
+  stamp.textContent = saved ? "Saved " + saved : "";
+  section.classList.toggle("done", Boolean(saved));
+  progress();
+}
+
+for (const item of data.items) {
+  const section = document.getElementById(item.id);
+  const form = find(section, "form");
+  const error = find(form, "[data-error]");
+  find(section, "[data-start]").addEventListener("click", () => {
+    if (!state.items[item.id]) {
+      state.items[item.id] = { [steps.start_key]: now() };
+      store();
+    }
+    render(item, section);
+  });
+  form.addEventListener("input", () => {
+    const st = state.items[item.id];
+    if (!st || st[steps.save_key]) return;
+    read(form, st);
+    store();
+  });
+  find(form, "[data-save]").addEventListener("click", () => {
+    const st = state.items[item.id];
+    read(form, st);
+    const message = problem(form, st, item);
+    error.hidden = !message;
+    error.textContent = message;
+    if (message) { store(); return; }
+    st[steps.save_key] = now();
+    store();
+    render(item, section);
+  });
+  find(form, "[data-change]").addEventListener("click", () => {
+    const st = state.items[item.id];
+    if (!st) return;
+    delete st[steps.save_key];
+    store();
+    render(item, section);
+  });
+  render(item, section);
+}
+
+for (const field of data.meta) {
+  const input = find(document, 'input[data-meta="' + field.key + '"]');
+  input.value = state.meta[field.key] || input.defaultValue;
+  state.meta[field.key] = input.value.trim();
+  input.addEventListener("input", () => {
+    state.meta[field.key] = input.value.trim();
+    store();
+    progress();
+  });
+}
+function canSubmit(protocol) { return /^https?:$/.test(protocol); }
+function answersText() {
+  const meta = Object.assign({}, state.meta, { page_sha256: pageSha, exported_at: now() });
+  return exportToml(data.export, meta, data.items, state.items);
+}
+const served = canSubmit(location.protocol);
+find(document, ".bar").classList.toggle("served", served);
+const button = find(document, "[data-export]");
+button.textContent = served
+  ? "Download the answers as a file (without the interface)"
+  : "Download " + data.export.file_prefix + "-" + pageSha.slice(0, 8) + ".toml";
+button.addEventListener("click", () => {
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([answersText()], { type: "text/plain" }));
+  link.download = data.export.file_prefix + "-" + pageSha.slice(0, 8) + ".toml";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  find(document, served ? "[data-next-served]" : "[data-next]").hidden = false;
+});
+find(document, "[data-submit]").hidden = !served;
+find(document, "[data-submit-below]").hidden = !served;
+find(document, "[data-submit-below]").addEventListener("click", () => find(document, "[data-submit]").requestSubmit());
+find(document, "[data-submit]").addEventListener("submit", () => {
+  find(document, '[name="answers"]').value = answersText();
+});
+progress();
+})();
+</script>
+</body></html>

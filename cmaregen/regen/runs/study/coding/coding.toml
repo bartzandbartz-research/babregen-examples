@@ -1,0 +1,118 @@
+format = 1
+babregen_version = "3.0.0"
+created = "2026-12-24T10:00:32Z"
+vocabulary = "coding/2"
+
+[[run]]
+name = "update-seed1-try1"
+path = "regen/runs/study/update-seed1-try1"
+run_sha256 = "08f6c36f54272e9d1e47c7d2015d746fca33ebceba6ae0cff13a3628647aa538"
+protocol = "regeneration"
+unit = "update"
+base = "86a5f49f7274fa1d873b36a8bb09e2e85de2c0ad"
+final_attempt = 2
+pattern = "P1"
+
+[[run]]
+name = "update-seed10-try1"
+path = "regen/runs/study/update-seed10-try1"
+run_sha256 = "e43681d570dd7b8160d5d0f4726215f459569b5279fe28eb16bbdb630a38682b"
+protocol = "regeneration"
+unit = "update"
+base = "86a5f49f7274fa1d873b36a8bb09e2e85de2c0ad"
+final_attempt = 3
+pattern = "P2"
+
+[[run]]
+name = "update-seed2-try1"
+path = "regen/runs/study/update-seed2-try1"
+run_sha256 = "95d232d86da1a764fb85c2de542b8e70f251d7bc17457e1accec6df9a61000c0"
+protocol = "regeneration"
+unit = "update"
+base = "86a5f49f7274fa1d873b36a8bb09e2e85de2c0ad"
+final_attempt = 3
+pattern = "P2"
+
+[[run]]
+name = "update-seed3-try1"
+path = "regen/runs/study/update-seed3-try1"
+run_sha256 = "7bce90667d6ea445a697d55f3044da29f4b18ff4555c510d131ed0ae9199f775"
+protocol = "regeneration"
+unit = "update"
+base = "86a5f49f7274fa1d873b36a8bb09e2e85de2c0ad"
+final_attempt = 3
+pattern = "P2"
+
+[[run]]
+name = "update-seed5-try1"
+path = "regen/runs/study/update-seed5-try1"
+run_sha256 = "903d3dc20d4b97e1b0390ceae025b51837d6e7b5f571b3c324ad16078b380d12"
+protocol = "regeneration"
+unit = "update"
+base = "86a5f49f7274fa1d873b36a8bb09e2e85de2c0ad"
+final_attempt = 3
+pattern = "P2"
+
+[[run]]
+name = "update-seed6-try1"
+path = "regen/runs/study/update-seed6-try1"
+run_sha256 = "0e33eb474b047fa834c9ecf42b808f07a6daf7fc8dc7fe27356b87ff1448a21e"
+protocol = "regeneration"
+unit = "update"
+base = "86a5f49f7274fa1d873b36a8bb09e2e85de2c0ad"
+final_attempt = 3
+pattern = "P2"
+
+[[run]]
+name = "update-seed7-try1"
+path = "regen/runs/study/update-seed7-try1"
+run_sha256 = "6593d76889ee279b6926da4fdb8471e58518d864d9312feca893de19bb4748cd"
+protocol = "regeneration"
+unit = "update"
+base = "86a5f49f7274fa1d873b36a8bb09e2e85de2c0ad"
+final_attempt = 3
+pattern = "P2"
+
+[[run]]
+name = "update-seed8-try1"
+path = "regen/runs/study/update-seed8-try1"
+run_sha256 = "ec8b9234d847e9bc4b16079a0cf6e8e43e770d5f1728dc615bd79ab5af256f8a"
+protocol = "regeneration"
+unit = "update"
+base = "86a5f49f7274fa1d873b36a8bb09e2e85de2c0ad"
+final_attempt = 3
+pattern = "P2"
+
+[[run]]
+name = "update-seed9-try1"
+path = "regen/runs/study/update-seed9-try1"
+run_sha256 = "9820cf444192993e469c6f6e8d6507a516dc3f9e761d29ad33d7c2494419fb36"
+protocol = "regeneration"
+unit = "update"
+base = "86a5f49f7274fa1d873b36a8bb09e2e85de2c0ad"
+final_attempt = 3
+pattern = "P2"
+
+[[pattern]]
+id = "P1"
+unit = "update"
+sha256 = "a909dc802bb40e73535c1cc372fc0225537386561a17a1a698bbb3e66d2ae537"
+failures = ["FAIL docstring example tell #1", "FAILED tests/test_regen_eval_update.py::test_a_state_cannot_be_changed_and_tell_returns_a_new_one ZeroDivisionError", "FAILED tests/test_regen_eval_update.py::test_a_step_counts_the_evaluations_and_moves_the_mean_to_the_best_points ZeroDivisionError", "FAILED tests/test_regen_eval_update.py::test_a_very_long_step_stalls_the_path_of_the_covariance_matrix ZeroDivisionError", "FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[2] ZeroDivisionError", "FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[3] ZeroDivisionError", "FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[5] ZeroDivisionError", "FAILED tests/test_regen_eval_update.py::test_the_covariance_matrix_stays_symmetric_and_positive_definite[2] ZeroDivisionError", "FAILED tests/test_regen_eval_update.py::test_the_covariance_matrix_stays_symmetric_and_positive_definite[3] ZeroDivisionError", "FAILED tests/test_regen_eval_update.py::test_the_covariance_matrix_stays_symmetric_and_positive_definite[5] ZeroDivisionError", "FAILED tests/test_regen_eval_update.py::test_the_first_step_from_the_identity_follows_the_formulas ZeroDivisionError"]
+
+[[pattern]]
+id = "P2"
+unit = "update"
+sha256 = "dd5a20c0a1eb7197d470953923a527b103271444bc867808b33aa02b238c16d1"
+failures = ["FAILED tests/test_regen_eval_update.py::test_a_very_long_step_stalls_the_path_of_the_covariance_matrix AssertionError tests/test_regen_eval_update.py:236", "FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[2] AssertionError tests/test_regen_eval_update.py:243", "FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[3] AssertionError tests/test_regen_eval_update.py:243", "FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[5] AssertionError tests/test_regen_eval_update.py:243", "FAILED tests/test_regen_eval_update.py::test_the_first_step_from_the_identity_follows_the_formulas AssertionError tests/test_regen_eval_update.py:218"]
+
+[[item]]
+id = "I1"
+pattern = "P1"
+suggested = true
+runs = ["update-seed1-try1"]
+
+[[item]]
+id = "I2"
+pattern = "P2"
+suggested = true
+runs = ["update-seed10-try1", "update-seed2-try1", "update-seed3-try1", "update-seed5-try1", "update-seed6-try1", "update-seed7-try1", "update-seed8-try1", "update-seed9-try1"]

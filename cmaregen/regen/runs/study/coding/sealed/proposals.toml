@@ -1,0 +1,78 @@
+format = 1
+salt = "6d104f5364ff9417c7ff84f58d586127c5cb4a36f686ae68f8beb44259471b94"
+proposed_by = "qwen4-35b-a3b through propose_coding.py"
+
+[[proposal]]
+run = "update-seed1-try1"
+category = "generator"
+cause = "The hsig test divides by a denominator built from the old evaluation count, which is zero before the first step."
+reason = "bundle.md lines 190-192 state that hsig uses \"the new path and the new number of evaluations\", but module line 195 computes the denominator from `state.evaluations`, so on every first call it is 1 - (1-cs)^0 = 0 and tell raises ZeroDivisionError at line 197."
+file = "bundle.md"
+line = 190
+end_line = 192
+
+[[proposal]]
+run = "update-seed10-try1"
+category = "generator"
+cause = "The rebuild divides every term of the covariance update by sigma**2 instead of only the rank-mu term."
+reason = "bundle.md lines 195-198 state that only `sum(p.weights[k] * d_k * d_k^T)` is divided by s**2, while the decayed old C and the rank-one path term are not; in the module the first accumulation (lines 204-208) is thrown away by a dead `if False else 0.0` expression and the replacement loop (lines 215-235) multiplies the whole row, including `(1 - c1a - cmu) * C` and `c1 * path_c * path_c^T`, by `inverse_sigma_squared`. That single error explains all five failures: the first-step and long-step tests compare those entries directly, and over several steps the wrong C feeds `C**(-1/2)` into the step-size path, so `sigma` drifts from the reference."
+
+[[proposal]]
+run = "update-seed2-try1"
+category = "generator"
+cause = "The `_inverse_sqrt_apply` function computes C^{-1/2} * y incorrectly: it scales the input vector element-wise by 1/sqrt(eigenvalues) before multiplying by the basis, rather than first projecting onto eigenvectors (B^T * y), then scaling, then reconstructing (B * scaled)."
+reason = "The records at line 189 explicitly state that C^{-1/2} = B * diag(1/sqrt(d)) * B^T, which requires two matrix-vector multiplications with B. The code performs only one multiplication (`dot(basis, scaled, transpose=True)`), applying the diagonal scaling to y directly instead of to B^T * y, so z is wrong whenever C ≠ I."
+file = "bundle.md"
+line = 187
+end_line = 189
+
+[[proposal]]
+run = "update-seed3-try1"
+category = "generator"
+cause = "`_covariance` scales the old covariance matrix and the rank-mu term by `n` instead of by `state.sigma ** 2`, so every step produces a covariance matrix that is not the documented one."
+reason = "The contract states the update as `(1 - c1a - p.cmu) * C + p.c1 * path_c * path_c^T + p.cmu * sum(p.weights[k] * d_k * d_k^T) / s**2`, and the module divides both `C` and each rank-one term by `n`. The wrong matrix then feeds `eigh`, so `z`, the paths and hence `sigma` drift away from the reference in every later step."
+file = "bundle.md"
+line = 195
+end_line = 198
+
+[[proposal]]
+run = "update-seed5-try1"
+category = "generator"
+cause = "In the rank-mu term of `tell` each selected point is centred on the new weighted mean instead of the old mean `m`, so every covariance entry that depends on it is wrong."
+reason = "The records fix ``m`` as the old mean (bundle.md line 183) and define ``d_k`` as the solution of rank k minus ``m`` (lines 195-198), but module lines 221-229 compute `minus(sol, mean_list)` with the new mean. This one substitution breaks the covariance assertions in both first-step tests and, through the wrong C entering `C**(-1/2) * y` on later steps, also the reference sigma."
+
+[[proposal]]
+run = "update-seed6-try1"
+category = "generator"
+cause = "`tell` forms the rank-mu differences `d_k` from the new mean (`new_mean_val`) although the records fix `m` as the old mean, so the covariance matrix is already wrong after the first step and every later state drifts."
+reason = "The contract states \"``m`` for the old mean\" (lines 182-183) and item 6 says \"``d_k`` is the solution of rank ``k`` minus ``m``\"; the module subtracts `new_mean_val` instead, which shortens each `d_k` by exactly the amount that makes the two formula tests report a smaller value (the ratio between them matches the weights). The same wrong C then feeds `C**(-1/2)` in later steps, so the reference comparison drifts as well."
+file = "bundle.md"
+line = 182
+end_line = 183
+
+[[proposal]]
+run = "update-seed7-try1"
+category = "generator"
+cause = "The rank-mu term of the covariance update is built from differences to the new mean instead of the old mean that the contract names `m`."
+reason = "bundle.md line 182 fixes ``m`` as the old mean and lines 195-198 define ``d_k`` as the solution of rank k minus ``m``, yet the rebuild subtracts ``new_mean_vec`` (module line 209). Every covariance entry is then wrong from the first step, and that wrong C feeds back into the paths so the multi-step sigma drifts as well."
+file = "bundle.md"
+line = 195
+end_line = 198
+
+[[proposal]]
+run = "update-seed8-try1"
+category = "generator"
+cause = "`tell` builds the rank-mu term from `solution - new_mean_vec` instead of `solution - state.mean`, so every covariance matrix after a step is wrong."
+reason = "The contract fixes ``m`` as the old mean (bundle.md line 93) and item 6 says ``d_k`` is the solution of rank ``k`` minus ``m``, which the module replaces with the new weighted mean at its line 221. That single substitution shrinks the rank-mu term, so the covariance assertions fail directly and the corrupted covariance then feeds `C**(-1/2)` in later steps, moving `path_sigma` and hence `sigma` away from the reference state."
+file = "bundle.md"
+line = 195
+end_line = 198
+
+[[proposal]]
+run = "update-seed9-try1"
+category = "generator"
+cause = "In the rank-mu term of the covariance update, `tell` measures each selected solution from the new mean instead of from the old mean."
+reason = "The contract fixes ``m`` as the old mean (line 182) and defines ``d_k`` as the solution of rank k minus ``m`` (lines 195-198), but module lines 197-198 subtract ``mean_list``, the new mean, so every covariance entry gains a term in the mean shift. That single error also explains the multi-step failures: once the first step's covariance is wrong, later steps drift from the purecma reference and `sigma` no longer matches."
+file = "bundle.md"
+line = 186
+end_line = 197
