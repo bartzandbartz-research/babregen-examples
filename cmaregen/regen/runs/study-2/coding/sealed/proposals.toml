@@ -1,0 +1,39 @@
+format = 1
+salt = "53e79c7d2a7e4ddc954f736aceaf947147cb151a182631212fc62b3558744412"
+proposed_by = "qwen4-35b-a3b through propose_coding.py"
+
+[[proposal]]
+run = "update-seed1-try1"
+category = "generator"
+cause = "`tell` measures each best solution for the rank-mu term from the new weighted mean instead of from the old mean, so every covariance entry built from `d_k` is wrong."
+reason = "The records fix `m` as the old mean and require the rank-mu sum to use 'the step measured from the mean before the step' (bundle.md line 58; the docstring repeats it at lines 196-199), but module lines 186-187 subtract `mean`, the value returned by `new_mean`. That single substitution accounts for all five failures: the first-step and long-step covariance checks are off by exactly 4*cmu*w0^2, and the multi-step reference states diverge from that step onward."
+
+[[proposal]]
+run = "update-seed10-try1"
+category = "generator"
+cause = "The rank-mu term of the covariance update is accumulated without its learning rate: `rank_mu` collects `weights[k] * d_k d_k^T / s**2` and is added straight to the new matrix, so `p.cmu` never multiplies it."
+reason = "bundle.md 196-199 states the covariance as `(1 - c1a - p.cmu) * C + p.c1 * path_c path_c^T + p.cmu * sum(p.weights[k] * d_k d_k^T) / s**2`, and the rebuild's accumulation at module lines 210-218 drops that `p.cmu` factor, which is exactly why the first-step covariance tests fail. The same omission corrupts C from the second step on, so `C**(-1/2)` feeds a wrong z into the paths and the multi-step test surfaces it first as a mismatched sigma."
+
+[[proposal]]
+run = "update-seed3-try1"
+category = "generator"
+cause = "`_inverse_sqrt` names an undefined identifier `eigenvalue` inside a loop that iterates over the projected components `byt`, so every call to `tell` raises NameError before any update is computed."
+reason = "The records state the formula plainly (bundle 188-190: C**(-1/2) is B * diag(1/sqrt(d)) * B^T), and the rebuild's own helper misnames its variable while looping, so nothing in the intent items or the contract is silent, ambiguous or unmet. All ten failures share this single defect in the module (lines 207-216), not a demand that no record names."
+
+[[proposal]]
+run = "update-seed4-try1"
+category = "generator"
+cause = "tell builds the rank-mu term from the first mu entries of `solutions` in their original order instead of selecting the mu best by fitness, so the covariance matrix drifts from purecma after the first step and sigma no longer matches."
+reason = "The contract states that the sum runs over \"the p.mu best solutions\" (bundle 196-199), yet module lines 209-223 take `solutions[k]` unsorted, rationalised by a comment claiming purecma does not re-sort; fitnesses are never used to rank the points, so nothing else could identify the best ones."
+file = "bundle.md"
+line = 196
+end_line = 199
+
+[[proposal]]
+run = "update-seed7-try1"
+category = "generator"
+cause = "The rebuild forms z = C**(-1/2) y with the eigendecomposition applied in the wrong order, so from the second step on the evolution path of the step size, and hence sigma, drifts away from the reference."
+reason = "The records state that C**(-1/2) is B * diag(1/sqrt(d)) * B^T, which requires projecting y with B^T first and then back with B; the module calls dot(basis, y) without transpose and dot(basis, z_eigen, transpose=True), reversing those two factors. The fault is invisible in the first step because C is then the identity, and it appears exactly where UPD-5 predicts a fault in that product would: only from the second step on."
+file = "bundle.md"
+line = 189
+end_line = 190

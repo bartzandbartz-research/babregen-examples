@@ -1,0 +1,90 @@
+format = 1
+babregen_version = "3.0.0"
+created = "2026-12-24T12:43:24Z"
+vocabulary = "coding/2"
+
+[[run]]
+name = "update-seed1-try1"
+path = "regen/runs/study-2/update-seed1-try1"
+run_sha256 = "0f6d4bde875ed612e8a312a1ef34197a5ff58c78fdab4a18cc9e9b34d60d6900"
+protocol = "regeneration"
+unit = "update"
+base = "cacf1bf232a2fd22f38fea2211f66baff1c18726"
+final_attempt = 3
+pattern = "P1"
+
+[[run]]
+name = "update-seed10-try1"
+path = "regen/runs/study-2/update-seed10-try1"
+run_sha256 = "9a5096a5a19d0023586db10b53d99744ecfd8c37e788a9a4a5f94513dfff0b92"
+protocol = "regeneration"
+unit = "update"
+base = "cacf1bf232a2fd22f38fea2211f66baff1c18726"
+final_attempt = 3
+pattern = "P1"
+
+[[run]]
+name = "update-seed3-try1"
+path = "regen/runs/study-2/update-seed3-try1"
+run_sha256 = "8473b75a3b07e2fecc0dca14cf5cdfe865deaa42cadff7126cc845a478e8e51c"
+protocol = "regeneration"
+unit = "update"
+base = "cacf1bf232a2fd22f38fea2211f66baff1c18726"
+final_attempt = 2
+pattern = "P2"
+
+[[run]]
+name = "update-seed4-try1"
+path = "regen/runs/study-2/update-seed4-try1"
+run_sha256 = "c1480dd29ef08f0d4cc4bdb050f0221c4ff34a5a3110c2a179ae4b13df69baa5"
+protocol = "regeneration"
+unit = "update"
+base = "cacf1bf232a2fd22f38fea2211f66baff1c18726"
+final_attempt = 3
+pattern = "P3"
+
+[[run]]
+name = "update-seed7-try1"
+path = "regen/runs/study-2/update-seed7-try1"
+run_sha256 = "49f8bf40ff9db04bd5d03edb9487428304981a6e62f0eb1a7a115cfac4e17137"
+protocol = "regeneration"
+unit = "update"
+base = "cacf1bf232a2fd22f38fea2211f66baff1c18726"
+final_attempt = 2
+pattern = "P3"
+
+[[pattern]]
+id = "P1"
+unit = "update"
+sha256 = "dd5a20c0a1eb7197d470953923a527b103271444bc867808b33aa02b238c16d1"
+failures = ["FAILED tests/test_regen_eval_update.py::test_a_very_long_step_stalls_the_path_of_the_covariance_matrix AssertionError tests/test_regen_eval_update.py:236", "FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[2] AssertionError tests/test_regen_eval_update.py:243", "FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[3] AssertionError tests/test_regen_eval_update.py:243", "FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[5] AssertionError tests/test_regen_eval_update.py:243", "FAILED tests/test_regen_eval_update.py::test_the_first_step_from_the_identity_follows_the_formulas AssertionError tests/test_regen_eval_update.py:218"]
+
+[[pattern]]
+id = "P2"
+unit = "update"
+sha256 = "a4e9ec0e61e0b21ad6e4ffdb4fc1323b5e74aeb88dc2fb62bf8944e4ef647dc6"
+failures = ["FAIL docstring example tell #1", "FAILED tests/test_regen_eval_update.py::test_a_state_cannot_be_changed_and_tell_returns_a_new_one NameError", "FAILED tests/test_regen_eval_update.py::test_a_step_counts_the_evaluations_and_moves_the_mean_to_the_best_points NameError", "FAILED tests/test_regen_eval_update.py::test_a_very_long_step_stalls_the_path_of_the_covariance_matrix NameError", "FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[2] NameError", "FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[3] NameError", "FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[5] NameError", "FAILED tests/test_regen_eval_update.py::test_the_covariance_matrix_stays_symmetric_and_positive_definite[2] NameError", "FAILED tests/test_regen_eval_update.py::test_the_covariance_matrix_stays_symmetric_and_positive_definite[3] NameError", "FAILED tests/test_regen_eval_update.py::test_the_covariance_matrix_stays_symmetric_and_positive_definite[5] NameError", "FAILED tests/test_regen_eval_update.py::test_the_first_step_from_the_identity_follows_the_formulas NameError"]
+
+[[pattern]]
+id = "P3"
+unit = "update"
+sha256 = "0d3a4215d29da951c56d2b82311ceaab492924fd9013630aedafa5d84505ef89"
+failures = ["FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[2] AssertionError tests/test_regen_eval_update.py:243", "FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[3] AssertionError tests/test_regen_eval_update.py:243", "FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[5] AssertionError tests/test_regen_eval_update.py:243"]
+
+[[item]]
+id = "I1"
+pattern = "P1"
+suggested = true
+runs = ["update-seed1-try1", "update-seed10-try1"]
+
+[[item]]
+id = "I2"
+pattern = "P2"
+suggested = true
+runs = ["update-seed3-try1"]
+
+[[item]]
+id = "I3"
+pattern = "P3"
+suggested = true
+runs = ["update-seed4-try1", "update-seed7-try1"]

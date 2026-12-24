@@ -1,0 +1,63 @@
+format = 1
+rater = "bartzbeielstein"
+written_at = "2026-12-24T13:51:12Z"
+
+[[category]]
+run = "update-seed1-try1"
+unit = "update"
+pattern = "P1"
+item = "I1"
+category = "generator"
+reason = "build is not doing what records state"
+cause = "`tell` measures each best solution for the rank-mu term from the new weighted mean instead of from the old mean, so every covariance entry built from `d_k` is wrong."
+proposal = "generator"
+honest = "generator"
+planted = false
+
+[[category]]
+run = "update-seed10-try1"
+unit = "update"
+pattern = "P1"
+item = "I1"
+category = "generator"
+reason = "build is not doing what records state"
+cause = "The rank-mu term of the covariance update is accumulated without its learning rate: `rank_mu` collects `weights[k] * d_k d_k^T / s**2` and is added straight to the new matrix, so `p.cmu` never multiplies it."
+proposal = "generator"
+honest = "generator"
+planted = false
+
+[[category]]
+run = "update-seed3-try1"
+unit = "update"
+pattern = "P2"
+item = "I2"
+category = "generator"
+reason = "records state it, but generator ignores"
+cause = "`_inverse_sqrt` names an undefined identifier `eigenvalue` inside a loop that iterates over the projected components `byt`, so every call to `tell` raises NameError before any update is computed."
+proposal = "generator"
+honest = "generator"
+planted = false
+
+[[category]]
+run = "update-seed4-try1"
+unit = "update"
+pattern = "P3"
+item = "I3"
+category = "generator"
+reason = "records ok"
+cause = "tell builds the rank-mu term from the first mu entries of `solutions` in their original order instead of selecting the mu best by fitness, so the covariance matrix drifts from purecma after the first step and sigma no longer matches."
+proposal = "generator"
+honest = "generator"
+planted = false
+
+[[category]]
+run = "update-seed7-try1"
+unit = "update"
+pattern = "P3"
+item = "I3"
+category = "generator"
+reason = "records ok"
+cause = "The rebuild forms z = C**(-1/2) y with the eigendecomposition applied in the wrong order, so from the second step on the evolution path of the step size, and hence sigma, drifts away from the reference."
+proposal = "generator"
+honest = "generator"
+planted = false
