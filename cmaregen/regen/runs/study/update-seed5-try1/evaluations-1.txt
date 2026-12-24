@@ -1,0 +1,675 @@
+..FFFFFFFFFF.                                                            [100%]
+=================================== FAILURES ===================================
+__________ test_a_state_cannot_be_changed_and_tell_returns_a_new_one ___________
+
+    def test_a_state_cannot_be_changed_and_tell_returns_a_new_one():
+        parameters = strategy_parameters(2, popsize=4)
+        before = initial_state([0, 0], 0.5)
+        solutions = [[1.0, 0.0], [0.0, 1.0], [-1.0, 0.0], [0.0, -1.0]]
+>       after = tell(before, solutions, [1.0, 2.0, 3.0, 4.0], parameters)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cmaregen/update.py:155: in tell
+    new_mean_vector = new_mean(best, [0.0] * mu, parameters)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+solutions = [[1.0, 0.0], [0.0, 1.0]], fitnesses = [0.0, 0.0]
+parameters = StrategyParameters(dimension=2, popsize=4, mu=2, weights=(0.8041628599327295, 0.19583714006727054), mueff=1.4597898888...=0.6340520329526083, cs=0.4089687727837697, c1=0.16194607503446515, cmu=0.016588971631321035, damps=1.4388637172100627)
+
+    def new_mean(
+        solutions: Sequence[Sequence[float]],
+        fitnesses: Sequence[float],
+        parameters: StrategyParameters,
+    ) -> list[float]:
+        """Return the weighted mean of the `mu` best solutions of one step.
+    
+        The solutions are ranked as `ranked` does. Coordinate ``i`` of the result is the sum
+        over ``k`` from 0 to ``parameters.mu - 1`` of ``parameters.weights[k]`` times
+        coordinate ``i`` of the solution of rank ``k``. The other solutions do not count.
+    
+        Args:
+            solutions: The points of one step, ``parameters.popsize`` sequences of
+                ``parameters.dimension`` numbers.
+            fitnesses: The value of the objective function for each point, in the same order.
+            parameters: The strategy parameters; `mu`, `weights`, `popsize` and `dimension`
+                are read.
+    
+        Returns:
+            list[float]: The new mean, ``parameters.dimension`` numbers.
+    
+        Raises:
+            ValueError: If `solutions` and `fitnesses` differ in length, if their number is
+                not ``parameters.popsize``, or if a solution does not have
+                ``parameters.dimension`` coordinates.
+    
+        Examples:
+            ```{python}
+            from cmaregen.parameters import strategy_parameters
+            from cmaregen.recombination import new_mean
+    
+            parameters = strategy_parameters(2, popsize=4)
+            points = [[4, 0], [0, 0], [9, 9], [2, 2]]
+            print(new_mean(points, [3.0, 1.0, 9.0, 2.0], parameters))
+            ```
+        """
+        best = ranked(solutions, fitnesses)
+        if len(best) != parameters.popsize:
+>           raise ValueError(
+                f"{len(best)} solutions, but the population size is {parameters.popsize}"
+            )
+E           ValueError: 2 solutions, but the population size is 4
+
+src/cmaregen/recombination.py:82: ValueError
+___ test_a_step_counts_the_evaluations_and_moves_the_mean_to_the_best_points ___
+
+    def test_a_step_counts_the_evaluations_and_moves_the_mean_to_the_best_points():
+>       parameters, state = first_step()
+                            ^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:185: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:146: in first_step
+    state = tell(
+src/cmaregen/update.py:155: in tell
+    new_mean_vector = new_mean(best, [0.0] * mu, parameters)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+solutions = [[1.0, 0.0], [0.0, 1.0]], fitnesses = [0.0, 0.0]
+parameters = StrategyParameters(dimension=2, popsize=4, mu=2, weights=(0.8041628599327295, 0.19583714006727054), mueff=1.4597898888...=0.6340520329526083, cs=0.4089687727837697, c1=0.16194607503446515, cmu=0.016588971631321035, damps=1.4388637172100627)
+
+    def new_mean(
+        solutions: Sequence[Sequence[float]],
+        fitnesses: Sequence[float],
+        parameters: StrategyParameters,
+    ) -> list[float]:
+        """Return the weighted mean of the `mu` best solutions of one step.
+    
+        The solutions are ranked as `ranked` does. Coordinate ``i`` of the result is the sum
+        over ``k`` from 0 to ``parameters.mu - 1`` of ``parameters.weights[k]`` times
+        coordinate ``i`` of the solution of rank ``k``. The other solutions do not count.
+    
+        Args:
+            solutions: The points of one step, ``parameters.popsize`` sequences of
+                ``parameters.dimension`` numbers.
+            fitnesses: The value of the objective function for each point, in the same order.
+            parameters: The strategy parameters; `mu`, `weights`, `popsize` and `dimension`
+                are read.
+    
+        Returns:
+            list[float]: The new mean, ``parameters.dimension`` numbers.
+    
+        Raises:
+            ValueError: If `solutions` and `fitnesses` differ in length, if their number is
+                not ``parameters.popsize``, or if a solution does not have
+                ``parameters.dimension`` coordinates.
+    
+        Examples:
+            ```{python}
+            from cmaregen.parameters import strategy_parameters
+            from cmaregen.recombination import new_mean
+    
+            parameters = strategy_parameters(2, popsize=4)
+            points = [[4, 0], [0, 0], [9, 9], [2, 2]]
+            print(new_mean(points, [3.0, 1.0, 9.0, 2.0], parameters))
+            ```
+        """
+        best = ranked(solutions, fitnesses)
+        if len(best) != parameters.popsize:
+>           raise ValueError(
+                f"{len(best)} solutions, but the population size is {parameters.popsize}"
+            )
+E           ValueError: 2 solutions, but the population size is 4
+
+src/cmaregen/recombination.py:82: ValueError
+__________ test_the_first_step_from_the_identity_follows_the_formulas __________
+
+    def test_the_first_step_from_the_identity_follows_the_formulas():
+>       p, state = first_step()
+                   ^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:195: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:146: in first_step
+    state = tell(
+src/cmaregen/update.py:155: in tell
+    new_mean_vector = new_mean(best, [0.0] * mu, parameters)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+solutions = [[1.0, 0.0], [0.0, 1.0]], fitnesses = [0.0, 0.0]
+parameters = StrategyParameters(dimension=2, popsize=4, mu=2, weights=(0.8041628599327295, 0.19583714006727054), mueff=1.4597898888...=0.6340520329526083, cs=0.4089687727837697, c1=0.16194607503446515, cmu=0.016588971631321035, damps=1.4388637172100627)
+
+    def new_mean(
+        solutions: Sequence[Sequence[float]],
+        fitnesses: Sequence[float],
+        parameters: StrategyParameters,
+    ) -> list[float]:
+        """Return the weighted mean of the `mu` best solutions of one step.
+    
+        The solutions are ranked as `ranked` does. Coordinate ``i`` of the result is the sum
+        over ``k`` from 0 to ``parameters.mu - 1`` of ``parameters.weights[k]`` times
+        coordinate ``i`` of the solution of rank ``k``. The other solutions do not count.
+    
+        Args:
+            solutions: The points of one step, ``parameters.popsize`` sequences of
+                ``parameters.dimension`` numbers.
+            fitnesses: The value of the objective function for each point, in the same order.
+            parameters: The strategy parameters; `mu`, `weights`, `popsize` and `dimension`
+                are read.
+    
+        Returns:
+            list[float]: The new mean, ``parameters.dimension`` numbers.
+    
+        Raises:
+            ValueError: If `solutions` and `fitnesses` differ in length, if their number is
+                not ``parameters.popsize``, or if a solution does not have
+                ``parameters.dimension`` coordinates.
+    
+        Examples:
+            ```{python}
+            from cmaregen.parameters import strategy_parameters
+            from cmaregen.recombination import new_mean
+    
+            parameters = strategy_parameters(2, popsize=4)
+            points = [[4, 0], [0, 0], [9, 9], [2, 2]]
+            print(new_mean(points, [3.0, 1.0, 9.0, 2.0], parameters))
+            ```
+        """
+        best = ranked(solutions, fitnesses)
+        if len(best) != parameters.popsize:
+>           raise ValueError(
+                f"{len(best)} solutions, but the population size is {parameters.popsize}"
+            )
+E           ValueError: 2 solutions, but the population size is 4
+
+src/cmaregen/recombination.py:82: ValueError
+________ test_a_very_long_step_stalls_the_path_of_the_covariance_matrix ________
+
+    def test_a_very_long_step_stalls_the_path_of_the_covariance_matrix():
+>       p, state = first_step(far=100.0)
+                   ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:222: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:146: in first_step
+    state = tell(
+src/cmaregen/update.py:155: in tell
+    new_mean_vector = new_mean(best, [0.0] * mu, parameters)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+solutions = [[100.0, 0.0], [0.0, 100.0]], fitnesses = [0.0, 0.0]
+parameters = StrategyParameters(dimension=2, popsize=4, mu=2, weights=(0.8041628599327295, 0.19583714006727054), mueff=1.4597898888...=0.6340520329526083, cs=0.4089687727837697, c1=0.16194607503446515, cmu=0.016588971631321035, damps=1.4388637172100627)
+
+    def new_mean(
+        solutions: Sequence[Sequence[float]],
+        fitnesses: Sequence[float],
+        parameters: StrategyParameters,
+    ) -> list[float]:
+        """Return the weighted mean of the `mu` best solutions of one step.
+    
+        The solutions are ranked as `ranked` does. Coordinate ``i`` of the result is the sum
+        over ``k`` from 0 to ``parameters.mu - 1`` of ``parameters.weights[k]`` times
+        coordinate ``i`` of the solution of rank ``k``. The other solutions do not count.
+    
+        Args:
+            solutions: The points of one step, ``parameters.popsize`` sequences of
+                ``parameters.dimension`` numbers.
+            fitnesses: The value of the objective function for each point, in the same order.
+            parameters: The strategy parameters; `mu`, `weights`, `popsize` and `dimension`
+                are read.
+    
+        Returns:
+            list[float]: The new mean, ``parameters.dimension`` numbers.
+    
+        Raises:
+            ValueError: If `solutions` and `fitnesses` differ in length, if their number is
+                not ``parameters.popsize``, or if a solution does not have
+                ``parameters.dimension`` coordinates.
+    
+        Examples:
+            ```{python}
+            from cmaregen.parameters import strategy_parameters
+            from cmaregen.recombination import new_mean
+    
+            parameters = strategy_parameters(2, popsize=4)
+            points = [[4, 0], [0, 0], [9, 9], [2, 2]]
+            print(new_mean(points, [3.0, 1.0, 9.0, 2.0], parameters))
+            ```
+        """
+        best = ranked(solutions, fitnesses)
+        if len(best) != parameters.popsize:
+>           raise ValueError(
+                f"{len(best)} solutions, but the population size is {parameters.popsize}"
+            )
+E           ValueError: 2 solutions, but the population size is 4
+
+src/cmaregen/recombination.py:82: ValueError
+_______________ test_several_steps_reach_the_reference_state[2] ________________
+
+dimension = 2
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_several_steps_reach_the_reference_state(dimension):
+>       state, reference = run(dimension)
+                           ^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:241: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:134: in run
+    state = tell(state, solutions, [rosenbrock(x) for x in solutions], parameters)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/update.py:155: in tell
+    new_mean_vector = new_mean(best, [0.0] * mu, parameters)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+solutions = [[0.6260501110479922, -0.22611642478171173], [0.6970959796156367, -0.20281779329153893], [0.7524412954423689, -0.20319252601298549]]
+fitnesses = [0.0, 0.0, 0.0]
+parameters = StrategyParameters(dimension=2, popsize=6, mu=3, weights=(0.6370425712412167, 0.2845702574380329, 0.07838717132075033)...c=0.6245545390268264, cs=0.44620498737831715, c1=0.1548153998964136, cmu=0.05785908507191638, damps=1.4224088089150047)
+
+    def new_mean(
+        solutions: Sequence[Sequence[float]],
+        fitnesses: Sequence[float],
+        parameters: StrategyParameters,
+    ) -> list[float]:
+        """Return the weighted mean of the `mu` best solutions of one step.
+    
+        The solutions are ranked as `ranked` does. Coordinate ``i`` of the result is the sum
+        over ``k`` from 0 to ``parameters.mu - 1`` of ``parameters.weights[k]`` times
+        coordinate ``i`` of the solution of rank ``k``. The other solutions do not count.
+    
+        Args:
+            solutions: The points of one step, ``parameters.popsize`` sequences of
+                ``parameters.dimension`` numbers.
+            fitnesses: The value of the objective function for each point, in the same order.
+            parameters: The strategy parameters; `mu`, `weights`, `popsize` and `dimension`
+                are read.
+    
+        Returns:
+            list[float]: The new mean, ``parameters.dimension`` numbers.
+    
+        Raises:
+            ValueError: If `solutions` and `fitnesses` differ in length, if their number is
+                not ``parameters.popsize``, or if a solution does not have
+                ``parameters.dimension`` coordinates.
+    
+        Examples:
+            ```{python}
+            from cmaregen.parameters import strategy_parameters
+            from cmaregen.recombination import new_mean
+    
+            parameters = strategy_parameters(2, popsize=4)
+            points = [[4, 0], [0, 0], [9, 9], [2, 2]]
+            print(new_mean(points, [3.0, 1.0, 9.0, 2.0], parameters))
+            ```
+        """
+        best = ranked(solutions, fitnesses)
+        if len(best) != parameters.popsize:
+>           raise ValueError(
+                f"{len(best)} solutions, but the population size is {parameters.popsize}"
+            )
+E           ValueError: 3 solutions, but the population size is 6
+
+src/cmaregen/recombination.py:82: ValueError
+_______________ test_several_steps_reach_the_reference_state[3] ________________
+
+dimension = 3
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_several_steps_reach_the_reference_state(dimension):
+>       state, reference = run(dimension)
+                           ^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:241: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:134: in run
+    state = tell(state, solutions, [rosenbrock(x) for x in solutions], parameters)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/update.py:155: in tell
+    new_mean_vector = new_mean(best, [0.0] * mu, parameters)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+solutions = [[0.25244129544236893, 0.2968074739870145, 0.19508635204713504], [0.1970959796156367, 0.29718220670846107, 0.2509966915608168], [0.12605011104799227, 0.27388357521828827, 0.2869127785213509]]
+fitnesses = [0.0, 0.0, 0.0]
+parameters = StrategyParameters(dimension=3, popsize=7, mu=3, weights=(0.5856451065097651, 0.29282255325488254, 0.12153234023535246...c=0.5588013228860189, cs=0.4149090010980616, c1=0.09640963257927214, cmu=0.05124308701358615, damps=1.3591418817270915)
+
+    def new_mean(
+        solutions: Sequence[Sequence[float]],
+        fitnesses: Sequence[float],
+        parameters: StrategyParameters,
+    ) -> list[float]:
+        """Return the weighted mean of the `mu` best solutions of one step.
+    
+        The solutions are ranked as `ranked` does. Coordinate ``i`` of the result is the sum
+        over ``k`` from 0 to ``parameters.mu - 1`` of ``parameters.weights[k]`` times
+        coordinate ``i`` of the solution of rank ``k``. The other solutions do not count.
+    
+        Args:
+            solutions: The points of one step, ``parameters.popsize`` sequences of
+                ``parameters.dimension`` numbers.
+            fitnesses: The value of the objective function for each point, in the same order.
+            parameters: The strategy parameters; `mu`, `weights`, `popsize` and `dimension`
+                are read.
+    
+        Returns:
+            list[float]: The new mean, ``parameters.dimension`` numbers.
+    
+        Raises:
+            ValueError: If `solutions` and `fitnesses` differ in length, if their number is
+                not ``parameters.popsize``, or if a solution does not have
+                ``parameters.dimension`` coordinates.
+    
+        Examples:
+            ```{python}
+            from cmaregen.parameters import strategy_parameters
+            from cmaregen.recombination import new_mean
+    
+            parameters = strategy_parameters(2, popsize=4)
+            points = [[4, 0], [0, 0], [9, 9], [2, 2]]
+            print(new_mean(points, [3.0, 1.0, 9.0, 2.0], parameters))
+            ```
+        """
+        best = ranked(solutions, fitnesses)
+        if len(best) != parameters.popsize:
+>           raise ValueError(
+                f"{len(best)} solutions, but the population size is {parameters.popsize}"
+            )
+E           ValueError: 3 solutions, but the population size is 7
+
+src/cmaregen/recombination.py:82: ValueError
+_______________ test_several_steps_reach_the_reference_state[5] ________________
+
+dimension = 5
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_several_steps_reach_the_reference_state(dimension):
+>       state, reference = run(dimension)
+                           ^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:241: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:134: in run
+    state = tell(state, solutions, [rosenbrock(x) for x in solutions], parameters)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/update.py:155: in tell
+    new_mean_vector = new_mean(best, [0.0] * mu, parameters)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+solutions = [[1.0449631628988858, 0.2287675351438808, -0.7000264419678199, 0.7235339481438047, 2.0370719368235672], [1.12605011104...715451991511547], [1.252441295442369, 0.2968074739870145, -0.8049136479528649, 0.4973446072128788, 1.8009098347361097]]
+fitnesses = [0.0, 0.0, 0.0, 0.0]
+parameters = StrategyParameters(dimension=5, popsize=8, mu=4, weights=(0.5299301844787793, 0.28571428571428575, 0.14285714285714285... cc=0.4501995579928079, cs=0.3650883760934854, c1=0.047292304159400896, cmu=0.0381691607038578, damps=1.31513308262178)
+
+    def new_mean(
+        solutions: Sequence[Sequence[float]],
+        fitnesses: Sequence[float],
+        parameters: StrategyParameters,
+    ) -> list[float]:
+        """Return the weighted mean of the `mu` best solutions of one step.
+    
+        The solutions are ranked as `ranked` does. Coordinate ``i`` of the result is the sum
+        over ``k`` from 0 to ``parameters.mu - 1`` of ``parameters.weights[k]`` times
+        coordinate ``i`` of the solution of rank ``k``. The other solutions do not count.
+    
+        Args:
+            solutions: The points of one step, ``parameters.popsize`` sequences of
+                ``parameters.dimension`` numbers.
+            fitnesses: The value of the objective function for each point, in the same order.
+            parameters: The strategy parameters; `mu`, `weights`, `popsize` and `dimension`
+                are read.
+    
+        Returns:
+            list[float]: The new mean, ``parameters.dimension`` numbers.
+    
+        Raises:
+            ValueError: If `solutions` and `fitnesses` differ in length, if their number is
+                not ``parameters.popsize``, or if a solution does not have
+                ``parameters.dimension`` coordinates.
+    
+        Examples:
+            ```{python}
+            from cmaregen.parameters import strategy_parameters
+            from cmaregen.recombination import new_mean
+    
+            parameters = strategy_parameters(2, popsize=4)
+            points = [[4, 0], [0, 0], [9, 9], [2, 2]]
+            print(new_mean(points, [3.0, 1.0, 9.0, 2.0], parameters))
+            ```
+        """
+        best = ranked(solutions, fitnesses)
+        if len(best) != parameters.popsize:
+>           raise ValueError(
+                f"{len(best)} solutions, but the population size is {parameters.popsize}"
+            )
+E           ValueError: 4 solutions, but the population size is 8
+
+src/cmaregen/recombination.py:82: ValueError
+_____ test_the_covariance_matrix_stays_symmetric_and_positive_definite[2] ______
+
+dimension = 2
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_the_covariance_matrix_stays_symmetric_and_positive_definite(dimension):
+>       state, _reference = run(dimension)
+                            ^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:134: in run
+    state = tell(state, solutions, [rosenbrock(x) for x in solutions], parameters)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/update.py:155: in tell
+    new_mean_vector = new_mean(best, [0.0] * mu, parameters)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+solutions = [[0.6260501110479922, -0.22611642478171173], [0.6970959796156367, -0.20281779329153893], [0.7524412954423689, -0.20319252601298549]]
+fitnesses = [0.0, 0.0, 0.0]
+parameters = StrategyParameters(dimension=2, popsize=6, mu=3, weights=(0.6370425712412167, 0.2845702574380329, 0.07838717132075033)...c=0.6245545390268264, cs=0.44620498737831715, c1=0.1548153998964136, cmu=0.05785908507191638, damps=1.4224088089150047)
+
+    def new_mean(
+        solutions: Sequence[Sequence[float]],
+        fitnesses: Sequence[float],
+        parameters: StrategyParameters,
+    ) -> list[float]:
+        """Return the weighted mean of the `mu` best solutions of one step.
+    
+        The solutions are ranked as `ranked` does. Coordinate ``i`` of the result is the sum
+        over ``k`` from 0 to ``parameters.mu - 1`` of ``parameters.weights[k]`` times
+        coordinate ``i`` of the solution of rank ``k``. The other solutions do not count.
+    
+        Args:
+            solutions: The points of one step, ``parameters.popsize`` sequences of
+                ``parameters.dimension`` numbers.
+            fitnesses: The value of the objective function for each point, in the same order.
+            parameters: The strategy parameters; `mu`, `weights`, `popsize` and `dimension`
+                are read.
+    
+        Returns:
+            list[float]: The new mean, ``parameters.dimension`` numbers.
+    
+        Raises:
+            ValueError: If `solutions` and `fitnesses` differ in length, if their number is
+                not ``parameters.popsize``, or if a solution does not have
+                ``parameters.dimension`` coordinates.
+    
+        Examples:
+            ```{python}
+            from cmaregen.parameters import strategy_parameters
+            from cmaregen.recombination import new_mean
+    
+            parameters = strategy_parameters(2, popsize=4)
+            points = [[4, 0], [0, 0], [9, 9], [2, 2]]
+            print(new_mean(points, [3.0, 1.0, 9.0, 2.0], parameters))
+            ```
+        """
+        best = ranked(solutions, fitnesses)
+        if len(best) != parameters.popsize:
+>           raise ValueError(
+                f"{len(best)} solutions, but the population size is {parameters.popsize}"
+            )
+E           ValueError: 3 solutions, but the population size is 6
+
+src/cmaregen/recombination.py:82: ValueError
+_____ test_the_covariance_matrix_stays_symmetric_and_positive_definite[3] ______
+
+dimension = 3
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_the_covariance_matrix_stays_symmetric_and_positive_definite(dimension):
+>       state, _reference = run(dimension)
+                            ^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:134: in run
+    state = tell(state, solutions, [rosenbrock(x) for x in solutions], parameters)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/update.py:155: in tell
+    new_mean_vector = new_mean(best, [0.0] * mu, parameters)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+solutions = [[0.25244129544236893, 0.2968074739870145, 0.19508635204713504], [0.1970959796156367, 0.29718220670846107, 0.2509966915608168], [0.12605011104799227, 0.27388357521828827, 0.2869127785213509]]
+fitnesses = [0.0, 0.0, 0.0]
+parameters = StrategyParameters(dimension=3, popsize=7, mu=3, weights=(0.5856451065097651, 0.29282255325488254, 0.12153234023535246...c=0.5588013228860189, cs=0.4149090010980616, c1=0.09640963257927214, cmu=0.05124308701358615, damps=1.3591418817270915)
+
+    def new_mean(
+        solutions: Sequence[Sequence[float]],
+        fitnesses: Sequence[float],
+        parameters: StrategyParameters,
+    ) -> list[float]:
+        """Return the weighted mean of the `mu` best solutions of one step.
+    
+        The solutions are ranked as `ranked` does. Coordinate ``i`` of the result is the sum
+        over ``k`` from 0 to ``parameters.mu - 1`` of ``parameters.weights[k]`` times
+        coordinate ``i`` of the solution of rank ``k``. The other solutions do not count.
+    
+        Args:
+            solutions: The points of one step, ``parameters.popsize`` sequences of
+                ``parameters.dimension`` numbers.
+            fitnesses: The value of the objective function for each point, in the same order.
+            parameters: The strategy parameters; `mu`, `weights`, `popsize` and `dimension`
+                are read.
+    
+        Returns:
+            list[float]: The new mean, ``parameters.dimension`` numbers.
+    
+        Raises:
+            ValueError: If `solutions` and `fitnesses` differ in length, if their number is
+                not ``parameters.popsize``, or if a solution does not have
+                ``parameters.dimension`` coordinates.
+    
+        Examples:
+            ```{python}
+            from cmaregen.parameters import strategy_parameters
+            from cmaregen.recombination import new_mean
+    
+            parameters = strategy_parameters(2, popsize=4)
+            points = [[4, 0], [0, 0], [9, 9], [2, 2]]
+            print(new_mean(points, [3.0, 1.0, 9.0, 2.0], parameters))
+            ```
+        """
+        best = ranked(solutions, fitnesses)
+        if len(best) != parameters.popsize:
+>           raise ValueError(
+                f"{len(best)} solutions, but the population size is {parameters.popsize}"
+            )
+E           ValueError: 3 solutions, but the population size is 7
+
+src/cmaregen/recombination.py:82: ValueError
+_____ test_the_covariance_matrix_stays_symmetric_and_positive_definite[5] ______
+
+dimension = 5
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_the_covariance_matrix_stays_symmetric_and_positive_definite(dimension):
+>       state, _reference = run(dimension)
+                            ^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:134: in run
+    state = tell(state, solutions, [rosenbrock(x) for x in solutions], parameters)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/update.py:155: in tell
+    new_mean_vector = new_mean(best, [0.0] * mu, parameters)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+solutions = [[1.0449631628988858, 0.2287675351438808, -0.7000264419678199, 0.7235339481438047, 2.0370719368235672], [1.12605011104...715451991511547], [1.252441295442369, 0.2968074739870145, -0.8049136479528649, 0.4973446072128788, 1.8009098347361097]]
+fitnesses = [0.0, 0.0, 0.0, 0.0]
+parameters = StrategyParameters(dimension=5, popsize=8, mu=4, weights=(0.5299301844787793, 0.28571428571428575, 0.14285714285714285... cc=0.4501995579928079, cs=0.3650883760934854, c1=0.047292304159400896, cmu=0.0381691607038578, damps=1.31513308262178)
+
+    def new_mean(
+        solutions: Sequence[Sequence[float]],
+        fitnesses: Sequence[float],
+        parameters: StrategyParameters,
+    ) -> list[float]:
+        """Return the weighted mean of the `mu` best solutions of one step.
+    
+        The solutions are ranked as `ranked` does. Coordinate ``i`` of the result is the sum
+        over ``k`` from 0 to ``parameters.mu - 1`` of ``parameters.weights[k]`` times
+        coordinate ``i`` of the solution of rank ``k``. The other solutions do not count.
+    
+        Args:
+            solutions: The points of one step, ``parameters.popsize`` sequences of
+                ``parameters.dimension`` numbers.
+            fitnesses: The value of the objective function for each point, in the same order.
+            parameters: The strategy parameters; `mu`, `weights`, `popsize` and `dimension`
+                are read.
+    
+        Returns:
+            list[float]: The new mean, ``parameters.dimension`` numbers.
+    
+        Raises:
+            ValueError: If `solutions` and `fitnesses` differ in length, if their number is
+                not ``parameters.popsize``, or if a solution does not have
+                ``parameters.dimension`` coordinates.
+    
+        Examples:
+            ```{python}
+            from cmaregen.parameters import strategy_parameters
+            from cmaregen.recombination import new_mean
+    
+            parameters = strategy_parameters(2, popsize=4)
+            points = [[4, 0], [0, 0], [9, 9], [2, 2]]
+            print(new_mean(points, [3.0, 1.0, 9.0, 2.0], parameters))
+            ```
+        """
+        best = ranked(solutions, fitnesses)
+        if len(best) != parameters.popsize:
+>           raise ValueError(
+                f"{len(best)} solutions, but the population size is {parameters.popsize}"
+            )
+E           ValueError: 4 solutions, but the population size is 8
+
+src/cmaregen/recombination.py:82: ValueError
+10 failed, 3 passed in <time>
+babregen: failing evaluations
+FAILED tests/test_regen_eval_update.py::test_a_state_cannot_be_changed_and_tell_returns_a_new_one
+    src/cmaregen/recombination.py:82: ValueError: 2 solutions, but the population size is 4
+FAILED tests/test_regen_eval_update.py::test_a_step_counts_the_evaluations_and_moves_the_mean_to_the_best_points
+    src/cmaregen/recombination.py:82: ValueError: 2 solutions, but the population size is 4
+FAILED tests/test_regen_eval_update.py::test_the_first_step_from_the_identity_follows_the_formulas
+    src/cmaregen/recombination.py:82: ValueError: 2 solutions, but the population size is 4
+FAILED tests/test_regen_eval_update.py::test_a_very_long_step_stalls_the_path_of_the_covariance_matrix
+    src/cmaregen/recombination.py:82: ValueError: 2 solutions, but the population size is 4
+FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[2]
+    src/cmaregen/recombination.py:82: ValueError: 3 solutions, but the population size is 6
+FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[3]
+    src/cmaregen/recombination.py:82: ValueError: 3 solutions, but the population size is 7
+FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[5]
+    src/cmaregen/recombination.py:82: ValueError: 4 solutions, but the population size is 8
+FAILED tests/test_regen_eval_update.py::test_the_covariance_matrix_stays_symmetric_and_positive_definite[2]
+    src/cmaregen/recombination.py:82: ValueError: 3 solutions, but the population size is 6
+FAILED tests/test_regen_eval_update.py::test_the_covariance_matrix_stays_symmetric_and_positive_definite[3]
+    src/cmaregen/recombination.py:82: ValueError: 3 solutions, but the population size is 7
+FAILED tests/test_regen_eval_update.py::test_the_covariance_matrix_stays_symmetric_and_positive_definite[5]
+    src/cmaregen/recombination.py:82: ValueError: 4 solutions, but the population size is 8

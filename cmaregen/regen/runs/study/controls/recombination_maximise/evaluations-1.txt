@@ -1,0 +1,178 @@
+FFFFFFFFF..                                                              [100%]
+=================================== FAILURES ===================================
+____________________ test_the_smallest_fitness_comes_first _____________________
+
+    def test_the_smallest_fitness_comes_first():
+>       assert ranked(POINTS, VALUES) == [[0.0, 8.0], [2.0, 2.0], [4.0, 0.0], [9.0, 9.0]]
+E       assert [[9.0, 9.0], ...], [0.0, 8.0]] == [[0.0, 8.0], ...], [9.0, 9.0]]
+E         
+E         At index 0 diff: [9.0, 9.0] != [0.0, 8.0]
+E         Use -v to get more diff
+
+tests/test_regen_eval_recombination.py:39: AssertionError
+_______________ test_solutions_of_equal_fitness_keep_their_order _______________
+
+    def test_solutions_of_equal_fitness_keep_their_order():
+        points = [["a"], ["b"], ["c"], ["d"], ["e"]]
+>       assert ranked(points, [2.0, 1.0, 2.0, 1.0, 2.0]) == [
+            ["b"],
+            ["d"],
+            ["a"],
+            ["c"],
+            ["e"],
+        ]
+E       AssertionError: assert [['a'], ['c']... ['b'], ['d']] == [['b'], ['d']... ['c'], ['e']]
+E         
+E         At index 0 diff: ['a'] != ['b']
+E         Use -v to get more diff
+
+tests/test_regen_eval_recombination.py:46: AssertionError
+____________ test_ranked_returns_a_new_list_and_changes_no_argument ____________
+
+    def test_ranked_returns_a_new_list_and_changes_no_argument():
+        points = [[4.0, 0.0], [0.0, 8.0], [2.0, 2.0]]
+        values = [3.0, 1.0, 2.0]
+        result = ranked(points, values)
+        assert type(result) is list and result is not points
+        assert points == [[4.0, 0.0], [0.0, 8.0], [2.0, 2.0]]
+        assert values == [3.0, 1.0, 2.0]
+>       assert ranked(tuple(map(tuple, points)), tuple(values))[0] == (0.0, 8.0)
+E       assert (4.0, 0.0) == (0.0, 8.0)
+E         
+E         At index 0 diff: 4.0 != 0.0
+E         Use -v to get more diff
+
+tests/test_regen_eval_recombination.py:63: AssertionError
+___________ test_the_mean_is_the_weighted_sum_of_the_best_solutions ____________
+
+    def test_the_mean_is_the_weighted_sum_of_the_best_solutions():
+>       assert new_mean(POINTS, VALUES, made(2, 4, [0.75, 0.25])) == [0.5, 6.5]
+E       assert [7.75, 6.75] == [0.5, 6.5]
+E         
+E         At index 0 diff: 7.75 != 0.5
+E         Use -v to get more diff
+
+tests/test_regen_eval_recombination.py:67: AssertionError
+___________ test_the_mean_uses_the_weights_of_the_default_parameters ___________
+
+    def test_the_mean_uses_the_weights_of_the_default_parameters():
+        parameters = strategy_parameters(3)
+        points = [
+            [float(k * k - 3 * i) for i in range(3)] for k in range(parameters.popsize)
+        ]
+        values = [float((5 * k) % 7) for k in range(parameters.popsize)]
+        order = sorted(range(len(values)), key=lambda k: (values[k], k))
+        expected = [
+            sum(parameters.weights[r] * points[order[r]][i] for r in range(parameters.mu))
+            for i in range(3)
+        ]
+        result = new_mean(points, values, parameters)
+        assert type(result) is list and len(result) == 3
+>       assert all(
+            isclose(a, b, rel_tol=1e-12, abs_tol=1e-12) for a, b in zip(result, expected)
+        )
+E       assert False
+E        +  where False = all(<generator object test_the_mean_uses_the_weights_of_the_default_parameters.<locals>.<genexpr> at 0x<addr>>)
+
+tests/test_regen_eval_recombination.py:85: AssertionError
+____________________ test_only_the_mu_best_solutions_count _____________________
+
+    def test_only_the_mu_best_solutions_count():
+        parameters = made(2, 4, [0.75, 0.25])
+        moved = [[4.0, 0.0], [0.0, 8.0], [-50.0, 70.0], [2.0, 2.0]]
+>       assert new_mean(moved, VALUES, parameters) == new_mean(POINTS, VALUES, parameters)
+E       assert [-36.5, 52.5] == [7.75, 6.75]
+E         
+E         At index 0 diff: -36.5 != 7.75
+E         Use -v to get more diff
+
+tests/test_regen_eval_recombination.py:93: AssertionError
+_______________ test_the_order_of_the_solutions_does_not_matter ________________
+
+    def test_the_order_of_the_solutions_does_not_matter():
+        parameters = made(2, 4, [0.5, 0.25, 0.25])
+        for order in permutations(range(4)):
+            points = [POINTS[k] for k in order]
+            values = [VALUES[k] for k in order]
+>           assert new_mean(points, values, parameters) == [1.5, 4.5]
+E           assert [6.0, 5.0] == [1.5, 4.5]
+E             
+E             At index 0 diff: 6.0 != 1.5
+E             Use -v to get more diff
+
+tests/test_regen_eval_recombination.py:103: AssertionError
+_______ test_a_tie_at_the_edge_is_decided_by_the_order_of_the_solutions ________
+
+    def test_a_tie_at_the_edge_is_decided_by_the_order_of_the_solutions():
+        parameters = made(1, 4, [0.75, 0.25])
+>       assert new_mean([[8.0], [4.0], [0.0], [2.0]], [1.0, 5.0, 5.0, 9.0], parameters) == [
+            7.0
+        ]
+E       assert [2.5] == [7.0]
+E         
+E         At index 0 diff: 2.5 != 7.0
+E         Use -v to get more diff
+
+tests/test_regen_eval_recombination.py:108: AssertionError
+________________ test_the_mean_lies_between_the_best_solutions _________________
+
+    def test_the_mean_lies_between_the_best_solutions():
+        parameters = strategy_parameters(2, 6)
+        same = [[1.25, -3.5]] * 6
+        result = new_mean(same, [float(k) for k in range(6)], parameters)
+        assert isclose(result[0], 1.25, rel_tol=1e-12) and isclose(
+            result[1], -3.5, rel_tol=1e-12
+        )
+        points = [[float(k), float(10 - 3 * k)] for k in range(6)]
+        result = new_mean(points, [float(k) for k in range(6)], parameters)
+        best = points[: parameters.mu]
+        for i in range(2):
+            column = [point[i] for point in best]
+>           assert min(column) < result[i] < max(column)
+E           assert 4.5586553999204655 < 2.0
+E            +  where 2.0 = max([0.0, 1.0, 2.0])
+
+tests/test_regen_eval_recombination.py:128: AssertionError
+9 failed, 2 passed in <time>
+babregen: failing evaluations
+FAILED tests/test_regen_eval_recombination.py::test_the_smallest_fitness_comes_first
+    tests/test_regen_eval_recombination.py:39: assert [[9.0, 9.0], ...], [0.0, 8.0]] == [[0.0, 8.0], ...], [9.0, 9.0]]
+      
+      At index 0 diff: [9.0, 9.0] != [0.0, 8.0]
+      Use -v to get more diff
+FAILED tests/test_regen_eval_recombination.py::test_solutions_of_equal_fitness_keep_their_order
+    tests/test_regen_eval_recombination.py:46: AssertionError: assert [['a'], ['c']... ['b'], ['d']] == [['b'], ['d']... ['c'], ['e']]
+      
+      At index 0 diff: ['a'] != ['b']
+      Use -v to get more diff
+FAILED tests/test_regen_eval_recombination.py::test_ranked_returns_a_new_list_and_changes_no_argument
+    tests/test_regen_eval_recombination.py:63: assert (4.0, 0.0) == (0.0, 8.0)
+      
+      At index 0 diff: 4.0 != 0.0
+      Use -v to get more diff
+FAILED tests/test_regen_eval_recombination.py::test_the_mean_is_the_weighted_sum_of_the_best_solutions
+    tests/test_regen_eval_recombination.py:67: assert [7.75, 6.75] == [0.5, 6.5]
+      
+      At index 0 diff: 7.75 != 0.5
+      Use -v to get more diff
+FAILED tests/test_regen_eval_recombination.py::test_the_mean_uses_the_weights_of_the_default_parameters
+    tests/test_regen_eval_recombination.py:85: assert False
+     +  where False = all(<generator object test_the_mean_uses_the_weights_of_the_default_parameters.<locals>.<genexpr> at 0x<addr>>)
+FAILED tests/test_regen_eval_recombination.py::test_only_the_mu_best_solutions_count
+    tests/test_regen_eval_recombination.py:93: assert [-36.5, 52.5] == [7.75, 6.75]
+      
+      At index 0 diff: -36.5 != 7.75
+      Use -v to get more diff
+FAILED tests/test_regen_eval_recombination.py::test_the_order_of_the_solutions_does_not_matter
+    tests/test_regen_eval_recombination.py:103: assert [6.0, 5.0] == [1.5, 4.5]
+      
+      At index 0 diff: 6.0 != 1.5
+      Use -v to get more diff
+FAILED tests/test_regen_eval_recombination.py::test_a_tie_at_the_edge_is_decided_by_the_order_of_the_solutions
+    tests/test_regen_eval_recombination.py:108: assert [2.5] == [7.0]
+      
+      At index 0 diff: 2.5 != 7.0
+      Use -v to get more diff
+FAILED tests/test_regen_eval_recombination.py::test_the_mean_lies_between_the_best_solutions
+    tests/test_regen_eval_recombination.py:128: assert 4.5586553999204655 < 2.0
+     +  where 2.0 = max([0.0, 1.0, 2.0])

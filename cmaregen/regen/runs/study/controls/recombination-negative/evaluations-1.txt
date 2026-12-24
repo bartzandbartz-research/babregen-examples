@@ -1,0 +1,19 @@
+
+==================================== ERRORS ====================================
+___________ ERROR collecting tests/test_regen_eval_recombination.py ____________
+ImportError while importing test module '<worktree>/tests/test_regen_eval_recombination.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Users/USER/.local/share/uv/python/cpython-3.14.2-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_regen_eval_recombination.py:12: in <module>
+    from cmaregen.parameters import StrategyParameters, strategy_parameters
+src/cmaregen/__init__.py:6: in <module>
+    from cmaregen.recombination import new_mean, ranked
+E   ImportError: cannot import name 'new_mean' from 'cmaregen.recombination' (<worktree>/src/cmaregen/recombination.py)
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in <time>
+babregen: failing evaluations
+ERROR tests/test_regen_eval_recombination.py
+    E   ImportError: cannot import name 'new_mean' from 'cmaregen.recombination' (<worktree>/src/cmaregen/recombination.py)

@@ -1,0 +1,29 @@
+..F..........                                                            [100%]
+=================================== FAILURES ===================================
+__________ test_a_state_cannot_be_changed_and_tell_returns_a_new_one ___________
+
+    def test_a_state_cannot_be_changed_and_tell_returns_a_new_one():
+        parameters = strategy_parameters(2, popsize=4)
+        before = initial_state([0, 0], 0.5)
+        solutions = [[1.0, 0.0], [0.0, 1.0], [-1.0, 0.0], [0.0, -1.0]]
+        after = tell(before, solutions, [1.0, 2.0, 3.0, 4.0], parameters)
+        assert before == initial_state([0, 0], 0.5) and after != before
+        assert solutions == [[1.0, 0.0], [0.0, 1.0], [-1.0, 0.0], [0.0, -1.0]]
+        with pytest.raises(FrozenInstanceError):
+            after.sigma = 1.0
+>       assert type(after.mean) is tuple and type(after.covariance) is tuple
+E       AssertionError: assert (<class 'tuple'> is tuple and <class 'list'> is tuple)
+E        +  where <class 'tuple'> = type((0.8041628599327295, 0.19583714006727054))
+E        +    where (0.8041628599327295, 0.19583714006727054) = State(mean=(0.8041628599327295, 0.19583714006727054), sigma=0.5218793990103557, covariance=[(1.4044501253750927, 0.128..., path_sigma=(1.5674857764355294, 0.38172856127543386), path_c=(1.8084175391972646, 0.4404024813499961), evaluations=4).mean
+E        +  and   <class 'list'> = type([(1.4044501253750927, 0.12897896705080303), (0.12897896705080303, 0.8658700453803889)])
+E        +    where [(1.4044501253750927, 0.12897896705080303), (0.12897896705080303, 0.8658700453803889)] = State(mean=(0.8041628599327295, 0.19583714006727054), sigma=0.5218793990103557, covariance=[(1.4044501253750927, 0.128..., path_sigma=(1.5674857764355294, 0.38172856127543386), path_c=(1.8084175391972646, 0.4404024813499961), evaluations=4).covariance
+
+tests/test_regen_eval_update.py:179: AssertionError
+1 failed, 12 passed in <time>
+babregen: failing evaluations
+FAILED tests/test_regen_eval_update.py::test_a_state_cannot_be_changed_and_tell_returns_a_new_one
+    tests/test_regen_eval_update.py:179: AssertionError: assert (<class 'tuple'> is tuple and <class 'list'> is tuple)
+     +  where <class 'tuple'> = type((0.8041628599327295, 0.19583714006727054))
+     +    where (0.8041628599327295, 0.19583714006727054) = State(mean=(0.8041628599327295, 0.19583714006727054), sigma=0.5218793990103557, covariance=[(1.4044501253750927, 0.128..., path_sigma=(1.5674857764355294, 0.38172856127543386), path_c=
+     +  and   <class 'list'> = type([(1.4044501253750927, 0.12897896705080303), (0.12897896705080303, 0.8658700453803889)])
+     +    where [(1.4044501253750927, 0.12897896705080303), (0.12897896705080303, 0.8658700453803889)] = State(mean=(0.8041628599327295, 0.19583714006727054), sigma=0.5218793990103557, covariance=[(1.4044501253750927, 0.128..., path_sigma=(1.56

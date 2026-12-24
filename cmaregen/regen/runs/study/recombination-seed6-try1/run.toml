@@ -1,0 +1,100 @@
+unit = "recombination"
+protocol = "regeneration"
+protocol_record = "my-study"
+babregen_version = "3.0.0"
+host = ""
+started = "2026-12-24T09:09:22Z"
+status = "completed"
+accepted = true
+rule = "accept/2"
+finished = "2026-12-24T09:10:06Z"
+
+[base]
+commit = "86a5f49f7274fa1d873b36a8bb09e2e85de2c0ad"
+
+[tool]
+python = "3.14.2"
+pytest = "9.2.0"
+packages_sha256 = "922e619bc9f3013340c3074beb79734a445a1f2a5189fea3486385b8fd635cb4"
+scoring_timeout_s = 120.0
+requires = []
+requires_sha256 = []
+
+[generator]
+model = "qwen4-35b-a3b"
+model_sha256 = "f471cd0986419792f35f7f8459f710490375c91eec7960a3a72bbde8fd50b88b"
+context_length = 65536
+endpoint = "http://127.0.0.1:1234/v1/completions"
+harness = "babregen 3.0.0 local (standard-library HTTP, no tools)"
+reasoning = "off: empty think block prefilled"
+template = "qwen4"
+max_tokens = 16384
+report_tokens = 4096
+session_timeout_s = 900.0
+temperature = 0.7
+top_p = 0.8
+top_k = 20
+seed = 6
+attempts = 3
+failure_chars = 12000
+
+[control]
+evaluations_passed = 11
+evaluations_failed = 0
+evaluations_errors = 0
+evaluations_skipped = 0
+dependents_passed = 4
+dependents_failed = 0
+
+[inputs]
+bundle_sha256 = "3edfb9e9145be564f71342149f651fdddfe14bb861a91d431c3c968855eeca56"
+module_sha256 = "562a999a48500207c4860ceed36c8b5fc85680514afabd119baf2f7eaea7f4a3"
+allowed = []
+allowed_sha256 = []
+nodes = ["unit:cmaregen.recombination", "pace:fast", "allowed:recombination", "imports:cmaregen.recombination", "conventions", "open-choices", "intent:cmaregen.recombination#REC-1", "intent:cmaregen.recombination#REC-2", "intent:cmaregen.recombination#REC-3", "intent:cmaregen.recombination#REC-4", "decision:argument-errors", "decision:floats-with-tolerance", "decision:follows-purecma", "contract:cmaregen.recombination", "dependency:cmaregen.parameters", "evaluation:tests/test_regen_eval_recombination.py", "consumers:cmaregen.recombination", "bundle:cmaregen.recombination", "module:src/cmaregen/recombination.py"]
+nodes_sha256 = ["043335ad7573c594a85d27c3265fad017384faab1eac4bd2289fcecaece6508f", "35ad165833613e06bc9d8d6e76765849a49358b1ef3e71dc98d0ce0f4f641f61", "55a1b9e32d31be6ec3ed01c6074c18b6111d6e0fe18fd6fd724afa043983e144", "0593063aa11092dfa55c1c09014422a8c3ac353d63a9c5c48cc3fb2c32e58f0a", "0aa44ed5bf96cead7a0eac2e5c45eb137b5052c57d9121974193b8f6d93c1937", "053e3bce4e973cbbcc3a1adf257e34a37a28920c5c7cf948867221e74b4985e6", "2a66a1f96de0bc82c078f63f8d962a40b66c0e81ac6599dbf5bbc3c0cdacf65e", "64b0f63810745498e56ce15f79205bac209e4467ba172aaf7ab8acce1304f105", "bdb263ba8fac73701b6cd774e32cedd88a4548fed96e0226a245b908f4065270", "cd304acc4140fcadbbbd08497e7e6015319091525805c77fbda3b3223e945748", "9c0c746ef4389ead0e80c3d01d92d5bc06815f397a2177966a54def8880f16a3", "eafd7205a6eb903cf8c1b30a2a2d7b14f9e9d4cb7d5950e83d057131dc1165eb", "4234c4e5d1072ab11e67aa073f1c989e3244fd559df69f80e10b3c26935555a8", "339e33320e669821f1e4153546920a2381a946d815d95f0a1bfe1b24e056c856", "f5d03f553356ed19bde741ca388a7130d89cd0ba4f40c70d634f1ed6ea4911c7", "41b6d89c116a81864e07f5b4ffb78ab48dff19093bd66fe35a28ff1da35aa15f", "a17ad7e3bdf3847028f81079cd0c93edeb5e7632614fed0c7da8e9f2765809a9", "3edfb9e9145be564f71342149f651fdddfe14bb861a91d431c3c968855eeca56", "562a999a48500207c4860ceed36c8b5fc85680514afabd119baf2f7eaea7f4a3"]
+
+[final]
+attempt = 1
+sha256 = "061f7ee950b69303a159afcaad8fe4244e0367d15d9ad86ab31b738a7d63270e"
+unit_tests_passed = 2
+unit_tests_failed = 0
+unit_tests_errors = 0
+unit_tests_skipped = 0
+dependents_passed = 4
+dependents_failed = 0
+
+[egress]
+lsof_period_s = 0.25
+lsof_samples = 140
+remotes = ["127.0.0.1:1234"]
+
+[[session]]
+n = 1
+kind = "generate"
+seed = 6
+prompt_sha256 = "be46743e167c8765e11b8b85bae20788958f07c72c6b42a73158b19c2825e6ef"
+prompt_tokens = 6249
+completion_tokens = 971
+finish_reason = "stop"
+seconds = 10.2
+
+[[session]]
+n = 2
+kind = "report"
+seed = 6
+prompt_sha256 = "ff72241b35b2d6ed2841f17c0a92bea6c61ba4963d02e180b192a2135266fb0c"
+prompt_tokens = 7234
+completion_tokens = 2739
+finish_reason = "stop"
+seconds = 32.6
+
+[[attempt]]
+n = 1
+session = 1
+wrote_module = true
+sha256 = "061f7ee950b69303a159afcaad8fe4244e0367d15d9ad86ab31b738a7d63270e"
+evaluations_passed = 11
+evaluations_failed = 0
+evaluations_errors = 0
+evaluations_skipped = 0

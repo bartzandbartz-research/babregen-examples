@@ -1,0 +1,35 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_________________________ test_the_best_point_is_first _________________________
+
+    def test_the_best_point_is_first():
+>       assert ranked([[1], [2]], [2.0, 1.0])[0] == [2]
+E       assert [1] == [2]
+E         
+E         At index 0 diff: 1 != 2
+E         Use -v to get more diff
+
+tests/test_recombination.py:8: AssertionError
+_______________ test_with_one_parent_the_mean_is_the_best_point ________________
+
+    def test_with_one_parent_the_mean_is_the_best_point():
+        parameters = strategy_parameters(1, popsize=2)
+>       assert new_mean([[5.0], [3.0]], [1.0, 0.5], parameters) == [3.0]
+E       assert [5.0] == [3.0]
+E         
+E         At index 0 diff: 5.0 != 3.0
+E         Use -v to get more diff
+
+tests/test_recombination.py:13: AssertionError
+2 failed in <time>
+babregen: failing evaluations
+FAILED tests/test_recombination.py::test_the_best_point_is_first
+    tests/test_recombination.py:8: assert [1] == [2]
+      
+      At index 0 diff: 1 != 2
+      Use -v to get more diff
+FAILED tests/test_recombination.py::test_with_one_parent_the_mean_is_the_best_point
+    tests/test_recombination.py:13: assert [5.0] == [3.0]
+      
+      At index 0 diff: 5.0 != 3.0
+      Use -v to get more diff
