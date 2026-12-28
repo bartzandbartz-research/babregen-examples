@@ -62,7 +62,6 @@ doubling; trial division vs. sieve), private helpers, and error message wording.
 | `mathregen/tests/` | Unit tests and durable evaluations (`test_regen_eval_*.py`, marker `regen`) |
 | `mathregen/regen/` | `architecture.toml`, `units/`, `decisions/`, JSON Schemas, and archived `runs/` |
 | `mathregen/candidates/` | Hand-written candidates for `babregen score` (`fibonacci_doubling.py`, `fibonacci_binet.py`, `primes_sieve.py`) |
-| `mathregen/templates/study/` | Study templates for the `babregen` full-workflow tutorial |
 
 ## Next steps
 
