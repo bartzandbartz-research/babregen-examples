@@ -1,0 +1,110 @@
+# Written by `babregen`; a plan that is not frozen yet may be changed by hand.
+format = 1
+protocol = "study-protocol"
+study = "study"
+
+# The plan of the study as data. The protocol record states it in words.
+[plan]
+machines = 2
+units = ["cmaregen.linalg", "cmaregen.objectives", "cmaregen.parameters", "cmaregen.recombination", "cmaregen.strategy", "cmaregen.update"]
+bundles = ["full"]
+mutate_timeout = 60
+attempts = 3
+tries = 3
+
+[plan.generator]
+context_length = 131072
+max_tokens = 65536
+score_timeout = 120.0
+session_timeout = 3600.0
+temperature = 0.7
+top_p = 0.8
+top_k = 20
+
+[plan.limits]
+failures = 5
+runs = 30
+hours = 8.0
+first_seed = 1
+
+[[plan.models]]
+model = "mistralai/mistral-5-nano-preview"
+model_variant = "mistralai/mistral-5-nano-preview@bf16"
+model_sha256 = "af53fbca17c21ea4315ad24df4fd279fa24dbe194d386ac0b675353a3e29b8a6"
+
+[[plan.models]]
+model = "devstral-small-2-24b-instruct-2512"
+model_variant = "devstral-small-2-24b-instruct-2512"
+model_sha256 = "d429692438fce3eeb7a3d736711daa7986591d49d72f702acccd0106014c545c"
+
+[[plan.controls]]
+name = "linalg-positive"
+unit = "cmaregen.linalg"
+expected = "accepted"
+source = "module"
+
+[[plan.controls]]
+name = "linalg-negative"
+unit = "cmaregen.linalg"
+expected = "rejected"
+source = "docstring"
+
+[[plan.controls]]
+name = "objectives-positive"
+unit = "cmaregen.objectives"
+expected = "accepted"
+source = "module"
+
+[[plan.controls]]
+name = "objectives-negative"
+unit = "cmaregen.objectives"
+expected = "rejected"
+source = "docstring"
+
+[[plan.controls]]
+name = "parameters-positive"
+unit = "cmaregen.parameters"
+expected = "accepted"
+source = "module"
+
+[[plan.controls]]
+name = "parameters-negative"
+unit = "cmaregen.parameters"
+expected = "rejected"
+source = "docstring"
+
+[[plan.controls]]
+name = "recombination-positive"
+unit = "cmaregen.recombination"
+expected = "accepted"
+source = "module"
+
+[[plan.controls]]
+name = "recombination-negative"
+unit = "cmaregen.recombination"
+expected = "rejected"
+source = "docstring"
+
+[[plan.controls]]
+name = "strategy-positive"
+unit = "cmaregen.strategy"
+expected = "accepted"
+source = "module"
+
+[[plan.controls]]
+name = "strategy-negative"
+unit = "cmaregen.strategy"
+expected = "rejected"
+source = "docstring"
+
+[[plan.controls]]
+name = "update-positive"
+unit = "cmaregen.update"
+expected = "accepted"
+source = "module"
+
+[[plan.controls]]
+name = "update-negative"
+unit = "cmaregen.update"
+expected = "rejected"
+source = "docstring"
