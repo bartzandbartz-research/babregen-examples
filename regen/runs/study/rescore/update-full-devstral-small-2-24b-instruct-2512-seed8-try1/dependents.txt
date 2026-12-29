@@ -1,0 +1,13 @@
+PASS import cmaregen
+PASS import cmaregen.strategy
+PASS docstring example State #1
+PASS docstring example initial_state #1
+FAIL docstring example tell #1
+    Traceback (most recent call last):
+      File "<string>", line 6, in <module>
+        state = tell(initial_state([0, 0], 1), points, [1.0, 2.0, 3.0, 4.0], parameters)
+      File "<worktree>/src/cmaregen/update.py", line 173, in tell
+        (1 - c1a - parameters.cmu) * state.covariance[i][j]
+                                                         ^
+    NameError: name 'j' is not defined
+

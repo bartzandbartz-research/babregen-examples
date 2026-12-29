@@ -1,0 +1,258 @@
+..FFFFFF.F.F.                                                            [100%]
+=================================== FAILURES ===================================
+__________ test_a_point_is_the_mean_plus_sigma_times_the_scaled_draws __________
+
+    def test_a_point_is_the_mean_plus_sigma_times_the_scaled_draws():
+        parameters = strategy_parameters(2)
+        identity = ((1.0, 0.0), (0.0, 1.0))
+        for point in ask(state_with(identity), parameters, Fixed(1.0)):
+            assert isclose(point[0], 1.5, rel_tol=1e-12)
+            assert isclose(point[1], -1.5, rel_tol=1e-12)
+        stretched = ((9.0, 0.0), (0.0, 4.0))
+        for point in ask(state_with(stretched), parameters, Fixed(1.0)):
+>           assert isclose(abs(point[0] - 1.0), 0.5 * 3.0, rel_tol=1e-9)
+E           assert False
+E            +  where False = isclose(1.0, (0.5 * 3.0), rel_tol=1e-09)
+E            +    where 1.0 = abs((2.0 - 1.0))
+
+tests/test_regen_eval_strategy.py:67: AssertionError
+_______________ test_the_points_have_the_covariance_of_the_state _______________
+
+    def test_the_points_have_the_covariance_of_the_state():
+        covariance = ((4.0, 1.5), (1.5, 1.0))
+        state = state_with(covariance, mean=(10.0, -10.0), sigma=2.0)
+        parameters = strategy_parameters(2, popsize=4000)
+        cloud = ask(state, parameters, random.Random(5))
+        centre = [sum(point[i] for point in cloud) / len(cloud) for i in range(2)]
+        assert abs(centre[0] - 10.0) < 0.4 and abs(centre[1] + 10.0) < 0.2
+        for i in range(2):
+            for j in range(2):
+                moment = sum((p[i] - centre[i]) * (p[j] - centre[j]) for p in cloud) / len(
+                    cloud
+                )
+>               assert isclose(moment, 4.0 * covariance[i][j], rel_tol=0.15)
+E               assert False
+E                +  where False = isclose(1.447448515875593, (4.0 * 4.0), rel_tol=0.15)
+
+tests/test_regen_eval_strategy.py:83: AssertionError
+_____________ test_fmin_finds_the_minimum_of_the_test_functions[1] _____________
+
+seed = 1
+
+    @pytest.mark.parametrize("seed", [1, 2, 3])
+    def test_fmin_finds_the_minimum_of_the_test_functions(seed):
+        for objective, start, optimum in (
+            (sphere, [1.0] * 5, 0.0),
+            (elli, [1.0] * 5, 0.0),
+            (rosenbrock, [0.0, 0.0], 1.0),
+        ):
+            result = fmin(objective, start, 0.5, seed=seed)
+            assert isinstance(result, Result)
+>           assert result.f < 1e-10
+E           AssertionError: assert 8.276007070358487 < 1e-10
+E            +  where 8.276007070358487 = Result(x=(0.6354687073680695, 0.4865312950402007, 0.01965460581414879, -0.0001013806118127369, 6.721503657337559e-06), f=8.276007070358487, evaluations=23904, iterations=2988, stop='tolx').f
+
+tests/test_regen_eval_strategy.py:95: AssertionError
+_____________ test_fmin_finds_the_minimum_of_the_test_functions[2] _____________
+
+seed = 2
+
+    @pytest.mark.parametrize("seed", [1, 2, 3])
+    def test_fmin_finds_the_minimum_of_the_test_functions(seed):
+        for objective, start, optimum in (
+            (sphere, [1.0] * 5, 0.0),
+            (elli, [1.0] * 5, 0.0),
+            (rosenbrock, [0.0, 0.0], 1.0),
+        ):
+            result = fmin(objective, start, 0.5, seed=seed)
+            assert isinstance(result, Result)
+>           assert result.f < 1e-10
+E           AssertionError: assert 33.27532023383647 < 1e-10
+E            +  where 33.27532023383647 = Result(x=(3.1828520869903585, 0.12563659106435898, 0.15040354591383293, -0.0008155185680310898, -5.7995103663155794e-05), f=33.27532023383647, evaluations=22416, iterations=2802, stop='tolx').f
+
+tests/test_regen_eval_strategy.py:95: AssertionError
+_____________ test_fmin_finds_the_minimum_of_the_test_functions[3] _____________
+
+seed = 3
+
+    @pytest.mark.parametrize("seed", [1, 2, 3])
+    def test_fmin_finds_the_minimum_of_the_test_functions(seed):
+        for objective, start, optimum in (
+            (sphere, [1.0] * 5, 0.0),
+            (elli, [1.0] * 5, 0.0),
+            (rosenbrock, [0.0, 0.0], 1.0),
+        ):
+            result = fmin(objective, start, 0.5, seed=seed)
+            assert isinstance(result, Result)
+>           assert result.f < 1e-10
+E           AssertionError: assert 198.36509278174145 < 1e-10
+E            +  where 198.36509278174145 = Result(x=(0.5720018879039853, 2.5023295817739153, -0.0041658269176234886, -0.0005161141028043421, -3.555888198916009e-05), f=198.36509278174145, evaluations=22752, iterations=2844, stop='tolx').f
+
+tests/test_regen_eval_strategy.py:95: AssertionError
+__________ test_the_result_reports_the_best_point_of_all_evaluations ___________
+
+    def test_the_result_reports_the_best_point_of_all_evaluations():
+        seen = []
+    
+        def objective(x):
+            assert type(x) is list and len(x) == 3
+            seen.append((rosenbrock(x), tuple(x)))
+            return seen[-1][0]
+    
+        result = fmin(objective, [0.0, 0.0, 0.0], 0.5, seed=4, maxfevals=400)
+>       assert result.evaluations == len(seen)
+E       AssertionError: assert 406 == 413
+E        +  where 406 = Result(x=(0.29418457629580597, 0.0873482374013059, 0.008877375818014961), f=1.331328906914497, evaluations=406, iterations=58, stop='maxfevals').evaluations
+E        +  and   413 = len([(45.659709926679234, (-0.2524529897743223, -0.10550835498921023, -0.6213604818813693)), (11.57884686248937, (0.292321...761, 0.012254027308588657)), (55.70006868914523, (0.1491211972004068, -0.4180627438275378, -0.40469549140922995)), ...])
+
+tests/test_regen_eval_strategy.py:110: AssertionError
+___________________ test_a_target_value_ends_the_loop_early ____________________
+
+    def test_a_target_value_ends_the_loop_early():
+        full = fmin(sphere, [1.0, 1.0, 1.0], 0.5, seed=1)
+        early = fmin(sphere, [1.0, 1.0, 1.0], 0.5, seed=1, ftarget=1e-3)
+>       assert early.stop == "ftarget" and early.f <= 1e-3
+E       AssertionError: assert ('ftarget' == 'ftarget'
+E         
+E           ftarget and 0.001650228133521002 <= 0.001)
+E        +  where 0.001650228133521002 = Result(x=(0.011159889195693325, 0.00901548022264425, -0.038005343348218285), f=0.001650228133521002, evaluations=175, iterations=25, stop='ftarget').f
+
+tests/test_regen_eval_strategy.py:125: AssertionError
+______________ test_equal_values_or_a_tiny_step_size_end_the_loop ______________
+
+    def test_equal_values_or_a_tiny_step_size_end_the_loop():
+>       flat = fmin(lambda x: 7.0, [1.0, 1.0], 0.5, seed=1)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_strategy.py:140: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+objective = <function test_equal_values_or_a_tiny_step_size_end_the_loop.<locals>.<lambda> at 0x<addr>>
+start = [1.0, 1.0], sigma = 0.5, seed = 1, popsize = None, ftarget = None
+maxfevals = 9785
+
+    def fmin(objective: Callable[[list[float]], float], start: Sequence[float], sigma: float, *, seed: int=1, popsize: int | None=None, ftarget: float | None=None, maxfevals: int | None=None) -> Result:
+        """Minimise `objective` with the CMA-ES, from `start` with the step size `sigma`.
+    
+        Each step samples ``popsize`` points with `ask` from ``random.Random(seed)``, calls
+        `objective` once for each point in their order, and updates the state with
+        `cmaregen.update.tell`. After a step the loop ends with the first reason of this list
+        that holds:
+    
+        - ``"ftarget"``: `ftarget` is given and the best value of the step is at most it;
+        - ``"maxfevals"``: at least `maxfevals` points were evaluated;
+        - ``"condition"``: the largest eigenvalue of the covariance matrix is more than 1e14
+          times the smallest;
+        - ``"tolfun"``: the worst and the best value of the step differ by less than 1e-12;
+        - ``"tolx"``: ``sigma * sqrt(largest eigenvalue)`` is smaller than 1e-11.
+    
+        Args:
+            objective: The function to minimise; it gets a point as a list of floats.
+            start: The first mean, a sequence of at least one number.
+            sigma: The first step size, a positive number.
+            seed: The seed of the random numbers. Equal arguments give an equal result.
+            popsize: Number of points for each step, or ``None`` for the default of
+                `cmaregen.parameters.strategy_parameters`.
+            ftarget: A value of the objective that is good enough, or ``None``.
+            maxfevals: The budget of evaluations, or ``None`` for
+                ``int(100 * popsize + 150 * (N + 3)**2 * popsize**0.5)``.
+    
+        Returns:
+            Result: The best point of all steps, its value, the counts and the reason.
+    
+        Raises:
+            TypeError: As `cmaregen.parameters.strategy_parameters` for `popsize`.
+            ValueError: If `start` is empty, `sigma` is not positive or `popsize` is smaller
+                than 2.
+    
+        Examples:
+            ```{python}
+            from cmaregen.objectives import rosenbrock
+            from cmaregen.strategy import fmin
+    
+            result = fmin(rosenbrock, [0.0, 0.0], 0.5, seed=1)
+            print([round(value, 4) for value in result.x], result.stop)
+            ```
+        """
+        parameters = strategy_parameters(len(start), popsize)
+        state = initial_state(start, sigma)
+        rng = random.Random(seed)
+    
+        best_value = float('inf')
+        best_point = None
+    
+        if maxfevals is None:
+            N = parameters.dimension
+            maxfevals = int(100 * parameters.popsize + 150 * (N + 3)**2 * parameters.popsize**0.5)
+    
+        iterations = 0
+        while True:
+            points = ask(state, parameters, rng)
+            fitnesses = [objective(point) for point in points]
+    
+            if ftarget is not None and min(fitnesses) <= ftarget:
+                stop = "ftarget"
+                break
+    
+            if state.evaluations >= maxfevals:
+                stop = "maxfevals"
+                break
+    
+            eigenvalues, _ = eigh(state.covariance)
+            if max(eigenvalues) > 1e14 * min(eigenvalues):
+                stop = "condition"
+                break
+    
+            if max(fitnesses) - min(fitnesses) < 1e-12:
+                stop = "tolfun"
+                break
+    
+            if sigma * (max(eigenvalues) ** 0.5) < 1e-11:
+                stop = "tolx"
+                break
+    
+            current_best_value = min(fitnesses)
+            current_best_index = fitnesses.index(current_best_value)
+            current_best_point = points[current_best_index]
+    
+            if current_best_value < best_value:
+                best_value = current_best_value
+                best_point = tuple(current_best_point)
+    
+            state = tell(state, points, fitnesses, parameters)
+            iterations += 1
+    
+>       return Result(tuple(best_point), best_value, state.evaluations, iterations, stop)
+                      ^^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not iterable
+
+src/cmaregen/strategy.py:170: TypeError
+8 failed, 5 passed in <time>
+babregen: failing evaluations
+FAILED tests/test_regen_eval_strategy.py::test_a_point_is_the_mean_plus_sigma_times_the_scaled_draws
+    tests/test_regen_eval_strategy.py:67: assert False
+     +  where False = isclose(1.0, (0.5 * 3.0), rel_tol=1e-09)
+     +    where 1.0 = abs((2.0 - 1.0))
+FAILED tests/test_regen_eval_strategy.py::test_the_points_have_the_covariance_of_the_state
+    tests/test_regen_eval_strategy.py:83: assert False
+     +  where False = isclose(1.447448515875593, (4.0 * 4.0), rel_tol=0.15)
+FAILED tests/test_regen_eval_strategy.py::test_fmin_finds_the_minimum_of_the_test_functions[1]
+    tests/test_regen_eval_strategy.py:95: AssertionError: assert 8.276007070358487 < 1e-10
+     +  where 8.276007070358487 = Result(x=(0.6354687073680695, 0.4865312950402007, 0.01965460581414879, -0.0001013806118127369, 6.721503657337559e-06), f=8.276007070358487, evaluations=23904, iterations=2988, stop='tolx').f
+FAILED tests/test_regen_eval_strategy.py::test_fmin_finds_the_minimum_of_the_test_functions[2]
+    tests/test_regen_eval_strategy.py:95: AssertionError: assert 33.27532023383647 < 1e-10
+     +  where 33.27532023383647 = Result(x=(3.1828520869903585, 0.12563659106435898, 0.15040354591383293, -0.0008155185680310898, -5.7995103663155794e-05), f=33.27532023383647, evaluations=22416, iterations=2802, stop='tolx').f
+FAILED tests/test_regen_eval_strategy.py::test_fmin_finds_the_minimum_of_the_test_functions[3]
+    tests/test_regen_eval_strategy.py:95: AssertionError: assert 198.36509278174145 < 1e-10
+     +  where 198.36509278174145 = Result(x=(0.5720018879039853, 2.5023295817739153, -0.0041658269176234886, -0.0005161141028043421, -3.555888198916009e-05), f=198.36509278174145, evaluations=22752, iterations=2844, stop='tolx').f
+FAILED tests/test_regen_eval_strategy.py::test_the_result_reports_the_best_point_of_all_evaluations
+    tests/test_regen_eval_strategy.py:110: AssertionError: assert 406 == 413
+     +  where 406 = Result(x=(0.29418457629580597, 0.0873482374013059, 0.008877375818014961), f=1.331328906914497, evaluations=406, iterations=58, stop='maxfevals').evaluations
+     +  and   413 = len([(45.659709926679234, (-0.2524529897743223, -0.10550835498921023, -0.6213604818813693)), (11.57884686248937, (0.292321...761, 0.012254027308588657)), (55.70006868914523, (0.1491211972004068, -0.4180627438275378, -0.40469
+FAILED tests/test_regen_eval_strategy.py::test_a_target_value_ends_the_loop_early
+    tests/test_regen_eval_strategy.py:125: AssertionError: assert ('ftarget' == 'ftarget'
+      
+        ftarget and 0.001650228133521002 <= 0.001)
+     +  where 0.001650228133521002 = Result(x=(0.011159889195693325, 0.00901548022264425, -0.038005343348218285), f=0.001650228133521002, evaluations=175, iterations=25, stop='ftarget').f
+FAILED tests/test_regen_eval_strategy.py::test_equal_values_or_a_tiny_step_size_end_the_loop
+    src/cmaregen/strategy.py:170: TypeError: 'NoneType' object is not iterable

@@ -1,0 +1,23 @@
+..F........                                                              [100%]
+=================================== FAILURES ===================================
+____________ test_ranked_returns_a_new_list_and_changes_no_argument ____________
+
+    def test_ranked_returns_a_new_list_and_changes_no_argument():
+        points = [[4.0, 0.0], [0.0, 8.0], [2.0, 2.0]]
+        values = [3.0, 1.0, 2.0]
+        result = ranked(points, values)
+        assert type(result) is list and result is not points
+        assert points == [[4.0, 0.0], [0.0, 8.0], [2.0, 2.0]]
+        assert values == [3.0, 1.0, 2.0]
+>       assert ranked(tuple(map(tuple, points)), tuple(values))[0] == (0.0, 8.0)
+E       assert [0.0, 8.0] == (0.0, 8.0)
+E         
+E         Use -v to get more diff
+
+tests/test_regen_eval_recombination.py:63: AssertionError
+1 failed, 10 passed in <time>
+babregen: failing evaluations
+FAILED tests/test_regen_eval_recombination.py::test_ranked_returns_a_new_list_and_changes_no_argument
+    tests/test_regen_eval_recombination.py:63: assert [0.0, 8.0] == (0.0, 8.0)
+      
+      Use -v to get more diff

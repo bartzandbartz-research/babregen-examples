@@ -1,0 +1,5 @@
+PASS import cmaregen
+PASS docstring example sphere #1
+PASS docstring example elli #1
+PASS docstring example tablet #1
+PASS docstring example rosenbrock #1

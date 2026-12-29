@@ -1,0 +1,105 @@
+....FFFFF....                                                            [100%]
+=================================== FAILURES ===================================
+__________ test_the_first_step_from_the_identity_follows_the_formulas __________
+
+    def test_the_first_step_from_the_identity_follows_the_formulas():
+        p, state = first_step()
+        w0, w1 = p.weights
+        y = (w0, w1)
+        csn = (p.cs * (2 - p.cs) * p.mueff) ** 0.5 / 0.5
+        ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / 0.5
+        square = sum((csn * value) ** 2 for value in y)
+        assert square / 2 / (1 - (1 - p.cs) ** 2) < 2 + 4 / 3
+        for i in range(2):
+            assert close(state.path_sigma[i], csn * y[i])
+            assert close(state.path_c[i], ccn * y[i])
+>       assert close(
+            state.sigma, 0.5 * e ** min(1.0, p.cs / p.damps * (square / 2 - 1) / 2)
+        )
+E       assert False
+E        +  where False = close(0.5037246045428682, (0.5 * (2.718281828459045 ** 0.042828426388802576)))
+E        +    where 0.5037246045428682 = State(mean=(0.8041628599327295, 0.19583714006727054), sigma=0.5037246045428682, covariance=((2.1344377461626305, 0.128..., path_sigma=(1.5674857764355294, 0.38172856127543386), path_c=(1.8084175391972646, 0.4404024813499961), evaluations=4).sigma
+E        +    and   0.042828426388802576 = min(1.0, (((0.4089687727837697 / 1.4388637172100627) * ((2.6027283538211075 / 2) - 1)) / 2))
+E        +      where 0.4089687727837697 = StrategyParameters(dimension=2, popsize=4, mu=2, weights=(0.8041628599327295, 0.19583714006727054), mueff=1.4597898888...=0.6340520329526083, cs=0.4089687727837697, c1=0.16194607503446515, cmu=0.016588971631321035, damps=1.4388637172100627).cs
+E        +      and   1.4388637172100627 = StrategyParameters(dimension=2, popsize=4, mu=2, weights=(0.8041628599327295, 0.19583714006727054), mueff=1.4597898888...=0.6340520329526083, cs=0.4089687727837697, c1=0.16194607503446515, cmu=0.016588971631321035, damps=1.4388637172100627).damps
+
+tests/test_regen_eval_update.py:205: AssertionError
+________ test_a_very_long_step_stalls_the_path_of_the_covariance_matrix ________
+
+    def test_a_very_long_step_stalls_the_path_of_the_covariance_matrix():
+        p, state = first_step(far=100.0)
+        w0, w1 = p.weights
+        assert state.path_c == (0.0, 0.0)
+>       assert close(state.sigma, 0.5 * e)
+E       assert False
+E        +  where False = close(0.7071067811865476, (0.5 * 2.718281828459045))
+E        +    where 0.7071067811865476 = State(mean=(80.41628599327295, 19.583714006727053), sigma=0.7071067811865476, covariance=((7834.447326238545, 0.0), (0.0, 32167.476120856903)), path_sigma=(156.74857764355295, 38.17285612754338), path_c=(0.0, 0.0), evaluations=4).sigma
+
+tests/test_regen_eval_update.py:225: AssertionError
+_______________ test_several_steps_reach_the_reference_state[2] ________________
+
+dimension = 2
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_several_steps_reach_the_reference_state(dimension):
+        state, reference = run(dimension)
+        assert state.evaluations == reference["evaluations"]
+>       assert close(state.sigma, reference["sigma"])
+E       assert False
+E        +  where False = close(0.29500293248525533, 0.2742243786821375)
+E        +    where 0.29500293248525533 = State(mean=(0.31489658165884293, 0.23450552974165334), sigma=0.29500293248525533, covariance=((2.4506821740064972, 1.4...ath_sigma=(-1.0857494474148668, 0.8303224130743652), path_c=(-0.8978016486534017, 0.18272208551264169), evaluations=36).sigma
+
+tests/test_regen_eval_update.py:243: AssertionError
+_______________ test_several_steps_reach_the_reference_state[3] ________________
+
+dimension = 3
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_several_steps_reach_the_reference_state(dimension):
+        state, reference = run(dimension)
+        assert state.evaluations == reference["evaluations"]
+>       assert close(state.sigma, reference["sigma"])
+E       assert False
+E        +  where False = close(0.28965409861935404, 0.1962437823642613)
+E        +    where 0.28965409861935404 = State(mean=(0.588443136101319, 0.39767912080665757, 0.011179235261486106), sigma=0.28965409861935404, covariance=((2.9...71118926328, 0.32138337326712274), path_c=(1.308436789297689, 0.6852053420206016, -0.2752810852228751), evaluations=42).sigma
+
+tests/test_regen_eval_update.py:243: AssertionError
+_______________ test_several_steps_reach_the_reference_state[5] ________________
+
+dimension = 5
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_several_steps_reach_the_reference_state(dimension):
+        state, reference = run(dimension)
+        assert state.evaluations == reference["evaluations"]
+>       assert close(state.sigma, reference["sigma"])
+E       assert False
+E        +  where False = close(0.3019229889214109, 0.38079050383685314)
+E        +    where 0.3019229889214109 = State(mean=(0.6740245714920313, 0.30073748317490256, -0.22057123842984971, 1.3744887177205911, 2.5391292698045285), si...=(-1.324250507628033, -0.02978488743304164, 1.2793407200657705, 1.9587805932945854, 1.674117490031637), evaluations=32).sigma
+
+tests/test_regen_eval_update.py:243: AssertionError
+5 failed, 8 passed in <time>
+babregen: failing evaluations
+FAILED tests/test_regen_eval_update.py::test_the_first_step_from_the_identity_follows_the_formulas
+    tests/test_regen_eval_update.py:205: assert False
+     +  where False = close(0.5037246045428682, (0.5 * (2.718281828459045 ** 0.042828426388802576)))
+     +    where 0.5037246045428682 = State(mean=(0.8041628599327295, 0.19583714006727054), sigma=0.5037246045428682, covariance=((2.1344377461626305, 0.128..., path_sigma=(1.5674857764355294, 0.38172856127543386), path_c=(1.8084175391972646, 0.
+     +    and   0.042828426388802576 = min(1.0, (((0.4089687727837697 / 1.4388637172100627) * ((2.6027283538211075 / 2) - 1)) / 2))
+     +      where 0.4089687727837697 = StrategyParameters(dimension=2, popsize=4, mu=2, weights=(0.8041628599327295, 0.19583714006727054), mueff=1.4597898888...=0.6340520329526083, cs=0.4089687727837697, c1=0.16194607503446515, cmu=0.0165889716
+     +      and   1.4388637172100627 = StrategyParameters(dimension=2, popsize=4, mu=2, weights=(0.8041628599327295, 0.19583714006727054), mueff=1.4597898888...=0.6340520329526083, cs=0.4089687727837697, c1=0.16194607503446515, cmu=0.0165889716
+FAILED tests/test_regen_eval_update.py::test_a_very_long_step_stalls_the_path_of_the_covariance_matrix
+    tests/test_regen_eval_update.py:225: assert False
+     +  where False = close(0.7071067811865476, (0.5 * 2.718281828459045))
+     +    where 0.7071067811865476 = State(mean=(80.41628599327295, 19.583714006727053), sigma=0.7071067811865476, covariance=((7834.447326238545, 0.0), (0.0, 32167.476120856903)), path_sigma=(156.74857764355295, 38.17285612754338), path_c=(0.0
+FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[2]
+    tests/test_regen_eval_update.py:243: assert False
+     +  where False = close(0.29500293248525533, 0.2742243786821375)
+     +    where 0.29500293248525533 = State(mean=(0.31489658165884293, 0.23450552974165334), sigma=0.29500293248525533, covariance=((2.4506821740064972, 1.4...ath_sigma=(-1.0857494474148668, 0.8303224130743652), path_c=(-0.8978016486534017, 0.1
+FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[3]
+    tests/test_regen_eval_update.py:243: assert False
+     +  where False = close(0.28965409861935404, 0.1962437823642613)
+     +    where 0.28965409861935404 = State(mean=(0.588443136101319, 0.39767912080665757, 0.011179235261486106), sigma=0.28965409861935404, covariance=((2.9...71118926328, 0.32138337326712274), path_c=(1.308436789297689, 0.6852053420206016, -0.
+FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[5]
+    tests/test_regen_eval_update.py:243: assert False
+     +  where False = close(0.3019229889214109, 0.38079050383685314)
+     +    where 0.3019229889214109 = State(mean=(0.6740245714920313, 0.30073748317490256, -0.22057123842984971, 1.3744887177205911, 2.5391292698045285), si...=(-1.324250507628033, -0.02978488743304164, 1.2793407200657705, 1.9587805932945854, 1.
