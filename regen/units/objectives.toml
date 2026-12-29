@@ -1,0 +1,112 @@
+summary = """
+The test functions that the examples minimise: `sphere`, `elli`, `tablet` and `rosenbrock`.
+Each takes a point as a sequence of numbers and returns one number. The module is four
+public functions without state."""
+pace = "fast"
+public = ["sphere", "elli", "tablet", "rosenbrock"]
+depends_on = []
+evaluations = ["tests/test_regen_eval_objectives.py"]
+unit_tests = ["tests/test_objectives.py"]
+
+[[intent]]
+id = "OBJ-1"
+scope = "sphere"
+invariant = """
+`sphere(x)` is the sum of the squares of the coordinates: `sphere([3, 4]) == 25`."""
+reason = """
+The sphere is the function on which every step of the optimiser can be predicted. A
+variant that divides by the dimension or takes the root has the same minimum and another
+rate of convergence."""
+evaluations = ["test_sphere_is_the_sum_of_the_squares"]
+decisions = ["follows-purecma"]
+
+[[intent]]
+id = "OBJ-2"
+scope = "elli"
+invariant = """
+`elli(x)` is the sum of `1e6 ** (i / (n - 1)) * x[i]**2` over the `n` coordinates: the
+first coordinate has the weight 1 and the last the weight 1e6, so `elli([1, 1, 1])` is
+1001001."""
+reason = """
+Texts give the ellipsoid with the condition number 1e6 and others with the axis ratio
+1e3 squared, with the exponent `i / n` or with the long axis first. The optimiser needs a
+fixed number of steps for one of them, and a report names that function."""
+evaluations = ["test_elli_weights_the_coordinates_from_one_to_a_million"]
+decisions = ["follows-purecma", "floats-with-tolerance"]
+
+[[intent]]
+id = "OBJ-3"
+scope = "tablet"
+invariant = """
+`tablet(x)` is `1e6 * x[0]**2` plus the squares of the other coordinates:
+`tablet([1, 2])` is 1000004."""
+reason = """
+The tablet has one short axis and the cigar one long axis. An implementation that puts
+the weight on the other coordinates is the cigar under the name of the tablet."""
+evaluations = ["test_tablet_weights_the_first_coordinate_with_a_million"]
+decisions = ["follows-purecma"]
+
+[[intent]]
+id = "OBJ-4"
+scope = "rosenbrock"
+invariant = """
+`rosenbrock(x)` is the sum of `100 * (x[i]**2 - x[i + 1])**2 + (x[i] - 1)**2` over
+`i` from 0 to `n - 2`: `rosenbrock([1, 2, 3])` is 201."""
+reason = """
+The term for one pair of coordinates is known to every generator. The chain over more
+than two coordinates is written with pairs that overlap, and a version with pairs that do
+not overlap passes every test in two dimensions."""
+evaluations = ["test_rosenbrock_has_its_known_values"]
+decisions = ["follows-purecma"]
+
+[[intent]]
+id = "OBJ-5"
+scope = "sphere, elli, tablet, rosenbrock"
+invariant = """
+Every function is 0 at its minimum, the origin or for `rosenbrock` the point of ones,
+and positive near it. An empty point raises `ValueError`, and so does a point with one
+coordinate for `elli` and `rosenbrock`."""
+reason = """
+`fmin` stops at a target value, and a test that expects 0 at the minimum fails for a
+function with an offset. `elli` divides by `n - 1`, and one coordinate would be a
+`ZeroDivisionError` from inside the optimiser."""
+evaluations = [
+    "test_every_function_is_zero_at_its_minimum_and_positive_elsewhere",
+    "test_a_point_with_too_few_coordinates_raises_value_error",
+]
+decisions = ["argument-errors"]
+
+[[consumers]]
+ref = "src/cmaregen/__init__.py"
+kind = "code"
+note = "re-exports the four functions"
+
+[[consumers]]
+ref = "scripts/demo.py"
+kind = "code"
+note = "minimises rosenbrock"
+
+[[consumers]]
+ref = "scripts/reference.py"
+kind = "code"
+note = "evaluates the points of the comparison with rosenbrock"
+
+[[consumers]]
+ref = "tests/test_regen_eval_update.py"
+kind = "code"
+note = "the evaluations of update take the fitness of their points from rosenbrock"
+
+[[consumers]]
+ref = "tests/test_regen_eval_strategy.py"
+kind = "code"
+note = "the evaluations of strategy minimise sphere, elli and rosenbrock"
+
+[[consumers]]
+ref = "tests/test_strategy.py"
+kind = "code"
+note = "the unit test of strategy minimises sphere"
+
+[[consumers]]
+ref = "README.md"
+kind = "doc"
+note = "lists the functions"

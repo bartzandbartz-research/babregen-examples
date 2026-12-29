@@ -1,0 +1,121 @@
+summary = """
+The CMA-ES as a loop: `ask(state, parameters, rng)` samples the points of a step, and
+`fmin(objective, start, sigma, ...)` runs the steps until a reason to stop holds and
+returns a frozen dataclass `Result`. Two parts of the docstring of `fmin` have no
+evaluation: the default of `maxfevals` and the reason `condition`."""
+pace = "fast"
+public = ["Result", "ask", "fmin"]
+depends_on = ["cmaregen.linalg", "cmaregen.parameters", "cmaregen.update"]
+evaluations = ["tests/test_regen_eval_strategy.py"]
+unit_tests = ["tests/test_strategy.py"]
+
+[[intent]]
+id = "STR-1"
+scope = "ask"
+invariant = """
+`ask` returns `popsize` points as lists of N floats. Each standard normal number is one
+call `rng.normalvariate(0, 1)`, N calls for a point. A point is the mean plus sigma times
+the basis times the draws scaled by the roots of the eigenvalues: draws of 0 give the
+mean, and with the identity as covariance matrix draws of 1 give the mean plus sigma."""
+reason = """
+The source of the random numbers is an argument so that a run can be repeated and a
+test can pass its own. A module that calls the functions of `random` ignores the seed,
+and a module that scales with the eigenvalue in place of its root samples from the
+square of the covariance matrix."""
+evaluations = [
+    "test_ask_returns_one_point_for_each_member_of_the_population",
+    "test_ask_draws_one_standard_normal_number_for_each_coordinate",
+    "test_a_point_is_the_mean_plus_sigma_times_the_scaled_draws",
+]
+decisions = ["follows-purecma"]
+
+[[intent]]
+id = "STR-2"
+scope = "ask"
+invariant = """
+Many points of one call have the mean of the state and the covariance `sigma**2 * C`
+within 15 % for a matrix with correlated coordinates."""
+reason = """
+For a diagonal matrix the basis is the identity up to signs, and a product with the
+transposed basis passes. Only a matrix with correlation shows that the points follow
+the axes of the distribution."""
+evaluations = ["test_the_points_have_the_covariance_of_the_state"]
+decisions = ["floats-with-tolerance"]
+
+[[intent]]
+id = "STR-3"
+scope = "fmin"
+invariant = """
+`fmin` finds the minimum of the sphere and of the ellipsoid in 5 dimensions and of the
+Rosenbrock function in 2 dimensions for the seeds 1, 2 and 3: the value is below 1e-10
+and every coordinate is within 1e-4 of the minimum."""
+reason = """
+This is the promise of the package. A fault that every test of a single unit misses,
+such as points that are told in another order than their values, ends here as a run that
+does not converge."""
+evaluations = ["test_fmin_finds_the_minimum_of_the_test_functions"]
+decisions = ["follows-purecma", "floats-with-tolerance"]
+
+[[intent]]
+id = "STR-4"
+scope = "fmin, Result"
+invariant = """
+The objective is called once for each point with a list of floats. `evaluations` is the
+number of these calls and `iterations` times `popsize`. `x` and `f` are the best point of
+all calls and its value. Equal arguments give an equal result, and another seed gives
+another one."""
+reason = """
+The mean of the last state is no point that was evaluated, and the best point of the
+last step is not the best of the run. A report of either would state a value that the
+objective never returned for that point."""
+evaluations = [
+    "test_the_result_reports_the_best_point_of_all_evaluations",
+    "test_equal_arguments_give_an_equal_result",
+]
+decisions = ["follows-purecma"]
+
+[[intent]]
+id = "STR-5"
+scope = "fmin"
+invariant = """
+The loop ends after a full step: with the reason `ftarget` when the best value of the
+step is at most the target, with `maxfevals` when the budget is used, with `tolfun` when
+the values of a step differ by less than 1e-12, and with `tolx` when the step size times
+the root of the largest eigenvalue is below 1e-11."""
+reason = """
+Without a reason to stop the loop runs until the arithmetic fails. The budget is
+checked after a step, so a run uses up to `popsize - 1` evaluations more than the
+budget, and a caller who counts has to know that."""
+evaluations = [
+    "test_a_target_value_ends_the_loop_early",
+    "test_the_budget_of_evaluations_ends_the_loop_after_a_full_step",
+    "test_equal_values_or_a_tiny_step_size_end_the_loop",
+]
+decisions = ["follows-purecma"]
+
+[[intent]]
+id = "STR-6"
+scope = "fmin"
+invariant = """
+An empty start, a step size that is not positive and a population size below 2 raise
+`ValueError`, and a population size that is not an `int` raises `TypeError`."""
+reason = """
+`fmin` is the entry for a person. The errors of the units below reach the caller as
+they are, and no layer turns them into another type."""
+evaluations = ["test_arguments_out_of_range_raise_the_errors_of_the_units_below"]
+decisions = ["argument-errors"]
+
+[[consumers]]
+ref = "src/cmaregen/__init__.py"
+kind = "code"
+note = "re-exports the three names"
+
+[[consumers]]
+ref = "scripts/demo.py"
+kind = "code"
+note = "minimises the Rosenbrock function with fmin"
+
+[[consumers]]
+ref = "README.md"
+kind = "doc"
+note = "shows a call of fmin"

@@ -1,0 +1,48 @@
+# Compilation target of cmaregen: the shape every regenerated module must fit into.
+# `babregen check` enforces [allowed] on the whole src/ tree.
+
+package = "cmaregen"
+source_dir = "src"
+
+# Provenance of this file: the protocol under which a unit is regenerated.
+decisions = ["regen-protocol"]
+
+# Where consumers are searched: Python files below scan_dirs, text of doc_globs.
+scan_dirs = ["src", "tests", "scripts"]
+doc_globs = ["README.md"]
+
+conventions = [
+    "Python >= 3.13, standard library only: [project].dependencies stays empty",
+    "one module per unit; the package __init__ re-exports the public names",
+    "numbers are Python floats; an evaluation states the tolerance of every comparison that is not exact",
+    "a vector is a sequence of numbers and a matrix a sequence of rows; a function returns new lists or tuples and changes no argument",
+    "the state and the parameters are frozen dataclasses; a function that advances them returns a new object",
+    "the objective is minimised: the smallest value is the best",
+    "Google-style docstring with a live ```{python} Examples block for every public name",
+]
+
+open_choices = [
+    "the method of the eigendecomposition (Jacobi rotations, tridiagonal form and QL)",
+    "loops, comprehensions or helper functions for the sums over coordinates",
+    "private helpers and their names",
+    "the names of local variables",
+    "the wording of error messages",
+]
+
+known_cycles = []
+
+[pace]
+fast = "the durable evaluations (make regen-eval) and a clean babregen check"
+slow = "the durable evaluations, a clean babregen check and a decision record"
+
+# Module -> modules of the package it may import. objectives, parameters and linalg
+# import nothing. recombination reads the parameters, update builds on the three units
+# below it, and strategy is the loop on top. Only the package __init__ imports all six.
+[allowed]
+"__init__" = ["linalg", "objectives", "parameters", "recombination", "strategy", "update"]
+objectives = []
+parameters = []
+linalg = []
+recombination = ["parameters"]
+update = ["linalg", "parameters", "recombination"]
+strategy = ["linalg", "parameters", "update"]

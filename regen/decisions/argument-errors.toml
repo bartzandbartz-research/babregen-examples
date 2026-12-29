@@ -1,0 +1,23 @@
+title = "Counts are checked where they enter, lengths where they are combined"
+date = 2026-12-22
+status = "active"
+driver = """
+The units pass vectors and counts to each other. A check in every function would triple
+the code, and no check at all would let a wrong population size surface as an IndexError
+three units later."""
+decision = """
+(1) The dimension and the population size enter in strategy_parameters. It raises
+TypeError for a value that is not an int (a bool is not an int here) and ValueError for a
+value out of range. (2) A function that combines sequences raises ValueError when their
+lengths do not fit: the solutions and their fitness values, a solution and the dimension,
+a vector and a matrix. (3) A start without coordinates and a step size that is not
+positive raise ValueError in initial_state. (4) The numbers inside a vector are not
+checked. An int is as good as a float, and a value that is not a number fails in the
+arithmetic."""
+approved_by = "bartzbeielstein"
+evidence = ["file:src/cmaregen/parameters.py", "file:src/cmaregen/recombination.py"]
+assumes = ["the callers are the units of this package and scripts of a person, and no service that receives untrusted input"]
+
+[[alternatives]]
+option = "check every number of every vector"
+rejected_because = "the check would cost more than the arithmetic and would need a rule for NaN and infinity that the algorithm does not have"

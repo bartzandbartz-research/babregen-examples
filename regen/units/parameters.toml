@@ -1,0 +1,157 @@
+summary = """
+The strategy parameters of the CMA-ES, `strategy_parameters(dimension, popsize=None)`:
+the population size, the recombination weights and the learning rates, as a frozen
+dataclass `StrategyParameters`. The module is one function and one class without state.
+The values are the defaults of the module purecma of pycma."""
+pace = "fast"
+public = ["StrategyParameters", "strategy_parameters"]
+depends_on = []
+evaluations = ["tests/test_regen_eval_parameters.py"]
+unit_tests = ["tests/test_parameters.py"]
+
+[[intent]]
+id = "PAR-1"
+scope = "strategy_parameters"
+invariant = """
+Without `popsize` the population size is `4 + int(3 * log(N))` with the natural
+logarithm: 6 for 2 dimensions, 10 for 10, 15 for 40. A given `popsize` is kept. `mu` is
+`popsize // 2`, an `int`."""
+reason = """
+The logarithm of base 2 or 10 gives a plausible population size that is wrong, and
+`popsize / 2` gives a float that fails as the bound of a range in another unit."""
+evaluations = [
+    "test_the_default_population_size_grows_with_the_logarithm_of_the_dimension",
+    "test_mu_is_half_of_the_population_size_rounded_down",
+]
+decisions = ["follows-purecma"]
+
+[[intent]]
+id = "PAR-2"
+scope = "strategy_parameters"
+invariant = """
+`weights` is a `tuple` of `mu` floats. Weight `k` is proportional to
+`log(popsize / 2 + 0.5) - log(k + 1)`. The weights are positive, decrease strictly and
+sum to 1."""
+reason = """
+Weights that are not divided by their sum move the mean by a multiple of the step, and
+the update of the covariance matrix assumes the sum 1. Weights of length `popsize` with
+zeros would change `mueff` for a reader that sums over all of them."""
+evaluations = [
+    "test_the_weights_are_positive_decrease_and_sum_to_one",
+    "test_the_weights_follow_the_logarithm_of_the_rank",
+    "test_the_weights_have_the_reference_values",
+]
+decisions = ["follows-purecma", "floats-with-tolerance"]
+
+[[intent]]
+id = "PAR-3"
+scope = "strategy_parameters"
+invariant = """
+`mueff` is `1 / sum(w**2 for w in weights)`. It lies between 1 and `mu`."""
+reason = """
+Every learning rate depends on `mueff`. The inverse of this number, or the sum of the
+squares without the inverse, still gives learning rates between 0 and 1, and the
+optimiser runs and converges slowly."""
+evaluations = ["test_mueff_is_the_inverse_of_the_sum_of_the_squared_weights"]
+decisions = ["follows-purecma", "floats-with-tolerance"]
+
+[[intent]]
+id = "PAR-4"
+scope = "strategy_parameters"
+invariant = """
+`cc`, `cs`, `c1`, `cmu` and `damps` have the values of the formulas in the docstring,
+which are those of purecma, within a relative tolerance of 1e-12. `c1 + cmu` is at most
+1: for a large population in few dimensions `cmu` is `1 - c1`, and for `mu == 1` it is 0."""
+reason = """
+The constants 1.3, 0.3, 4 and 5 of these formulas are tuned defaults that no derivation
+gives. A generator that writes them from memory mixes the versions of several papers,
+and only a comparison of numbers shows it."""
+evaluations = [
+    "test_the_learning_rates_have_the_reference_values",
+    "test_the_learning_rates_of_the_covariance_matrix_sum_to_one_at_most",
+]
+decisions = ["follows-purecma", "floats-with-tolerance"]
+
+[[intent]]
+id = "PAR-5"
+scope = "strategy_parameters"
+invariant = """
+A dimension below 1 and a population size below 2 raise `ValueError`. A dimension that
+is not an `int`, and a population size that is neither `None` nor an `int`, raise
+`TypeError`; a `bool` is not an `int` here."""
+reason = """
+This function is the one place where the two counts enter the package. `True` as a
+dimension would give a search space of one coordinate, and 2.0 would give weights and
+then fail in a `range`."""
+evaluations = [
+    "test_a_dimension_or_population_size_out_of_range_raises_value_error",
+    "test_an_argument_that_is_not_an_int_raises_type_error",
+]
+decisions = ["argument-errors"]
+
+[[intent]]
+id = "PAR-6"
+scope = "StrategyParameters"
+invariant = """
+The result is a `StrategyParameters` that cannot be changed: an assignment to a field
+raises `FrozenInstanceError`. Two results from equal arguments are equal."""
+reason = """
+The parameters are shared by every step of a run. A unit that could change the
+population size during a run would make the count of evaluations wrong for the others."""
+evaluations = ["test_the_parameters_are_a_value_that_cannot_be_changed"]
+decisions = ["follows-purecma"]
+
+[[consumers]]
+ref = "src/cmaregen/__init__.py"
+kind = "code"
+note = "re-exports both names"
+
+[[consumers]]
+ref = "src/cmaregen/recombination.py"
+kind = "code"
+note = "reads mu, weights, popsize and dimension"
+
+[[consumers]]
+ref = "src/cmaregen/update.py"
+kind = "code"
+note = "reads every field"
+
+[[consumers]]
+ref = "src/cmaregen/strategy.py"
+kind = "code"
+note = "computes the parameters of a run and reads popsize"
+
+[[consumers]]
+ref = "scripts/reference.py"
+kind = "code"
+note = "compares the parameters with purecma"
+
+[[consumers]]
+ref = "tests/test_regen_eval_recombination.py"
+kind = "code"
+note = "the evaluations of recombination build parameters by hand and with strategy_parameters"
+
+[[consumers]]
+ref = "tests/test_recombination.py"
+kind = "code"
+note = "the unit tests of recombination need parameters"
+
+[[consumers]]
+ref = "tests/test_regen_eval_update.py"
+kind = "code"
+note = "the evaluations of update need parameters and read the weights and the learning rates"
+
+[[consumers]]
+ref = "tests/test_update.py"
+kind = "code"
+note = "the unit test of update needs parameters"
+
+[[consumers]]
+ref = "tests/test_regen_eval_strategy.py"
+kind = "code"
+note = "the evaluations of strategy need parameters for ask"
+
+[[consumers]]
+ref = "README.md"
+kind = "doc"
+note = "shows the default population size"
