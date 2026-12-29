@@ -1,0 +1,725 @@
+FFFFFFFFFFFF.                                                            [100%]
+=================================== FAILURES ===================================
+_________ test_ask_returns_one_point_for_each_member_of_the_population _________
+
+    def test_ask_returns_one_point_for_each_member_of_the_population():
+        for dimension, popsize in ((1, None), (2, None), (5, None), (3, 12)):
+            parameters = strategy_parameters(dimension, popsize)
+            state = initial_state([0.5] * dimension, 0.3)
+>           result = ask(state, parameters, random.Random(3))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_strategy.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+state = State(mean=(0.5,), sigma=0.3, covariance=((1.0,),), path_sigma=(0.0,), path_c=(0.0,), evaluations=0)
+parameters = StrategyParameters(dimension=1, popsize=4, mu=2, weights=(0.8041628599327295, 0.19583714006727054), mueff=1.4597898888...=0.6894039888609658, cs=0.46379186818956736, c1=0.2963055195692892, cmu=0.027690800889192065, damps=1.4936868126158604)
+rng = <random.Random object at 0x<addr>>
+
+    def ask(state: State, parameters: StrategyParameters, rng: random.Random) -> list[list[float]]:
+        """Sample the points of one step from the distribution of `state`.
+    
+        A point is ``mean + sigma * B * (sqrt(d) * z)``: ``d`` are the eigenvalues and ``B``
+        is the basis of the covariance matrix as `cmaregen.linalg.eigh` returns them, the
+        product of ``sqrt(d)`` and ``z`` is taken coordinate by coordinate, and ``z`` holds N
+        standard normal numbers. Every such number is one call ``rng.normalvariate(0, 1)``,
+        and `rng` is used for nothing else: N calls for each point, the points one after the
+        other.
+    
+        Args:
+            state: The current state.
+            parameters: The strategy parameters; `popsize` is read.
+            rng: The source of the random numbers, for example ``random.Random(1)``.
+    
+        Returns:
+            list[list[float]]: ``parameters.popsize`` points of N floats.
+    
+        Examples:
+            ```{python}
+            import random
+    
+            from cmaregen.parameters import strategy_parameters
+            from cmaregen.strategy import ask
+            from cmaregen.update import initial_state
+    
+            points = ask(initial_state([0, 0], 1), strategy_parameters(2), random.Random(1))
+            print(len(points), len(points[0]))
+            ```
+        """
+        eigenvalues, basis = eigh(state.covariance)
+        sqrt_eigenvalues = [value ** 0.5 for value in eigenvalues]
+        points = []
+        for _ in range(parameters.popsize):
+>           draws = [rng.normalvariate(0, 1) for _ in range(state.dimension)]
+                                                            ^^^^^^^^^^^^^^^
+E           AttributeError: 'State' object has no attribute 'dimension'
+
+src/cmaregen/strategy.py:72: AttributeError
+________ test_ask_draws_one_standard_normal_number_for_each_coordinate _________
+
+    def test_ask_draws_one_standard_normal_number_for_each_coordinate():
+        parameters = strategy_parameters(3)
+        rng = Fixed(0.0)
+>       result = ask(initial_state([1.0, -2.0, 4.0], 0.5), parameters, rng)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_strategy.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+state = State(mean=(1.0, -2.0, 4.0), sigma=0.5, covariance=((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)), path_sigma=(0.0, 0.0, 0.0), path_c=(0.0, 0.0, 0.0), evaluations=0)
+parameters = StrategyParameters(dimension=3, popsize=7, mu=3, weights=(0.5856451065097651, 0.29282255325488254, 0.12153234023535246...c=0.5588013228860189, cs=0.4149090010980616, c1=0.09640963257927214, cmu=0.05124308701358615, damps=1.3591418817270915)
+rng = <test_regen_eval_strategy.Fixed object at 0x<addr>>
+
+    def ask(state: State, parameters: StrategyParameters, rng: random.Random) -> list[list[float]]:
+        """Sample the points of one step from the distribution of `state`.
+    
+        A point is ``mean + sigma * B * (sqrt(d) * z)``: ``d`` are the eigenvalues and ``B``
+        is the basis of the covariance matrix as `cmaregen.linalg.eigh` returns them, the
+        product of ``sqrt(d)`` and ``z`` is taken coordinate by coordinate, and ``z`` holds N
+        standard normal numbers. Every such number is one call ``rng.normalvariate(0, 1)``,
+        and `rng` is used for nothing else: N calls for each point, the points one after the
+        other.
+    
+        Args:
+            state: The current state.
+            parameters: The strategy parameters; `popsize` is read.
+            rng: The source of the random numbers, for example ``random.Random(1)``.
+    
+        Returns:
+            list[list[float]]: ``parameters.popsize`` points of N floats.
+    
+        Examples:
+            ```{python}
+            import random
+    
+            from cmaregen.parameters import strategy_parameters
+            from cmaregen.strategy import ask
+            from cmaregen.update import initial_state
+    
+            points = ask(initial_state([0, 0], 1), strategy_parameters(2), random.Random(1))
+            print(len(points), len(points[0]))
+            ```
+        """
+        eigenvalues, basis = eigh(state.covariance)
+        sqrt_eigenvalues = [value ** 0.5 for value in eigenvalues]
+        points = []
+        for _ in range(parameters.popsize):
+>           draws = [rng.normalvariate(0, 1) for _ in range(state.dimension)]
+                                                            ^^^^^^^^^^^^^^^
+E           AttributeError: 'State' object has no attribute 'dimension'
+
+src/cmaregen/strategy.py:72: AttributeError
+__________ test_a_point_is_the_mean_plus_sigma_times_the_scaled_draws __________
+
+    def test_a_point_is_the_mean_plus_sigma_times_the_scaled_draws():
+        parameters = strategy_parameters(2)
+        identity = ((1.0, 0.0), (0.0, 1.0))
+>       for point in ask(state_with(identity), parameters, Fixed(1.0)):
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_strategy.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+state = State(mean=(1.0, -2.0), sigma=0.5, covariance=((1.0, 0.0), (0.0, 1.0)), path_sigma=(0.0, 0.0), path_c=(0.0, 0.0), evaluations=0)
+parameters = StrategyParameters(dimension=2, popsize=6, mu=3, weights=(0.6370425712412167, 0.2845702574380329, 0.07838717132075033)...c=0.6245545390268264, cs=0.44620498737831715, c1=0.1548153998964136, cmu=0.05785908507191638, damps=1.4224088089150047)
+rng = <test_regen_eval_strategy.Fixed object at 0x<addr>>
+
+    def ask(state: State, parameters: StrategyParameters, rng: random.Random) -> list[list[float]]:
+        """Sample the points of one step from the distribution of `state`.
+    
+        A point is ``mean + sigma * B * (sqrt(d) * z)``: ``d`` are the eigenvalues and ``B``
+        is the basis of the covariance matrix as `cmaregen.linalg.eigh` returns them, the
+        product of ``sqrt(d)`` and ``z`` is taken coordinate by coordinate, and ``z`` holds N
+        standard normal numbers. Every such number is one call ``rng.normalvariate(0, 1)``,
+        and `rng` is used for nothing else: N calls for each point, the points one after the
+        other.
+    
+        Args:
+            state: The current state.
+            parameters: The strategy parameters; `popsize` is read.
+            rng: The source of the random numbers, for example ``random.Random(1)``.
+    
+        Returns:
+            list[list[float]]: ``parameters.popsize`` points of N floats.
+    
+        Examples:
+            ```{python}
+            import random
+    
+            from cmaregen.parameters import strategy_parameters
+            from cmaregen.strategy import ask
+            from cmaregen.update import initial_state
+    
+            points = ask(initial_state([0, 0], 1), strategy_parameters(2), random.Random(1))
+            print(len(points), len(points[0]))
+            ```
+        """
+        eigenvalues, basis = eigh(state.covariance)
+        sqrt_eigenvalues = [value ** 0.5 for value in eigenvalues]
+        points = []
+        for _ in range(parameters.popsize):
+>           draws = [rng.normalvariate(0, 1) for _ in range(state.dimension)]
+                                                            ^^^^^^^^^^^^^^^
+E           AttributeError: 'State' object has no attribute 'dimension'
+
+src/cmaregen/strategy.py:72: AttributeError
+_______________ test_the_points_have_the_covariance_of_the_state _______________
+
+    def test_the_points_have_the_covariance_of_the_state():
+        covariance = ((4.0, 1.5), (1.5, 1.0))
+        state = state_with(covariance, mean=(10.0, -10.0), sigma=2.0)
+        parameters = strategy_parameters(2, popsize=4000)
+>       cloud = ask(state, parameters, random.Random(5))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_strategy.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+state = State(mean=(10.0, -10.0), sigma=2.0, covariance=((4.0, 1.5), (1.5, 1.0)), path_sigma=(0.0, 0.0), path_c=(0.0, 0.0), evaluations=0)
+parameters = StrategyParameters(dimension=2, popsize=4000, mu=2000, weights=(0.003808611420513422, 0.003461305101783454, 0.00325814...=0.5009873363365674, cs=0.9950681876746765, c1=0.0019651846150421006, cmu=0.9980348153849579, damps=1.7984812320261874)
+rng = <random.Random object at 0x<addr>>
+
+    def ask(state: State, parameters: StrategyParameters, rng: random.Random) -> list[list[float]]:
+        """Sample the points of one step from the distribution of `state`.
+    
+        A point is ``mean + sigma * B * (sqrt(d) * z)``: ``d`` are the eigenvalues and ``B``
+        is the basis of the covariance matrix as `cmaregen.linalg.eigh` returns them, the
+        product of ``sqrt(d)`` and ``z`` is taken coordinate by coordinate, and ``z`` holds N
+        standard normal numbers. Every such number is one call ``rng.normalvariate(0, 1)``,
+        and `rng` is used for nothing else: N calls for each point, the points one after the
+        other.
+    
+        Args:
+            state: The current state.
+            parameters: The strategy parameters; `popsize` is read.
+            rng: The source of the random numbers, for example ``random.Random(1)``.
+    
+        Returns:
+            list[list[float]]: ``parameters.popsize`` points of N floats.
+    
+        Examples:
+            ```{python}
+            import random
+    
+            from cmaregen.parameters import strategy_parameters
+            from cmaregen.strategy import ask
+            from cmaregen.update import initial_state
+    
+            points = ask(initial_state([0, 0], 1), strategy_parameters(2), random.Random(1))
+            print(len(points), len(points[0]))
+            ```
+        """
+        eigenvalues, basis = eigh(state.covariance)
+        sqrt_eigenvalues = [value ** 0.5 for value in eigenvalues]
+        points = []
+        for _ in range(parameters.popsize):
+>           draws = [rng.normalvariate(0, 1) for _ in range(state.dimension)]
+                                                            ^^^^^^^^^^^^^^^
+E           AttributeError: 'State' object has no attribute 'dimension'
+
+src/cmaregen/strategy.py:72: AttributeError
+_____________ test_fmin_finds_the_minimum_of_the_test_functions[1] _____________
+
+seed = 1
+
+    @pytest.mark.parametrize("seed", [1, 2, 3])
+    def test_fmin_finds_the_minimum_of_the_test_functions(seed):
+        for objective, start, optimum in (
+            (sphere, [1.0] * 5, 0.0),
+            (elli, [1.0] * 5, 0.0),
+            (rosenbrock, [0.0, 0.0], 1.0),
+        ):
+>           result = fmin(objective, start, 0.5, seed=seed)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_strategy.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cmaregen/strategy.py:135: in fmin
+    points = ask(state, parameters, rng)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+state = State(mean=(1.0, 1.0, 1.0, 1.0, 1.0), sigma=0.5, covariance=((1.0, 0.0, 0.0, 0.0, 0.0), (0.0, 1.0, 0.0, 0.0, 0.0), (0.....0), (0.0, 0.0, 0.0, 0.0, 1.0)), path_sigma=(0.0, 0.0, 0.0, 0.0, 0.0), path_c=(0.0, 0.0, 0.0, 0.0, 0.0), evaluations=0)
+parameters = StrategyParameters(dimension=5, popsize=8, mu=4, weights=(0.5299301844787793, 0.28571428571428575, 0.14285714285714285... cc=0.4501995579928079, cs=0.3650883760934854, c1=0.047292304159400896, cmu=0.0381691607038578, damps=1.31513308262178)
+rng = <random.Random object at 0x<addr>>
+
+    def ask(state: State, parameters: StrategyParameters, rng: random.Random) -> list[list[float]]:
+        """Sample the points of one step from the distribution of `state`.
+    
+        A point is ``mean + sigma * B * (sqrt(d) * z)``: ``d`` are the eigenvalues and ``B``
+        is the basis of the covariance matrix as `cmaregen.linalg.eigh` returns them, the
+        product of ``sqrt(d)`` and ``z`` is taken coordinate by coordinate, and ``z`` holds N
+        standard normal numbers. Every such number is one call ``rng.normalvariate(0, 1)``,
+        and `rng` is used for nothing else: N calls for each point, the points one after the
+        other.
+    
+        Args:
+            state: The current state.
+            parameters: The strategy parameters; `popsize` is read.
+            rng: The source of the random numbers, for example ``random.Random(1)``.
+    
+        Returns:
+            list[list[float]]: ``parameters.popsize`` points of N floats.
+    
+        Examples:
+            ```{python}
+            import random
+    
+            from cmaregen.parameters import strategy_parameters
+            from cmaregen.strategy import ask
+            from cmaregen.update import initial_state
+    
+            points = ask(initial_state([0, 0], 1), strategy_parameters(2), random.Random(1))
+            print(len(points), len(points[0]))
+            ```
+        """
+        eigenvalues, basis = eigh(state.covariance)
+        sqrt_eigenvalues = [value ** 0.5 for value in eigenvalues]
+        points = []
+        for _ in range(parameters.popsize):
+>           draws = [rng.normalvariate(0, 1) for _ in range(state.dimension)]
+                                                            ^^^^^^^^^^^^^^^
+E           AttributeError: 'State' object has no attribute 'dimension'
+
+src/cmaregen/strategy.py:72: AttributeError
+_____________ test_fmin_finds_the_minimum_of_the_test_functions[2] _____________
+
+seed = 2
+
+    @pytest.mark.parametrize("seed", [1, 2, 3])
+    def test_fmin_finds_the_minimum_of_the_test_functions(seed):
+        for objective, start, optimum in (
+            (sphere, [1.0] * 5, 0.0),
+            (elli, [1.0] * 5, 0.0),
+            (rosenbrock, [0.0, 0.0], 1.0),
+        ):
+>           result = fmin(objective, start, 0.5, seed=seed)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_strategy.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cmaregen/strategy.py:135: in fmin
+    points = ask(state, parameters, rng)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+state = State(mean=(1.0, 1.0, 1.0, 1.0, 1.0), sigma=0.5, covariance=((1.0, 0.0, 0.0, 0.0, 0.0), (0.0, 1.0, 0.0, 0.0, 0.0), (0.....0), (0.0, 0.0, 0.0, 0.0, 1.0)), path_sigma=(0.0, 0.0, 0.0, 0.0, 0.0), path_c=(0.0, 0.0, 0.0, 0.0, 0.0), evaluations=0)
+parameters = StrategyParameters(dimension=5, popsize=8, mu=4, weights=(0.5299301844787793, 0.28571428571428575, 0.14285714285714285... cc=0.4501995579928079, cs=0.3650883760934854, c1=0.047292304159400896, cmu=0.0381691607038578, damps=1.31513308262178)
+rng = <random.Random object at 0x<addr>>
+
+    def ask(state: State, parameters: StrategyParameters, rng: random.Random) -> list[list[float]]:
+        """Sample the points of one step from the distribution of `state`.
+    
+        A point is ``mean + sigma * B * (sqrt(d) * z)``: ``d`` are the eigenvalues and ``B``
+        is the basis of the covariance matrix as `cmaregen.linalg.eigh` returns them, the
+        product of ``sqrt(d)`` and ``z`` is taken coordinate by coordinate, and ``z`` holds N
+        standard normal numbers. Every such number is one call ``rng.normalvariate(0, 1)``,
+        and `rng` is used for nothing else: N calls for each point, the points one after the
+        other.
+    
+        Args:
+            state: The current state.
+            parameters: The strategy parameters; `popsize` is read.
+            rng: The source of the random numbers, for example ``random.Random(1)``.
+    
+        Returns:
+            list[list[float]]: ``parameters.popsize`` points of N floats.
+    
+        Examples:
+            ```{python}
+            import random
+    
+            from cmaregen.parameters import strategy_parameters
+            from cmaregen.strategy import ask
+            from cmaregen.update import initial_state
+    
+            points = ask(initial_state([0, 0], 1), strategy_parameters(2), random.Random(1))
+            print(len(points), len(points[0]))
+            ```
+        """
+        eigenvalues, basis = eigh(state.covariance)
+        sqrt_eigenvalues = [value ** 0.5 for value in eigenvalues]
+        points = []
+        for _ in range(parameters.popsize):
+>           draws = [rng.normalvariate(0, 1) for _ in range(state.dimension)]
+                                                            ^^^^^^^^^^^^^^^
+E           AttributeError: 'State' object has no attribute 'dimension'
+
+src/cmaregen/strategy.py:72: AttributeError
+_____________ test_fmin_finds_the_minimum_of_the_test_functions[3] _____________
+
+seed = 3
+
+    @pytest.mark.parametrize("seed", [1, 2, 3])
+    def test_fmin_finds_the_minimum_of_the_test_functions(seed):
+        for objective, start, optimum in (
+            (sphere, [1.0] * 5, 0.0),
+            (elli, [1.0] * 5, 0.0),
+            (rosenbrock, [0.0, 0.0], 1.0),
+        ):
+>           result = fmin(objective, start, 0.5, seed=seed)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_strategy.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cmaregen/strategy.py:135: in fmin
+    points = ask(state, parameters, rng)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+state = State(mean=(1.0, 1.0, 1.0, 1.0, 1.0), sigma=0.5, covariance=((1.0, 0.0, 0.0, 0.0, 0.0), (0.0, 1.0, 0.0, 0.0, 0.0), (0.....0), (0.0, 0.0, 0.0, 0.0, 1.0)), path_sigma=(0.0, 0.0, 0.0, 0.0, 0.0), path_c=(0.0, 0.0, 0.0, 0.0, 0.0), evaluations=0)
+parameters = StrategyParameters(dimension=5, popsize=8, mu=4, weights=(0.5299301844787793, 0.28571428571428575, 0.14285714285714285... cc=0.4501995579928079, cs=0.3650883760934854, c1=0.047292304159400896, cmu=0.0381691607038578, damps=1.31513308262178)
+rng = <random.Random object at 0x<addr>>
+
+    def ask(state: State, parameters: StrategyParameters, rng: random.Random) -> list[list[float]]:
+        """Sample the points of one step from the distribution of `state`.
+    
+        A point is ``mean + sigma * B * (sqrt(d) * z)``: ``d`` are the eigenvalues and ``B``
+        is the basis of the covariance matrix as `cmaregen.linalg.eigh` returns them, the
+        product of ``sqrt(d)`` and ``z`` is taken coordinate by coordinate, and ``z`` holds N
+        standard normal numbers. Every such number is one call ``rng.normalvariate(0, 1)``,
+        and `rng` is used for nothing else: N calls for each point, the points one after the
+        other.
+    
+        Args:
+            state: The current state.
+            parameters: The strategy parameters; `popsize` is read.
+            rng: The source of the random numbers, for example ``random.Random(1)``.
+    
+        Returns:
+            list[list[float]]: ``parameters.popsize`` points of N floats.
+    
+        Examples:
+            ```{python}
+            import random
+    
+            from cmaregen.parameters import strategy_parameters
+            from cmaregen.strategy import ask
+            from cmaregen.update import initial_state
+    
+            points = ask(initial_state([0, 0], 1), strategy_parameters(2), random.Random(1))
+            print(len(points), len(points[0]))
+            ```
+        """
+        eigenvalues, basis = eigh(state.covariance)
+        sqrt_eigenvalues = [value ** 0.5 for value in eigenvalues]
+        points = []
+        for _ in range(parameters.popsize):
+>           draws = [rng.normalvariate(0, 1) for _ in range(state.dimension)]
+                                                            ^^^^^^^^^^^^^^^
+E           AttributeError: 'State' object has no attribute 'dimension'
+
+src/cmaregen/strategy.py:72: AttributeError
+__________ test_the_result_reports_the_best_point_of_all_evaluations ___________
+
+    def test_the_result_reports_the_best_point_of_all_evaluations():
+        seen = []
+    
+        def objective(x):
+            assert type(x) is list and len(x) == 3
+            seen.append((rosenbrock(x), tuple(x)))
+            return seen[-1][0]
+    
+>       result = fmin(objective, [0.0, 0.0, 0.0], 0.5, seed=4, maxfevals=400)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_strategy.py:109: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cmaregen/strategy.py:135: in fmin
+    points = ask(state, parameters, rng)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+state = State(mean=(0.0, 0.0, 0.0), sigma=0.5, covariance=((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)), path_sigma=(0.0, 0.0, 0.0), path_c=(0.0, 0.0, 0.0), evaluations=0)
+parameters = StrategyParameters(dimension=3, popsize=7, mu=3, weights=(0.5856451065097651, 0.29282255325488254, 0.12153234023535246...c=0.5588013228860189, cs=0.4149090010980616, c1=0.09640963257927214, cmu=0.05124308701358615, damps=1.3591418817270915)
+rng = <random.Random object at 0x<addr>>
+
+    def ask(state: State, parameters: StrategyParameters, rng: random.Random) -> list[list[float]]:
+        """Sample the points of one step from the distribution of `state`.
+    
+        A point is ``mean + sigma * B * (sqrt(d) * z)``: ``d`` are the eigenvalues and ``B``
+        is the basis of the covariance matrix as `cmaregen.linalg.eigh` returns them, the
+        product of ``sqrt(d)`` and ``z`` is taken coordinate by coordinate, and ``z`` holds N
+        standard normal numbers. Every such number is one call ``rng.normalvariate(0, 1)``,
+        and `rng` is used for nothing else: N calls for each point, the points one after the
+        other.
+    
+        Args:
+            state: The current state.
+            parameters: The strategy parameters; `popsize` is read.
+            rng: The source of the random numbers, for example ``random.Random(1)``.
+    
+        Returns:
+            list[list[float]]: ``parameters.popsize`` points of N floats.
+    
+        Examples:
+            ```{python}
+            import random
+    
+            from cmaregen.parameters import strategy_parameters
+            from cmaregen.strategy import ask
+            from cmaregen.update import initial_state
+    
+            points = ask(initial_state([0, 0], 1), strategy_parameters(2), random.Random(1))
+            print(len(points), len(points[0]))
+            ```
+        """
+        eigenvalues, basis = eigh(state.covariance)
+        sqrt_eigenvalues = [value ** 0.5 for value in eigenvalues]
+        points = []
+        for _ in range(parameters.popsize):
+>           draws = [rng.normalvariate(0, 1) for _ in range(state.dimension)]
+                                                            ^^^^^^^^^^^^^^^
+E           AttributeError: 'State' object has no attribute 'dimension'
+
+src/cmaregen/strategy.py:72: AttributeError
+__________________ test_equal_arguments_give_an_equal_result ___________________
+
+    def test_equal_arguments_give_an_equal_result():
+>       first = fmin(rosenbrock, [0.0, 0.0], 0.5, seed=7, maxfevals=300)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_strategy.py:117: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cmaregen/strategy.py:135: in fmin
+    points = ask(state, parameters, rng)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+state = State(mean=(0.0, 0.0), sigma=0.5, covariance=((1.0, 0.0), (0.0, 1.0)), path_sigma=(0.0, 0.0), path_c=(0.0, 0.0), evaluations=0)
+parameters = StrategyParameters(dimension=2, popsize=6, mu=3, weights=(0.6370425712412167, 0.2845702574380329, 0.07838717132075033)...c=0.6245545390268264, cs=0.44620498737831715, c1=0.1548153998964136, cmu=0.05785908507191638, damps=1.4224088089150047)
+rng = <random.Random object at 0x<addr>>
+
+    def ask(state: State, parameters: StrategyParameters, rng: random.Random) -> list[list[float]]:
+        """Sample the points of one step from the distribution of `state`.
+    
+        A point is ``mean + sigma * B * (sqrt(d) * z)``: ``d`` are the eigenvalues and ``B``
+        is the basis of the covariance matrix as `cmaregen.linalg.eigh` returns them, the
+        product of ``sqrt(d)`` and ``z`` is taken coordinate by coordinate, and ``z`` holds N
+        standard normal numbers. Every such number is one call ``rng.normalvariate(0, 1)``,
+        and `rng` is used for nothing else: N calls for each point, the points one after the
+        other.
+    
+        Args:
+            state: The current state.
+            parameters: The strategy parameters; `popsize` is read.
+            rng: The source of the random numbers, for example ``random.Random(1)``.
+    
+        Returns:
+            list[list[float]]: ``parameters.popsize`` points of N floats.
+    
+        Examples:
+            ```{python}
+            import random
+    
+            from cmaregen.parameters import strategy_parameters
+            from cmaregen.strategy import ask
+            from cmaregen.update import initial_state
+    
+            points = ask(initial_state([0, 0], 1), strategy_parameters(2), random.Random(1))
+            print(len(points), len(points[0]))
+            ```
+        """
+        eigenvalues, basis = eigh(state.covariance)
+        sqrt_eigenvalues = [value ** 0.5 for value in eigenvalues]
+        points = []
+        for _ in range(parameters.popsize):
+>           draws = [rng.normalvariate(0, 1) for _ in range(state.dimension)]
+                                                            ^^^^^^^^^^^^^^^
+E           AttributeError: 'State' object has no attribute 'dimension'
+
+src/cmaregen/strategy.py:72: AttributeError
+___________________ test_a_target_value_ends_the_loop_early ____________________
+
+    def test_a_target_value_ends_the_loop_early():
+>       full = fmin(sphere, [1.0, 1.0, 1.0], 0.5, seed=1)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_strategy.py:123: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cmaregen/strategy.py:135: in fmin
+    points = ask(state, parameters, rng)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+state = State(mean=(1.0, 1.0, 1.0), sigma=0.5, covariance=((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)), path_sigma=(0.0, 0.0, 0.0), path_c=(0.0, 0.0, 0.0), evaluations=0)
+parameters = StrategyParameters(dimension=3, popsize=7, mu=3, weights=(0.5856451065097651, 0.29282255325488254, 0.12153234023535246...c=0.5588013228860189, cs=0.4149090010980616, c1=0.09640963257927214, cmu=0.05124308701358615, damps=1.3591418817270915)
+rng = <random.Random object at 0x<addr>>
+
+    def ask(state: State, parameters: StrategyParameters, rng: random.Random) -> list[list[float]]:
+        """Sample the points of one step from the distribution of `state`.
+    
+        A point is ``mean + sigma * B * (sqrt(d) * z)``: ``d`` are the eigenvalues and ``B``
+        is the basis of the covariance matrix as `cmaregen.linalg.eigh` returns them, the
+        product of ``sqrt(d)`` and ``z`` is taken coordinate by coordinate, and ``z`` holds N
+        standard normal numbers. Every such number is one call ``rng.normalvariate(0, 1)``,
+        and `rng` is used for nothing else: N calls for each point, the points one after the
+        other.
+    
+        Args:
+            state: The current state.
+            parameters: The strategy parameters; `popsize` is read.
+            rng: The source of the random numbers, for example ``random.Random(1)``.
+    
+        Returns:
+            list[list[float]]: ``parameters.popsize`` points of N floats.
+    
+        Examples:
+            ```{python}
+            import random
+    
+            from cmaregen.parameters import strategy_parameters
+            from cmaregen.strategy import ask
+            from cmaregen.update import initial_state
+    
+            points = ask(initial_state([0, 0], 1), strategy_parameters(2), random.Random(1))
+            print(len(points), len(points[0]))
+            ```
+        """
+        eigenvalues, basis = eigh(state.covariance)
+        sqrt_eigenvalues = [value ** 0.5 for value in eigenvalues]
+        points = []
+        for _ in range(parameters.popsize):
+>           draws = [rng.normalvariate(0, 1) for _ in range(state.dimension)]
+                                                            ^^^^^^^^^^^^^^^
+E           AttributeError: 'State' object has no attribute 'dimension'
+
+src/cmaregen/strategy.py:72: AttributeError
+________ test_the_budget_of_evaluations_ends_the_loop_after_a_full_step ________
+
+    def test_the_budget_of_evaluations_ends_the_loop_after_a_full_step():
+>       result = fmin(rosenbrock, [0.0, 0.0], 0.5, seed=1, maxfevals=50)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_strategy.py:131: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cmaregen/strategy.py:135: in fmin
+    points = ask(state, parameters, rng)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+state = State(mean=(0.0, 0.0), sigma=0.5, covariance=((1.0, 0.0), (0.0, 1.0)), path_sigma=(0.0, 0.0), path_c=(0.0, 0.0), evaluations=0)
+parameters = StrategyParameters(dimension=2, popsize=6, mu=3, weights=(0.6370425712412167, 0.2845702574380329, 0.07838717132075033)...c=0.6245545390268264, cs=0.44620498737831715, c1=0.1548153998964136, cmu=0.05785908507191638, damps=1.4224088089150047)
+rng = <random.Random object at 0x<addr>>
+
+    def ask(state: State, parameters: StrategyParameters, rng: random.Random) -> list[list[float]]:
+        """Sample the points of one step from the distribution of `state`.
+    
+        A point is ``mean + sigma * B * (sqrt(d) * z)``: ``d`` are the eigenvalues and ``B``
+        is the basis of the covariance matrix as `cmaregen.linalg.eigh` returns them, the
+        product of ``sqrt(d)`` and ``z`` is taken coordinate by coordinate, and ``z`` holds N
+        standard normal numbers. Every such number is one call ``rng.normalvariate(0, 1)``,
+        and `rng` is used for nothing else: N calls for each point, the points one after the
+        other.
+    
+        Args:
+            state: The current state.
+            parameters: The strategy parameters; `popsize` is read.
+            rng: The source of the random numbers, for example ``random.Random(1)``.
+    
+        Returns:
+            list[list[float]]: ``parameters.popsize`` points of N floats.
+    
+        Examples:
+            ```{python}
+            import random
+    
+            from cmaregen.parameters import strategy_parameters
+            from cmaregen.strategy import ask
+            from cmaregen.update import initial_state
+    
+            points = ask(initial_state([0, 0], 1), strategy_parameters(2), random.Random(1))
+            print(len(points), len(points[0]))
+            ```
+        """
+        eigenvalues, basis = eigh(state.covariance)
+        sqrt_eigenvalues = [value ** 0.5 for value in eigenvalues]
+        points = []
+        for _ in range(parameters.popsize):
+>           draws = [rng.normalvariate(0, 1) for _ in range(state.dimension)]
+                                                            ^^^^^^^^^^^^^^^
+E           AttributeError: 'State' object has no attribute 'dimension'
+
+src/cmaregen/strategy.py:72: AttributeError
+______________ test_equal_values_or_a_tiny_step_size_end_the_loop ______________
+
+    def test_equal_values_or_a_tiny_step_size_end_the_loop():
+>       flat = fmin(lambda x: 7.0, [1.0, 1.0], 0.5, seed=1)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_strategy.py:140: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cmaregen/strategy.py:135: in fmin
+    points = ask(state, parameters, rng)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+state = State(mean=(1.0, 1.0), sigma=0.5, covariance=((1.0, 0.0), (0.0, 1.0)), path_sigma=(0.0, 0.0), path_c=(0.0, 0.0), evaluations=0)
+parameters = StrategyParameters(dimension=2, popsize=6, mu=3, weights=(0.6370425712412167, 0.2845702574380329, 0.07838717132075033)...c=0.6245545390268264, cs=0.44620498737831715, c1=0.1548153998964136, cmu=0.05785908507191638, damps=1.4224088089150047)
+rng = <random.Random object at 0x<addr>>
+
+    def ask(state: State, parameters: StrategyParameters, rng: random.Random) -> list[list[float]]:
+        """Sample the points of one step from the distribution of `state`.
+    
+        A point is ``mean + sigma * B * (sqrt(d) * z)``: ``d`` are the eigenvalues and ``B``
+        is the basis of the covariance matrix as `cmaregen.linalg.eigh` returns them, the
+        product of ``sqrt(d)`` and ``z`` is taken coordinate by coordinate, and ``z`` holds N
+        standard normal numbers. Every such number is one call ``rng.normalvariate(0, 1)``,
+        and `rng` is used for nothing else: N calls for each point, the points one after the
+        other.
+    
+        Args:
+            state: The current state.
+            parameters: The strategy parameters; `popsize` is read.
+            rng: The source of the random numbers, for example ``random.Random(1)``.
+    
+        Returns:
+            list[list[float]]: ``parameters.popsize`` points of N floats.
+    
+        Examples:
+            ```{python}
+            import random
+    
+            from cmaregen.parameters import strategy_parameters
+            from cmaregen.strategy import ask
+            from cmaregen.update import initial_state
+    
+            points = ask(initial_state([0, 0], 1), strategy_parameters(2), random.Random(1))
+            print(len(points), len(points[0]))
+            ```
+        """
+        eigenvalues, basis = eigh(state.covariance)
+        sqrt_eigenvalues = [value ** 0.5 for value in eigenvalues]
+        points = []
+        for _ in range(parameters.popsize):
+>           draws = [rng.normalvariate(0, 1) for _ in range(state.dimension)]
+                                                            ^^^^^^^^^^^^^^^
+E           AttributeError: 'State' object has no attribute 'dimension'
+
+src/cmaregen/strategy.py:72: AttributeError
+12 failed, 1 passed in <time>
+babregen: failing evaluations
+FAILED tests/test_regen_eval_strategy.py::test_ask_returns_one_point_for_each_member_of_the_population
+    src/cmaregen/strategy.py:72: AttributeError: 'State' object has no attribute 'dimension'
+FAILED tests/test_regen_eval_strategy.py::test_ask_draws_one_standard_normal_number_for_each_coordinate
+    src/cmaregen/strategy.py:72: AttributeError: 'State' object has no attribute 'dimension'
+FAILED tests/test_regen_eval_strategy.py::test_a_point_is_the_mean_plus_sigma_times_the_scaled_draws
+    src/cmaregen/strategy.py:72: AttributeError: 'State' object has no attribute 'dimension'
+FAILED tests/test_regen_eval_strategy.py::test_the_points_have_the_covariance_of_the_state
+    src/cmaregen/strategy.py:72: AttributeError: 'State' object has no attribute 'dimension'
+FAILED tests/test_regen_eval_strategy.py::test_fmin_finds_the_minimum_of_the_test_functions[1]
+    src/cmaregen/strategy.py:72: AttributeError: 'State' object has no attribute 'dimension'
+FAILED tests/test_regen_eval_strategy.py::test_fmin_finds_the_minimum_of_the_test_functions[2]
+    src/cmaregen/strategy.py:72: AttributeError: 'State' object has no attribute 'dimension'
+FAILED tests/test_regen_eval_strategy.py::test_fmin_finds_the_minimum_of_the_test_functions[3]
+    src/cmaregen/strategy.py:72: AttributeError: 'State' object has no attribute 'dimension'
+FAILED tests/test_regen_eval_strategy.py::test_the_result_reports_the_best_point_of_all_evaluations
+    src/cmaregen/strategy.py:72: AttributeError: 'State' object has no attribute 'dimension'
+FAILED tests/test_regen_eval_strategy.py::test_equal_arguments_give_an_equal_result
+    src/cmaregen/strategy.py:72: AttributeError: 'State' object has no attribute 'dimension'
+FAILED tests/test_regen_eval_strategy.py::test_a_target_value_ends_the_loop_early
+    src/cmaregen/strategy.py:72: AttributeError: 'State' object has no attribute 'dimension'
+FAILED tests/test_regen_eval_strategy.py::test_the_budget_of_evaluations_ends_the_loop_after_a_full_step
+    src/cmaregen/strategy.py:72: AttributeError: 'State' object has no attribute 'dimension'
+FAILED tests/test_regen_eval_strategy.py::test_equal_values_or_a_tiny_step_size_end_the_loop
+    src/cmaregen/strategy.py:72: AttributeError: 'State' object has no attribute 'dimension'

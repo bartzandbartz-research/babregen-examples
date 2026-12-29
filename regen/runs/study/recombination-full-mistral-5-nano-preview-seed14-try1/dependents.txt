@@ -1,0 +1,4 @@
+PASS import cmaregen
+PASS import cmaregen.update
+PASS docstring example ranked #1
+PASS docstring example new_mean #1

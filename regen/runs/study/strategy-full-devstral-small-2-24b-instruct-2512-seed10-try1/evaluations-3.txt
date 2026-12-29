@@ -1,0 +1,62 @@
+.......F.FF..                                                            [100%]
+=================================== FAILURES ===================================
+__________ test_the_result_reports_the_best_point_of_all_evaluations ___________
+
+    def test_the_result_reports_the_best_point_of_all_evaluations():
+        seen = []
+    
+        def objective(x):
+            assert type(x) is list and len(x) == 3
+            seen.append((rosenbrock(x), tuple(x)))
+            return seen[-1][0]
+    
+        result = fmin(objective, [0.0, 0.0, 0.0], 0.5, seed=4, maxfevals=400)
+        assert result.evaluations == len(seen)
+>       assert result.evaluations == result.iterations * strategy_parameters(3).popsize
+E       AssertionError: assert 406 == (57 * 7)
+E        +  where 406 = Result(x=(0.8312349622948348, 0.6846947053192337, 0.4568234810852918), f=0.14617398090590059, evaluations=406, iterations=57, stop='maxfevals').evaluations
+E        +  and   57 = Result(x=(0.8312349622948348, 0.6846947053192337, 0.4568234810852918), f=0.14617398090590059, evaluations=406, iterations=57, stop='maxfevals').iterations
+E        +  and   7 = StrategyParameters(dimension=3, popsize=7, mu=3, weights=(0.5856451065097651, 0.29282255325488254, 0.12153234023535246...c=0.5588013228860189, cs=0.4149090010980616, c1=0.09640963257927214, cmu=0.05124308701358615, damps=1.3591418817270915).popsize
+E        +    where StrategyParameters(dimension=3, popsize=7, mu=3, weights=(0.5856451065097651, 0.29282255325488254, 0.12153234023535246...c=0.5588013228860189, cs=0.4149090010980616, c1=0.09640963257927214, cmu=0.05124308701358615, damps=1.3591418817270915) = strategy_parameters(3)
+
+tests/test_regen_eval_strategy.py:111: AssertionError
+___________________ test_a_target_value_ends_the_loop_early ____________________
+
+    def test_a_target_value_ends_the_loop_early():
+        full = fmin(sphere, [1.0, 1.0, 1.0], 0.5, seed=1)
+        early = fmin(sphere, [1.0, 1.0, 1.0], 0.5, seed=1, ftarget=1e-3)
+        assert early.stop == "ftarget" and early.f <= 1e-3
+        assert early.evaluations < full.evaluations
+>       assert fmin(sphere, [0.0, 0.0], 0.5, seed=1, ftarget=1e9).iterations == 1
+E       AssertionError: assert 0 == 1
+E        +  where 0 = Result(x=(0.3037279288218531, -0.007112722755392445), f=0.09230124557140776, evaluations=6, iterations=0, stop='ftarget').iterations
+E        +    where Result(x=(0.3037279288218531, -0.007112722755392445), f=0.09230124557140776, evaluations=6, iterations=0, stop='ftarget') = fmin(sphere, [0.0, 0.0], 0.5, seed=1, ftarget=1000000000.0)
+
+tests/test_regen_eval_strategy.py:127: AssertionError
+________ test_the_budget_of_evaluations_ends_the_loop_after_a_full_step ________
+
+    def test_the_budget_of_evaluations_ends_the_loop_after_a_full_step():
+        result = fmin(rosenbrock, [0.0, 0.0], 0.5, seed=1, maxfevals=50)
+        assert result.stop == "maxfevals"
+>       assert result.evaluations == 54 and result.iterations == 9
+E       AssertionError: assert (54 == 54 and 8 == 9)
+E        +  where 54 = Result(x=(0.9504901537584963, 0.9180673638465708), f=0.023871981111956826, evaluations=54, iterations=8, stop='maxfevals').evaluations
+E        +  and   8 = Result(x=(0.9504901537584963, 0.9180673638465708), f=0.023871981111956826, evaluations=54, iterations=8, stop='maxfevals').iterations
+
+tests/test_regen_eval_strategy.py:133: AssertionError
+3 failed, 10 passed in <time>
+babregen: failing evaluations
+FAILED tests/test_regen_eval_strategy.py::test_the_result_reports_the_best_point_of_all_evaluations
+    tests/test_regen_eval_strategy.py:111: AssertionError: assert 406 == (57 * 7)
+     +  where 406 = Result(x=(0.8312349622948348, 0.6846947053192337, 0.4568234810852918), f=0.14617398090590059, evaluations=406, iterations=57, stop='maxfevals').evaluations
+     +  and   57 = Result(x=(0.8312349622948348, 0.6846947053192337, 0.4568234810852918), f=0.14617398090590059, evaluations=406, iterations=57, stop='maxfevals').iterations
+     +  and   7 = StrategyParameters(dimension=3, popsize=7, mu=3, weights=(0.5856451065097651, 0.29282255325488254, 0.12153234023535246...c=0.5588013228860189, cs=0.4149090010980616, c1=0.09640963257927214, cmu=0.05124308701358615, damps=1.359
+     +    where StrategyParameters(dimension=3, popsize=7, mu=3, weights=(0.5856451065097651, 0.29282255325488254, 0.12153234023535246...c=0.5588013228860189, cs=0.4149090010980616, c1=0.09640963257927214, cmu=0.05124308701358615, damps=1.35914
+FAILED tests/test_regen_eval_strategy.py::test_a_target_value_ends_the_loop_early
+    tests/test_regen_eval_strategy.py:127: AssertionError: assert 0 == 1
+     +  where 0 = Result(x=(0.3037279288218531, -0.007112722755392445), f=0.09230124557140776, evaluations=6, iterations=0, stop='ftarget').iterations
+     +    where Result(x=(0.3037279288218531, -0.007112722755392445), f=0.09230124557140776, evaluations=6, iterations=0, stop='ftarget') = fmin(sphere, [0.0, 0.0], 0.5, seed=1, ftarget=1000000000.0)
+FAILED tests/test_regen_eval_strategy.py::test_the_budget_of_evaluations_ends_the_loop_after_a_full_step
+    tests/test_regen_eval_strategy.py:133: AssertionError: assert (54 == 54 and 8 == 9)
+     +  where 54 = Result(x=(0.9504901537584963, 0.9180673638465708), f=0.023871981111956826, evaluations=54, iterations=8, stop='maxfevals').evaluations
+     +  and   8 = Result(x=(0.9504901537584963, 0.9180673638465708), f=0.023871981111956826, evaluations=54, iterations=8, stop='maxfevals').iterations

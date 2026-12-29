@@ -1,0 +1,58 @@
+.......F.F.F.                                                            [100%]
+=================================== FAILURES ===================================
+__________ test_the_result_reports_the_best_point_of_all_evaluations ___________
+
+    def test_the_result_reports_the_best_point_of_all_evaluations():
+        seen = []
+    
+        def objective(x):
+            assert type(x) is list and len(x) == 3
+            seen.append((rosenbrock(x), tuple(x)))
+            return seen[-1][0]
+    
+        result = fmin(objective, [0.0, 0.0, 0.0], 0.5, seed=4, maxfevals=400)
+>       assert result.evaluations == len(seen)
+E       AssertionError: assert 406 == 413
+E        +  where 406 = Result(x=(0.8312349622948348, 0.6846947053192337, 0.4568234810852918), f=0.14617398090590059, evaluations=406, iterations=58, stop='maxfevals').evaluations
+E        +  and   413 = len([(45.659709926679234, (-0.2524529897743223, -0.10550835498921023, -0.6213604818813693)), (11.57884686248937, (0.292321...761, 0.012254027308588657)), (55.70006868914523, (0.1491211972004068, -0.4180627438275378, -0.40469549140922995)), ...])
+
+tests/test_regen_eval_strategy.py:110: AssertionError
+___________________ test_a_target_value_ends_the_loop_early ____________________
+
+    def test_a_target_value_ends_the_loop_early():
+        full = fmin(sphere, [1.0, 1.0, 1.0], 0.5, seed=1)
+        early = fmin(sphere, [1.0, 1.0, 1.0], 0.5, seed=1, ftarget=1e-3)
+        assert early.stop == "ftarget" and early.f <= 1e-3
+        assert early.evaluations < full.evaluations
+>       assert fmin(sphere, [0.0, 0.0], 0.5, seed=1, ftarget=1e9).iterations == 1
+E       AssertionError: assert 0 == 1
+E        +  where 0 = Result(x=(0.3037279288218531, -0.007112722755392445), f=0.09230124557140776, evaluations=0, iterations=0, stop='ftarget').iterations
+E        +    where Result(x=(0.3037279288218531, -0.007112722755392445), f=0.09230124557140776, evaluations=0, iterations=0, stop='ftarget') = fmin(sphere, [0.0, 0.0], 0.5, seed=1, ftarget=1000000000.0)
+
+tests/test_regen_eval_strategy.py:127: AssertionError
+______________ test_equal_values_or_a_tiny_step_size_end_the_loop ______________
+
+    def test_equal_values_or_a_tiny_step_size_end_the_loop():
+        flat = fmin(lambda x: 7.0, [1.0, 1.0], 0.5, seed=1)
+>       assert flat.stop == "tolfun" and flat.iterations == 1 and flat.f == 7.0
+E       AssertionError: assert ('tolfun' == 'tolfun'
+E         
+E           tolfun and 0 == 1)
+E        +  where 0 = Result(x=(1.303727928821853, 0.9928872772446076), f=7.0, evaluations=0, iterations=0, stop='tolfun').iterations
+
+tests/test_regen_eval_strategy.py:141: AssertionError
+3 failed, 10 passed in <time>
+babregen: failing evaluations
+FAILED tests/test_regen_eval_strategy.py::test_the_result_reports_the_best_point_of_all_evaluations
+    tests/test_regen_eval_strategy.py:110: AssertionError: assert 406 == 413
+     +  where 406 = Result(x=(0.8312349622948348, 0.6846947053192337, 0.4568234810852918), f=0.14617398090590059, evaluations=406, iterations=58, stop='maxfevals').evaluations
+     +  and   413 = len([(45.659709926679234, (-0.2524529897743223, -0.10550835498921023, -0.6213604818813693)), (11.57884686248937, (0.292321...761, 0.012254027308588657)), (55.70006868914523, (0.1491211972004068, -0.4180627438275378, -0.40469
+FAILED tests/test_regen_eval_strategy.py::test_a_target_value_ends_the_loop_early
+    tests/test_regen_eval_strategy.py:127: AssertionError: assert 0 == 1
+     +  where 0 = Result(x=(0.3037279288218531, -0.007112722755392445), f=0.09230124557140776, evaluations=0, iterations=0, stop='ftarget').iterations
+     +    where Result(x=(0.3037279288218531, -0.007112722755392445), f=0.09230124557140776, evaluations=0, iterations=0, stop='ftarget') = fmin(sphere, [0.0, 0.0], 0.5, seed=1, ftarget=1000000000.0)
+FAILED tests/test_regen_eval_strategy.py::test_equal_values_or_a_tiny_step_size_end_the_loop
+    tests/test_regen_eval_strategy.py:141: AssertionError: assert ('tolfun' == 'tolfun'
+      
+        tolfun and 0 == 1)
+     +  where 0 = Result(x=(1.303727928821853, 0.9928872772446076), f=7.0, evaluations=0, iterations=0, stop='tolfun').iterations

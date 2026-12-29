@@ -1,0 +1,22 @@
+.......F...                                                              [100%]
+=================================== FAILURES ===================================
+_______ test_a_tie_at_the_edge_is_decided_by_the_order_of_the_solutions ________
+
+    def test_a_tie_at_the_edge_is_decided_by_the_order_of_the_solutions():
+        parameters = made(1, 4, [0.75, 0.25])
+>       assert new_mean([[8.0], [4.0], [0.0], [2.0]], [1.0, 5.0, 5.0, 9.0], parameters) == [
+            7.0
+        ]
+E       assert [6.0] == [7.0]
+E         
+E         At index 0 diff: 6.0 != 7.0
+E         Use -v to get more diff
+
+tests/test_regen_eval_recombination.py:108: AssertionError
+1 failed, 10 passed in <time>
+babregen: failing evaluations
+FAILED tests/test_regen_eval_recombination.py::test_a_tie_at_the_edge_is_decided_by_the_order_of_the_solutions
+    tests/test_regen_eval_recombination.py:108: assert [6.0] == [7.0]
+      
+      At index 0 diff: 6.0 != 7.0
+      Use -v to get more diff
