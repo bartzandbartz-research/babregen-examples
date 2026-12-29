@@ -1,0 +1,130 @@
+unit = "parameters"
+protocol = "regeneration"
+protocol_record = "study-protocol"
+babregen_version = "4.0.0"
+host = "bartz12"
+started = "2026-12-29T12:43:10Z"
+status = "completed"
+accepted = false
+rule = "accept/2"
+finished = "2026-12-29T12:45:21Z"
+
+[base]
+commit = "3a6f9f1201bb6035a21613511f9df4bde245efda"
+
+[tool]
+python = "3.14.2"
+pytest = "9.2.0"
+packages_sha256 = "5a08810f1cbe5c23a9639f95885a2fe90968f26f5a14b3be2782cd701da3ad9f"
+scoring_timeout_s = 120.0
+requires = []
+requires_sha256 = []
+
+[generator]
+model = "devstral-small-2-24b-instruct-2512"
+model_variant = "devstral-small-2-24b-instruct-2512"
+model_sha256 = "d429692438fce3eeb7a3d736711daa7986591d49d72f702acccd0106014c545c"
+context_length = 131072
+endpoint = "http://127.0.0.1:1234/v1/chat/completions"
+harness = "babregen 4.0.0 local (standard-library HTTP, no tools)"
+reasoning = "as the server applies it"
+max_tokens = 65536
+session_timeout_s = 3600.0
+temperature = 0.7
+top_p = 0.8
+top_k = 20
+seed = 5
+attempts = 3
+failure_chars = 12000
+
+[control]
+evaluations_passed = 19
+evaluations_failed = 0
+evaluations_errors = 0
+evaluations_skipped = 0
+dependents_passed = 6
+dependents_failed = 0
+
+[inputs]
+bundle = "full"
+bundle_sha256 = "38faa7980b4ed7501d579ae9e809f83cec195c3d4d400f3b948698f9d5b58622"
+module_sha256 = "a8190641225109dc14706bb5f67b525fc513b510231d24686e641af36467a1a3"
+allowed = []
+allowed_sha256 = []
+nodes = ["unit:cmaregen.parameters", "pace:fast", "allowed:parameters", "imports:cmaregen.parameters", "conventions", "open-choices", "intent:cmaregen.parameters#PAR-1", "intent:cmaregen.parameters#PAR-2", "intent:cmaregen.parameters#PAR-3", "intent:cmaregen.parameters#PAR-4", "intent:cmaregen.parameters#PAR-5", "intent:cmaregen.parameters#PAR-6", "decision:argument-errors", "decision:floats-with-tolerance", "decision:follows-purecma", "contract:cmaregen.parameters", "evaluation:tests/test_regen_eval_parameters.py", "consumers:cmaregen.parameters", "bundle:cmaregen.parameters", "module:src/cmaregen/parameters.py"]
+nodes_sha256 = ["e066dd8553fef74d6561d7ed0c2fbdec0fdd5b81e7577618edecc77fcf4cfa12", "35ad165833613e06bc9d8d6e76765849a49358b1ef3e71dc98d0ce0f4f641f61", "67f887060362a6c2c26f2f1746806be7a2621c1213f74f1bf15d0dc7bb6c80ab", "df23d10825807bfa2aacbe40db8c32eb06462bea1948ff95a37785e2c41ceaf3", "0aa44ed5bf96cead7a0eac2e5c45eb137b5052c57d9121974193b8f6d93c1937", "053e3bce4e973cbbcc3a1adf257e34a37a28920c5c7cf948867221e74b4985e6", "1c6009c1374ebd1c098b8b641fac87e28f2522d070f39c293a659506fa27a1cc", "8ae7f14f890bdc9386c730e05921ec814625c59398beaf4964cef74458643ff7", "54a29d56999bf6df7d638b427ca4e71b49cce57530f8f488619b83b1c136c0af", "4aa817ca113e7b17ef0011d8eddacf4889b40469e75c9634d376238279671770", "170709f46a91458b79f6feca807618f7b1ee2a7d6b94888a6786dcb9f2faa353", "9be65db55b114dba39ed1c24681dde498607da65bf2b3e22ccbec22ccb7e7f45", "9c0c746ef4389ead0e80c3d01d92d5bc06815f397a2177966a54def8880f16a3", "eafd7205a6eb903cf8c1b30a2a2d7b14f9e9d4cb7d5950e83d057131dc1165eb", "4234c4e5d1072ab11e67aa073f1c989e3244fd559df69f80e10b3c26935555a8", "4f0c50f38c3b4d221ffcf8fc9f4b182b02c0bf5fc94573eb8ac13977abab2e97", "3c6a03122ce9732a36978dbcb0beba6d267ba124140feb5b1b4b23fe9e54eedc", "bac2bd19b385036e8db28ca8e6ebb6f29af8371020abd3059fe3161472d7ab6e", "38faa7980b4ed7501d579ae9e809f83cec195c3d4d400f3b948698f9d5b58622", "a8190641225109dc14706bb5f67b525fc513b510231d24686e641af36467a1a3"]
+
+[final]
+attempt = 3
+sha256 = "f78583a53ea1a203c19f352996d93b641eab6ef91425cf910ea71d3a5b0a1030"
+unit_tests_passed = 2
+unit_tests_failed = 0
+unit_tests_errors = 0
+unit_tests_skipped = 0
+dependents_passed = 6
+dependents_failed = 0
+
+[egress]
+lsof_period_s = 0.25
+lsof_samples = 418
+remotes = ["127.0.0.1:1234", "127.0.0.1:52836"]
+
+[[session]]
+n = 1
+kind = "generate"
+seed = 5
+prompt_sha256 = "12dcaa2f6f378dee5cb98be2907473c8af1310ec6dafdbf9e39f461b92cd1486"
+prompt_tokens = 6838
+completion_tokens = 1339
+reasoning_tokens = 0
+finish_reason = "stop"
+seconds = 41.4
+
+[[session]]
+n = 2
+kind = "repair"
+seed = 6
+prompt_sha256 = "dea03d34d67f37c0bf5383cfd58f4d8146d534e4bfa584e2226dac8998019c47"
+prompt_tokens = 8379
+completion_tokens = 1339
+reasoning_tokens = 0
+finish_reason = "stop"
+seconds = 47.6
+
+[[session]]
+n = 3
+kind = "generate"
+seed = 7
+prompt_sha256 = "12dcaa2f6f378dee5cb98be2907473c8af1310ec6dafdbf9e39f461b92cd1486"
+prompt_tokens = 6838
+completion_tokens = 1334
+reasoning_tokens = 0
+finish_reason = "stop"
+seconds = 40.9
+
+[[attempt]]
+n = 1
+session = 1
+wrote_module = true
+sha256 = "bd5670b193cd1c648bc4f6434fecfb4cc7ce2022c4af86bb62b4e236aa7c6d87"
+evaluations_passed = 17
+evaluations_failed = 2
+evaluations_errors = 0
+evaluations_skipped = 0
+
+[[attempt]]
+n = 2
+session = 2
+wrote_module = false
+candidate_class = "unchanged"
+candidate_error = "Model response returned the module of attempt 1 (sha256 bd5670b193cd1c648bc4f6434fecfb4cc7ce2022c4af86bb62b4e236aa7c6d87) unchanged; this response was not evaluated."
+
+[[attempt]]
+n = 3
+session = 3
+wrote_module = true
+sha256 = "f78583a53ea1a203c19f352996d93b641eab6ef91425cf910ea71d3a5b0a1030"
+evaluations_passed = 17
+evaluations_failed = 2
+evaluations_errors = 0
+evaluations_skipped = 0

@@ -1,0 +1,12 @@
+{"id": 4, "parent": 3, "name": "evaluation", "start": "2026-12-29T10:38:35.233Z", "seconds": 0.0, "status": "ok", "attributes": {"id": "tests/test_regen_eval_strategy.py", "outcome": "error"}}
+{"id": 3, "parent": 2, "name": "pytest", "start": "2026-12-29T10:38:35.107Z", "seconds": 0.127, "status": "ok", "attributes": {"tests": ["tests/test_regen_eval_strategy.py"], "passed": 0, "failed": 0, "errors": 1, "skipped": 0}}
+{"id": 2, "parent": 1, "name": "evaluations", "start": "2026-12-29T10:38:35.081Z", "seconds": 0.166, "status": "ok", "attributes": {}}
+{"id": 7, "parent": 6, "name": "evaluation", "start": "2026-12-29T10:38:35.388Z", "seconds": 0.0, "status": "ok", "attributes": {"id": "tests/test_strategy.py", "outcome": "error"}}
+{"id": 6, "parent": 5, "name": "pytest", "start": "2026-12-29T10:38:35.273Z", "seconds": 0.115, "status": "ok", "attributes": {"tests": ["tests/test_strategy.py"], "passed": 0, "failed": 0, "errors": 1, "skipped": 0}}
+{"id": 5, "parent": 1, "name": "unit_tests", "start": "2026-12-29T10:38:35.248Z", "seconds": 0.155, "status": "ok", "attributes": {}}
+{"id": 9, "parent": 8, "name": "dependent", "start": "2026-12-29T10:38:35.428Z", "seconds": 0.024, "status": "ok", "attributes": {"id": "import cmaregen", "outcome": "failed"}}
+{"id": 10, "parent": 8, "name": "dependent", "start": "2026-12-29T10:38:35.452Z", "seconds": 0.023, "status": "ok", "attributes": {"id": "docstring example Result #1", "outcome": "failed"}}
+{"id": 11, "parent": 8, "name": "dependent", "start": "2026-12-29T10:38:35.475Z", "seconds": 0.023, "status": "ok", "attributes": {"id": "docstring example ask #1", "outcome": "failed"}}
+{"id": 12, "parent": 8, "name": "dependent", "start": "2026-12-29T10:38:35.498Z", "seconds": 0.022, "status": "ok", "attributes": {"id": "docstring example fmin #1", "outcome": "failed"}}
+{"id": 8, "parent": 1, "name": "dependents", "start": "2026-12-29T10:38:35.402Z", "seconds": 0.13, "status": "ok", "attributes": {"passed": 0, "failed": 4}}
+{"id": 1, "parent": 0, "name": "run", "start": "2026-12-29T10:38:35.081Z", "seconds": 0.452, "status": "ok", "attributes": {"format": 1, "unit": "cmaregen.strategy", "protocol": "score"}}

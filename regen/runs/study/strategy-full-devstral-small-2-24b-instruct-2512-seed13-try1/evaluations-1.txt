@@ -1,0 +1,16 @@
+
+==================================== ERRORS ====================================
+______________ ERROR collecting tests/test_regen_eval_strategy.py ______________
+tests/test_regen_eval_strategy.py:13: in <module>
+    from cmaregen.objectives import elli, rosenbrock, sphere
+src/cmaregen/__init__.py:7: in <module>
+    from cmaregen.strategy import Result, ask, fmin
+src/cmaregen/strategy.py:14: in <module>
+    @dataclass(frozen=True)
+     ^^^^^^^^^
+E   NameError: name 'dataclass' is not defined
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in <time>
+babregen: failing evaluations
+ERROR tests/test_regen_eval_strategy.py
+    src/cmaregen/strategy.py:14: NameError: name 'dataclass' is not defined

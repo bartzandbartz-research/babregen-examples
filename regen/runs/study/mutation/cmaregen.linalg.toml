@@ -1,0 +1,1038 @@
+format = 1
+unit = "cmaregen.linalg"
+module = "src/cmaregen/linalg.py"
+module_sha256 = "51c4befc84ad3da55dc16c108cd5c527670d9eaf2d06103aa62fa842c284ba6b"
+babregen_version = "4.0.0"
+base = "3a6f9f1201bb6035a21613511f9df4bde245efda"
+dirty = false
+python = "3.14.2"
+pytest = "9.2.0"
+packages_sha256 = "5a08810f1cbe5c23a9639f95885a2fe90968f26f5a14b3be2782cd701da3ad9f"
+timeout_s = 60.0
+evaluations = ["tests/test_regen_eval_linalg.py"]
+baseline_passed = 9
+planted = 93
+killed = 78
+
+[[mutant]]
+id = "M001"
+line = 30
+end_line = 30
+operator = "compare"
+original = "len(a) != len(b)"
+mutated = "len(a) == len(b)"
+diff = "--- original\n+++ M001\n@@ -24,5 +24,5 @@\n         ```\n     \"\"\"\n-    if len(a) != len(b):\n+    if len(a) == len(b):\n         raise ValueError(f'vectors of length {len(a)} and {len(b)}')\n     return [a[i] + b[i] for i in range(len(a))]\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M002"
+line = 31
+end_line = 31
+operator = "raise"
+original = "raise ValueError(f'vectors of length {len(a)} and {len(b)}')"
+mutated = "pass"
+diff = "--- original\n+++ M002\n@@ -25,5 +25,5 @@\n     \"\"\"\n     if len(a) != len(b):\n-        raise ValueError(f'vectors of length {len(a)} and {len(b)}')\n+        pass\n     return [a[i] + b[i] for i in range(len(a))]\n \n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M003"
+line = 32
+end_line = 32
+operator = "return"
+original = "return [a[i] + b[i] for i in range(len(a))]"
+mutated = "return None"
+diff = "--- original\n+++ M003\n@@ -26,5 +26,5 @@\n     if len(a) != len(b):\n         raise ValueError(f'vectors of length {len(a)} and {len(b)}')\n-    return [a[i] + b[i] for i in range(len(a))]\n+    return None\n \n def minus(a: Sequence[float], b: Sequence[float]) -> list[float]:\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M004"
+line = 32
+end_line = 32
+operator = "operator"
+original = "a[i] + b[i]"
+mutated = "a[i] - b[i]"
+diff = "--- original\n+++ M004\n@@ -26,5 +26,5 @@\n     if len(a) != len(b):\n         raise ValueError(f'vectors of length {len(a)} and {len(b)}')\n-    return [a[i] + b[i] for i in range(len(a))]\n+    return [a[i] - b[i] for i in range(len(a))]\n \n def minus(a: Sequence[float], b: Sequence[float]) -> list[float]:\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M005"
+line = 55
+end_line = 55
+operator = "compare"
+original = "len(a) != len(b)"
+mutated = "len(a) == len(b)"
+diff = "--- original\n+++ M005\n@@ -48,5 +48,5 @@\n         ```\n     \"\"\"\n-    if len(a) != len(b):\n+    if len(a) == len(b):\n         raise ValueError(f'vectors of length {len(a)} and {len(b)}')\n     return [a[i] - b[i] for i in range(len(a))]\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M006"
+line = 56
+end_line = 56
+operator = "raise"
+original = "raise ValueError(f'vectors of length {len(a)} and {len(b)}')"
+mutated = "pass"
+diff = "--- original\n+++ M006\n@@ -49,5 +49,5 @@\n     \"\"\"\n     if len(a) != len(b):\n-        raise ValueError(f'vectors of length {len(a)} and {len(b)}')\n+        pass\n     return [a[i] - b[i] for i in range(len(a))]\n \n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M007"
+line = 57
+end_line = 57
+operator = "return"
+original = "return [a[i] - b[i] for i in range(len(a))]"
+mutated = "return None"
+diff = "--- original\n+++ M007\n@@ -50,5 +50,5 @@\n     if len(a) != len(b):\n         raise ValueError(f'vectors of length {len(a)} and {len(b)}')\n-    return [a[i] - b[i] for i in range(len(a))]\n+    return None\n \n def eye(dimension: int) -> list[list[float]]:\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M008"
+line = 57
+end_line = 57
+operator = "operator"
+original = "a[i] - b[i]"
+mutated = "a[i] + b[i]"
+diff = "--- original\n+++ M008\n@@ -50,5 +50,5 @@\n     if len(a) != len(b):\n         raise ValueError(f'vectors of length {len(a)} and {len(b)}')\n-    return [a[i] - b[i] for i in range(len(a))]\n+    return [a[i] + b[i] for i in range(len(a))]\n \n def eye(dimension: int) -> list[list[float]]:\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M009"
+line = 81
+end_line = 81
+operator = "compare"
+original = "dimension < 1"
+mutated = "dimension <= 1"
+diff = "--- original\n+++ M009\n@@ -73,5 +73,5 @@\n         ```\n     \"\"\"\n-    if dimension < 1:\n+    if dimension <= 1:\n         raise ValueError(f'dimension must be at least 1, got {dimension}')\n     return [[1.0 if i == j else 0.0 for j in range(dimension)] for i in range(dimension)]\n"
+killed = true
+detail = "3 failed"
+
+[[mutant]]
+id = "M010"
+line = 81
+end_line = 81
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M010\n@@ -73,5 +73,5 @@\n         ```\n     \"\"\"\n-    if dimension < 1:\n+    if dimension < 2:\n         raise ValueError(f'dimension must be at least 1, got {dimension}')\n     return [[1.0 if i == j else 0.0 for j in range(dimension)] for i in range(dimension)]\n"
+killed = true
+detail = "3 failed"
+
+[[mutant]]
+id = "M011"
+line = 82
+end_line = 82
+operator = "raise"
+original = "raise ValueError(f'dimension must be at least 1, got {dimension}')"
+mutated = "pass"
+diff = "--- original\n+++ M011\n@@ -74,5 +74,5 @@\n     \"\"\"\n     if dimension < 1:\n-        raise ValueError(f'dimension must be at least 1, got {dimension}')\n+        pass\n     return [[1.0 if i == j else 0.0 for j in range(dimension)] for i in range(dimension)]\n \n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M012"
+line = 83
+end_line = 85
+operator = "return"
+original = "return [[1.0 if i == j else 0.0 for j in range(dimension)] for i in..."
+mutated = "return None"
+diff = "--- original\n+++ M012\n@@ -75,5 +75,5 @@\n     if dimension < 1:\n         raise ValueError(f'dimension must be at least 1, got {dimension}')\n-    return [[1.0 if i == j else 0.0 for j in range(dimension)] for i in range(dimension)]\n+    return None\n \n def dot(matrix: Matrix, vector: Sequence[float], transpose: bool=False) -> list[float]:\n"
+killed = true
+detail = "6 failed"
+
+[[mutant]]
+id = "M013"
+line = 84
+end_line = 84
+operator = "compare"
+original = "i == j"
+mutated = "i != j"
+diff = "--- original\n+++ M013\n@@ -75,5 +75,5 @@\n     if dimension < 1:\n         raise ValueError(f'dimension must be at least 1, got {dimension}')\n-    return [[1.0 if i == j else 0.0 for j in range(dimension)] for i in range(dimension)]\n+    return [[1.0 if i != j else 0.0 for j in range(dimension)] for i in range(dimension)]\n \n def dot(matrix: Matrix, vector: Sequence[float], transpose: bool=False) -> list[float]:\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M014"
+line = 84
+end_line = 84
+operator = "constant"
+original = "1.0"
+mutated = "2.0"
+diff = "--- original\n+++ M014\n@@ -75,5 +75,5 @@\n     if dimension < 1:\n         raise ValueError(f'dimension must be at least 1, got {dimension}')\n-    return [[1.0 if i == j else 0.0 for j in range(dimension)] for i in range(dimension)]\n+    return [[2.0 if i == j else 0.0 for j in range(dimension)] for i in range(dimension)]\n \n def dot(matrix: Matrix, vector: Sequence[float], transpose: bool=False) -> list[float]:\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M015"
+line = 84
+end_line = 84
+operator = "constant"
+original = "0.0"
+mutated = "1.0"
+diff = "--- original\n+++ M015\n@@ -75,5 +75,5 @@\n     if dimension < 1:\n         raise ValueError(f'dimension must be at least 1, got {dimension}')\n-    return [[1.0 if i == j else 0.0 for j in range(dimension)] for i in range(dimension)]\n+    return [[1.0 if i == j else 1.0 for j in range(dimension)] for i in range(dimension)]\n \n def dot(matrix: Matrix, vector: Sequence[float], transpose: bool=False) -> list[float]:\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M016"
+line = 89
+end_line = 89
+operator = "constant"
+original = "False"
+mutated = "True"
+diff = "--- original\n+++ M016\n@@ -77,5 +77,5 @@\n     return [[1.0 if i == j else 0.0 for j in range(dimension)] for i in range(dimension)]\n \n-def dot(matrix: Matrix, vector: Sequence[float], transpose: bool=False) -> list[float]:\n+def dot(matrix: Matrix, vector: Sequence[float], transpose: bool=True) -> list[float]:\n     \"\"\"Return the product of `matrix` with `vector`.\n \n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M017"
+line = 116
+end_line = 116
+operator = "constant"
+original = "0"
+mutated = "1"
+diff = "--- original\n+++ M017\n@@ -103,5 +103,5 @@\n         ```\n     \"\"\"\n-    rows, columns = (len(matrix), len(matrix[0]))\n+    rows, columns = (len(matrix), len(matrix[1]))\n     if transpose:\n         if len(vector) != rows:\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M018"
+line = 117
+end_line = 122
+operator = "condition"
+original = "if transpose"
+mutated = "if not transpose"
+diff = "--- original\n+++ M018\n@@ -104,5 +104,5 @@\n     \"\"\"\n     rows, columns = (len(matrix), len(matrix[0]))\n-    if transpose:\n+    if not transpose:\n         if len(vector) != rows:\n             raise ValueError(f'a vector of length {len(vector)} for {rows} rows')\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M019"
+line = 118
+end_line = 118
+operator = "compare"
+original = "len(vector) != rows"
+mutated = "len(vector) == rows"
+diff = "--- original\n+++ M019\n@@ -105,5 +105,5 @@\n     rows, columns = (len(matrix), len(matrix[0]))\n     if transpose:\n-        if len(vector) != rows:\n+        if len(vector) == rows:\n             raise ValueError(f'a vector of length {len(vector)} for {rows} rows')\n         return [sum((matrix[i][j] * vector[i] for i in range(rows))) for j in range(columns)]\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M020"
+line = 119
+end_line = 119
+operator = "raise"
+original = "raise ValueError(f'a vector of length {len(vector)} for {rows} rows')"
+mutated = "pass"
+diff = "--- original\n+++ M020\n@@ -106,5 +106,5 @@\n     if transpose:\n         if len(vector) != rows:\n-            raise ValueError(f'a vector of length {len(vector)} for {rows} rows')\n+            pass\n         return [sum((matrix[i][j] * vector[i] for i in range(rows))) for j in range(columns)]\n     if len(vector) != columns:\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M021"
+line = 120
+end_line = 122
+operator = "return"
+original = "return [sum((matrix[i][j] * vector[i] for i in range(rows))) for j ..."
+mutated = "return None"
+diff = "--- original\n+++ M021\n@@ -107,5 +107,5 @@\n         if len(vector) != rows:\n             raise ValueError(f'a vector of length {len(vector)} for {rows} rows')\n-        return [sum((matrix[i][j] * vector[i] for i in range(rows))) for j in range(columns)]\n+        return None\n     if len(vector) != columns:\n         raise ValueError(f'a vector of length {len(vector)} for {columns} columns')\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M022"
+line = 121
+end_line = 121
+operator = "operator"
+original = "matrix[i][j] * vector[i]"
+mutated = "matrix[i][j] / vector[i]"
+diff = "--- original\n+++ M022\n@@ -107,5 +107,5 @@\n         if len(vector) != rows:\n             raise ValueError(f'a vector of length {len(vector)} for {rows} rows')\n-        return [sum((matrix[i][j] * vector[i] for i in range(rows))) for j in range(columns)]\n+        return [sum((matrix[i][j] / vector[i] for i in range(rows))) for j in range(columns)]\n     if len(vector) != columns:\n         raise ValueError(f'a vector of length {len(vector)} for {columns} columns')\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M023"
+line = 123
+end_line = 123
+operator = "compare"
+original = "len(vector) != columns"
+mutated = "len(vector) == columns"
+diff = "--- original\n+++ M023\n@@ -108,5 +108,5 @@\n             raise ValueError(f'a vector of length {len(vector)} for {rows} rows')\n         return [sum((matrix[i][j] * vector[i] for i in range(rows))) for j in range(columns)]\n-    if len(vector) != columns:\n+    if len(vector) == columns:\n         raise ValueError(f'a vector of length {len(vector)} for {columns} columns')\n     return [sum((matrix[i][j] * vector[j] for j in range(columns))) for i in range(rows)]\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M024"
+line = 124
+end_line = 124
+operator = "raise"
+original = "raise ValueError(f'a vector of length {len(vector)} for {columns} c..."
+mutated = "pass"
+diff = "--- original\n+++ M024\n@@ -109,5 +109,5 @@\n         return [sum((matrix[i][j] * vector[i] for i in range(rows))) for j in range(columns)]\n     if len(vector) != columns:\n-        raise ValueError(f'a vector of length {len(vector)} for {columns} columns')\n+        pass\n     return [sum((matrix[i][j] * vector[j] for j in range(columns))) for i in range(rows)]\n \n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M025"
+line = 125
+end_line = 125
+operator = "return"
+original = "return [sum((matrix[i][j] * vector[j] for j in range(columns))) for..."
+mutated = "return None"
+diff = "--- original\n+++ M025\n@@ -110,5 +110,5 @@\n     if len(vector) != columns:\n         raise ValueError(f'a vector of length {len(vector)} for {columns} columns')\n-    return [sum((matrix[i][j] * vector[j] for j in range(columns))) for i in range(rows)]\n+    return None\n \n def eigh(matrix: Matrix) -> tuple[list[float], list[list[float]]]:\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M026"
+line = 125
+end_line = 125
+operator = "operator"
+original = "matrix[i][j] * vector[j]"
+mutated = "matrix[i][j] / vector[j]"
+diff = "--- original\n+++ M026\n@@ -110,5 +110,5 @@\n     if len(vector) != columns:\n         raise ValueError(f'a vector of length {len(vector)} for {columns} columns')\n-    return [sum((matrix[i][j] * vector[j] for j in range(columns))) for i in range(rows)]\n+    return [sum((matrix[i][j] / vector[j] for j in range(columns))) for i in range(rows)]\n \n def eigh(matrix: Matrix) -> tuple[list[float], list[list[float]]]:\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M027"
+line = 154
+end_line = 155
+operator = "condition"
+original = "if n < 1 or any((len(row) != n for row in matrix))"
+mutated = "if not (n < 1 or any((len(row) != n for row in matrix)))"
+diff = "--- original\n+++ M027\n@@ -138,5 +138,5 @@\n     \"\"\"\n     n = len(matrix)\n-    if n < 1 or any((len(row) != n for row in matrix)):\n+    if not (n < 1 or any((len(row) != n for row in matrix))):\n         raise ValueError('the matrix must be square and not empty')\n     a = [[(matrix[i][j] + matrix[j][i]) / 2 for j in range(n)] for i in range(n)]\n"
+killed = true
+detail = "5 failed"
+
+[[mutant]]
+id = "M028"
+line = 154
+end_line = 154
+operator = "boolean"
+original = "n < 1 or any((len(row) != n for row in matrix))"
+mutated = "n < 1 and any((len(row) != n for row in matrix))"
+diff = "--- original\n+++ M028\n@@ -138,5 +138,5 @@\n     \"\"\"\n     n = len(matrix)\n-    if n < 1 or any((len(row) != n for row in matrix)):\n+    if n < 1 and any((len(row) != n for row in matrix)):\n         raise ValueError('the matrix must be square and not empty')\n     a = [[(matrix[i][j] + matrix[j][i]) / 2 for j in range(n)] for i in range(n)]\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M029"
+line = 154
+end_line = 154
+operator = "compare"
+original = "n < 1"
+mutated = "n <= 1"
+diff = "--- original\n+++ M029\n@@ -138,5 +138,5 @@\n     \"\"\"\n     n = len(matrix)\n-    if n < 1 or any((len(row) != n for row in matrix)):\n+    if n <= 1 or any((len(row) != n for row in matrix)):\n         raise ValueError('the matrix must be square and not empty')\n     a = [[(matrix[i][j] + matrix[j][i]) / 2 for j in range(n)] for i in range(n)]\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M030"
+line = 154
+end_line = 154
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M030\n@@ -138,5 +138,5 @@\n     \"\"\"\n     n = len(matrix)\n-    if n < 1 or any((len(row) != n for row in matrix)):\n+    if n < 2 or any((len(row) != n for row in matrix)):\n         raise ValueError('the matrix must be square and not empty')\n     a = [[(matrix[i][j] + matrix[j][i]) / 2 for j in range(n)] for i in range(n)]\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M031"
+line = 154
+end_line = 154
+operator = "compare"
+original = "len(row) != n"
+mutated = "len(row) == n"
+diff = "--- original\n+++ M031\n@@ -138,5 +138,5 @@\n     \"\"\"\n     n = len(matrix)\n-    if n < 1 or any((len(row) != n for row in matrix)):\n+    if n < 1 or any((len(row) == n for row in matrix)):\n         raise ValueError('the matrix must be square and not empty')\n     a = [[(matrix[i][j] + matrix[j][i]) / 2 for j in range(n)] for i in range(n)]\n"
+killed = true
+detail = "5 failed"
+
+[[mutant]]
+id = "M032"
+line = 155
+end_line = 155
+operator = "raise"
+original = "raise ValueError('the matrix must be square and not empty')"
+mutated = "pass"
+diff = "--- original\n+++ M032\n@@ -139,5 +139,5 @@\n     n = len(matrix)\n     if n < 1 or any((len(row) != n for row in matrix)):\n-        raise ValueError('the matrix must be square and not empty')\n+        pass\n     a = [[(matrix[i][j] + matrix[j][i]) / 2 for j in range(n)] for i in range(n)]\n     v = eye(n)\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M033"
+line = 156
+end_line = 156
+operator = "operator"
+original = "(matrix[i][j] + matrix[j][i]) / 2"
+mutated = "(matrix[i][j] + matrix[j][i]) * 2"
+diff = "--- original\n+++ M033\n@@ -140,5 +140,5 @@\n     if n < 1 or any((len(row) != n for row in matrix)):\n         raise ValueError('the matrix must be square and not empty')\n-    a = [[(matrix[i][j] + matrix[j][i]) / 2 for j in range(n)] for i in range(n)]\n+    a = [[(matrix[i][j] + matrix[j][i]) * 2 for j in range(n)] for i in range(n)]\n     v = eye(n)\n     for _sweep in range(100):\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M034"
+line = 156
+end_line = 156
+operator = "operator"
+original = "matrix[i][j] + matrix[j][i]"
+mutated = "matrix[i][j] - matrix[j][i]"
+diff = "--- original\n+++ M034\n@@ -140,5 +140,5 @@\n     if n < 1 or any((len(row) != n for row in matrix)):\n         raise ValueError('the matrix must be square and not empty')\n-    a = [[(matrix[i][j] + matrix[j][i]) / 2 for j in range(n)] for i in range(n)]\n+    a = [[(matrix[i][j] - matrix[j][i]) / 2 for j in range(n)] for i in range(n)]\n     v = eye(n)\n     for _sweep in range(100):\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M035"
+line = 156
+end_line = 156
+operator = "constant"
+original = "2"
+mutated = "3"
+diff = "--- original\n+++ M035\n@@ -140,5 +140,5 @@\n     if n < 1 or any((len(row) != n for row in matrix)):\n         raise ValueError('the matrix must be square and not empty')\n-    a = [[(matrix[i][j] + matrix[j][i]) / 2 for j in range(n)] for i in range(n)]\n+    a = [[(matrix[i][j] + matrix[j][i]) / 3 for j in range(n)] for i in range(n)]\n     v = eye(n)\n     for _sweep in range(100):\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M036"
+line = 159
+end_line = 159
+operator = "constant"
+original = "100"
+mutated = "101"
+diff = "--- original\n+++ M036\n@@ -142,5 +142,5 @@\n     a = [[(matrix[i][j] + matrix[j][i]) / 2 for j in range(n)] for i in range(n)]\n     v = eye(n)\n-    for _sweep in range(100):\n+    for _sweep in range(101):\n         off = sum((a[i][j] ** 2 for i in range(n) for j in range(i)))\n         scale = sum((a[i][i] ** 2 for i in range(n)))\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M037"
+line = 160
+end_line = 160
+operator = "constant"
+original = "2"
+mutated = "3"
+diff = "--- original\n+++ M037\n@@ -143,5 +143,5 @@\n     v = eye(n)\n     for _sweep in range(100):\n-        off = sum((a[i][j] ** 2 for i in range(n) for j in range(i)))\n+        off = sum((a[i][j] ** 3 for i in range(n) for j in range(i)))\n         scale = sum((a[i][i] ** 2 for i in range(n)))\n         if off <= 1e-30 * scale or off == 0.0:\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M038"
+line = 161
+end_line = 161
+operator = "constant"
+original = "2"
+mutated = "3"
+diff = "--- original\n+++ M038\n@@ -144,5 +144,5 @@\n     for _sweep in range(100):\n         off = sum((a[i][j] ** 2 for i in range(n) for j in range(i)))\n-        scale = sum((a[i][i] ** 2 for i in range(n)))\n+        scale = sum((a[i][i] ** 3 for i in range(n)))\n         if off <= 1e-30 * scale or off == 0.0:\n             break\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M039"
+line = 162
+end_line = 163
+operator = "condition"
+original = "if off <= 1e-30 * scale or off == 0.0"
+mutated = "if not (off <= 1e-30 * scale or off == 0.0)"
+diff = "--- original\n+++ M039\n@@ -145,5 +145,5 @@\n         off = sum((a[i][j] ** 2 for i in range(n) for j in range(i)))\n         scale = sum((a[i][i] ** 2 for i in range(n)))\n-        if off <= 1e-30 * scale or off == 0.0:\n+        if not (off <= 1e-30 * scale or off == 0.0):\n             break\n         for p in range(n - 1):\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M040"
+line = 162
+end_line = 162
+operator = "boolean"
+original = "off <= 1e-30 * scale or off == 0.0"
+mutated = "off <= 1e-30 * scale and off == 0.0"
+diff = "--- original\n+++ M040\n@@ -145,5 +145,5 @@\n         off = sum((a[i][j] ** 2 for i in range(n) for j in range(i)))\n         scale = sum((a[i][i] ** 2 for i in range(n)))\n-        if off <= 1e-30 * scale or off == 0.0:\n+        if off <= 1e-30 * scale and off == 0.0:\n             break\n         for p in range(n - 1):\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M041"
+line = 162
+end_line = 162
+operator = "compare"
+original = "off <= 1e-30 * scale"
+mutated = "off < 1e-30 * scale"
+diff = "--- original\n+++ M041\n@@ -145,5 +145,5 @@\n         off = sum((a[i][j] ** 2 for i in range(n) for j in range(i)))\n         scale = sum((a[i][i] ** 2 for i in range(n)))\n-        if off <= 1e-30 * scale or off == 0.0:\n+        if off < 1e-30 * scale or off == 0.0:\n             break\n         for p in range(n - 1):\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M042"
+line = 162
+end_line = 162
+operator = "operator"
+original = "1e-30 * scale"
+mutated = "1e-30 / scale"
+diff = "--- original\n+++ M042\n@@ -145,5 +145,5 @@\n         off = sum((a[i][j] ** 2 for i in range(n) for j in range(i)))\n         scale = sum((a[i][i] ** 2 for i in range(n)))\n-        if off <= 1e-30 * scale or off == 0.0:\n+        if off <= 1e-30 / scale or off == 0.0:\n             break\n         for p in range(n - 1):\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M043"
+line = 162
+end_line = 162
+operator = "constant"
+original = "1e-30"
+mutated = "1.0"
+diff = "--- original\n+++ M043\n@@ -145,5 +145,5 @@\n         off = sum((a[i][j] ** 2 for i in range(n) for j in range(i)))\n         scale = sum((a[i][i] ** 2 for i in range(n)))\n-        if off <= 1e-30 * scale or off == 0.0:\n+        if off <= 1.0 * scale or off == 0.0:\n             break\n         for p in range(n - 1):\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M044"
+line = 162
+end_line = 162
+operator = "compare"
+original = "off == 0.0"
+mutated = "off != 0.0"
+diff = "--- original\n+++ M044\n@@ -145,5 +145,5 @@\n         off = sum((a[i][j] ** 2 for i in range(n) for j in range(i)))\n         scale = sum((a[i][i] ** 2 for i in range(n)))\n-        if off <= 1e-30 * scale or off == 0.0:\n+        if off <= 1e-30 * scale or off != 0.0:\n             break\n         for p in range(n - 1):\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M045"
+line = 162
+end_line = 162
+operator = "constant"
+original = "0.0"
+mutated = "1.0"
+diff = "--- original\n+++ M045\n@@ -145,5 +145,5 @@\n         off = sum((a[i][j] ** 2 for i in range(n) for j in range(i)))\n         scale = sum((a[i][i] ** 2 for i in range(n)))\n-        if off <= 1e-30 * scale or off == 0.0:\n+        if off <= 1e-30 * scale or off == 1.0:\n             break\n         for p in range(n - 1):\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M046"
+line = 163
+end_line = 163
+operator = "statement"
+original = "break"
+mutated = "pass"
+diff = "--- original\n+++ M046\n@@ -146,5 +146,5 @@\n         scale = sum((a[i][i] ** 2 for i in range(n)))\n         if off <= 1e-30 * scale or off == 0.0:\n-            break\n+            pass\n         for p in range(n - 1):\n             for q in range(p + 1, n):\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M047"
+line = 164
+end_line = 164
+operator = "operator"
+original = "n - 1"
+mutated = "n + 1"
+diff = "--- original\n+++ M047\n@@ -147,5 +147,5 @@\n         if off <= 1e-30 * scale or off == 0.0:\n             break\n-        for p in range(n - 1):\n+        for p in range(n + 1):\n             for q in range(p + 1, n):\n                 if a[p][q] == 0.0:\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M048"
+line = 164
+end_line = 164
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M048\n@@ -147,5 +147,5 @@\n         if off <= 1e-30 * scale or off == 0.0:\n             break\n-        for p in range(n - 1):\n+        for p in range(n - 2):\n             for q in range(p + 1, n):\n                 if a[p][q] == 0.0:\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M049"
+line = 165
+end_line = 165
+operator = "operator"
+original = "p + 1"
+mutated = "p - 1"
+diff = "--- original\n+++ M049\n@@ -148,5 +148,5 @@\n             break\n         for p in range(n - 1):\n-            for q in range(p + 1, n):\n+            for q in range(p - 1, n):\n                 if a[p][q] == 0.0:\n                     continue\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M050"
+line = 165
+end_line = 165
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M050\n@@ -148,5 +148,5 @@\n             break\n         for p in range(n - 1):\n-            for q in range(p + 1, n):\n+            for q in range(p + 2, n):\n                 if a[p][q] == 0.0:\n                     continue\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M051"
+line = 166
+end_line = 166
+operator = "compare"
+original = "a[p][q] == 0.0"
+mutated = "a[p][q] != 0.0"
+diff = "--- original\n+++ M051\n@@ -149,5 +149,5 @@\n         for p in range(n - 1):\n             for q in range(p + 1, n):\n-                if a[p][q] == 0.0:\n+                if a[p][q] != 0.0:\n                     continue\n                 theta = (a[q][q] - a[p][p]) / (2 * a[p][q])\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M052"
+line = 166
+end_line = 166
+operator = "constant"
+original = "0.0"
+mutated = "1.0"
+diff = "--- original\n+++ M052\n@@ -149,5 +149,5 @@\n         for p in range(n - 1):\n             for q in range(p + 1, n):\n-                if a[p][q] == 0.0:\n+                if a[p][q] == 1.0:\n                     continue\n                 theta = (a[q][q] - a[p][p]) / (2 * a[p][q])\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M053"
+line = 167
+end_line = 167
+operator = "statement"
+original = "continue"
+mutated = "pass"
+diff = "--- original\n+++ M053\n@@ -150,5 +150,5 @@\n             for q in range(p + 1, n):\n                 if a[p][q] == 0.0:\n-                    continue\n+                    pass\n                 theta = (a[q][q] - a[p][p]) / (2 * a[p][q])\n                 sign = 1.0 if theta >= 0 else -1.0\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M054"
+line = 168
+end_line = 168
+operator = "operator"
+original = "(a[q][q] - a[p][p]) / (2 * a[p][q])"
+mutated = "(a[q][q] - a[p][p]) * (2 * a[p][q])"
+diff = "--- original\n+++ M054\n@@ -151,5 +151,5 @@\n                 if a[p][q] == 0.0:\n                     continue\n-                theta = (a[q][q] - a[p][p]) / (2 * a[p][q])\n+                theta = (a[q][q] - a[p][p]) * (2 * a[p][q])\n                 sign = 1.0 if theta >= 0 else -1.0\n                 t = sign / (abs(theta) + (theta * theta + 1) ** 0.5)\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M055"
+line = 168
+end_line = 168
+operator = "operator"
+original = "a[q][q] - a[p][p]"
+mutated = "a[q][q] + a[p][p]"
+diff = "--- original\n+++ M055\n@@ -151,5 +151,5 @@\n                 if a[p][q] == 0.0:\n                     continue\n-                theta = (a[q][q] - a[p][p]) / (2 * a[p][q])\n+                theta = (a[q][q] + a[p][p]) / (2 * a[p][q])\n                 sign = 1.0 if theta >= 0 else -1.0\n                 t = sign / (abs(theta) + (theta * theta + 1) ** 0.5)\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M056"
+line = 168
+end_line = 168
+operator = "operator"
+original = "2 * a[p][q]"
+mutated = "2 / a[p][q]"
+diff = "--- original\n+++ M056\n@@ -151,5 +151,5 @@\n                 if a[p][q] == 0.0:\n                     continue\n-                theta = (a[q][q] - a[p][p]) / (2 * a[p][q])\n+                theta = (a[q][q] - a[p][p]) / (2 / a[p][q])\n                 sign = 1.0 if theta >= 0 else -1.0\n                 t = sign / (abs(theta) + (theta * theta + 1) ** 0.5)\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M057"
+line = 168
+end_line = 168
+operator = "constant"
+original = "2"
+mutated = "3"
+diff = "--- original\n+++ M057\n@@ -151,5 +151,5 @@\n                 if a[p][q] == 0.0:\n                     continue\n-                theta = (a[q][q] - a[p][p]) / (2 * a[p][q])\n+                theta = (a[q][q] - a[p][p]) / (3 * a[p][q])\n                 sign = 1.0 if theta >= 0 else -1.0\n                 t = sign / (abs(theta) + (theta * theta + 1) ** 0.5)\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M058"
+line = 169
+end_line = 169
+operator = "compare"
+original = "theta >= 0"
+mutated = "theta > 0"
+diff = "--- original\n+++ M058\n@@ -152,5 +152,5 @@\n                     continue\n                 theta = (a[q][q] - a[p][p]) / (2 * a[p][q])\n-                sign = 1.0 if theta >= 0 else -1.0\n+                sign = 1.0 if theta > 0 else -1.0\n                 t = sign / (abs(theta) + (theta * theta + 1) ** 0.5)\n                 c = 1 / (t * t + 1) ** 0.5\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M059"
+line = 169
+end_line = 169
+operator = "constant"
+original = "0"
+mutated = "1"
+diff = "--- original\n+++ M059\n@@ -152,5 +152,5 @@\n                     continue\n                 theta = (a[q][q] - a[p][p]) / (2 * a[p][q])\n-                sign = 1.0 if theta >= 0 else -1.0\n+                sign = 1.0 if theta >= 1 else -1.0\n                 t = sign / (abs(theta) + (theta * theta + 1) ** 0.5)\n                 c = 1 / (t * t + 1) ** 0.5\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M060"
+line = 169
+end_line = 169
+operator = "constant"
+original = "1.0"
+mutated = "2.0"
+diff = "--- original\n+++ M060\n@@ -152,5 +152,5 @@\n                     continue\n                 theta = (a[q][q] - a[p][p]) / (2 * a[p][q])\n-                sign = 1.0 if theta >= 0 else -1.0\n+                sign = 2.0 if theta >= 0 else -1.0\n                 t = sign / (abs(theta) + (theta * theta + 1) ** 0.5)\n                 c = 1 / (t * t + 1) ** 0.5\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M061"
+line = 169
+end_line = 169
+operator = "constant"
+original = "1.0"
+mutated = "2.0"
+diff = "--- original\n+++ M061\n@@ -152,5 +152,5 @@\n                     continue\n                 theta = (a[q][q] - a[p][p]) / (2 * a[p][q])\n-                sign = 1.0 if theta >= 0 else -1.0\n+                sign = 1.0 if theta >= 0 else -2.0\n                 t = sign / (abs(theta) + (theta * theta + 1) ** 0.5)\n                 c = 1 / (t * t + 1) ** 0.5\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M062"
+line = 170
+end_line = 170
+operator = "operator"
+original = "sign / (abs(theta) + (theta * theta + 1) ** 0.5)"
+mutated = "sign * (abs(theta) + (theta * theta + 1) ** 0.5)"
+diff = "--- original\n+++ M062\n@@ -153,5 +153,5 @@\n                 theta = (a[q][q] - a[p][p]) / (2 * a[p][q])\n                 sign = 1.0 if theta >= 0 else -1.0\n-                t = sign / (abs(theta) + (theta * theta + 1) ** 0.5)\n+                t = sign * (abs(theta) + (theta * theta + 1) ** 0.5)\n                 c = 1 / (t * t + 1) ** 0.5\n                 s = t * c\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M063"
+line = 170
+end_line = 170
+operator = "operator"
+original = "abs(theta) + (theta * theta + 1) ** 0.5"
+mutated = "abs(theta) - (theta * theta + 1) ** 0.5"
+diff = "--- original\n+++ M063\n@@ -153,5 +153,5 @@\n                 theta = (a[q][q] - a[p][p]) / (2 * a[p][q])\n                 sign = 1.0 if theta >= 0 else -1.0\n-                t = sign / (abs(theta) + (theta * theta + 1) ** 0.5)\n+                t = sign / (abs(theta) - (theta * theta + 1) ** 0.5)\n                 c = 1 / (t * t + 1) ** 0.5\n                 s = t * c\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M064"
+line = 170
+end_line = 170
+operator = "operator"
+original = "theta * theta + 1"
+mutated = "theta * theta - 1"
+diff = "--- original\n+++ M064\n@@ -153,5 +153,5 @@\n                 theta = (a[q][q] - a[p][p]) / (2 * a[p][q])\n                 sign = 1.0 if theta >= 0 else -1.0\n-                t = sign / (abs(theta) + (theta * theta + 1) ** 0.5)\n+                t = sign / (abs(theta) + (theta * theta - 1) ** 0.5)\n                 c = 1 / (t * t + 1) ** 0.5\n                 s = t * c\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M065"
+line = 170
+end_line = 170
+operator = "operator"
+original = "theta * theta"
+mutated = "theta / theta"
+diff = "--- original\n+++ M065\n@@ -153,5 +153,5 @@\n                 theta = (a[q][q] - a[p][p]) / (2 * a[p][q])\n                 sign = 1.0 if theta >= 0 else -1.0\n-                t = sign / (abs(theta) + (theta * theta + 1) ** 0.5)\n+                t = sign / (abs(theta) + (theta / theta + 1) ** 0.5)\n                 c = 1 / (t * t + 1) ** 0.5\n                 s = t * c\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M066"
+line = 170
+end_line = 170
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M066\n@@ -153,5 +153,5 @@\n                 theta = (a[q][q] - a[p][p]) / (2 * a[p][q])\n                 sign = 1.0 if theta >= 0 else -1.0\n-                t = sign / (abs(theta) + (theta * theta + 1) ** 0.5)\n+                t = sign / (abs(theta) + (theta * theta + 2) ** 0.5)\n                 c = 1 / (t * t + 1) ** 0.5\n                 s = t * c\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M067"
+line = 170
+end_line = 170
+operator = "constant"
+original = "0.5"
+mutated = "1.5"
+diff = "--- original\n+++ M067\n@@ -153,5 +153,5 @@\n                 theta = (a[q][q] - a[p][p]) / (2 * a[p][q])\n                 sign = 1.0 if theta >= 0 else -1.0\n-                t = sign / (abs(theta) + (theta * theta + 1) ** 0.5)\n+                t = sign / (abs(theta) + (theta * theta + 1) ** 1.5)\n                 c = 1 / (t * t + 1) ** 0.5\n                 s = t * c\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M068"
+line = 171
+end_line = 171
+operator = "operator"
+original = "1 / (t * t + 1) ** 0.5"
+mutated = "1 * (t * t + 1) ** 0.5"
+diff = "--- original\n+++ M068\n@@ -154,5 +154,5 @@\n                 sign = 1.0 if theta >= 0 else -1.0\n                 t = sign / (abs(theta) + (theta * theta + 1) ** 0.5)\n-                c = 1 / (t * t + 1) ** 0.5\n+                c = 1 * (t * t + 1) ** 0.5\n                 s = t * c\n                 for k in range(n):\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M069"
+line = 171
+end_line = 171
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M069\n@@ -154,5 +154,5 @@\n                 sign = 1.0 if theta >= 0 else -1.0\n                 t = sign / (abs(theta) + (theta * theta + 1) ** 0.5)\n-                c = 1 / (t * t + 1) ** 0.5\n+                c = 2 / (t * t + 1) ** 0.5\n                 s = t * c\n                 for k in range(n):\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M070"
+line = 171
+end_line = 171
+operator = "operator"
+original = "t * t + 1"
+mutated = "t * t - 1"
+diff = "--- original\n+++ M070\n@@ -154,5 +154,5 @@\n                 sign = 1.0 if theta >= 0 else -1.0\n                 t = sign / (abs(theta) + (theta * theta + 1) ** 0.5)\n-                c = 1 / (t * t + 1) ** 0.5\n+                c = 1 / (t * t - 1) ** 0.5\n                 s = t * c\n                 for k in range(n):\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M071"
+line = 171
+end_line = 171
+operator = "operator"
+original = "t * t"
+mutated = "t / t"
+diff = "--- original\n+++ M071\n@@ -154,5 +154,5 @@\n                 sign = 1.0 if theta >= 0 else -1.0\n                 t = sign / (abs(theta) + (theta * theta + 1) ** 0.5)\n-                c = 1 / (t * t + 1) ** 0.5\n+                c = 1 / (t / t + 1) ** 0.5\n                 s = t * c\n                 for k in range(n):\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M072"
+line = 171
+end_line = 171
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M072\n@@ -154,5 +154,5 @@\n                 sign = 1.0 if theta >= 0 else -1.0\n                 t = sign / (abs(theta) + (theta * theta + 1) ** 0.5)\n-                c = 1 / (t * t + 1) ** 0.5\n+                c = 1 / (t * t + 2) ** 0.5\n                 s = t * c\n                 for k in range(n):\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M073"
+line = 171
+end_line = 171
+operator = "constant"
+original = "0.5"
+mutated = "1.5"
+diff = "--- original\n+++ M073\n@@ -154,5 +154,5 @@\n                 sign = 1.0 if theta >= 0 else -1.0\n                 t = sign / (abs(theta) + (theta * theta + 1) ** 0.5)\n-                c = 1 / (t * t + 1) ** 0.5\n+                c = 1 / (t * t + 1) ** 1.5\n                 s = t * c\n                 for k in range(n):\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M074"
+line = 172
+end_line = 172
+operator = "operator"
+original = "t * c"
+mutated = "t / c"
+diff = "--- original\n+++ M074\n@@ -155,5 +155,5 @@\n                 t = sign / (abs(theta) + (theta * theta + 1) ** 0.5)\n                 c = 1 / (t * t + 1) ** 0.5\n-                s = t * c\n+                s = t / c\n                 for k in range(n):\n                     akp, akq = (a[k][p], a[k][q])\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M075"
+line = 175
+end_line = 175
+operator = "operator"
+original = "c * akp - s * akq"
+mutated = "c * akp + s * akq"
+diff = "--- original\n+++ M075\n@@ -158,5 +158,5 @@\n                 for k in range(n):\n                     akp, akq = (a[k][p], a[k][q])\n-                    a[k][p], a[k][q] = (c * akp - s * akq, s * akp + c * akq)\n+                    a[k][p], a[k][q] = (c * akp + s * akq, s * akp + c * akq)\n                 for k in range(n):\n                     apk, aqk = (a[p][k], a[q][k])\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M076"
+line = 175
+end_line = 175
+operator = "operator"
+original = "c * akp"
+mutated = "c / akp"
+diff = "--- original\n+++ M076\n@@ -158,5 +158,5 @@\n                 for k in range(n):\n                     akp, akq = (a[k][p], a[k][q])\n-                    a[k][p], a[k][q] = (c * akp - s * akq, s * akp + c * akq)\n+                    a[k][p], a[k][q] = (c / akp - s * akq, s * akp + c * akq)\n                 for k in range(n):\n                     apk, aqk = (a[p][k], a[q][k])\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M077"
+line = 175
+end_line = 175
+operator = "operator"
+original = "s * akq"
+mutated = "s / akq"
+diff = "--- original\n+++ M077\n@@ -158,5 +158,5 @@\n                 for k in range(n):\n                     akp, akq = (a[k][p], a[k][q])\n-                    a[k][p], a[k][q] = (c * akp - s * akq, s * akp + c * akq)\n+                    a[k][p], a[k][q] = (c * akp - s / akq, s * akp + c * akq)\n                 for k in range(n):\n                     apk, aqk = (a[p][k], a[q][k])\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M078"
+line = 175
+end_line = 175
+operator = "operator"
+original = "s * akp + c * akq"
+mutated = "s * akp - c * akq"
+diff = "--- original\n+++ M078\n@@ -158,5 +158,5 @@\n                 for k in range(n):\n                     akp, akq = (a[k][p], a[k][q])\n-                    a[k][p], a[k][q] = (c * akp - s * akq, s * akp + c * akq)\n+                    a[k][p], a[k][q] = (c * akp - s * akq, s * akp - c * akq)\n                 for k in range(n):\n                     apk, aqk = (a[p][k], a[q][k])\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M079"
+line = 175
+end_line = 175
+operator = "operator"
+original = "s * akp"
+mutated = "s / akp"
+diff = "--- original\n+++ M079\n@@ -158,5 +158,5 @@\n                 for k in range(n):\n                     akp, akq = (a[k][p], a[k][q])\n-                    a[k][p], a[k][q] = (c * akp - s * akq, s * akp + c * akq)\n+                    a[k][p], a[k][q] = (c * akp - s * akq, s / akp + c * akq)\n                 for k in range(n):\n                     apk, aqk = (a[p][k], a[q][k])\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M080"
+line = 175
+end_line = 175
+operator = "operator"
+original = "c * akq"
+mutated = "c / akq"
+diff = "--- original\n+++ M080\n@@ -158,5 +158,5 @@\n                 for k in range(n):\n                     akp, akq = (a[k][p], a[k][q])\n-                    a[k][p], a[k][q] = (c * akp - s * akq, s * akp + c * akq)\n+                    a[k][p], a[k][q] = (c * akp - s * akq, s * akp + c / akq)\n                 for k in range(n):\n                     apk, aqk = (a[p][k], a[q][k])\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M081"
+line = 178
+end_line = 178
+operator = "operator"
+original = "c * apk - s * aqk"
+mutated = "c * apk + s * aqk"
+diff = "--- original\n+++ M081\n@@ -161,5 +161,5 @@\n                 for k in range(n):\n                     apk, aqk = (a[p][k], a[q][k])\n-                    a[p][k], a[q][k] = (c * apk - s * aqk, s * apk + c * aqk)\n+                    a[p][k], a[q][k] = (c * apk + s * aqk, s * apk + c * aqk)\n                 for k in range(n):\n                     vkp, vkq = (v[k][p], v[k][q])\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M082"
+line = 178
+end_line = 178
+operator = "operator"
+original = "c * apk"
+mutated = "c / apk"
+diff = "--- original\n+++ M082\n@@ -161,5 +161,5 @@\n                 for k in range(n):\n                     apk, aqk = (a[p][k], a[q][k])\n-                    a[p][k], a[q][k] = (c * apk - s * aqk, s * apk + c * aqk)\n+                    a[p][k], a[q][k] = (c / apk - s * aqk, s * apk + c * aqk)\n                 for k in range(n):\n                     vkp, vkq = (v[k][p], v[k][q])\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M083"
+line = 178
+end_line = 178
+operator = "operator"
+original = "s * aqk"
+mutated = "s / aqk"
+diff = "--- original\n+++ M083\n@@ -161,5 +161,5 @@\n                 for k in range(n):\n                     apk, aqk = (a[p][k], a[q][k])\n-                    a[p][k], a[q][k] = (c * apk - s * aqk, s * apk + c * aqk)\n+                    a[p][k], a[q][k] = (c * apk - s / aqk, s * apk + c * aqk)\n                 for k in range(n):\n                     vkp, vkq = (v[k][p], v[k][q])\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M084"
+line = 178
+end_line = 178
+operator = "operator"
+original = "s * apk + c * aqk"
+mutated = "s * apk - c * aqk"
+diff = "--- original\n+++ M084\n@@ -161,5 +161,5 @@\n                 for k in range(n):\n                     apk, aqk = (a[p][k], a[q][k])\n-                    a[p][k], a[q][k] = (c * apk - s * aqk, s * apk + c * aqk)\n+                    a[p][k], a[q][k] = (c * apk - s * aqk, s * apk - c * aqk)\n                 for k in range(n):\n                     vkp, vkq = (v[k][p], v[k][q])\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M085"
+line = 178
+end_line = 178
+operator = "operator"
+original = "s * apk"
+mutated = "s / apk"
+diff = "--- original\n+++ M085\n@@ -161,5 +161,5 @@\n                 for k in range(n):\n                     apk, aqk = (a[p][k], a[q][k])\n-                    a[p][k], a[q][k] = (c * apk - s * aqk, s * apk + c * aqk)\n+                    a[p][k], a[q][k] = (c * apk - s * aqk, s / apk + c * aqk)\n                 for k in range(n):\n                     vkp, vkq = (v[k][p], v[k][q])\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M086"
+line = 178
+end_line = 178
+operator = "operator"
+original = "c * aqk"
+mutated = "c / aqk"
+diff = "--- original\n+++ M086\n@@ -161,5 +161,5 @@\n                 for k in range(n):\n                     apk, aqk = (a[p][k], a[q][k])\n-                    a[p][k], a[q][k] = (c * apk - s * aqk, s * apk + c * aqk)\n+                    a[p][k], a[q][k] = (c * apk - s * aqk, s * apk + c / aqk)\n                 for k in range(n):\n                     vkp, vkq = (v[k][p], v[k][q])\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M087"
+line = 181
+end_line = 181
+operator = "operator"
+original = "c * vkp - s * vkq"
+mutated = "c * vkp + s * vkq"
+diff = "--- original\n+++ M087\n@@ -164,5 +164,5 @@\n                 for k in range(n):\n                     vkp, vkq = (v[k][p], v[k][q])\n-                    v[k][p], v[k][q] = (c * vkp - s * vkq, s * vkp + c * vkq)\n+                    v[k][p], v[k][q] = (c * vkp + s * vkq, s * vkp + c * vkq)\n     order = sorted(range(n), key=lambda k: a[k][k])\n     eigenvalues = [a[k][k] for k in order]\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M088"
+line = 181
+end_line = 181
+operator = "operator"
+original = "c * vkp"
+mutated = "c / vkp"
+diff = "--- original\n+++ M088\n@@ -164,5 +164,5 @@\n                 for k in range(n):\n                     vkp, vkq = (v[k][p], v[k][q])\n-                    v[k][p], v[k][q] = (c * vkp - s * vkq, s * vkp + c * vkq)\n+                    v[k][p], v[k][q] = (c / vkp - s * vkq, s * vkp + c * vkq)\n     order = sorted(range(n), key=lambda k: a[k][k])\n     eigenvalues = [a[k][k] for k in order]\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M089"
+line = 181
+end_line = 181
+operator = "operator"
+original = "s * vkq"
+mutated = "s / vkq"
+diff = "--- original\n+++ M089\n@@ -164,5 +164,5 @@\n                 for k in range(n):\n                     vkp, vkq = (v[k][p], v[k][q])\n-                    v[k][p], v[k][q] = (c * vkp - s * vkq, s * vkp + c * vkq)\n+                    v[k][p], v[k][q] = (c * vkp - s / vkq, s * vkp + c * vkq)\n     order = sorted(range(n), key=lambda k: a[k][k])\n     eigenvalues = [a[k][k] for k in order]\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M090"
+line = 181
+end_line = 181
+operator = "operator"
+original = "s * vkp + c * vkq"
+mutated = "s * vkp - c * vkq"
+diff = "--- original\n+++ M090\n@@ -164,5 +164,5 @@\n                 for k in range(n):\n                     vkp, vkq = (v[k][p], v[k][q])\n-                    v[k][p], v[k][q] = (c * vkp - s * vkq, s * vkp + c * vkq)\n+                    v[k][p], v[k][q] = (c * vkp - s * vkq, s * vkp - c * vkq)\n     order = sorted(range(n), key=lambda k: a[k][k])\n     eigenvalues = [a[k][k] for k in order]\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M091"
+line = 181
+end_line = 181
+operator = "operator"
+original = "s * vkp"
+mutated = "s / vkp"
+diff = "--- original\n+++ M091\n@@ -164,5 +164,5 @@\n                 for k in range(n):\n                     vkp, vkq = (v[k][p], v[k][q])\n-                    v[k][p], v[k][q] = (c * vkp - s * vkq, s * vkp + c * vkq)\n+                    v[k][p], v[k][q] = (c * vkp - s * vkq, s / vkp + c * vkq)\n     order = sorted(range(n), key=lambda k: a[k][k])\n     eigenvalues = [a[k][k] for k in order]\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M092"
+line = 181
+end_line = 181
+operator = "operator"
+original = "c * vkq"
+mutated = "c / vkq"
+diff = "--- original\n+++ M092\n@@ -164,5 +164,5 @@\n                 for k in range(n):\n                     vkp, vkq = (v[k][p], v[k][q])\n-                    v[k][p], v[k][q] = (c * vkp - s * vkq, s * vkp + c * vkq)\n+                    v[k][p], v[k][q] = (c * vkp - s * vkq, s * vkp + c / vkq)\n     order = sorted(range(n), key=lambda k: a[k][k])\n     eigenvalues = [a[k][k] for k in order]\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M093"
+line = 185
+end_line = 185
+operator = "return"
+original = "return (eigenvalues, basis)"
+mutated = "return None"
+diff = "--- original\n+++ M093\n@@ -168,3 +168,3 @@\n     eigenvalues = [a[k][k] for k in order]\n     basis = [[v[i][k] for k in order] for i in range(n)]\n-    return (eigenvalues, basis)\n+    return None\n"
+killed = true
+detail = "4 failed"

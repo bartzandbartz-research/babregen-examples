@@ -1,0 +1,20 @@
+PASS import cmaregen
+PASS import cmaregen.update
+PASS import cmaregen.strategy
+PASS docstring example plus #1
+PASS docstring example minus #1
+PASS docstring example eye #1
+FAIL docstring example dot #1
+    Traceback (most recent call last):
+      File "<string>", line 4, in <module>
+        print(dot(matrix, [1, 0, 1]), dot(matrix, [1, 1], transpose=True))
+                                      ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "<worktree>/src/cmaregen/linalg.py", line 115, in dot
+        return [sum(vector[i] * row[j] for i in range(n)) for j in range(m)]
+                ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "<worktree>/src/cmaregen/linalg.py", line 115, in <genexpr>
+        return [sum(vector[i] * row[j] for i in range(n)) for j in range(m)]
+                                ^^^
+    NameError: name 'row' is not defined. Did you mean: 'pow'?
+
+PASS docstring example eigh #1

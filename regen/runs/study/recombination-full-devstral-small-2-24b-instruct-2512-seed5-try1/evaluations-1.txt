@@ -1,0 +1,41 @@
+..F....F...                                                              [100%]
+=================================== FAILURES ===================================
+____________ test_ranked_returns_a_new_list_and_changes_no_argument ____________
+
+    def test_ranked_returns_a_new_list_and_changes_no_argument():
+        points = [[4.0, 0.0], [0.0, 8.0], [2.0, 2.0]]
+        values = [3.0, 1.0, 2.0]
+        result = ranked(points, values)
+        assert type(result) is list and result is not points
+        assert points == [[4.0, 0.0], [0.0, 8.0], [2.0, 2.0]]
+        assert values == [3.0, 1.0, 2.0]
+>       assert ranked(tuple(map(tuple, points)), tuple(values))[0] == (0.0, 8.0)
+E       assert [0.0, 8.0] == (0.0, 8.0)
+E         
+E         Use -v to get more diff
+
+tests/test_regen_eval_recombination.py:63: AssertionError
+_______ test_a_tie_at_the_edge_is_decided_by_the_order_of_the_solutions ________
+
+    def test_a_tie_at_the_edge_is_decided_by_the_order_of_the_solutions():
+        parameters = made(1, 4, [0.75, 0.25])
+>       assert new_mean([[8.0], [4.0], [0.0], [2.0]], [1.0, 5.0, 5.0, 9.0], parameters) == [
+            7.0
+        ]
+E       assert [6.0] == [7.0]
+E         
+E         At index 0 diff: 6.0 != 7.0
+E         Use -v to get more diff
+
+tests/test_regen_eval_recombination.py:108: AssertionError
+2 failed, 9 passed in <time>
+babregen: failing evaluations
+FAILED tests/test_regen_eval_recombination.py::test_ranked_returns_a_new_list_and_changes_no_argument
+    tests/test_regen_eval_recombination.py:63: assert [0.0, 8.0] == (0.0, 8.0)
+      
+      Use -v to get more diff
+FAILED tests/test_regen_eval_recombination.py::test_a_tie_at_the_edge_is_decided_by_the_order_of_the_solutions
+    tests/test_regen_eval_recombination.py:108: assert [6.0] == [7.0]
+      
+      At index 0 diff: 6.0 != 7.0
+      Use -v to get more diff

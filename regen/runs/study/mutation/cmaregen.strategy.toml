@@ -1,0 +1,521 @@
+format = 1
+unit = "cmaregen.strategy"
+module = "src/cmaregen/strategy.py"
+module_sha256 = "8795eca7527f46a4f723a3ff6772e3660c3435c803f4ef735996cc123b9c5c5e"
+babregen_version = "4.0.0"
+base = "3a6f9f1201bb6035a21613511f9df4bde245efda"
+dirty = false
+python = "3.14.2"
+pytest = "9.2.0"
+packages_sha256 = "5a08810f1cbe5c23a9639f95885a2fe90968f26f5a14b3be2782cd701da3ad9f"
+timeout_s = 60.0
+evaluations = ["tests/test_regen_eval_strategy.py"]
+baseline_passed = 13
+planted = 46
+killed = 26
+
+[[mutant]]
+id = "M001"
+line = 14
+end_line = 14
+operator = "constant"
+original = "True"
+mutated = "False"
+diff = "--- original\n+++ M001\n@@ -8,5 +8,5 @@\n __all__ = ['Result', 'ask', 'fmin']\n \n-@dataclass(frozen=True)\n+@dataclass(frozen=False)\n class Result:\n     \"\"\"The outcome of `fmin`.\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M002"
+line = 80
+end_line = 80
+operator = "operator"
+original = "state.sigma * value ** 0.5 * rng.normalvariate(0, 1)"
+mutated = "state.sigma * value ** 0.5 / rng.normalvariate(0, 1)"
+diff = "--- original\n+++ M002\n@@ -69,5 +69,5 @@\n     points = []\n     for _ in range(parameters.popsize):\n-        z = [state.sigma * value ** 0.5 * rng.normalvariate(0, 1) for value in eigenvalues]\n+        z = [state.sigma * value ** 0.5 / rng.normalvariate(0, 1) for value in eigenvalues]\n         points.append(plus(mean, dot(basis, z)))\n     return points\n"
+killed = true
+detail = "7 failed"
+
+[[mutant]]
+id = "M003"
+line = 80
+end_line = 80
+operator = "operator"
+original = "state.sigma * value ** 0.5"
+mutated = "state.sigma / value ** 0.5"
+diff = "--- original\n+++ M003\n@@ -69,5 +69,5 @@\n     points = []\n     for _ in range(parameters.popsize):\n-        z = [state.sigma * value ** 0.5 * rng.normalvariate(0, 1) for value in eigenvalues]\n+        z = [state.sigma / value ** 0.5 * rng.normalvariate(0, 1) for value in eigenvalues]\n         points.append(plus(mean, dot(basis, z)))\n     return points\n"
+killed = true
+detail = "6 failed"
+
+[[mutant]]
+id = "M004"
+line = 80
+end_line = 80
+operator = "constant"
+original = "0.5"
+mutated = "1.5"
+diff = "--- original\n+++ M004\n@@ -69,5 +69,5 @@\n     points = []\n     for _ in range(parameters.popsize):\n-        z = [state.sigma * value ** 0.5 * rng.normalvariate(0, 1) for value in eigenvalues]\n+        z = [state.sigma * value ** 1.5 * rng.normalvariate(0, 1) for value in eigenvalues]\n         points.append(plus(mean, dot(basis, z)))\n     return points\n"
+killed = true
+detail = "7 failed"
+
+[[mutant]]
+id = "M005"
+line = 80
+end_line = 80
+operator = "constant"
+original = "0"
+mutated = "1"
+diff = "--- original\n+++ M005\n@@ -69,5 +69,5 @@\n     points = []\n     for _ in range(parameters.popsize):\n-        z = [state.sigma * value ** 0.5 * rng.normalvariate(0, 1) for value in eigenvalues]\n+        z = [state.sigma * value ** 0.5 * rng.normalvariate(1, 1) for value in eigenvalues]\n         points.append(plus(mean, dot(basis, z)))\n     return points\n"
+killed = true
+detail = "7 failed"
+
+[[mutant]]
+id = "M006"
+line = 80
+end_line = 80
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M006\n@@ -69,5 +69,5 @@\n     points = []\n     for _ in range(parameters.popsize):\n-        z = [state.sigma * value ** 0.5 * rng.normalvariate(0, 1) for value in eigenvalues]\n+        z = [state.sigma * value ** 0.5 * rng.normalvariate(0, 2) for value in eigenvalues]\n         points.append(plus(mean, dot(basis, z)))\n     return points\n"
+killed = true
+detail = "6 failed"
+
+[[mutant]]
+id = "M007"
+line = 82
+end_line = 82
+operator = "statement"
+original = "points.append(plus(mean, dot(basis, z)))"
+mutated = "pass"
+diff = "--- original\n+++ M007\n@@ -70,5 +70,5 @@\n     for _ in range(parameters.popsize):\n         z = [state.sigma * value ** 0.5 * rng.normalvariate(0, 1) for value in eigenvalues]\n-        points.append(plus(mean, dot(basis, z)))\n+        pass\n     return points\n \n"
+killed = true
+detail = "11 failed"
+
+[[mutant]]
+id = "M008"
+line = 83
+end_line = 83
+operator = "return"
+original = "return points"
+mutated = "return None"
+diff = "--- original\n+++ M008\n@@ -71,5 +71,5 @@\n         z = [state.sigma * value ** 0.5 * rng.normalvariate(0, 1) for value in eigenvalues]\n         points.append(plus(mean, dot(basis, z)))\n-    return points\n+    return None\n \n def fmin(objective: Callable[[list[float]], float], start: Sequence[float], sigma: float, *, seed: int=1, popsize: int | None=None, ftarget: float | None=None, maxfevals: int | None=None) -> Result:\n"
+killed = true
+detail = "12 failed"
+
+[[mutant]]
+id = "M009"
+line = 91
+end_line = 91
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M009\n@@ -73,5 +73,5 @@\n     return points\n \n-def fmin(objective: Callable[[list[float]], float], start: Sequence[float], sigma: float, *, seed: int=1, popsize: int | None=None, ftarget: float | None=None, maxfevals: int | None=None) -> Result:\n+def fmin(objective: Callable[[list[float]], float], start: Sequence[float], sigma: float, *, seed: int=2, popsize: int | None=None, ftarget: float | None=None, maxfevals: int | None=None) -> Result:\n     \"\"\"Minimise `objective` with the CMA-ES, from `start` with the step size `sigma`.\n \n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M010"
+line = 141
+end_line = 141
+operator = "compare"
+original = "maxfevals is None"
+mutated = "maxfevals is not None"
+diff = "--- original\n+++ M010\n@@ -119,5 +119,5 @@\n     n = len(state.mean)\n     parameters = strategy_parameters(n, popsize)\n-    if maxfevals is None:\n+    if maxfevals is not None:\n         maxfevals = int(100 * parameters.popsize + 150 * (n + 3) ** 2 * parameters.popsize ** 0.5)\n     rng = random.Random(seed)\n"
+killed = true
+detail = "6 failed"
+
+[[mutant]]
+id = "M011"
+line = 143
+end_line = 143
+operator = "operator"
+original = "100 * parameters.popsize + 150 * (n + 3) ** 2 * parameters.popsize ..."
+mutated = "100 * parameters.popsize - 150 * (n + 3) ** 2 * parameters.popsize ..."
+diff = "--- original\n+++ M011\n@@ -120,5 +120,5 @@\n     parameters = strategy_parameters(n, popsize)\n     if maxfevals is None:\n-        maxfevals = int(100 * parameters.popsize + 150 * (n + 3) ** 2 * parameters.popsize ** 0.5)\n+        maxfevals = int(100 * parameters.popsize - 150 * (n + 3) ** 2 * parameters.popsize ** 0.5)\n     rng = random.Random(seed)\n     best_x: list[float] = list(state.mean)\n"
+killed = true
+detail = "5 failed"
+
+[[mutant]]
+id = "M012"
+line = 143
+end_line = 143
+operator = "operator"
+original = "100 * parameters.popsize"
+mutated = "100 / parameters.popsize"
+diff = "--- original\n+++ M012\n@@ -120,5 +120,5 @@\n     parameters = strategy_parameters(n, popsize)\n     if maxfevals is None:\n-        maxfevals = int(100 * parameters.popsize + 150 * (n + 3) ** 2 * parameters.popsize ** 0.5)\n+        maxfevals = int(100 / parameters.popsize + 150 * (n + 3) ** 2 * parameters.popsize ** 0.5)\n     rng = random.Random(seed)\n     best_x: list[float] = list(state.mean)\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M013"
+line = 143
+end_line = 143
+operator = "constant"
+original = "100"
+mutated = "101"
+diff = "--- original\n+++ M013\n@@ -120,5 +120,5 @@\n     parameters = strategy_parameters(n, popsize)\n     if maxfevals is None:\n-        maxfevals = int(100 * parameters.popsize + 150 * (n + 3) ** 2 * parameters.popsize ** 0.5)\n+        maxfevals = int(101 * parameters.popsize + 150 * (n + 3) ** 2 * parameters.popsize ** 0.5)\n     rng = random.Random(seed)\n     best_x: list[float] = list(state.mean)\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M014"
+line = 143
+end_line = 143
+operator = "operator"
+original = "150 * (n + 3) ** 2 * parameters.popsize ** 0.5"
+mutated = "150 * (n + 3) ** 2 / parameters.popsize ** 0.5"
+diff = "--- original\n+++ M014\n@@ -120,5 +120,5 @@\n     parameters = strategy_parameters(n, popsize)\n     if maxfevals is None:\n-        maxfevals = int(100 * parameters.popsize + 150 * (n + 3) ** 2 * parameters.popsize ** 0.5)\n+        maxfevals = int(100 * parameters.popsize + 150 * (n + 3) ** 2 / parameters.popsize ** 0.5)\n     rng = random.Random(seed)\n     best_x: list[float] = list(state.mean)\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M015"
+line = 143
+end_line = 143
+operator = "operator"
+original = "150 * (n + 3) ** 2"
+mutated = "150 / (n + 3) ** 2"
+diff = "--- original\n+++ M015\n@@ -120,5 +120,5 @@\n     parameters = strategy_parameters(n, popsize)\n     if maxfevals is None:\n-        maxfevals = int(100 * parameters.popsize + 150 * (n + 3) ** 2 * parameters.popsize ** 0.5)\n+        maxfevals = int(100 * parameters.popsize + 150 / (n + 3) ** 2 * parameters.popsize ** 0.5)\n     rng = random.Random(seed)\n     best_x: list[float] = list(state.mean)\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M016"
+line = 143
+end_line = 143
+operator = "constant"
+original = "150"
+mutated = "151"
+diff = "--- original\n+++ M016\n@@ -120,5 +120,5 @@\n     parameters = strategy_parameters(n, popsize)\n     if maxfevals is None:\n-        maxfevals = int(100 * parameters.popsize + 150 * (n + 3) ** 2 * parameters.popsize ** 0.5)\n+        maxfevals = int(100 * parameters.popsize + 151 * (n + 3) ** 2 * parameters.popsize ** 0.5)\n     rng = random.Random(seed)\n     best_x: list[float] = list(state.mean)\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M017"
+line = 143
+end_line = 143
+operator = "operator"
+original = "n + 3"
+mutated = "n - 3"
+diff = "--- original\n+++ M017\n@@ -120,5 +120,5 @@\n     parameters = strategy_parameters(n, popsize)\n     if maxfevals is None:\n-        maxfevals = int(100 * parameters.popsize + 150 * (n + 3) ** 2 * parameters.popsize ** 0.5)\n+        maxfevals = int(100 * parameters.popsize + 150 * (n - 3) ** 2 * parameters.popsize ** 0.5)\n     rng = random.Random(seed)\n     best_x: list[float] = list(state.mean)\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M018"
+line = 143
+end_line = 143
+operator = "constant"
+original = "3"
+mutated = "4"
+diff = "--- original\n+++ M018\n@@ -120,5 +120,5 @@\n     parameters = strategy_parameters(n, popsize)\n     if maxfevals is None:\n-        maxfevals = int(100 * parameters.popsize + 150 * (n + 3) ** 2 * parameters.popsize ** 0.5)\n+        maxfevals = int(100 * parameters.popsize + 150 * (n + 4) ** 2 * parameters.popsize ** 0.5)\n     rng = random.Random(seed)\n     best_x: list[float] = list(state.mean)\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M019"
+line = 143
+end_line = 143
+operator = "constant"
+original = "2"
+mutated = "3"
+diff = "--- original\n+++ M019\n@@ -120,5 +120,5 @@\n     parameters = strategy_parameters(n, popsize)\n     if maxfevals is None:\n-        maxfevals = int(100 * parameters.popsize + 150 * (n + 3) ** 2 * parameters.popsize ** 0.5)\n+        maxfevals = int(100 * parameters.popsize + 150 * (n + 3) ** 3 * parameters.popsize ** 0.5)\n     rng = random.Random(seed)\n     best_x: list[float] = list(state.mean)\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M020"
+line = 143
+end_line = 143
+operator = "constant"
+original = "0.5"
+mutated = "1.5"
+diff = "--- original\n+++ M020\n@@ -120,5 +120,5 @@\n     parameters = strategy_parameters(n, popsize)\n     if maxfevals is None:\n-        maxfevals = int(100 * parameters.popsize + 150 * (n + 3) ** 2 * parameters.popsize ** 0.5)\n+        maxfevals = int(100 * parameters.popsize + 150 * (n + 3) ** 2 * parameters.popsize ** 1.5)\n     rng = random.Random(seed)\n     best_x: list[float] = list(state.mean)\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M021"
+line = 148
+end_line = 148
+operator = "constant"
+original = "0"
+mutated = "1"
+diff = "--- original\n+++ M021\n@@ -124,5 +124,5 @@\n     best_x: list[float] = list(state.mean)\n     best_f = float('inf')\n-    iterations = 0\n+    iterations = 1\n     while True:\n         points = ask(state, parameters, rng)\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M022"
+line = 149
+end_line = 170
+operator = "condition"
+original = "while True"
+mutated = "while not True"
+diff = "--- original\n+++ M022\n@@ -125,5 +125,5 @@\n     best_f = float('inf')\n     iterations = 0\n-    while True:\n+    while not True:\n         points = ask(state, parameters, rng)\n         values = [objective(point) for point in points]\n"
+killed = true
+detail = "8 failed"
+
+[[mutant]]
+id = "M023"
+line = 149
+end_line = 149
+operator = "constant"
+original = "True"
+mutated = "False"
+diff = "--- original\n+++ M023\n@@ -125,5 +125,5 @@\n     best_f = float('inf')\n     iterations = 0\n-    while True:\n+    while False:\n         points = ask(state, parameters, rng)\n         values = [objective(point) for point in points]\n"
+killed = true
+detail = "8 failed"
+
+[[mutant]]
+id = "M024"
+line = 153
+end_line = 153
+operator = "operator"
+original = "iterations += 1"
+mutated = "iterations -= 1"
+diff = "--- original\n+++ M024\n@@ -129,5 +129,5 @@\n         values = [objective(point) for point in points]\n         state = tell(state, points, values, parameters)\n-        iterations += 1\n+        iterations -= 1\n         lowest = min(values)\n         if lowest < best_f:\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M025"
+line = 153
+end_line = 153
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M025\n@@ -129,5 +129,5 @@\n         values = [objective(point) for point in points]\n         state = tell(state, points, values, parameters)\n-        iterations += 1\n+        iterations += 2\n         lowest = min(values)\n         if lowest < best_f:\n"
+killed = true
+detail = "4 failed"
+
+[[mutant]]
+id = "M026"
+line = 155
+end_line = 155
+operator = "compare"
+original = "lowest < best_f"
+mutated = "lowest <= best_f"
+diff = "--- original\n+++ M026\n@@ -131,5 +131,5 @@\n         iterations += 1\n         lowest = min(values)\n-        if lowest < best_f:\n+        if lowest <= best_f:\n             best_f, best_x = (lowest, points[values.index(lowest)])\n         eigenvalues, _basis = eigh(state.covariance)\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M027"
+line = 158
+end_line = 169
+operator = "condition"
+original = "if ftarget is not None and lowest <= ftarget"
+mutated = "if not (ftarget is not None and lowest <= ftarget)"
+diff = "--- original\n+++ M027\n@@ -134,5 +134,5 @@\n             best_f, best_x = (lowest, points[values.index(lowest)])\n         eigenvalues, _basis = eigh(state.covariance)\n-        if ftarget is not None and lowest <= ftarget:\n+        if not (ftarget is not None and lowest <= ftarget):\n             stop = 'ftarget'\n         elif state.evaluations >= maxfevals:\n"
+killed = true
+detail = "6 failed"
+
+[[mutant]]
+id = "M028"
+line = 158
+end_line = 158
+operator = "boolean"
+original = "ftarget is not None and lowest <= ftarget"
+mutated = "ftarget is not None or lowest <= ftarget"
+diff = "--- original\n+++ M028\n@@ -134,5 +134,5 @@\n             best_f, best_x = (lowest, points[values.index(lowest)])\n         eigenvalues, _basis = eigh(state.covariance)\n-        if ftarget is not None and lowest <= ftarget:\n+        if ftarget is not None or lowest <= ftarget:\n             stop = 'ftarget'\n         elif state.evaluations >= maxfevals:\n"
+killed = true
+detail = "8 failed"
+
+[[mutant]]
+id = "M029"
+line = 158
+end_line = 158
+operator = "compare"
+original = "ftarget is not None"
+mutated = "ftarget is None"
+diff = "--- original\n+++ M029\n@@ -134,5 +134,5 @@\n             best_f, best_x = (lowest, points[values.index(lowest)])\n         eigenvalues, _basis = eigh(state.covariance)\n-        if ftarget is not None and lowest <= ftarget:\n+        if ftarget is None and lowest <= ftarget:\n             stop = 'ftarget'\n         elif state.evaluations >= maxfevals:\n"
+killed = true
+detail = "8 failed"
+
+[[mutant]]
+id = "M030"
+line = 158
+end_line = 158
+operator = "compare"
+original = "lowest <= ftarget"
+mutated = "lowest < ftarget"
+diff = "--- original\n+++ M030\n@@ -134,5 +134,5 @@\n             best_f, best_x = (lowest, points[values.index(lowest)])\n         eigenvalues, _basis = eigh(state.covariance)\n-        if ftarget is not None and lowest <= ftarget:\n+        if ftarget is not None and lowest < ftarget:\n             stop = 'ftarget'\n         elif state.evaluations >= maxfevals:\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M031"
+line = 160
+end_line = 160
+operator = "compare"
+original = "state.evaluations >= maxfevals"
+mutated = "state.evaluations > maxfevals"
+diff = "--- original\n+++ M031\n@@ -136,5 +136,5 @@\n         if ftarget is not None and lowest <= ftarget:\n             stop = 'ftarget'\n-        elif state.evaluations >= maxfevals:\n+        elif state.evaluations > maxfevals:\n             stop = 'maxfevals'\n         elif eigenvalues[-1] > 100000000000000.0 * eigenvalues[0]:\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M032"
+line = 162
+end_line = 162
+operator = "compare"
+original = "eigenvalues[-1] > 100000000000000.0 * eigenvalues[0]"
+mutated = "eigenvalues[-1] >= 100000000000000.0 * eigenvalues[0]"
+diff = "--- original\n+++ M032\n@@ -138,5 +138,5 @@\n         elif state.evaluations >= maxfevals:\n             stop = 'maxfevals'\n-        elif eigenvalues[-1] > 100000000000000.0 * eigenvalues[0]:\n+        elif eigenvalues[-1] >= 100000000000000.0 * eigenvalues[0]:\n             stop = 'condition'\n         elif max(values) - lowest < 1e-12:\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M033"
+line = 162
+end_line = 162
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M033\n@@ -138,5 +138,5 @@\n         elif state.evaluations >= maxfevals:\n             stop = 'maxfevals'\n-        elif eigenvalues[-1] > 100000000000000.0 * eigenvalues[0]:\n+        elif eigenvalues[-2] > 100000000000000.0 * eigenvalues[0]:\n             stop = 'condition'\n         elif max(values) - lowest < 1e-12:\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M034"
+line = 162
+end_line = 162
+operator = "operator"
+original = "100000000000000.0 * eigenvalues[0]"
+mutated = "100000000000000.0 / eigenvalues[0]"
+diff = "--- original\n+++ M034\n@@ -138,5 +138,5 @@\n         elif state.evaluations >= maxfevals:\n             stop = 'maxfevals'\n-        elif eigenvalues[-1] > 100000000000000.0 * eigenvalues[0]:\n+        elif eigenvalues[-1] > 100000000000000.0 / eigenvalues[0]:\n             stop = 'condition'\n         elif max(values) - lowest < 1e-12:\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M035"
+line = 162
+end_line = 162
+operator = "constant"
+original = "100000000000000.0"
+mutated = "100000000000001.0"
+diff = "--- original\n+++ M035\n@@ -138,5 +138,5 @@\n         elif state.evaluations >= maxfevals:\n             stop = 'maxfevals'\n-        elif eigenvalues[-1] > 100000000000000.0 * eigenvalues[0]:\n+        elif eigenvalues[-1] > 100000000000001.0 * eigenvalues[0]:\n             stop = 'condition'\n         elif max(values) - lowest < 1e-12:\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M036"
+line = 162
+end_line = 162
+operator = "constant"
+original = "0"
+mutated = "1"
+diff = "--- original\n+++ M036\n@@ -138,5 +138,5 @@\n         elif state.evaluations >= maxfevals:\n             stop = 'maxfevals'\n-        elif eigenvalues[-1] > 100000000000000.0 * eigenvalues[0]:\n+        elif eigenvalues[-1] > 100000000000000.0 * eigenvalues[1]:\n             stop = 'condition'\n         elif max(values) - lowest < 1e-12:\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M037"
+line = 164
+end_line = 164
+operator = "compare"
+original = "max(values) - lowest < 1e-12"
+mutated = "max(values) - lowest <= 1e-12"
+diff = "--- original\n+++ M037\n@@ -140,5 +140,5 @@\n         elif eigenvalues[-1] > 100000000000000.0 * eigenvalues[0]:\n             stop = 'condition'\n-        elif max(values) - lowest < 1e-12:\n+        elif max(values) - lowest <= 1e-12:\n             stop = 'tolfun'\n         elif state.sigma * eigenvalues[-1] ** 0.5 < 1e-11:\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M038"
+line = 164
+end_line = 164
+operator = "operator"
+original = "max(values) - lowest"
+mutated = "max(values) + lowest"
+diff = "--- original\n+++ M038\n@@ -140,5 +140,5 @@\n         elif eigenvalues[-1] > 100000000000000.0 * eigenvalues[0]:\n             stop = 'condition'\n-        elif max(values) - lowest < 1e-12:\n+        elif max(values) + lowest < 1e-12:\n             stop = 'tolfun'\n         elif state.sigma * eigenvalues[-1] ** 0.5 < 1e-11:\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M039"
+line = 164
+end_line = 164
+operator = "constant"
+original = "1e-12"
+mutated = "1.000000000001"
+diff = "--- original\n+++ M039\n@@ -140,5 +140,5 @@\n         elif eigenvalues[-1] > 100000000000000.0 * eigenvalues[0]:\n             stop = 'condition'\n-        elif max(values) - lowest < 1e-12:\n+        elif max(values) - lowest < 1.000000000001:\n             stop = 'tolfun'\n         elif state.sigma * eigenvalues[-1] ** 0.5 < 1e-11:\n"
+killed = true
+detail = "5 failed"
+
+[[mutant]]
+id = "M040"
+line = 166
+end_line = 166
+operator = "compare"
+original = "state.sigma * eigenvalues[-1] ** 0.5 < 1e-11"
+mutated = "state.sigma * eigenvalues[-1] ** 0.5 <= 1e-11"
+diff = "--- original\n+++ M040\n@@ -142,5 +142,5 @@\n         elif max(values) - lowest < 1e-12:\n             stop = 'tolfun'\n-        elif state.sigma * eigenvalues[-1] ** 0.5 < 1e-11:\n+        elif state.sigma * eigenvalues[-1] ** 0.5 <= 1e-11:\n             stop = 'tolx'\n         else:\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M041"
+line = 166
+end_line = 166
+operator = "operator"
+original = "state.sigma * eigenvalues[-1] ** 0.5"
+mutated = "state.sigma / eigenvalues[-1] ** 0.5"
+diff = "--- original\n+++ M041\n@@ -142,5 +142,5 @@\n         elif max(values) - lowest < 1e-12:\n             stop = 'tolfun'\n-        elif state.sigma * eigenvalues[-1] ** 0.5 < 1e-11:\n+        elif state.sigma / eigenvalues[-1] ** 0.5 < 1e-11:\n             stop = 'tolx'\n         else:\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M042"
+line = 166
+end_line = 166
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M042\n@@ -142,5 +142,5 @@\n         elif max(values) - lowest < 1e-12:\n             stop = 'tolfun'\n-        elif state.sigma * eigenvalues[-1] ** 0.5 < 1e-11:\n+        elif state.sigma * eigenvalues[-2] ** 0.5 < 1e-11:\n             stop = 'tolx'\n         else:\n"
+killed = false
+detail = "survived"
+
+[[mutant]]
+id = "M043"
+line = 166
+end_line = 166
+operator = "constant"
+original = "0.5"
+mutated = "1.5"
+diff = "--- original\n+++ M043\n@@ -142,5 +142,5 @@\n         elif max(values) - lowest < 1e-12:\n             stop = 'tolfun'\n-        elif state.sigma * eigenvalues[-1] ** 0.5 < 1e-11:\n+        elif state.sigma * eigenvalues[-1] ** 1.5 < 1e-11:\n             stop = 'tolx'\n         else:\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M044"
+line = 166
+end_line = 166
+operator = "constant"
+original = "1e-11"
+mutated = "1.00000000001"
+diff = "--- original\n+++ M044\n@@ -142,5 +142,5 @@\n         elif max(values) - lowest < 1e-12:\n             stop = 'tolfun'\n-        elif state.sigma * eigenvalues[-1] ** 0.5 < 1e-11:\n+        elif state.sigma * eigenvalues[-1] ** 0.5 < 1.00000000001:\n             stop = 'tolx'\n         else:\n"
+killed = true
+detail = "6 failed"
+
+[[mutant]]
+id = "M045"
+line = 169
+end_line = 169
+operator = "statement"
+original = "continue"
+mutated = "pass"
+diff = "--- original\n+++ M045\n@@ -145,4 +145,4 @@\n             stop = 'tolx'\n         else:\n-            continue\n+            pass\n         return Result(tuple(best_x), best_f, state.evaluations, iterations, stop)\n"
+killed = true
+detail = "8 failed"
+
+[[mutant]]
+id = "M046"
+line = 170
+end_line = 170
+operator = "return"
+original = "return Result(tuple(best_x), best_f, state.evaluations, iterations,..."
+mutated = "return None"
+diff = "--- original\n+++ M046\n@@ -146,3 +146,3 @@\n         else:\n             continue\n-        return Result(tuple(best_x), best_f, state.evaluations, iterations, stop)\n+        return None\n"
+killed = true
+detail = "8 failed"

@@ -1,0 +1,147 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________ test_a_step_keeps_the_dimension_of_every_field ________________
+
+    def test_a_step_keeps_the_dimension_of_every_field():
+        parameters = strategy_parameters(3)
+        state = initial_state([0.0, 0.0, 0.0], 1.0)
+        points = [[float(k), float(-k), 0.5 * k] for k in range(parameters.popsize)]
+>       state = tell(
+            state, points, [float(k) for k in range(parameters.popsize)], parameters
+        )
+
+tests/test_update.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+state = State(mean=(0.0, 0.0, 0.0), sigma=1.0, covariance=((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)), path_sigma=(0.0, 0.0, 0.0), path_c=(0.0, 0.0, 0.0), evaluations=0)
+solutions = [[0.0, 0.0, 0.0], [1.0, -1.0, 0.5], [2.0, -2.0, 1.0], [3.0, -3.0, 1.5], [4.0, -4.0, 2.0], [5.0, -5.0, 2.5], ...]
+fitnesses = [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, ...]
+parameters = StrategyParameters(dimension=3, popsize=7, mu=3, weights=(0.5856451065097651, 0.29282255325488254, 0.12153234023535246...c=0.5588013228860189, cs=0.4149090010980616, c1=0.09640963257927214, cmu=0.05124308701358615, damps=1.3591418817270915)
+
+    def tell(state: State, solutions: Sequence[Sequence[float]], fitnesses: Sequence[float], parameters: StrategyParameters) -> State:
+        """Return the state after one step: the points were sampled from `state` and evaluated.
+    
+        With N for the dimension, ``p`` for `parameters`, ``m`` for the old mean, ``s`` for the
+        old step size and ``C`` for the old covariance matrix, the new state is:
+    
+        1. ``evaluations``: the old number plus ``p.popsize``.
+        2. ``mean``: ``new_mean(solutions, fitnesses, p)``. Let ``y = mean - m``.
+        3. ``path_sigma``: ``(1 - p.cs) * path_sigma + sqrt(p.cs * (2 - p.cs) * p.mueff) / s
+           * z``, where ``z`` is ``C**(-1/2) * y``. With the eigenvalues ``d`` and the basis
+           ``B`` of ``C``, ``C**(-1/2)`` is ``B * diag(1 / sqrt(d)) * B^T``.
+        4. ``hsig`` is 1 if ``sum(path_sigma**2) / N / (1 - (1 - p.cs)**(2 * evaluations /
+           p.popsize))`` is smaller than ``2 + 4 / (N + 1)``, and else 0; it uses the new
+           path and the new number of evaluations.
+        5. ``path_c``: ``(1 - p.cc) * path_c + hsig * sqrt(p.cc * (2 - p.cc) * p.mueff) / s
+           * y``.
+        6. ``covariance``: ``(1 - c1a - p.cmu) * C + p.c1 * path_c * path_c^T + p.cmu *
+           sum(p.weights[k] * d_k * d_k^T) / s**2``, where ``c1a = p.c1 * (1 - (1 - hsig) *
+           p.cc * (2 - p.cc))``, ``d_k`` is the solution of rank ``k`` minus ``m``, and the
+           sum runs over the ``p.mu`` best solutions.
+        7. ``sigma``: ``s * exp(min(1, p.cs / p.damps * (sum(path_sigma**2) / N - 1) / 2))``.
+    
+        Args:
+            state: The state from which the solutions were sampled.
+            solutions: The points of the step, ``p.popsize`` sequences of N numbers.
+            fitnesses: The value of the objective function for each point, in the same order.
+            parameters: The strategy parameters for N coordinates.
+    
+        Returns:
+            State: The new state. `state` is not changed.
+    
+        Raises:
+            ValueError: If the number of solutions, the number of fitness values or the length
+                of a solution does not fit `parameters`, or if ``parameters.dimension`` is not
+                the length of ``state.mean``.
+    
+        Examples:
+            ```{python}
+            from cmaregen.parameters import strategy_parameters
+            from cmaregen.update import initial_state, tell
+    
+            parameters = strategy_parameters(2, popsize=4)
+            points = [[1.0, 0.0], [0.0, 1.0], [-1.0, 0.0], [0.0, -1.0]]
+            state = tell(initial_state([0, 0], 1), points, [1.0, 2.0, 3.0, 4.0], parameters)
+            print([round(value, 4) for value in state.mean], state.evaluations)
+            ```
+        """
+        if parameters.dimension != len(state.mean):
+            raise ValueError("parameters.dimension does not match the state dimension")
+        if len(solutions) != parameters.popsize:
+            raise ValueError("number of solutions does not match popsize")
+        if len(fitnesses) != parameters.popsize:
+            raise ValueError("number of fitness values does not match popsize")
+        for sol in solutions:
+            if len(sol) != parameters.dimension:
+                raise ValueError("solution length does not match dimension")
+    
+        # Step 1: Update evaluations
+        new_evaluations = state.evaluations + parameters.popsize
+    
+        # Step 2: Update mean
+        new_mean_vec = new_mean(solutions, fitnesses, parameters)
+    
+        # Step 3: Update path_sigma
+        y = [new_mean_vec[i] - state.mean[i] for i in range(parameters.dimension)]
+        eigenvalues, basis = eigh(state.covariance)
+        # Compute C^(-1/2) * y
+        inv_sqrt_eigen = [1.0 / (eig ** 0.5) if eig > 0 else float('inf') for eig in eigenvalues]
+        z = dot(basis, y)
+        z_scaled = [z[i] * inv_sqrt_eigen[i] for i in range(parameters.dimension)]
+        z_final = dot(basis, z_scaled, transpose=True)
+        cs_factor = (parameters.cs * (2 - parameters.cs) * parameters.mueff) ** 0.5 / state.sigma
+        new_path_sigma = [
+            (1 - parameters.cs) * state.path_sigma[i] + cs_factor * z_final[i]
+            for i in range(parameters.dimension)
+        ]
+    
+        # Step 4: Compute hsig
+        norm_sq = sum(z_final[i] ** 2 for i in range(parameters.dimension))
+        denominator = parameters.dimension * (1 - (1 - parameters.cs) ** (2 * new_evaluations / parameters.popsize))
+        hsig = 1.0 if norm_sq / denominator < (2 + 4 / (parameters.dimension + 1)) else 0.0
+    
+        # Step 5: Update path_c
+        cc_factor = (parameters.cc * (2 - parameters.cc) * parameters.mueff) ** 0.5 / state.sigma
+        new_path_c = [
+            (1 - parameters.cc) * state.path_c[i] + hsig * cc_factor * y[i]
+            for i in range(parameters.dimension)
+        ]
+    
+        # Step 6: Update covariance
+        c1a = parameters.c1 * (1 - hsig * parameters.cc * (2 - parameters.cc))
+        # Rank-one update term
+        rank_one = [[new_path_c[i] * new_path_c[j] for j in range(parameters.dimension)] for i in range(parameters.dimension)]
+        rank_one_scaled = [[parameters.c1 * rank_one[i][j] for j in range(parameters.dimension)] for i in range(parameters.dimension)]
+        # Rank-mu update term
+        best_solutions = ranked(solutions, fitnesses)[:parameters.mu]
+        diffs = [new_mean_vec[i] - state.mean[i] for i in range(parameters.dimension)]
+        outer_terms = []
+        for k in range(parameters.mu):
+            diff_k = [best_solutions[k][i] - state.mean[i] for i in range(parameters.dimension)]
+            outer = [[diff_k[i] * diff_k[j] for j in range(parameters.dimension)] for i in range(parameters.dimension)]
+            outer_terms.append([[parameters.weights[k] * outer[i][j] for j in range(parameters.dimension)] for i in range(parameters.dimension)])
+        rank_mu = [[sum(outer_terms[k][i][j] for k in range(parameters.mu)) / (state.sigma ** 2) for j in range(parameters.dimension)] for i in range(parameters.dimension)]
+        rank_mu_scaled = [[parameters.cmu * rank_mu[i][j] for j in range(parameters.dimension)] for i in range(parameters.dimension)]
+        # Combine terms
+        new_covariance = [
+            [
+                (1 - c1a - parameters.cmu) * state.covariance[i][j]
+                + rank_one_scaled[i][j]
+                + rank_mu_scaled[i][j]
+                for j in range(parameters.dimension)
+            ]
+            for i in range(parameters.dimension)
+        ]
+    
+        # Step 7: Update sigma
+        norm_sq_path = sum(new_path_sigma[i] ** 2 for i in range(parameters.dimension))
+        exponent = min(1.0, parameters.cs / parameters.damps * (norm_sq_path / parameters.dimension - 1) / 2)
+>       new_sigma = state.sigma * (e ** exponent)
+                                   ^
+E       NameError: name 'e' is not defined
+
+src/cmaregen/update.py:195: NameError
+1 failed in <time>
+babregen: failing evaluations
+FAILED tests/test_update.py::test_a_step_keeps_the_dimension_of_every_field
+    src/cmaregen/update.py:195: NameError: name 'e' is not defined

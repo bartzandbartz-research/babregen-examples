@@ -1,0 +1,8 @@
+PASS import cmaregen
+PASS import cmaregen.update
+PASS import cmaregen.strategy
+PASS docstring example plus #1
+PASS docstring example minus #1
+PASS docstring example eye #1
+PASS docstring example dot #1
+PASS docstring example eigh #1

@@ -1,0 +1,13 @@
+{"id": 4, "parent": 3, "name": "evaluation", "start": "2026-12-29T10:38:31.696Z", "seconds": 0.0, "status": "ok", "attributes": {"id": "tests/test_regen_eval_objectives.py", "outcome": "error"}}
+{"id": 3, "parent": 2, "name": "pytest", "start": "2026-12-29T10:38:31.578Z", "seconds": 0.118, "status": "ok", "attributes": {"tests": ["tests/test_regen_eval_objectives.py"], "passed": 0, "failed": 0, "errors": 1, "skipped": 0}}
+{"id": 2, "parent": 1, "name": "evaluations", "start": "2026-12-29T10:38:31.552Z", "seconds": 0.158, "status": "ok", "attributes": {}}
+{"id": 7, "parent": 6, "name": "evaluation", "start": "2026-12-29T10:38:31.850Z", "seconds": 0.0, "status": "ok", "attributes": {"id": "tests/test_objectives.py", "outcome": "error"}}
+{"id": 6, "parent": 5, "name": "pytest", "start": "2026-12-29T10:38:31.737Z", "seconds": 0.114, "status": "ok", "attributes": {"tests": ["tests/test_objectives.py"], "passed": 0, "failed": 0, "errors": 1, "skipped": 0}}
+{"id": 5, "parent": 1, "name": "unit_tests", "start": "2026-12-29T10:38:31.710Z", "seconds": 0.153, "status": "ok", "attributes": {}}
+{"id": 9, "parent": 8, "name": "dependent", "start": "2026-12-29T10:38:31.892Z", "seconds": 0.023, "status": "ok", "attributes": {"id": "import cmaregen", "outcome": "failed"}}
+{"id": 10, "parent": 8, "name": "dependent", "start": "2026-12-29T10:38:31.915Z", "seconds": 0.022, "status": "ok", "attributes": {"id": "docstring example sphere #1", "outcome": "failed"}}
+{"id": 11, "parent": 8, "name": "dependent", "start": "2026-12-29T10:38:31.937Z", "seconds": 0.022, "status": "ok", "attributes": {"id": "docstring example elli #1", "outcome": "failed"}}
+{"id": 12, "parent": 8, "name": "dependent", "start": "2026-12-29T10:38:31.959Z", "seconds": 0.022, "status": "ok", "attributes": {"id": "docstring example tablet #1", "outcome": "failed"}}
+{"id": 13, "parent": 8, "name": "dependent", "start": "2026-12-29T10:38:31.981Z", "seconds": 0.022, "status": "ok", "attributes": {"id": "docstring example rosenbrock #1", "outcome": "failed"}}
+{"id": 8, "parent": 1, "name": "dependents", "start": "2026-12-29T10:38:31.864Z", "seconds": 0.152, "status": "ok", "attributes": {"passed": 0, "failed": 5}}
+{"id": 1, "parent": 0, "name": "run", "start": "2026-12-29T10:38:31.552Z", "seconds": 0.463, "status": "ok", "attributes": {"format": 1, "unit": "cmaregen.objectives", "protocol": "score"}}

@@ -1,0 +1,16 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________ test_the_sphere_is_minimised_in_one_dimension _________________
+
+    def test_the_sphere_is_minimised_in_one_dimension():
+        result = fmin(sphere, [3.0], 1.0, seed=2)
+>       assert result.f < 1e-10 and abs(result.x[0]) < 1e-4
+E       AssertionError: assert (0.004111861829347796 < 1e-10)
+E        +  where 0.004111861829347796 = Result(x=(-0.06412380080241498,), f=0.004111861829347796, evaluations=5200, iterations=1300, stop='maxfevals').f
+
+tests/test_strategy.py:9: AssertionError
+1 failed in <time>
+babregen: failing evaluations
+FAILED tests/test_strategy.py::test_the_sphere_is_minimised_in_one_dimension
+    tests/test_strategy.py:9: AssertionError: assert (0.004111861829347796 < 1e-10)
+     +  where 0.004111861829347796 = Result(x=(-0.06412380080241498,), f=0.004111861829347796, evaluations=5200, iterations=1300, stop='maxfevals').f

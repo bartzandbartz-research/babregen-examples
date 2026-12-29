@@ -1,0 +1,19 @@
+
+==================================== ERRORS ====================================
+__________________ ERROR collecting tests/test_objectives.py ___________________
+ImportError while importing test module '<worktree>/tests/test_objectives.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Users/bartz/.local/share/uv/python/cpython-3.14.2-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_objectives.py:3: in <module>
+    from cmaregen.objectives import elli, rosenbrock, sphere, tablet
+src/cmaregen/__init__.py:4: in <module>
+    from cmaregen.objectives import elli, rosenbrock, sphere, tablet
+E   ImportError: cannot import name 'elli' from 'cmaregen.objectives' (<worktree>/src/cmaregen/objectives.py)
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in <time>
+babregen: failing evaluations
+ERROR tests/test_objectives.py
+    E   ImportError: cannot import name 'elli' from 'cmaregen.objectives' (<worktree>/src/cmaregen/objectives.py)
