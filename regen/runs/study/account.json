@@ -1,0 +1,1803 @@
+{
+ "format": 1,
+ "project": "cmaregen",
+ "study": "study",
+ "protocol": "study-protocol",
+ "hosts": [
+  {
+   "host": "bartz11",
+   "hours": 8.02
+  },
+  {
+   "host": "bartz12",
+   "hours": 8.02
+  }
+ ],
+ "controls": {
+  "right": 12,
+  "planned": 12
+ },
+ "mutation": [
+  {
+   "unit": "cmaregen.linalg",
+   "planted": 93,
+   "killed": 78,
+   "survivors": 15,
+   "places": 8,
+   "judged": {
+    "undecided": [
+     "M017",
+     "M036",
+     "M038",
+     "M040",
+     "M041",
+     "M042"
+    ],
+    "harmless": [
+     "M046",
+     "M047"
+    ],
+    "evaluation-gap": [
+     "M053",
+     "M057"
+    ],
+    "record-gap": [
+     "M058",
+     "M059",
+     "M060",
+     "M061",
+     "M066"
+    ]
+   }
+  },
+  {
+   "unit": "cmaregen.objectives",
+   "planted": 43,
+   "killed": 43,
+   "survivors": 0,
+   "places": 0,
+   "judged": {}
+  },
+  {
+   "unit": "cmaregen.parameters",
+   "planted": 75,
+   "killed": 74,
+   "survivors": 1,
+   "places": 1,
+   "judged": {
+    "evaluation-gap": [
+     "M008"
+    ]
+   }
+  },
+  {
+   "unit": "cmaregen.recombination",
+   "planted": 9,
+   "killed": 9,
+   "survivors": 0,
+   "places": 0,
+   "judged": {}
+  },
+  {
+   "unit": "cmaregen.strategy",
+   "planted": 46,
+   "killed": 26,
+   "survivors": 20,
+   "places": 8,
+   "judged": {
+    "evaluation-gap": [
+     "M001",
+     "M009",
+     "M012",
+     "M013",
+     "M014",
+     "M016",
+     "M017",
+     "M018",
+     "M019",
+     "M020",
+     "M030",
+     "M032",
+     "M033",
+     "M034",
+     "M035",
+     "M036"
+    ],
+    "record-gap": [
+     "M026"
+    ],
+    "harmless": [
+     "M037",
+     "M040",
+     "M042"
+    ]
+   }
+  },
+  {
+   "unit": "cmaregen.update",
+   "planted": 97,
+   "killed": 83,
+   "survivors": 14,
+   "places": 3,
+   "judged": {
+    "evaluation-gap": [
+     "M002",
+     "M003",
+     "M019",
+     "M036",
+     "M037",
+     "M040",
+     "M042",
+     "M043",
+     "M044",
+     "M047",
+     "M048",
+     "M049",
+     "M050",
+     "M051"
+    ]
+   }
+  }
+ ],
+ "units": [
+  {
+   "unit": "cmaregen.linalg",
+   "bundle": "full",
+   "model": "mistral-5-nano-preview",
+   "generator": "mistral-5-nano-preview",
+   "seeds": [
+    {
+     "seed": 1,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 12.8
+    },
+    {
+     "seed": 2,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 17.9
+    },
+    {
+     "seed": 3,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 18.8
+    },
+    {
+     "seed": 4,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 14.6
+    },
+    {
+     "seed": 5,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 10.1
+    },
+    {
+     "seed": 6,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 15.7
+    },
+    {
+     "seed": 7,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 9.2
+    },
+    {
+     "seed": 8,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 18.2
+    },
+    {
+     "seed": 9,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 10.4
+    },
+    {
+     "seed": 10,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 16.4
+    },
+    {
+     "seed": 11,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 9.7
+    },
+    {
+     "seed": 12,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 12.2
+    },
+    {
+     "seed": 13,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 14.2
+    },
+    {
+     "seed": 14,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 11.7
+    },
+    {
+     "seed": 15,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 19.2
+    },
+    {
+     "seed": 16,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 12.2
+    },
+    {
+     "seed": 17,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 12.8
+    },
+    {
+     "seed": 18,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 10.2
+    },
+    {
+     "seed": 19,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 17.5
+    }
+   ],
+   "outcomes": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "runs": 19,
+   "failed": 0,
+   "stop": "time",
+   "rate": 0.0,
+   "low": 0.0,
+   "high": 0.17646691180696528,
+   "sentence": "0 of 19 runs failed. It stopped because the time limit of the study is used up. About 0% of rebuilds would fail; with 19 runs, the true share can lie anywhere between 0% and 18%."
+  },
+  {
+   "unit": "cmaregen.linalg",
+   "bundle": "full",
+   "model": "devstral-small-2-24b-instruct-2512",
+   "generator": "devstral-small-2-24b-instruct-2512",
+   "seeds": [
+    {
+     "seed": 1,
+     "outcome": false,
+     "host": "bartz12",
+     "minutes": 3.4
+    },
+    {
+     "seed": 2,
+     "outcome": false,
+     "host": "bartz11",
+     "minutes": 4.1
+    },
+    {
+     "seed": 3,
+     "outcome": false,
+     "host": "bartz12",
+     "minutes": 3.2
+    },
+    {
+     "seed": 4,
+     "outcome": false,
+     "host": "bartz11",
+     "minutes": 4.3
+    },
+    {
+     "seed": 5,
+     "outcome": false,
+     "host": "bartz12",
+     "minutes": 3.3
+    }
+   ],
+   "outcomes": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "runs": 5,
+   "failed": 5,
+   "stop": "failures",
+   "rate": 1.0,
+   "low": 0.4781762498950185,
+   "high": 1.0,
+   "sentence": "5 of 5 runs failed. It stopped because a unit stops at 5 failed runs. About 100% of rebuilds would fail; with 5 runs, the true share can lie anywhere between 48% and 100%."
+  },
+  {
+   "unit": "cmaregen.objectives",
+   "bundle": "full",
+   "model": "mistral-5-nano-preview",
+   "generator": "mistral-5-nano-preview",
+   "seeds": [
+    {
+     "seed": 1,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 1.1
+    },
+    {
+     "seed": 2,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 2.7
+    },
+    {
+     "seed": 3,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 1.3
+    },
+    {
+     "seed": 4,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 2.4
+    },
+    {
+     "seed": 5,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 1.3
+    },
+    {
+     "seed": 6,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 1.6
+    },
+    {
+     "seed": 7,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 1.6
+    },
+    {
+     "seed": 8,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 2.8
+    },
+    {
+     "seed": 9,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 1.4
+    },
+    {
+     "seed": 10,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 1.7
+    },
+    {
+     "seed": 11,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 1.0
+    },
+    {
+     "seed": 12,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 1.5
+    },
+    {
+     "seed": 13,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 2.0
+    },
+    {
+     "seed": 14,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 3.3
+    },
+    {
+     "seed": 15,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 3.7
+    },
+    {
+     "seed": 16,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 2.4
+    },
+    {
+     "seed": 17,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 1.4
+    },
+    {
+     "seed": 18,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 1.3
+    },
+    {
+     "seed": 19,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 1.5
+    }
+   ],
+   "outcomes": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "runs": 19,
+   "failed": 0,
+   "stop": "time",
+   "rate": 0.0,
+   "low": 0.0,
+   "high": 0.17646691180696528,
+   "sentence": "0 of 19 runs failed. It stopped because the time limit of the study is used up. About 0% of rebuilds would fail; with 19 runs, the true share can lie anywhere between 0% and 18%."
+  },
+  {
+   "unit": "cmaregen.objectives",
+   "bundle": "full",
+   "model": "devstral-small-2-24b-instruct-2512",
+   "generator": "devstral-small-2-24b-instruct-2512",
+   "seeds": [
+    {
+     "seed": 1,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 0.5
+    },
+    {
+     "seed": 2,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 0.8
+    },
+    {
+     "seed": 3,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 0.5
+    },
+    {
+     "seed": 4,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 0.8
+    },
+    {
+     "seed": 5,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 0.5
+    },
+    {
+     "seed": 6,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 0.8
+    },
+    {
+     "seed": 7,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 0.5
+    },
+    {
+     "seed": 8,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 0.5
+    },
+    {
+     "seed": 9,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 0.5
+    },
+    {
+     "seed": 10,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 0.5
+    },
+    {
+     "seed": 11,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 0.5
+    },
+    {
+     "seed": 12,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 0.8
+    },
+    {
+     "seed": 13,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 0.5
+    },
+    {
+     "seed": 14,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 0.5
+    },
+    {
+     "seed": 15,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 0.5
+    },
+    {
+     "seed": 16,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 0.5
+    },
+    {
+     "seed": 17,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 0.5
+    }
+   ],
+   "outcomes": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "runs": 17,
+   "failed": 0,
+   "stop": "time",
+   "rate": 0.0,
+   "low": 0.0,
+   "high": 0.19506432296909315,
+   "sentence": "0 of 17 runs failed. It stopped because the time limit of the study is used up. About 0% of rebuilds would fail; with 17 runs, the true share can lie anywhere between 0% and 20%."
+  },
+  {
+   "unit": "cmaregen.parameters",
+   "bundle": "full",
+   "model": "mistral-5-nano-preview",
+   "generator": "mistral-5-nano-preview",
+   "seeds": [
+    {
+     "seed": 1,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 2.0
+    },
+    {
+     "seed": 2,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 3.1
+    },
+    {
+     "seed": 3,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 1.8
+    },
+    {
+     "seed": 4,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 2.4
+    },
+    {
+     "seed": 5,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 2.1
+    },
+    {
+     "seed": 6,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 2.6
+    },
+    {
+     "seed": 7,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 2.1
+    },
+    {
+     "seed": 8,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 1.7
+    },
+    {
+     "seed": 9,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 1.9
+    },
+    {
+     "seed": 10,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 2.1
+    },
+    {
+     "seed": 11,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 1.9
+    },
+    {
+     "seed": 12,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 1.6
+    },
+    {
+     "seed": 13,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 3.7
+    },
+    {
+     "seed": 14,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 2.3
+    },
+    {
+     "seed": 15,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 2.8
+    },
+    {
+     "seed": 16,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 1.8
+    },
+    {
+     "seed": 17,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 2.2
+    }
+   ],
+   "outcomes": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "runs": 17,
+   "failed": 0,
+   "stop": "time",
+   "rate": 0.0,
+   "low": 0.0,
+   "high": 0.19506432296909315,
+   "sentence": "0 of 17 runs failed. It stopped because the time limit of the study is used up. About 0% of rebuilds would fail; with 17 runs, the true share can lie anywhere between 0% and 20%."
+  },
+  {
+   "unit": "cmaregen.parameters",
+   "bundle": "full",
+   "model": "devstral-small-2-24b-instruct-2512",
+   "generator": "devstral-small-2-24b-instruct-2512",
+   "seeds": [
+    {
+     "seed": 1,
+     "outcome": false,
+     "host": "bartz12",
+     "minutes": 2.4
+    },
+    {
+     "seed": 2,
+     "outcome": false,
+     "host": "bartz11",
+     "minutes": 3.9
+    },
+    {
+     "seed": 3,
+     "outcome": false,
+     "host": "bartz12",
+     "minutes": 2.4
+    },
+    {
+     "seed": 4,
+     "outcome": false,
+     "host": "bartz11",
+     "minutes": 3.6
+    },
+    {
+     "seed": 5,
+     "outcome": false,
+     "host": "bartz12",
+     "minutes": 2.2
+    }
+   ],
+   "outcomes": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "runs": 5,
+   "failed": 5,
+   "stop": "failures",
+   "rate": 1.0,
+   "low": 0.4781762498950185,
+   "high": 1.0,
+   "sentence": "5 of 5 runs failed. It stopped because a unit stops at 5 failed runs. About 100% of rebuilds would fail; with 5 runs, the true share can lie anywhere between 48% and 100%."
+  },
+  {
+   "unit": "cmaregen.recombination",
+   "bundle": "full",
+   "model": "mistral-5-nano-preview",
+   "generator": "mistral-5-nano-preview",
+   "seeds": [
+    {
+     "seed": 1,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 1.7
+    },
+    {
+     "seed": 2,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 3.4
+    },
+    {
+     "seed": 3,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 1.3
+    },
+    {
+     "seed": 4,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 2.4
+    },
+    {
+     "seed": 5,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 3.8
+    },
+    {
+     "seed": 6,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 3.4
+    },
+    {
+     "seed": 7,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 1.5
+    },
+    {
+     "seed": 8,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 3.8
+    },
+    {
+     "seed": 9,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 2.9
+    },
+    {
+     "seed": 10,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 2.2
+    },
+    {
+     "seed": 11,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 4.4
+    },
+    {
+     "seed": 12,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 3.4
+    },
+    {
+     "seed": 13,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 3.0
+    },
+    {
+     "seed": 14,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 1.5
+    },
+    {
+     "seed": 15,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 1.6
+    },
+    {
+     "seed": 16,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 2.1
+    },
+    {
+     "seed": 17,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 5.4
+    }
+   ],
+   "outcomes": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "runs": 17,
+   "failed": 0,
+   "stop": "time",
+   "rate": 0.0,
+   "low": 0.0,
+   "high": 0.19506432296909315,
+   "sentence": "0 of 17 runs failed. It stopped because the time limit of the study is used up. About 0% of rebuilds would fail; with 17 runs, the true share can lie anywhere between 0% and 20%."
+  },
+  {
+   "unit": "cmaregen.recombination",
+   "bundle": "full",
+   "model": "devstral-small-2-24b-instruct-2512",
+   "generator": "devstral-small-2-24b-instruct-2512",
+   "seeds": [
+    {
+     "seed": 1,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 1.7
+    },
+    {
+     "seed": 2,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 0.9
+    },
+    {
+     "seed": 3,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 0.5
+    },
+    {
+     "seed": 4,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 2.3
+    },
+    {
+     "seed": 5,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 1.5
+    },
+    {
+     "seed": 6,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 0.5
+    },
+    {
+     "seed": 7,
+     "outcome": false,
+     "host": "bartz12",
+     "minutes": 1.6
+    },
+    {
+     "seed": 8,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 0.5
+    },
+    {
+     "seed": 9,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 0.5
+    },
+    {
+     "seed": 10,
+     "outcome": false,
+     "host": "bartz11",
+     "minutes": 2.5
+    },
+    {
+     "seed": 11,
+     "outcome": false,
+     "host": "bartz12",
+     "minutes": 1.7
+    },
+    {
+     "seed": 12,
+     "outcome": false,
+     "host": "bartz11",
+     "minutes": 2.6
+    },
+    {
+     "seed": 13,
+     "outcome": false,
+     "host": "bartz12",
+     "minutes": 1.8
+    }
+   ],
+   "outcomes": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "runs": 13,
+   "failed": 5,
+   "stop": "failures",
+   "rate": 0.3333333333333333,
+   "low": 0.1385793388901606,
+   "high": 0.6842223970859369,
+   "sentence": "5 of 13 runs failed. It stopped because a unit stops at 5 failed runs. About 33% of rebuilds would fail; with 13 runs, the true share can lie anywhere between 14% and 68%."
+  },
+  {
+   "unit": "cmaregen.strategy",
+   "bundle": "full",
+   "model": "mistral-5-nano-preview",
+   "generator": "mistral-5-nano-preview",
+   "seeds": [
+    {
+     "seed": 1,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 9.1
+    },
+    {
+     "seed": 2,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 12.8
+    },
+    {
+     "seed": 3,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 14.0
+    },
+    {
+     "seed": 4,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 14.8
+    },
+    {
+     "seed": 5,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 15.4
+    },
+    {
+     "seed": 6,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 14.2
+    },
+    {
+     "seed": 7,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 9.5
+    },
+    {
+     "seed": 8,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 8.3
+    },
+    {
+     "seed": 9,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 12.9
+    },
+    {
+     "seed": 10,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 15.8
+    },
+    {
+     "seed": 11,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 18.1
+    },
+    {
+     "seed": 12,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 12.0
+    },
+    {
+     "seed": 13,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 12.7
+    },
+    {
+     "seed": 14,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 9.9
+    },
+    {
+     "seed": 15,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 11.8
+    },
+    {
+     "seed": 16,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 9.8
+    },
+    {
+     "seed": 17,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 7.1
+    }
+   ],
+   "outcomes": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "runs": 17,
+   "failed": 0,
+   "stop": "time",
+   "rate": 0.0,
+   "low": 0.0,
+   "high": 0.19506432296909315,
+   "sentence": "0 of 17 runs failed. It stopped because the time limit of the study is used up. About 0% of rebuilds would fail; with 17 runs, the true share can lie anywhere between 0% and 20%."
+  },
+  {
+   "unit": "cmaregen.strategy",
+   "bundle": "full",
+   "model": "devstral-small-2-24b-instruct-2512",
+   "generator": "devstral-small-2-24b-instruct-2512",
+   "seeds": [
+    {
+     "seed": 1,
+     "outcome": false,
+     "host": "bartz12",
+     "minutes": 3.5
+    },
+    {
+     "seed": 2,
+     "outcome": false,
+     "host": "bartz11",
+     "minutes": 5.0
+    },
+    {
+     "seed": 3,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 1.0
+    },
+    {
+     "seed": 4,
+     "outcome": false,
+     "host": "bartz11",
+     "minutes": 4.5
+    },
+    {
+     "seed": 5,
+     "outcome": false,
+     "host": "bartz12",
+     "minutes": 3.1
+    },
+    {
+     "seed": 6,
+     "outcome": false,
+     "host": "bartz11",
+     "minutes": 4.7
+    }
+   ],
+   "outcomes": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "runs": 6,
+   "failed": 5,
+   "stop": "failures",
+   "rate": 0.8,
+   "low": 0.3587654210023251,
+   "high": 0.9957892554855106,
+   "sentence": "5 of 6 runs failed. It stopped because a unit stops at 5 failed runs. About 80% of rebuilds would fail; with 6 runs, the true share can lie anywhere between 36% and 100%."
+  },
+  {
+   "unit": "cmaregen.update",
+   "bundle": "full",
+   "model": "mistral-5-nano-preview",
+   "generator": "mistral-5-nano-preview",
+   "seeds": [
+    {
+     "seed": 1,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 5.2
+    },
+    {
+     "seed": 2,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 10.6
+    },
+    {
+     "seed": 3,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 8.8
+    },
+    {
+     "seed": 4,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 13.4
+    },
+    {
+     "seed": 5,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 8.5
+    },
+    {
+     "seed": 6,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 8.7
+    },
+    {
+     "seed": 7,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 7.4
+    },
+    {
+     "seed": 8,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 12.7
+    },
+    {
+     "seed": 9,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 4.1
+    },
+    {
+     "seed": 10,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 10.8
+    },
+    {
+     "seed": 11,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 10.6
+    },
+    {
+     "seed": 12,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 10.4
+    },
+    {
+     "seed": 13,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 11.2
+    },
+    {
+     "seed": 14,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 10.1
+    },
+    {
+     "seed": 15,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 11.9
+    },
+    {
+     "seed": 16,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 11.1
+    },
+    {
+     "seed": 17,
+     "outcome": true,
+     "host": "bartz12",
+     "minutes": 7.2
+    }
+   ],
+   "outcomes": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "runs": 17,
+   "failed": 0,
+   "stop": "time",
+   "rate": 0.0,
+   "low": 0.0,
+   "high": 0.19506432296909315,
+   "sentence": "0 of 17 runs failed. It stopped because the time limit of the study is used up. About 0% of rebuilds would fail; with 17 runs, the true share can lie anywhere between 0% and 20%."
+  },
+  {
+   "unit": "cmaregen.update",
+   "bundle": "full",
+   "model": "devstral-small-2-24b-instruct-2512",
+   "generator": "devstral-small-2-24b-instruct-2512",
+   "seeds": [
+    {
+     "seed": 1,
+     "outcome": false,
+     "host": "bartz12",
+     "minutes": 4.5
+    },
+    {
+     "seed": 2,
+     "outcome": false,
+     "host": "bartz11",
+     "minutes": 6.8
+    },
+    {
+     "seed": 3,
+     "outcome": false,
+     "host": "bartz12",
+     "minutes": 4.3
+    },
+    {
+     "seed": 4,
+     "outcome": false,
+     "host": "bartz11",
+     "minutes": 6.7
+    },
+    {
+     "seed": 5,
+     "outcome": false,
+     "host": "bartz12",
+     "minutes": 4.2
+    }
+   ],
+   "outcomes": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "runs": 5,
+   "failed": 5,
+   "stop": "failures",
+   "rate": 1.0,
+   "low": 0.4781762498950185,
+   "high": 1.0,
+   "sentence": "5 of 5 runs failed. It stopped because a unit stops at 5 failed runs. About 100% of rebuilds would fail; with 5 runs, the true share can lie anywhere between 48% and 100%."
+  }
+ ],
+ "advice": {
+  "followed": 26,
+  "not_followed": 2,
+  "undecided": 3,
+  "second": 6,
+  "differ": 0
+ },
+ "comparisons": [
+  {
+   "unit": "cmaregen.linalg",
+   "differ_in": "model",
+   "first": "mistral-5-nano-preview",
+   "second": "devstral-small-2-24b-instruct-2512",
+   "same": "full",
+   "both": 0,
+   "first_only": 5,
+   "second_only": 0,
+   "neither": 0,
+   "p": 0.0625
+  },
+  {
+   "unit": "cmaregen.objectives",
+   "differ_in": "model",
+   "first": "mistral-5-nano-preview",
+   "second": "devstral-small-2-24b-instruct-2512",
+   "same": "full",
+   "both": 17,
+   "first_only": 0,
+   "second_only": 0,
+   "neither": 0,
+   "p": 1.0
+  },
+  {
+   "unit": "cmaregen.parameters",
+   "differ_in": "model",
+   "first": "mistral-5-nano-preview",
+   "second": "devstral-small-2-24b-instruct-2512",
+   "same": "full",
+   "both": 0,
+   "first_only": 5,
+   "second_only": 0,
+   "neither": 0,
+   "p": 0.0625
+  },
+  {
+   "unit": "cmaregen.recombination",
+   "differ_in": "model",
+   "first": "mistral-5-nano-preview",
+   "second": "devstral-small-2-24b-instruct-2512",
+   "same": "full",
+   "both": 8,
+   "first_only": 5,
+   "second_only": 0,
+   "neither": 0,
+   "p": 0.0625
+  },
+  {
+   "unit": "cmaregen.strategy",
+   "differ_in": "model",
+   "first": "mistral-5-nano-preview",
+   "second": "devstral-small-2-24b-instruct-2512",
+   "same": "full",
+   "both": 1,
+   "first_only": 5,
+   "second_only": 0,
+   "neither": 0,
+   "p": 0.0625
+  },
+  {
+   "unit": "cmaregen.update",
+   "differ_in": "model",
+   "first": "mistral-5-nano-preview",
+   "second": "devstral-small-2-24b-instruct-2512",
+   "same": "full",
+   "both": 0,
+   "first_only": 5,
+   "second_only": 0,
+   "neither": 0,
+   "p": 0.0625
+  },
+  {
+   "unit": "",
+   "differ_in": "model",
+   "first": "mistral-5-nano-preview",
+   "second": "devstral-small-2-24b-instruct-2512",
+   "same": "full",
+   "both": 26,
+   "first_only": 25,
+   "second_only": 0,
+   "neither": 0,
+   "p": 5.960464477539063e-08
+  }
+ ],
+ "suggestions": {
+  "made": 0,
+  "failed": 0,
+  "accepted": 0,
+  "refused": 0,
+  "open": []
+ },
+ "todo": [
+  {
+   "answer": "evaluation-gap",
+   "unit": "linalg",
+   "about": "change M053 at src/cmaregen/linalg.py:167",
+   "tests": "tests/test_regen_eval_linalg.py",
+   "records": "regen/units/linalg.toml",
+   "suggestion": "no suggestion yet"
+  },
+  {
+   "answer": "evaluation-gap",
+   "unit": "linalg",
+   "about": "change M057 at src/cmaregen/linalg.py:168",
+   "tests": "tests/test_regen_eval_linalg.py",
+   "records": "regen/units/linalg.toml",
+   "suggestion": "no suggestion yet"
+  },
+  {
+   "answer": "evaluation-gap",
+   "unit": "parameters",
+   "about": "change M008 at src/cmaregen/parameters.py:92",
+   "tests": "tests/test_regen_eval_parameters.py",
+   "records": "regen/units/parameters.toml:76",
+   "suggestion": "no suggestion yet"
+  },
+  {
+   "answer": "evaluation-gap",
+   "unit": "strategy",
+   "about": "change M001 at src/cmaregen/strategy.py:14",
+   "tests": "tests/test_regen_eval_strategy.py",
+   "records": "regen/units/strategy.toml",
+   "suggestion": "no suggestion yet"
+  },
+  {
+   "answer": "evaluation-gap",
+   "unit": "strategy",
+   "about": "change M009 at src/cmaregen/strategy.py:91",
+   "tests": "tests/test_regen_eval_strategy.py",
+   "records": "regen/units/strategy.toml",
+   "suggestion": "no suggestion yet"
+  },
+  {
+   "answer": "evaluation-gap",
+   "unit": "strategy",
+   "about": "changes M012, M013, M014, M016, M017, M018, M019, M020 at src/cmaregen/strategy.py:143",
+   "tests": "tests/test_regen_eval_strategy.py",
+   "records": "regen/units/strategy.toml",
+   "suggestion": "no suggestion yet"
+  },
+  {
+   "answer": "evaluation-gap",
+   "unit": "strategy",
+   "about": "change M030 at src/cmaregen/strategy.py:158",
+   "tests": "tests/test_regen_eval_strategy.py",
+   "records": "regen/units/strategy.toml:78",
+   "suggestion": "no suggestion yet"
+  },
+  {
+   "answer": "evaluation-gap",
+   "unit": "strategy",
+   "about": "changes M032, M033, M034, M035, M036 at src/cmaregen/strategy.py:162",
+   "tests": "tests/test_regen_eval_strategy.py",
+   "records": "regen/units/strategy.toml",
+   "suggestion": "no suggestion yet"
+  },
+  {
+   "answer": "evaluation-gap",
+   "unit": "update",
+   "about": "changes M002, M003 at src/cmaregen/update.py:70",
+   "tests": "tests/test_regen_eval_update.py",
+   "records": "regen/units/update.toml:14",
+   "suggestion": "no suggestion yet"
+  },
+  {
+   "answer": "evaluation-gap",
+   "unit": "update",
+   "about": "change M019 at src/cmaregen/update.py:141",
+   "tests": "tests/test_regen_eval_update.py",
+   "records": "regen/units/update.toml:92",
+   "suggestion": "no suggestion yet"
+  },
+  {
+   "answer": "evaluation-gap",
+   "unit": "update",
+   "about": "changes M036, M037, M040, M042, M043, M044, M047, M048, M049, M050, M051 at src/cmaregen/update.py:159, src/cmaregen/update.py:160",
+   "tests": "tests/test_regen_eval_update.py",
+   "records": "regen/units/update.toml",
+   "suggestion": "no suggestion yet"
+  },
+  {
+   "answer": "record-gap",
+   "unit": "linalg",
+   "about": "changes M058, M059, M060, M061, M066 at src/cmaregen/linalg.py:169, src/cmaregen/linalg.py:170",
+   "tests": "tests/test_regen_eval_linalg.py",
+   "records": "regen/units/linalg.toml",
+   "suggestion": "no suggestion yet"
+  },
+  {
+   "answer": "record-gap",
+   "unit": "strategy",
+   "about": "change M026 at src/cmaregen/strategy.py:155",
+   "tests": "tests/test_regen_eval_strategy.py",
+   "records": "regen/units/strategy.toml",
+   "suggestion": "no suggestion yet"
+  },
+  {
+   "answer": "undecided",
+   "unit": "linalg",
+   "about": "change M017 at src/cmaregen/linalg.py:116",
+   "tests": "tests/test_regen_eval_linalg.py",
+   "records": "regen/units/linalg.toml",
+   "suggestion": ""
+  },
+  {
+   "answer": "undecided",
+   "unit": "linalg",
+   "about": "change M036 at src/cmaregen/linalg.py:159",
+   "tests": "tests/test_regen_eval_linalg.py",
+   "records": "regen/units/linalg.toml",
+   "suggestion": ""
+  },
+  {
+   "answer": "undecided",
+   "unit": "linalg",
+   "about": "changes M038, M040, M041, M042 at src/cmaregen/linalg.py:161, src/cmaregen/linalg.py:162",
+   "tests": "tests/test_regen_eval_linalg.py",
+   "records": "regen/units/linalg.toml",
+   "suggestion": ""
+  }
+ ],
+ "follow": {
+  "offer": "",
+  "ceiling": ""
+ },
+ "judged": {
+  "undecided": 3,
+  "harmless": 4,
+  "evaluation-gap": 11,
+  "record-gap": 2,
+  "model-gap": 14
+ },
+ "questions": {
+  "asked": 0,
+  "judgements": 0,
+  "of": 34,
+  "unanswered": 0
+ },
+ "changes": [],
+ "recheck": [],
+ "failures": [
+  {
+   "unit": "cmaregen.linalg",
+   "failed": 5,
+   "kinds": 3,
+   "answers": {
+    "model-gap": {
+     "kinds": 3,
+     "runs": 5
+    }
+   },
+   "not_asked": {
+    "kinds": 0,
+    "runs": 0
+   },
+   "contract_failed": 0,
+   "before_failed": 0
+  },
+  {
+   "unit": "cmaregen.objectives",
+   "failed": 0,
+   "kinds": 0,
+   "answers": {},
+   "not_asked": {
+    "kinds": 0,
+    "runs": 0
+   },
+   "contract_failed": 0,
+   "before_failed": 0
+  },
+  {
+   "unit": "cmaregen.parameters",
+   "failed": 5,
+   "kinds": 2,
+   "answers": {
+    "model-gap": {
+     "kinds": 2,
+     "runs": 5
+    }
+   },
+   "not_asked": {
+    "kinds": 0,
+    "runs": 0
+   },
+   "contract_failed": 0,
+   "before_failed": 0
+  },
+  {
+   "unit": "cmaregen.recombination",
+   "failed": 5,
+   "kinds": 3,
+   "answers": {
+    "model-gap": {
+     "kinds": 3,
+     "runs": 5
+    }
+   },
+   "not_asked": {
+    "kinds": 0,
+    "runs": 0
+   },
+   "contract_failed": 0,
+   "before_failed": 0
+  },
+  {
+   "unit": "cmaregen.strategy",
+   "failed": 5,
+   "kinds": 4,
+   "answers": {
+    "model-gap": {
+     "kinds": 3,
+     "runs": 4
+    }
+   },
+   "not_asked": {
+    "kinds": 1,
+    "runs": 1
+   },
+   "contract_failed": 0,
+   "before_failed": 0
+  },
+  {
+   "unit": "cmaregen.update",
+   "failed": 5,
+   "kinds": 3,
+   "answers": {
+    "model-gap": {
+     "kinds": 3,
+     "runs": 5
+    }
+   },
+   "not_asked": {
+    "kinds": 0,
+    "runs": 0
+   },
+   "contract_failed": 0,
+   "before_failed": 0
+  }
+ ],
+ "checks": {
+  "scored_again": 187,
+  "same_result": 187,
+  "mixed_arms": 0,
+  "aborted": 0,
+  "left_out": 0,
+  "deviations": 0
+ }
+}
