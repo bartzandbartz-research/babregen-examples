@@ -1538,11 +1538,37 @@
   }
  ],
  "suggestions": {
-  "made": 0,
-  "failed": 0,
-  "accepted": 0,
+  "made": 13,
+  "failed": 5,
+  "accepted": 8,
   "refused": 0,
-  "open": []
+  "open": [
+   {
+    "unit": "cmaregen.linalg",
+    "kind": "evaluation",
+    "problem": "the reply was cut off before its end"
+   },
+   {
+    "unit": "cmaregen.linalg",
+    "kind": "sentence",
+    "problem": "no intent item promises this behaviour"
+   },
+   {
+    "unit": "cmaregen.strategy",
+    "kind": "evaluation",
+    "problem": "no intent item promises this behaviour"
+   },
+   {
+    "unit": "cmaregen.strategy",
+    "kind": "evaluation",
+    "problem": "the reply was cut off before its end"
+   },
+   {
+    "unit": "cmaregen.update",
+    "kind": "evaluation",
+    "problem": "the test fails on the module as it is: tests/test_regen_eval_update.py:336: assert (0.0,) == (0.0, 0.0)"
+   }
+  ]
  },
  "todo": [
   {
@@ -1550,8 +1576,8 @@
    "unit": "linalg",
    "about": "change M053 at src/cmaregen/linalg.py:167",
    "tests": "tests/test_regen_eval_linalg.py",
-   "records": "regen/units/linalg.toml",
-   "suggestion": "no suggestion yet"
+   "records": "regen/units/linalg.toml:42",
+   "suggestion": "accepted and committed as 9460557"
   },
   {
    "answer": "evaluation-gap",
@@ -1559,7 +1585,7 @@
    "about": "change M057 at src/cmaregen/linalg.py:168",
    "tests": "tests/test_regen_eval_linalg.py",
    "records": "regen/units/linalg.toml",
-   "suggestion": "no suggestion yet"
+   "suggestion": "no suggestion (the model gave none that passes the check)"
   },
   {
    "answer": "evaluation-gap",
@@ -1567,7 +1593,7 @@
    "about": "change M008 at src/cmaregen/parameters.py:92",
    "tests": "tests/test_regen_eval_parameters.py",
    "records": "regen/units/parameters.toml:76",
-   "suggestion": "no suggestion yet"
+   "suggestion": "accepted and committed as 4bb8e77"
   },
   {
    "answer": "evaluation-gap",
@@ -1575,15 +1601,15 @@
    "about": "change M001 at src/cmaregen/strategy.py:14",
    "tests": "tests/test_regen_eval_strategy.py",
    "records": "regen/units/strategy.toml",
-   "suggestion": "no suggestion yet"
+   "suggestion": "no suggestion (the model gave none that passes the check)"
   },
   {
    "answer": "evaluation-gap",
    "unit": "strategy",
    "about": "change M009 at src/cmaregen/strategy.py:91",
    "tests": "tests/test_regen_eval_strategy.py",
-   "records": "regen/units/strategy.toml",
-   "suggestion": "no suggestion yet"
+   "records": "regen/units/strategy.toml:60",
+   "suggestion": "accepted and committed as 6d7acc0"
   },
   {
    "answer": "evaluation-gap",
@@ -1591,23 +1617,23 @@
    "about": "changes M012, M013, M014, M016, M017, M018, M019, M020 at src/cmaregen/strategy.py:143",
    "tests": "tests/test_regen_eval_strategy.py",
    "records": "regen/units/strategy.toml",
-   "suggestion": "no suggestion yet"
+   "suggestion": "no suggestion (the model gave none that passes the check)"
   },
   {
    "answer": "evaluation-gap",
    "unit": "strategy",
    "about": "change M030 at src/cmaregen/strategy.py:158",
    "tests": "tests/test_regen_eval_strategy.py",
-   "records": "regen/units/strategy.toml:78",
-   "suggestion": "no suggestion yet"
+   "records": "regen/units/strategy.toml:80",
+   "suggestion": "accepted and committed as 0224665"
   },
   {
    "answer": "evaluation-gap",
    "unit": "strategy",
    "about": "changes M032, M033, M034, M035, M036 at src/cmaregen/strategy.py:162",
    "tests": "tests/test_regen_eval_strategy.py",
-   "records": "regen/units/strategy.toml",
-   "suggestion": "no suggestion yet"
+   "records": "regen/units/strategy.toml:80",
+   "suggestion": "accepted and committed as 847e7e4"
   },
   {
    "answer": "evaluation-gap",
@@ -1615,23 +1641,23 @@
    "about": "changes M002, M003 at src/cmaregen/update.py:70",
    "tests": "tests/test_regen_eval_update.py",
    "records": "regen/units/update.toml:14",
-   "suggestion": "no suggestion yet"
+   "suggestion": "accepted and committed as 058b986"
   },
   {
    "answer": "evaluation-gap",
    "unit": "update",
    "about": "change M019 at src/cmaregen/update.py:141",
    "tests": "tests/test_regen_eval_update.py",
-   "records": "regen/units/update.toml:92",
-   "suggestion": "no suggestion yet"
+   "records": "regen/units/update.toml:93",
+   "suggestion": "accepted and committed as d45f60f"
   },
   {
    "answer": "evaluation-gap",
    "unit": "update",
    "about": "changes M036, M037, M040, M042, M043, M044, M047, M048, M049, M050, M051 at src/cmaregen/update.py:159, src/cmaregen/update.py:160",
    "tests": "tests/test_regen_eval_update.py",
-   "records": "regen/units/update.toml",
-   "suggestion": "no suggestion yet"
+   "records": "regen/units/update.toml:57",
+   "suggestion": "no suggestion (the model gave none that passes the check)"
   },
   {
    "answer": "record-gap",
@@ -1639,15 +1665,15 @@
    "about": "changes M058, M059, M060, M061, M066 at src/cmaregen/linalg.py:169, src/cmaregen/linalg.py:170",
    "tests": "tests/test_regen_eval_linalg.py",
    "records": "regen/units/linalg.toml",
-   "suggestion": "no suggestion yet"
+   "suggestion": "no suggestion (the model gave none that passes the check)"
   },
   {
    "answer": "record-gap",
    "unit": "strategy",
    "about": "change M026 at src/cmaregen/strategy.py:155",
    "tests": "tests/test_regen_eval_strategy.py",
-   "records": "regen/units/strategy.toml",
-   "suggestion": "no suggestion yet"
+   "records": "regen/units/strategy.toml:60",
+   "suggestion": "accepted and committed as a582df3"
   },
   {
    "answer": "undecided",
@@ -1675,7 +1701,7 @@
   }
  ],
  "follow": {
-  "offer": "",
+  "offer": "You accepted 8 changes. A follow-up study can show whether the changes help. It rebuilds linalg, parameters, strategy and update from the records before and after your changes, with seeds 31, 32, ... in both arms, and compares them seed by seed.",
   "ceiling": ""
  },
  "judged": {
@@ -1692,7 +1718,28 @@
   "unanswered": 0
  },
  "changes": [],
- "recheck": [],
+ "recheck": [
+  {
+   "unit": "cmaregen.linalg",
+   "rebuilds": 19,
+   "passed": 19
+  },
+  {
+   "unit": "cmaregen.parameters",
+   "rebuilds": 18,
+   "passed": 18
+  },
+  {
+   "unit": "cmaregen.strategy",
+   "rebuilds": 20,
+   "passed": 20
+  },
+  {
+   "unit": "cmaregen.update",
+   "rebuilds": 17,
+   "passed": 17
+  }
+ ],
  "failures": [
   {
    "unit": "cmaregen.linalg",

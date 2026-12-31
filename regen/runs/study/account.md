@@ -68,7 +68,25 @@ Failed runs of a unit that fail the same tests are of one kind. You judged one c
 
 Before the questions, a model gave its advice. You followed the advice in 26 of 31 questions, answered otherwise in 2 and could not decide in 3. You asked for a second answer 6 times, and none differed. These counts do not show whether the advice was right.
 
-### 6 What was checked, and what this study cannot show
+### 6 The suggestions
+
+A model wrote 13 suggestions for your answers. You accepted 8, each in a commit of its own. 5 did not pass the check of the program.
+
+- Still open for linalg, a missing test: the reply was cut off before its end.
+- Still open for linalg, a sentence of the records: no intent item promises this behaviour.
+- Still open for strategy, a missing test: no intent item promises this behaviour.
+- Still open for strategy, a missing test: the reply was cut off before its end.
+- Still open for update, a missing test: the test fails on the module as it is: tests/test_regen_eval_update.py:336: assert (0.0,) == (0.0, 0.0).
+
+Against the new evaluations, 19 of 19 accepted rebuilds of linalg still pass.
+
+Against the new evaluations, 18 of 18 accepted rebuilds of parameters still pass.
+
+Against the new evaluations, 20 of 20 accepted rebuilds of strategy still pass.
+
+Against the new evaluations, 17 of 17 accepted rebuilds of update still pass.
+
+### 7 What was checked, and what this study cannot show
 
 - Controls, which are files whose result is known before: 12 of 12 gave that result.
 - 187 of 187 rebuilt modules gave the same result when the tests ran on them a second time.
@@ -81,16 +99,24 @@ Before the questions, a model gave its advice. You followed the advice in 26 of 
 
 The study is complete: 132 of 157 rebuilds were accepted.
 
+Done:
+
+- Evaluation gap, linalg, change M053 at src/cmaregen/linalg.py:167: add a test to tests/test_regen_eval_linalg.py. Suggestion: accepted and committed as 9460557.
+- Evaluation gap, parameters, change M008 at src/cmaregen/parameters.py:92: add a test to tests/test_regen_eval_parameters.py. Suggestion: accepted and committed as 4bb8e77.
+- Evaluation gap, strategy, change M009 at src/cmaregen/strategy.py:91: add a test to tests/test_regen_eval_strategy.py. Suggestion: accepted and committed as 6d7acc0.
+- Evaluation gap, strategy, change M030 at src/cmaregen/strategy.py:158: add a test to tests/test_regen_eval_strategy.py. Suggestion: accepted and committed as 0224665.
+- Evaluation gap, strategy, changes M032, M033, M034, M035, M036 at src/cmaregen/strategy.py:162: add a test to tests/test_regen_eval_strategy.py. Suggestion: accepted and committed as 847e7e4.
+- Evaluation gap, update, changes M002, M003 at src/cmaregen/update.py:70: add a test to tests/test_regen_eval_update.py. Suggestion: accepted and committed as 058b986.
+- Evaluation gap, update, change M019 at src/cmaregen/update.py:141: add a test to tests/test_regen_eval_update.py. Suggestion: accepted and committed as d45f60f.
+- Record gap, strategy, change M026 at src/cmaregen/strategy.py:155: say in regen/units/strategy.toml:60 what the code must do. Suggestion: accepted and committed as a582df3.
+
 To do:
 
-- Evaluation gap, 2 cases: linalg, change M053 at src/cmaregen/linalg.py:167; linalg, change M057 at src/cmaregen/linalg.py:168: add a test to tests/test_regen_eval_linalg.py. Suggestion: no suggestion yet.
-- Evaluation gap, parameters, change M008 at src/cmaregen/parameters.py:92: add a test to tests/test_regen_eval_parameters.py. Suggestion: no suggestion yet.
-- Evaluation gap, 5 cases: strategy, change M001 at src/cmaregen/strategy.py:14; strategy, change M009 at src/cmaregen/strategy.py:91; strategy, changes M012, M013, M014, M016, M017, M018, M019, M020 at src/cmaregen/strategy.py:143; strategy, change M030 at src/cmaregen/strategy.py:158; strategy, changes M032, M033, M034, M035, M036 at src/cmaregen/strategy.py:162: add a test to tests/test_regen_eval_strategy.py. Suggestion: no suggestion yet.
-- Evaluation gap, 3 cases: update, changes M002, M003 at src/cmaregen/update.py:70; update, change M019 at src/cmaregen/update.py:141; update, changes M036, M037, M040, M042, M043, M044, M047, M048, M049, M050, M051 at src/cmaregen/update.py:159, src/cmaregen/update.py:160: add a test to tests/test_regen_eval_update.py. Suggestion: no suggestion yet.
-- Record gap, linalg, changes M058, M059, M060, M061, M066 at src/cmaregen/linalg.py:169, src/cmaregen/linalg.py:170: say in regen/units/linalg.toml what the code must do. Suggestion: no suggestion yet.
-- Record gap, strategy, change M026 at src/cmaregen/strategy.py:155: say in regen/units/strategy.toml what the code must do. Suggestion: no suggestion yet.
+- Evaluation gap, linalg, change M057 at src/cmaregen/linalg.py:168: add a test to tests/test_regen_eval_linalg.py. Suggestion: no suggestion (the model gave none that passes the check).
+- Evaluation gap, 2 cases: strategy, change M001 at src/cmaregen/strategy.py:14; strategy, changes M012, M013, M014, M016, M017, M018, M019, M020 at src/cmaregen/strategy.py:143: add a test to tests/test_regen_eval_strategy.py. Suggestion: no suggestion (the model gave none that passes the check).
+- Evaluation gap, update, changes M036, M037, M040, M042, M043, M044, M047, M048, M049, M050, M051 at src/cmaregen/update.py:159, src/cmaregen/update.py:160: add a test to tests/test_regen_eval_update.py. Suggestion: no suggestion (the model gave none that passes the check).
+- Record gap, linalg, changes M058, M059, M060, M061, M066 at src/cmaregen/linalg.py:169, src/cmaregen/linalg.py:170: say in regen/units/linalg.toml what the code must do. Suggestion: no suggestion (the model gave none that passes the check).
 - Cannot decide, 3 cases: linalg, change M017 at src/cmaregen/linalg.py:116; linalg, change M036 at src/cmaregen/linalg.py:159; linalg, changes M038, M040, M041, M042 at src/cmaregen/linalg.py:161, src/cmaregen/linalg.py:162: look again, and press "Change this answer" on the page (in the terminal, type c at a question) to be asked once more.
+- Follow-up study: You accepted 8 changes. A follow-up study can show whether the changes help. It rebuilds linalg, parameters, strategy and update from the records before and after your changes, with seeds 31, 32, ... in both arms, and compares them seed by seed. babregen asks at the end of this study whether to propose it, and again at each start until it exists.
 
 For 18 answers you chose Harmless change or Model gap: there is nothing to change for them.
-
-When the list is done, run babregen again: a follow-up study shows whether fewer rebuilds fail.
