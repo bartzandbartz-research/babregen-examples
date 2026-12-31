@@ -293,3 +293,9 @@ def test_a_single_coordinate_start_is_accepted():
     assert state.covariance == ((1.0,),)
     assert state.path_sigma == (0.0,) and state.path_c == (0.0,)
     assert state.evaluations == 0
+
+
+def test_tell_rejects_a_dimension_mismatch_before_reading_the_solutions():
+    state = initial_state([0.0, 0.0], 0.5)
+    with pytest.raises(ValueError):
+        tell(state, None, [], strategy_parameters(3, popsize=4))
