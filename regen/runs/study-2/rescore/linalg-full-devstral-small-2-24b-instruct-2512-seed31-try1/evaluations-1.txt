@@ -1,0 +1,477 @@
+....FFFF.F                                                               [100%]
+=================================== FAILURES ===================================
+________ test_known_matrices_have_their_eigenvalues_in_increasing_order ________
+
+    def test_known_matrices_have_their_eigenvalues_in_increasing_order():
+>       eigenvalues, basis = eigh([[2, 1], [1, 2]])
+                             ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_linalg.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+matrix = [[2, 1], [1, 2]]
+
+    def eigh(matrix: Matrix) -> tuple[list[float], list[list[float]]]:
+        """Return the eigenvalues and an orthonormal basis of eigenvectors of a symmetric matrix.
+    
+        The eigenvalues come in increasing order. Column ``k`` of the basis is the eigenvector
+        of eigenvalue ``k``: with ``basis[i][k]`` as its coordinate ``i``, the matrix equals
+        ``basis * diag(eigenvalues) * basis^T``, and ``basis^T * basis`` is the identity. Of
+        ``matrix[i][j]`` and ``matrix[j][i]`` the mean is used. The argument is not changed.
+    
+        Args:
+            matrix: A square matrix as a sequence of rows.
+    
+        Returns:
+            tuple: The list of the eigenvalues and the basis as a list of rows.
+    
+        Raises:
+            ValueError: If the matrix is empty or not square.
+    
+        Examples:
+            ```{python}
+            from cmaregen.linalg import eigh
+    
+            eigenvalues, basis = eigh([[2, 1], [1, 2]])
+            print([round(value, 6) for value in eigenvalues])
+            ```
+        """
+        if not matrix:
+            raise ValueError("Matrix must not be empty.")
+        n = len(matrix)
+        if any(len(row) != n for row in matrix):
+            raise ValueError("Matrix must be square.")
+        # Work on a copy to avoid mutating the input
+        mat = [row.copy() for row in matrix]
+        # Symmetrize by averaging upper and lower triangles
+        for i in range(n):
+            for j in range(i + 1, n):
+                mat[i][j] = mat[j][i] = (mat[i][j] + mat[j][i]) / 2.0
+        # Jacobi iterations to diagonalize the matrix
+        for _ in range(5 * n**2):
+            max_off = 0.0
+            p, q = 0, 1
+            for i in range(n):
+                for j in range(i + 1, n):
+                    if abs(mat[i][j]) > max_off:
+                        max_off = abs(mat[i][j])
+                        p, q = i, j
+            if max_off < 1e-10:
+                break
+            c, s = _jacobi_rotation(mat[p][p], mat[p][q])
+            # Apply rotation to columns p and q
+            for k in range(n):
+                cpk, cqk = mat[p][k], mat[q][k]
+                mat[p][k] = c * cpk - s * cqk
+                mat[q][k] = s * cpk + c * cqk
+            # Apply rotation to rows p and q
+            for k in range(n):
+                cpp, qpp = mat[k][p], mat[k][q]
+                mat[k][p] = c * cpp - s * qpp
+                mat[k][q] = s * cpp + c * qpp
+        # Extract eigenvalues and eigenvectors
+        eigenvalues = [mat[i][i] for i in range(n)]
+        basis = [[0.0] * n for _ in range(n)]
+        for i in range(n):
+            basis[i][i] = 1.0
+        # Back-substitute to find eigenvectors (approximate)
+        for i in range(n):
+            if eigenvalues[i] == 0.0:
+                continue
+            for j in range(i + 1, n):
+                if mat[i][j] != 0.0:
+                    factor = -mat[i][j] / (eigenvalues[j] - eigenvalues[i])
+                    for k in range(n):
+                        basis[k][j] += factor * basis[k][i]
+        # Normalize eigenvectors
+        for j in range(n):
+            norm = sum(basis[i][j]**2 for i in range(n))**0.5
+>           if norm > 1e-12:
+               ^^^^^^^^^^^^
+E           TypeError: '>' not supported between instances of 'complex' and 'float'
+
+src/cmaregen/linalg.py:206: TypeError
+____________ test_the_basis_is_orthonormal_and_rebuilds_the_matrix _____________
+
+    def test_the_basis_is_orthonormal_and_rebuilds_the_matrix():
+        for n in range(1, 8):
+            for seed in range(3):
+                matrix = symmetric(n, seed)
+>               eigenvalues, basis = eigh(matrix)
+                                     ^^^^^^^^^^^^
+
+tests/test_regen_eval_linalg.py:100: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+matrix = [[2.8414709848078967, 0.9893582466233818], [0.9893582466233818, 2.0000097934492964]]
+
+    def eigh(matrix: Matrix) -> tuple[list[float], list[list[float]]]:
+        """Return the eigenvalues and an orthonormal basis of eigenvectors of a symmetric matrix.
+    
+        The eigenvalues come in increasing order. Column ``k`` of the basis is the eigenvector
+        of eigenvalue ``k``: with ``basis[i][k]`` as its coordinate ``i``, the matrix equals
+        ``basis * diag(eigenvalues) * basis^T``, and ``basis^T * basis`` is the identity. Of
+        ``matrix[i][j]`` and ``matrix[j][i]`` the mean is used. The argument is not changed.
+    
+        Args:
+            matrix: A square matrix as a sequence of rows.
+    
+        Returns:
+            tuple: The list of the eigenvalues and the basis as a list of rows.
+    
+        Raises:
+            ValueError: If the matrix is empty or not square.
+    
+        Examples:
+            ```{python}
+            from cmaregen.linalg import eigh
+    
+            eigenvalues, basis = eigh([[2, 1], [1, 2]])
+            print([round(value, 6) for value in eigenvalues])
+            ```
+        """
+        if not matrix:
+            raise ValueError("Matrix must not be empty.")
+        n = len(matrix)
+        if any(len(row) != n for row in matrix):
+            raise ValueError("Matrix must be square.")
+        # Work on a copy to avoid mutating the input
+        mat = [row.copy() for row in matrix]
+        # Symmetrize by averaging upper and lower triangles
+        for i in range(n):
+            for j in range(i + 1, n):
+                mat[i][j] = mat[j][i] = (mat[i][j] + mat[j][i]) / 2.0
+        # Jacobi iterations to diagonalize the matrix
+        for _ in range(5 * n**2):
+            max_off = 0.0
+            p, q = 0, 1
+            for i in range(n):
+                for j in range(i + 1, n):
+                    if abs(mat[i][j]) > max_off:
+                        max_off = abs(mat[i][j])
+                        p, q = i, j
+            if max_off < 1e-10:
+                break
+            c, s = _jacobi_rotation(mat[p][p], mat[p][q])
+            # Apply rotation to columns p and q
+            for k in range(n):
+                cpk, cqk = mat[p][k], mat[q][k]
+                mat[p][k] = c * cpk - s * cqk
+                mat[q][k] = s * cpk + c * cqk
+            # Apply rotation to rows p and q
+            for k in range(n):
+                cpp, qpp = mat[k][p], mat[k][q]
+                mat[k][p] = c * cpp - s * qpp
+                mat[k][q] = s * cpp + c * qpp
+        # Extract eigenvalues and eigenvectors
+        eigenvalues = [mat[i][i] for i in range(n)]
+        basis = [[0.0] * n for _ in range(n)]
+        for i in range(n):
+            basis[i][i] = 1.0
+        # Back-substitute to find eigenvectors (approximate)
+        for i in range(n):
+            if eigenvalues[i] == 0.0:
+                continue
+            for j in range(i + 1, n):
+                if mat[i][j] != 0.0:
+                    factor = -mat[i][j] / (eigenvalues[j] - eigenvalues[i])
+                    for k in range(n):
+                        basis[k][j] += factor * basis[k][i]
+        # Normalize eigenvectors
+        for j in range(n):
+            norm = sum(basis[i][j]**2 for i in range(n))**0.5
+>           if norm > 1e-12:
+               ^^^^^^^^^^^^
+E           TypeError: '>' not supported between instances of 'complex' and 'float'
+
+src/cmaregen/linalg.py:206: TypeError
+______________ test_eigenvalues_of_very_different_size_are_found _______________
+
+    def test_eigenvalues_of_very_different_size_are_found():
+        large, small = 2.0**20, 2.0**-20
+        mixed = [[(large + small) / 2, (large - small) / 2]] * 2
+        mixed = [mixed[0], mixed[1][::-1]]
+>       eigenvalues, _basis = eigh(mixed)
+                              ^^^^^^^^^^^
+
+tests/test_regen_eval_linalg.py:118: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+matrix = [[524288.0000004768, 524287.99999952316], [524287.99999952316, 524288.0000004768]]
+
+    def eigh(matrix: Matrix) -> tuple[list[float], list[list[float]]]:
+        """Return the eigenvalues and an orthonormal basis of eigenvectors of a symmetric matrix.
+    
+        The eigenvalues come in increasing order. Column ``k`` of the basis is the eigenvector
+        of eigenvalue ``k``: with ``basis[i][k]`` as its coordinate ``i``, the matrix equals
+        ``basis * diag(eigenvalues) * basis^T``, and ``basis^T * basis`` is the identity. Of
+        ``matrix[i][j]`` and ``matrix[j][i]`` the mean is used. The argument is not changed.
+    
+        Args:
+            matrix: A square matrix as a sequence of rows.
+    
+        Returns:
+            tuple: The list of the eigenvalues and the basis as a list of rows.
+    
+        Raises:
+            ValueError: If the matrix is empty or not square.
+    
+        Examples:
+            ```{python}
+            from cmaregen.linalg import eigh
+    
+            eigenvalues, basis = eigh([[2, 1], [1, 2]])
+            print([round(value, 6) for value in eigenvalues])
+            ```
+        """
+        if not matrix:
+            raise ValueError("Matrix must not be empty.")
+        n = len(matrix)
+        if any(len(row) != n for row in matrix):
+            raise ValueError("Matrix must be square.")
+        # Work on a copy to avoid mutating the input
+        mat = [row.copy() for row in matrix]
+        # Symmetrize by averaging upper and lower triangles
+        for i in range(n):
+            for j in range(i + 1, n):
+                mat[i][j] = mat[j][i] = (mat[i][j] + mat[j][i]) / 2.0
+        # Jacobi iterations to diagonalize the matrix
+        for _ in range(5 * n**2):
+            max_off = 0.0
+            p, q = 0, 1
+            for i in range(n):
+                for j in range(i + 1, n):
+                    if abs(mat[i][j]) > max_off:
+                        max_off = abs(mat[i][j])
+                        p, q = i, j
+            if max_off < 1e-10:
+                break
+            c, s = _jacobi_rotation(mat[p][p], mat[p][q])
+            # Apply rotation to columns p and q
+            for k in range(n):
+                cpk, cqk = mat[p][k], mat[q][k]
+                mat[p][k] = c * cpk - s * cqk
+                mat[q][k] = s * cpk + c * cqk
+            # Apply rotation to rows p and q
+            for k in range(n):
+                cpp, qpp = mat[k][p], mat[k][q]
+                mat[k][p] = c * cpp - s * qpp
+                mat[k][q] = s * cpp + c * qpp
+        # Extract eigenvalues and eigenvectors
+        eigenvalues = [mat[i][i] for i in range(n)]
+        basis = [[0.0] * n for _ in range(n)]
+        for i in range(n):
+            basis[i][i] = 1.0
+        # Back-substitute to find eigenvectors (approximate)
+        for i in range(n):
+            if eigenvalues[i] == 0.0:
+                continue
+            for j in range(i + 1, n):
+                if mat[i][j] != 0.0:
+                    factor = -mat[i][j] / (eigenvalues[j] - eigenvalues[i])
+                    for k in range(n):
+                        basis[k][j] += factor * basis[k][i]
+        # Normalize eigenvectors
+        for j in range(n):
+            norm = sum(basis[i][j]**2 for i in range(n))**0.5
+>           if norm > 1e-12:
+               ^^^^^^^^^^^^
+E           TypeError: '>' not supported between instances of 'complex' and 'float'
+
+src/cmaregen/linalg.py:206: TypeError
+_______ test_eigh_uses_the_mean_of_the_two_triangles_and_changes_nothing _______
+
+    def test_eigh_uses_the_mean_of_the_two_triangles_and_changes_nothing():
+        matrix = [[2.0, 3.0], [-1.0, 2.0]]
+>       eigenvalues, _basis = eigh(matrix)
+                              ^^^^^^^^^^^^
+
+tests/test_regen_eval_linalg.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+matrix = [[2.0, 3.0], [-1.0, 2.0]]
+
+    def eigh(matrix: Matrix) -> tuple[list[float], list[list[float]]]:
+        """Return the eigenvalues and an orthonormal basis of eigenvectors of a symmetric matrix.
+    
+        The eigenvalues come in increasing order. Column ``k`` of the basis is the eigenvector
+        of eigenvalue ``k``: with ``basis[i][k]`` as its coordinate ``i``, the matrix equals
+        ``basis * diag(eigenvalues) * basis^T``, and ``basis^T * basis`` is the identity. Of
+        ``matrix[i][j]`` and ``matrix[j][i]`` the mean is used. The argument is not changed.
+    
+        Args:
+            matrix: A square matrix as a sequence of rows.
+    
+        Returns:
+            tuple: The list of the eigenvalues and the basis as a list of rows.
+    
+        Raises:
+            ValueError: If the matrix is empty or not square.
+    
+        Examples:
+            ```{python}
+            from cmaregen.linalg import eigh
+    
+            eigenvalues, basis = eigh([[2, 1], [1, 2]])
+            print([round(value, 6) for value in eigenvalues])
+            ```
+        """
+        if not matrix:
+            raise ValueError("Matrix must not be empty.")
+        n = len(matrix)
+        if any(len(row) != n for row in matrix):
+            raise ValueError("Matrix must be square.")
+        # Work on a copy to avoid mutating the input
+        mat = [row.copy() for row in matrix]
+        # Symmetrize by averaging upper and lower triangles
+        for i in range(n):
+            for j in range(i + 1, n):
+                mat[i][j] = mat[j][i] = (mat[i][j] + mat[j][i]) / 2.0
+        # Jacobi iterations to diagonalize the matrix
+        for _ in range(5 * n**2):
+            max_off = 0.0
+            p, q = 0, 1
+            for i in range(n):
+                for j in range(i + 1, n):
+                    if abs(mat[i][j]) > max_off:
+                        max_off = abs(mat[i][j])
+                        p, q = i, j
+            if max_off < 1e-10:
+                break
+            c, s = _jacobi_rotation(mat[p][p], mat[p][q])
+            # Apply rotation to columns p and q
+            for k in range(n):
+                cpk, cqk = mat[p][k], mat[q][k]
+                mat[p][k] = c * cpk - s * cqk
+                mat[q][k] = s * cpk + c * cqk
+            # Apply rotation to rows p and q
+            for k in range(n):
+                cpp, qpp = mat[k][p], mat[k][q]
+                mat[k][p] = c * cpp - s * qpp
+                mat[k][q] = s * cpp + c * qpp
+        # Extract eigenvalues and eigenvectors
+        eigenvalues = [mat[i][i] for i in range(n)]
+        basis = [[0.0] * n for _ in range(n)]
+        for i in range(n):
+            basis[i][i] = 1.0
+        # Back-substitute to find eigenvectors (approximate)
+        for i in range(n):
+            if eigenvalues[i] == 0.0:
+                continue
+            for j in range(i + 1, n):
+                if mat[i][j] != 0.0:
+                    factor = -mat[i][j] / (eigenvalues[j] - eigenvalues[i])
+                    for k in range(n):
+                        basis[k][j] += factor * basis[k][i]
+        # Normalize eigenvectors
+        for j in range(n):
+            norm = sum(basis[i][j]**2 for i in range(n))**0.5
+>           if norm > 1e-12:
+               ^^^^^^^^^^^^
+E           TypeError: '>' not supported between instances of 'complex' and 'float'
+
+src/cmaregen/linalg.py:206: TypeError
+___________ test_eigh_handles_zero_and_nonzero_off_diagonal_entries ____________
+
+    def test_eigh_handles_zero_and_nonzero_off_diagonal_entries():
+>       eigenvalues, _basis = eigh(
+            [[2.0, 1.0, 0.0], [1.0, 2.0, 0.0], [0.0, 0.0, 4.0]]
+        )
+
+tests/test_regen_eval_linalg.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+matrix = [[2.0, 1.0, 0.0], [1.0, 2.0, 0.0], [0.0, 0.0, 4.0]]
+
+    def eigh(matrix: Matrix) -> tuple[list[float], list[list[float]]]:
+        """Return the eigenvalues and an orthonormal basis of eigenvectors of a symmetric matrix.
+    
+        The eigenvalues come in increasing order. Column ``k`` of the basis is the eigenvector
+        of eigenvalue ``k``: with ``basis[i][k]`` as its coordinate ``i``, the matrix equals
+        ``basis * diag(eigenvalues) * basis^T``, and ``basis^T * basis`` is the identity. Of
+        ``matrix[i][j]`` and ``matrix[j][i]`` the mean is used. The argument is not changed.
+    
+        Args:
+            matrix: A square matrix as a sequence of rows.
+    
+        Returns:
+            tuple: The list of the eigenvalues and the basis as a list of rows.
+    
+        Raises:
+            ValueError: If the matrix is empty or not square.
+    
+        Examples:
+            ```{python}
+            from cmaregen.linalg import eigh
+    
+            eigenvalues, basis = eigh([[2, 1], [1, 2]])
+            print([round(value, 6) for value in eigenvalues])
+            ```
+        """
+        if not matrix:
+            raise ValueError("Matrix must not be empty.")
+        n = len(matrix)
+        if any(len(row) != n for row in matrix):
+            raise ValueError("Matrix must be square.")
+        # Work on a copy to avoid mutating the input
+        mat = [row.copy() for row in matrix]
+        # Symmetrize by averaging upper and lower triangles
+        for i in range(n):
+            for j in range(i + 1, n):
+                mat[i][j] = mat[j][i] = (mat[i][j] + mat[j][i]) / 2.0
+        # Jacobi iterations to diagonalize the matrix
+        for _ in range(5 * n**2):
+            max_off = 0.0
+            p, q = 0, 1
+            for i in range(n):
+                for j in range(i + 1, n):
+                    if abs(mat[i][j]) > max_off:
+                        max_off = abs(mat[i][j])
+                        p, q = i, j
+            if max_off < 1e-10:
+                break
+            c, s = _jacobi_rotation(mat[p][p], mat[p][q])
+            # Apply rotation to columns p and q
+            for k in range(n):
+                cpk, cqk = mat[p][k], mat[q][k]
+                mat[p][k] = c * cpk - s * cqk
+                mat[q][k] = s * cpk + c * cqk
+            # Apply rotation to rows p and q
+            for k in range(n):
+                cpp, qpp = mat[k][p], mat[k][q]
+                mat[k][p] = c * cpp - s * qpp
+                mat[k][q] = s * cpp + c * qpp
+        # Extract eigenvalues and eigenvectors
+        eigenvalues = [mat[i][i] for i in range(n)]
+        basis = [[0.0] * n for _ in range(n)]
+        for i in range(n):
+            basis[i][i] = 1.0
+        # Back-substitute to find eigenvectors (approximate)
+        for i in range(n):
+            if eigenvalues[i] == 0.0:
+                continue
+            for j in range(i + 1, n):
+                if mat[i][j] != 0.0:
+                    factor = -mat[i][j] / (eigenvalues[j] - eigenvalues[i])
+                    for k in range(n):
+                        basis[k][j] += factor * basis[k][i]
+        # Normalize eigenvectors
+        for j in range(n):
+            norm = sum(basis[i][j]**2 for i in range(n))**0.5
+>           if norm > 1e-12:
+               ^^^^^^^^^^^^
+E           TypeError: '>' not supported between instances of 'complex' and 'float'
+
+src/cmaregen/linalg.py:206: TypeError
+5 failed, 5 passed in <time>
+babregen: failing evaluations
+FAILED tests/test_regen_eval_linalg.py::test_known_matrices_have_their_eigenvalues_in_increasing_order
+    src/cmaregen/linalg.py:206: TypeError: '>' not supported between instances of 'complex' and 'float'
+FAILED tests/test_regen_eval_linalg.py::test_the_basis_is_orthonormal_and_rebuilds_the_matrix
+    src/cmaregen/linalg.py:206: TypeError: '>' not supported between instances of 'complex' and 'float'
+FAILED tests/test_regen_eval_linalg.py::test_eigenvalues_of_very_different_size_are_found
+    src/cmaregen/linalg.py:206: TypeError: '>' not supported between instances of 'complex' and 'float'
+FAILED tests/test_regen_eval_linalg.py::test_eigh_uses_the_mean_of_the_two_triangles_and_changes_nothing
+    src/cmaregen/linalg.py:206: TypeError: '>' not supported between instances of 'complex' and 'float'
+FAILED tests/test_regen_eval_linalg.py::test_eigh_handles_zero_and_nonzero_off_diagonal_entries
+    src/cmaregen/linalg.py:206: TypeError: '>' not supported between instances of 'complex' and 'float'

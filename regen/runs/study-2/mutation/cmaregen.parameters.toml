@@ -1,0 +1,840 @@
+format = 1
+unit = "cmaregen.parameters"
+module = "src/cmaregen/parameters.py"
+module_sha256 = "a8190641225109dc14706bb5f67b525fc513b510231d24686e641af36467a1a3"
+babregen_version = "4.0.0"
+base = "e6f9b8a1e14c56f6cc2cae213ee5f8b33bff92b8"
+dirty = false
+python = "3.14.2"
+pytest = "9.2.0"
+packages_sha256 = "5a08810f1cbe5c23a9639f95885a2fe90968f26f5a14b3be2782cd701da3ad9f"
+timeout_s = 60.0
+evaluations = ["tests/test_regen_eval_parameters.py"]
+baseline_passed = 20
+planted = 75
+killed = 75
+
+[[mutant]]
+id = "M001"
+line = 9
+end_line = 9
+operator = "constant"
+original = "True"
+mutated = "False"
+diff = "--- original\n+++ M001\n@@ -4,5 +4,5 @@\n __all__ = ['StrategyParameters', 'strategy_parameters']\n \n-@dataclass(frozen=True)\n+@dataclass(frozen=False)\n class StrategyParameters:\n     \"\"\"The fixed numbers of one CMA-ES for a search space of `dimension` coordinates.\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M002"
+line = 89
+end_line = 90
+operator = "condition"
+original = "if isinstance(dimension, bool) or not isinstance(dimension, int)"
+mutated = "if not (isinstance(dimension, bool) or not isinstance(dimension, int))"
+diff = "--- original\n+++ M002\n@@ -80,5 +80,5 @@\n         ```\n     \"\"\"\n-    if isinstance(dimension, bool) or not isinstance(dimension, int):\n+    if not (isinstance(dimension, bool) or not isinstance(dimension, int)):\n         raise TypeError(f'dimension must be an int, not {type(dimension).__name__}')\n     if dimension < 1:\n"
+killed = true
+detail = "18 failed"
+
+[[mutant]]
+id = "M003"
+line = 89
+end_line = 89
+operator = "boolean"
+original = "isinstance(dimension, bool) or not isinstance(dimension, int)"
+mutated = "isinstance(dimension, bool) and (not isinstance(dimension, int))"
+diff = "--- original\n+++ M003\n@@ -80,5 +80,5 @@\n         ```\n     \"\"\"\n-    if isinstance(dimension, bool) or not isinstance(dimension, int):\n+    if isinstance(dimension, bool) and (not isinstance(dimension, int)):\n         raise TypeError(f'dimension must be an int, not {type(dimension).__name__}')\n     if dimension < 1:\n"
+killed = true
+detail = "3 failed"
+
+[[mutant]]
+id = "M004"
+line = 89
+end_line = 89
+operator = "negation"
+original = "not isinstance(dimension, int)"
+mutated = "isinstance(dimension, int)"
+diff = "--- original\n+++ M004\n@@ -80,5 +80,5 @@\n         ```\n     \"\"\"\n-    if isinstance(dimension, bool) or not isinstance(dimension, int):\n+    if isinstance(dimension, bool) or isinstance(dimension, int):\n         raise TypeError(f'dimension must be an int, not {type(dimension).__name__}')\n     if dimension < 1:\n"
+killed = true
+detail = "16 failed"
+
+[[mutant]]
+id = "M005"
+line = 90
+end_line = 90
+operator = "raise"
+original = "raise TypeError(f'dimension must be an int, not {type(dimension).__..."
+mutated = "pass"
+diff = "--- original\n+++ M005\n@@ -81,5 +81,5 @@\n     \"\"\"\n     if isinstance(dimension, bool) or not isinstance(dimension, int):\n-        raise TypeError(f'dimension must be an int, not {type(dimension).__name__}')\n+        pass\n     if dimension < 1:\n         raise ValueError(f'dimension must be at least 1, got {dimension}')\n"
+killed = true
+detail = "3 failed"
+
+[[mutant]]
+id = "M006"
+line = 91
+end_line = 91
+operator = "compare"
+original = "dimension < 1"
+mutated = "dimension <= 1"
+diff = "--- original\n+++ M006\n@@ -82,5 +82,5 @@\n     if isinstance(dimension, bool) or not isinstance(dimension, int):\n         raise TypeError(f'dimension must be an int, not {type(dimension).__name__}')\n-    if dimension < 1:\n+    if dimension <= 1:\n         raise ValueError(f'dimension must be at least 1, got {dimension}')\n     if popsize is None:\n"
+killed = true
+detail = "12 failed"
+
+[[mutant]]
+id = "M007"
+line = 91
+end_line = 91
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M007\n@@ -82,5 +82,5 @@\n     if isinstance(dimension, bool) or not isinstance(dimension, int):\n         raise TypeError(f'dimension must be an int, not {type(dimension).__name__}')\n-    if dimension < 1:\n+    if dimension < 2:\n         raise ValueError(f'dimension must be at least 1, got {dimension}')\n     if popsize is None:\n"
+killed = true
+detail = "12 failed"
+
+[[mutant]]
+id = "M008"
+line = 92
+end_line = 92
+operator = "raise"
+original = "raise ValueError(f'dimension must be at least 1, got {dimension}')"
+mutated = "pass"
+diff = "--- original\n+++ M008\n@@ -83,5 +83,5 @@\n         raise TypeError(f'dimension must be an int, not {type(dimension).__name__}')\n     if dimension < 1:\n-        raise ValueError(f'dimension must be at least 1, got {dimension}')\n+        pass\n     if popsize is None:\n         popsize = 4 + int(3 * log(dimension))\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M009"
+line = 93
+end_line = 93
+operator = "compare"
+original = "popsize is None"
+mutated = "popsize is not None"
+diff = "--- original\n+++ M009\n@@ -84,5 +84,5 @@\n     if dimension < 1:\n         raise ValueError(f'dimension must be at least 1, got {dimension}')\n-    if popsize is None:\n+    if popsize is not None:\n         popsize = 4 + int(3 * log(dimension))\n     elif isinstance(popsize, bool) or not isinstance(popsize, int):\n"
+killed = true
+detail = "19 failed"
+
+[[mutant]]
+id = "M010"
+line = 94
+end_line = 94
+operator = "operator"
+original = "4 + int(3 * log(dimension))"
+mutated = "4 - int(3 * log(dimension))"
+diff = "--- original\n+++ M010\n@@ -85,5 +85,5 @@\n         raise ValueError(f'dimension must be at least 1, got {dimension}')\n     if popsize is None:\n-        popsize = 4 + int(3 * log(dimension))\n+        popsize = 4 - int(3 * log(dimension))\n     elif isinstance(popsize, bool) or not isinstance(popsize, int):\n         raise TypeError(f'popsize must be an int or None, not {type(popsize).__name__}')\n"
+killed = true
+detail = "13 failed"
+
+[[mutant]]
+id = "M011"
+line = 94
+end_line = 94
+operator = "constant"
+original = "4"
+mutated = "5"
+diff = "--- original\n+++ M011\n@@ -85,5 +85,5 @@\n         raise ValueError(f'dimension must be at least 1, got {dimension}')\n     if popsize is None:\n-        popsize = 4 + int(3 * log(dimension))\n+        popsize = 5 + int(3 * log(dimension))\n     elif isinstance(popsize, bool) or not isinstance(popsize, int):\n         raise TypeError(f'popsize must be an int or None, not {type(popsize).__name__}')\n"
+killed = true
+detail = "9 failed"
+
+[[mutant]]
+id = "M012"
+line = 94
+end_line = 94
+operator = "operator"
+original = "3 * log(dimension)"
+mutated = "3 / log(dimension)"
+diff = "--- original\n+++ M012\n@@ -85,5 +85,5 @@\n         raise ValueError(f'dimension must be at least 1, got {dimension}')\n     if popsize is None:\n-        popsize = 4 + int(3 * log(dimension))\n+        popsize = 4 + int(3 / log(dimension))\n     elif isinstance(popsize, bool) or not isinstance(popsize, int):\n         raise TypeError(f'popsize must be an int or None, not {type(popsize).__name__}')\n"
+killed = true
+detail = "14 failed"
+
+[[mutant]]
+id = "M013"
+line = 94
+end_line = 94
+operator = "constant"
+original = "3"
+mutated = "4"
+diff = "--- original\n+++ M013\n@@ -85,5 +85,5 @@\n         raise ValueError(f'dimension must be at least 1, got {dimension}')\n     if popsize is None:\n-        popsize = 4 + int(3 * log(dimension))\n+        popsize = 4 + int(4 * log(dimension))\n     elif isinstance(popsize, bool) or not isinstance(popsize, int):\n         raise TypeError(f'popsize must be an int or None, not {type(popsize).__name__}')\n"
+killed = true
+detail = "9 failed"
+
+[[mutant]]
+id = "M014"
+line = 95
+end_line = 98
+operator = "condition"
+original = "if isinstance(popsize, bool) or not isinstance(popsize, int)"
+mutated = "if not (isinstance(popsize, bool) or not isinstance(popsize, int))"
+diff = "--- original\n+++ M014\n@@ -86,5 +86,5 @@\n     if popsize is None:\n         popsize = 4 + int(3 * log(dimension))\n-    elif isinstance(popsize, bool) or not isinstance(popsize, int):\n+    elif not (isinstance(popsize, bool) or not isinstance(popsize, int)):\n         raise TypeError(f'popsize must be an int or None, not {type(popsize).__name__}')\n     elif popsize < 2:\n"
+killed = true
+detail = "15 failed"
+
+[[mutant]]
+id = "M015"
+line = 95
+end_line = 95
+operator = "boolean"
+original = "isinstance(popsize, bool) or not isinstance(popsize, int)"
+mutated = "isinstance(popsize, bool) and (not isinstance(popsize, int))"
+diff = "--- original\n+++ M015\n@@ -86,5 +86,5 @@\n     if popsize is None:\n         popsize = 4 + int(3 * log(dimension))\n-    elif isinstance(popsize, bool) or not isinstance(popsize, int):\n+    elif isinstance(popsize, bool) and (not isinstance(popsize, int)):\n         raise TypeError(f'popsize must be an int or None, not {type(popsize).__name__}')\n     elif popsize < 2:\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M016"
+line = 95
+end_line = 95
+operator = "negation"
+original = "not isinstance(popsize, int)"
+mutated = "isinstance(popsize, int)"
+diff = "--- original\n+++ M016\n@@ -86,5 +86,5 @@\n     if popsize is None:\n         popsize = 4 + int(3 * log(dimension))\n-    elif isinstance(popsize, bool) or not isinstance(popsize, int):\n+    elif isinstance(popsize, bool) or isinstance(popsize, int):\n         raise TypeError(f'popsize must be an int or None, not {type(popsize).__name__}')\n     elif popsize < 2:\n"
+killed = true
+detail = "13 failed"
+
+[[mutant]]
+id = "M017"
+line = 96
+end_line = 96
+operator = "raise"
+original = "raise TypeError(f'popsize must be an int or None, not {type(popsize..."
+mutated = "pass"
+diff = "--- original\n+++ M017\n@@ -87,5 +87,5 @@\n         popsize = 4 + int(3 * log(dimension))\n     elif isinstance(popsize, bool) or not isinstance(popsize, int):\n-        raise TypeError(f'popsize must be an int or None, not {type(popsize).__name__}')\n+        pass\n     elif popsize < 2:\n         raise ValueError(f'popsize must be at least 2, got {popsize}')\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M018"
+line = 97
+end_line = 97
+operator = "compare"
+original = "popsize < 2"
+mutated = "popsize <= 2"
+diff = "--- original\n+++ M018\n@@ -88,5 +88,5 @@\n     elif isinstance(popsize, bool) or not isinstance(popsize, int):\n         raise TypeError(f'popsize must be an int or None, not {type(popsize).__name__}')\n-    elif popsize < 2:\n+    elif popsize <= 2:\n         raise ValueError(f'popsize must be at least 2, got {popsize}')\n     n = dimension\n"
+killed = true
+detail = "12 failed"
+
+[[mutant]]
+id = "M019"
+line = 97
+end_line = 97
+operator = "constant"
+original = "2"
+mutated = "3"
+diff = "--- original\n+++ M019\n@@ -88,5 +88,5 @@\n     elif isinstance(popsize, bool) or not isinstance(popsize, int):\n         raise TypeError(f'popsize must be an int or None, not {type(popsize).__name__}')\n-    elif popsize < 2:\n+    elif popsize < 3:\n         raise ValueError(f'popsize must be at least 2, got {popsize}')\n     n = dimension\n"
+killed = true
+detail = "12 failed"
+
+[[mutant]]
+id = "M020"
+line = 98
+end_line = 98
+operator = "raise"
+original = "raise ValueError(f'popsize must be at least 2, got {popsize}')"
+mutated = "pass"
+diff = "--- original\n+++ M020\n@@ -89,5 +89,5 @@\n         raise TypeError(f'popsize must be an int or None, not {type(popsize).__name__}')\n     elif popsize < 2:\n-        raise ValueError(f'popsize must be at least 2, got {popsize}')\n+        pass\n     n = dimension\n     mu = popsize // 2\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M021"
+line = 100
+end_line = 100
+operator = "constant"
+original = "2"
+mutated = "3"
+diff = "--- original\n+++ M021\n@@ -91,5 +91,5 @@\n         raise ValueError(f'popsize must be at least 2, got {popsize}')\n     n = dimension\n-    mu = popsize // 2\n+    mu = popsize // 3\n     raw = [log(popsize / 2 + 0.5) - log(k + 1) for k in range(mu)]\n     total = sum(raw)\n"
+killed = true
+detail = "12 failed"
+
+[[mutant]]
+id = "M022"
+line = 101
+end_line = 101
+operator = "operator"
+original = "log(popsize / 2 + 0.5) - log(k + 1)"
+mutated = "log(popsize / 2 + 0.5) + log(k + 1)"
+diff = "--- original\n+++ M022\n@@ -92,5 +92,5 @@\n     n = dimension\n     mu = popsize // 2\n-    raw = [log(popsize / 2 + 0.5) - log(k + 1) for k in range(mu)]\n+    raw = [log(popsize / 2 + 0.5) + log(k + 1) for k in range(mu)]\n     total = sum(raw)\n     weights = tuple((value / total for value in raw))\n"
+killed = true
+detail = "9 failed"
+
+[[mutant]]
+id = "M023"
+line = 101
+end_line = 101
+operator = "operator"
+original = "popsize / 2 + 0.5"
+mutated = "popsize / 2 - 0.5"
+diff = "--- original\n+++ M023\n@@ -92,5 +92,5 @@\n     n = dimension\n     mu = popsize // 2\n-    raw = [log(popsize / 2 + 0.5) - log(k + 1) for k in range(mu)]\n+    raw = [log(popsize / 2 - 0.5) - log(k + 1) for k in range(mu)]\n     total = sum(raw)\n     weights = tuple((value / total for value in raw))\n"
+killed = true
+detail = "11 failed"
+
+[[mutant]]
+id = "M024"
+line = 101
+end_line = 101
+operator = "operator"
+original = "popsize / 2"
+mutated = "popsize * 2"
+diff = "--- original\n+++ M024\n@@ -92,5 +92,5 @@\n     n = dimension\n     mu = popsize // 2\n-    raw = [log(popsize / 2 + 0.5) - log(k + 1) for k in range(mu)]\n+    raw = [log(popsize * 2 + 0.5) - log(k + 1) for k in range(mu)]\n     total = sum(raw)\n     weights = tuple((value / total for value in raw))\n"
+killed = true
+detail = "8 failed"
+
+[[mutant]]
+id = "M025"
+line = 101
+end_line = 101
+operator = "constant"
+original = "2"
+mutated = "3"
+diff = "--- original\n+++ M025\n@@ -92,5 +92,5 @@\n     n = dimension\n     mu = popsize // 2\n-    raw = [log(popsize / 2 + 0.5) - log(k + 1) for k in range(mu)]\n+    raw = [log(popsize / 3 + 0.5) - log(k + 1) for k in range(mu)]\n     total = sum(raw)\n     weights = tuple((value / total for value in raw))\n"
+killed = true
+detail = "9 failed"
+
+[[mutant]]
+id = "M026"
+line = 101
+end_line = 101
+operator = "constant"
+original = "0.5"
+mutated = "1.5"
+diff = "--- original\n+++ M026\n@@ -92,5 +92,5 @@\n     n = dimension\n     mu = popsize // 2\n-    raw = [log(popsize / 2 + 0.5) - log(k + 1) for k in range(mu)]\n+    raw = [log(popsize / 2 + 1.5) - log(k + 1) for k in range(mu)]\n     total = sum(raw)\n     weights = tuple((value / total for value in raw))\n"
+killed = true
+detail = "8 failed"
+
+[[mutant]]
+id = "M027"
+line = 101
+end_line = 101
+operator = "operator"
+original = "k + 1"
+mutated = "k - 1"
+diff = "--- original\n+++ M027\n@@ -92,5 +92,5 @@\n     n = dimension\n     mu = popsize // 2\n-    raw = [log(popsize / 2 + 0.5) - log(k + 1) for k in range(mu)]\n+    raw = [log(popsize / 2 + 0.5) - log(k - 1) for k in range(mu)]\n     total = sum(raw)\n     weights = tuple((value / total for value in raw))\n"
+killed = true
+detail = "14 failed"
+
+[[mutant]]
+id = "M028"
+line = 101
+end_line = 101
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M028\n@@ -92,5 +92,5 @@\n     n = dimension\n     mu = popsize // 2\n-    raw = [log(popsize / 2 + 0.5) - log(k + 1) for k in range(mu)]\n+    raw = [log(popsize / 2 + 0.5) - log(k + 2) for k in range(mu)]\n     total = sum(raw)\n     weights = tuple((value / total for value in raw))\n"
+killed = true
+detail = "11 failed"
+
+[[mutant]]
+id = "M029"
+line = 103
+end_line = 103
+operator = "operator"
+original = "value / total"
+mutated = "value * total"
+diff = "--- original\n+++ M029\n@@ -94,5 +94,5 @@\n     raw = [log(popsize / 2 + 0.5) - log(k + 1) for k in range(mu)]\n     total = sum(raw)\n-    weights = tuple((value / total for value in raw))\n+    weights = tuple((value * total for value in raw))\n     mueff = 1 / sum((weight ** 2 for weight in weights))\n     cc = (4 + mueff / n) / (n + 4 + 2 * mueff / n)\n"
+killed = true
+detail = "9 failed"
+
+[[mutant]]
+id = "M030"
+line = 104
+end_line = 104
+operator = "operator"
+original = "1 / sum((weight ** 2 for weight in weights))"
+mutated = "1 * sum((weight ** 2 for weight in weights))"
+diff = "--- original\n+++ M030\n@@ -95,5 +95,5 @@\n     total = sum(raw)\n     weights = tuple((value / total for value in raw))\n-    mueff = 1 / sum((weight ** 2 for weight in weights))\n+    mueff = 1 * sum((weight ** 2 for weight in weights))\n     cc = (4 + mueff / n) / (n + 4 + 2 * mueff / n)\n     cs = (mueff + 2) / (n + mueff + 5)\n"
+killed = true
+detail = "6 failed"
+
+[[mutant]]
+id = "M031"
+line = 104
+end_line = 104
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M031\n@@ -95,5 +95,5 @@\n     total = sum(raw)\n     weights = tuple((value / total for value in raw))\n-    mueff = 1 / sum((weight ** 2 for weight in weights))\n+    mueff = 2 / sum((weight ** 2 for weight in weights))\n     cc = (4 + mueff / n) / (n + 4 + 2 * mueff / n)\n     cs = (mueff + 2) / (n + mueff + 5)\n"
+killed = true
+detail = "7 failed"
+
+[[mutant]]
+id = "M032"
+line = 104
+end_line = 104
+operator = "constant"
+original = "2"
+mutated = "3"
+diff = "--- original\n+++ M032\n@@ -95,5 +95,5 @@\n     total = sum(raw)\n     weights = tuple((value / total for value in raw))\n-    mueff = 1 / sum((weight ** 2 for weight in weights))\n+    mueff = 1 / sum((weight ** 3 for weight in weights))\n     cc = (4 + mueff / n) / (n + 4 + 2 * mueff / n)\n     cs = (mueff + 2) / (n + mueff + 5)\n"
+killed = true
+detail = "6 failed"
+
+[[mutant]]
+id = "M033"
+line = 105
+end_line = 105
+operator = "operator"
+original = "(4 + mueff / n) / (n + 4 + 2 * mueff / n)"
+mutated = "(4 + mueff / n) * (n + 4 + 2 * mueff / n)"
+diff = "--- original\n+++ M033\n@@ -96,5 +96,5 @@\n     weights = tuple((value / total for value in raw))\n     mueff = 1 / sum((weight ** 2 for weight in weights))\n-    cc = (4 + mueff / n) / (n + 4 + 2 * mueff / n)\n+    cc = (4 + mueff / n) * (n + 4 + 2 * mueff / n)\n     cs = (mueff + 2) / (n + mueff + 5)\n     c1 = 2 / ((n + 1.3) ** 2 + mueff)\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M034"
+line = 105
+end_line = 105
+operator = "operator"
+original = "4 + mueff / n"
+mutated = "4 - mueff / n"
+diff = "--- original\n+++ M034\n@@ -96,5 +96,5 @@\n     weights = tuple((value / total for value in raw))\n     mueff = 1 / sum((weight ** 2 for weight in weights))\n-    cc = (4 + mueff / n) / (n + 4 + 2 * mueff / n)\n+    cc = (4 - mueff / n) / (n + 4 + 2 * mueff / n)\n     cs = (mueff + 2) / (n + mueff + 5)\n     c1 = 2 / ((n + 1.3) ** 2 + mueff)\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M035"
+line = 105
+end_line = 105
+operator = "constant"
+original = "4"
+mutated = "5"
+diff = "--- original\n+++ M035\n@@ -96,5 +96,5 @@\n     weights = tuple((value / total for value in raw))\n     mueff = 1 / sum((weight ** 2 for weight in weights))\n-    cc = (4 + mueff / n) / (n + 4 + 2 * mueff / n)\n+    cc = (5 + mueff / n) / (n + 4 + 2 * mueff / n)\n     cs = (mueff + 2) / (n + mueff + 5)\n     c1 = 2 / ((n + 1.3) ** 2 + mueff)\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M036"
+line = 105
+end_line = 105
+operator = "operator"
+original = "mueff / n"
+mutated = "mueff * n"
+diff = "--- original\n+++ M036\n@@ -96,5 +96,5 @@\n     weights = tuple((value / total for value in raw))\n     mueff = 1 / sum((weight ** 2 for weight in weights))\n-    cc = (4 + mueff / n) / (n + 4 + 2 * mueff / n)\n+    cc = (4 + mueff * n) / (n + 4 + 2 * mueff / n)\n     cs = (mueff + 2) / (n + mueff + 5)\n     c1 = 2 / ((n + 1.3) ** 2 + mueff)\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M037"
+line = 105
+end_line = 105
+operator = "operator"
+original = "n + 4 + 2 * mueff / n"
+mutated = "n + 4 - 2 * mueff / n"
+diff = "--- original\n+++ M037\n@@ -96,5 +96,5 @@\n     weights = tuple((value / total for value in raw))\n     mueff = 1 / sum((weight ** 2 for weight in weights))\n-    cc = (4 + mueff / n) / (n + 4 + 2 * mueff / n)\n+    cc = (4 + mueff / n) / (n + 4 - 2 * mueff / n)\n     cs = (mueff + 2) / (n + mueff + 5)\n     c1 = 2 / ((n + 1.3) ** 2 + mueff)\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M038"
+line = 105
+end_line = 105
+operator = "operator"
+original = "n + 4"
+mutated = "n - 4"
+diff = "--- original\n+++ M038\n@@ -96,5 +96,5 @@\n     weights = tuple((value / total for value in raw))\n     mueff = 1 / sum((weight ** 2 for weight in weights))\n-    cc = (4 + mueff / n) / (n + 4 + 2 * mueff / n)\n+    cc = (4 + mueff / n) / (n - 4 + 2 * mueff / n)\n     cs = (mueff + 2) / (n + mueff + 5)\n     c1 = 2 / ((n + 1.3) ** 2 + mueff)\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M039"
+line = 105
+end_line = 105
+operator = "constant"
+original = "4"
+mutated = "5"
+diff = "--- original\n+++ M039\n@@ -96,5 +96,5 @@\n     weights = tuple((value / total for value in raw))\n     mueff = 1 / sum((weight ** 2 for weight in weights))\n-    cc = (4 + mueff / n) / (n + 4 + 2 * mueff / n)\n+    cc = (4 + mueff / n) / (n + 5 + 2 * mueff / n)\n     cs = (mueff + 2) / (n + mueff + 5)\n     c1 = 2 / ((n + 1.3) ** 2 + mueff)\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M040"
+line = 105
+end_line = 105
+operator = "operator"
+original = "2 * mueff / n"
+mutated = "2 * mueff * n"
+diff = "--- original\n+++ M040\n@@ -96,5 +96,5 @@\n     weights = tuple((value / total for value in raw))\n     mueff = 1 / sum((weight ** 2 for weight in weights))\n-    cc = (4 + mueff / n) / (n + 4 + 2 * mueff / n)\n+    cc = (4 + mueff / n) / (n + 4 + 2 * mueff * n)\n     cs = (mueff + 2) / (n + mueff + 5)\n     c1 = 2 / ((n + 1.3) ** 2 + mueff)\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M041"
+line = 105
+end_line = 105
+operator = "operator"
+original = "2 * mueff"
+mutated = "2 / mueff"
+diff = "--- original\n+++ M041\n@@ -96,5 +96,5 @@\n     weights = tuple((value / total for value in raw))\n     mueff = 1 / sum((weight ** 2 for weight in weights))\n-    cc = (4 + mueff / n) / (n + 4 + 2 * mueff / n)\n+    cc = (4 + mueff / n) / (n + 4 + 2 / mueff / n)\n     cs = (mueff + 2) / (n + mueff + 5)\n     c1 = 2 / ((n + 1.3) ** 2 + mueff)\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M042"
+line = 105
+end_line = 105
+operator = "constant"
+original = "2"
+mutated = "3"
+diff = "--- original\n+++ M042\n@@ -96,5 +96,5 @@\n     weights = tuple((value / total for value in raw))\n     mueff = 1 / sum((weight ** 2 for weight in weights))\n-    cc = (4 + mueff / n) / (n + 4 + 2 * mueff / n)\n+    cc = (4 + mueff / n) / (n + 4 + 3 * mueff / n)\n     cs = (mueff + 2) / (n + mueff + 5)\n     c1 = 2 / ((n + 1.3) ** 2 + mueff)\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M043"
+line = 106
+end_line = 106
+operator = "operator"
+original = "(mueff + 2) / (n + mueff + 5)"
+mutated = "(mueff + 2) * (n + mueff + 5)"
+diff = "--- original\n+++ M043\n@@ -97,5 +97,5 @@\n     mueff = 1 / sum((weight ** 2 for weight in weights))\n     cc = (4 + mueff / n) / (n + 4 + 2 * mueff / n)\n-    cs = (mueff + 2) / (n + mueff + 5)\n+    cs = (mueff + 2) * (n + mueff + 5)\n     c1 = 2 / ((n + 1.3) ** 2 + mueff)\n     cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((n + 2) ** 2 + mueff))\n"
+killed = true
+detail = "3 failed"
+
+[[mutant]]
+id = "M044"
+line = 106
+end_line = 106
+operator = "operator"
+original = "mueff + 2"
+mutated = "mueff - 2"
+diff = "--- original\n+++ M044\n@@ -97,5 +97,5 @@\n     mueff = 1 / sum((weight ** 2 for weight in weights))\n     cc = (4 + mueff / n) / (n + 4 + 2 * mueff / n)\n-    cs = (mueff + 2) / (n + mueff + 5)\n+    cs = (mueff - 2) / (n + mueff + 5)\n     c1 = 2 / ((n + 1.3) ** 2 + mueff)\n     cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((n + 2) ** 2 + mueff))\n"
+killed = true
+detail = "3 failed"
+
+[[mutant]]
+id = "M045"
+line = 106
+end_line = 106
+operator = "constant"
+original = "2"
+mutated = "3"
+diff = "--- original\n+++ M045\n@@ -97,5 +97,5 @@\n     mueff = 1 / sum((weight ** 2 for weight in weights))\n     cc = (4 + mueff / n) / (n + 4 + 2 * mueff / n)\n-    cs = (mueff + 2) / (n + mueff + 5)\n+    cs = (mueff + 3) / (n + mueff + 5)\n     c1 = 2 / ((n + 1.3) ** 2 + mueff)\n     cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((n + 2) ** 2 + mueff))\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M046"
+line = 106
+end_line = 106
+operator = "operator"
+original = "n + mueff + 5"
+mutated = "n + mueff - 5"
+diff = "--- original\n+++ M046\n@@ -97,5 +97,5 @@\n     mueff = 1 / sum((weight ** 2 for weight in weights))\n     cc = (4 + mueff / n) / (n + 4 + 2 * mueff / n)\n-    cs = (mueff + 2) / (n + mueff + 5)\n+    cs = (mueff + 2) / (n + mueff - 5)\n     c1 = 2 / ((n + 1.3) ** 2 + mueff)\n     cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((n + 2) ** 2 + mueff))\n"
+killed = true
+detail = "3 failed"
+
+[[mutant]]
+id = "M047"
+line = 106
+end_line = 106
+operator = "operator"
+original = "n + mueff"
+mutated = "n - mueff"
+diff = "--- original\n+++ M047\n@@ -97,5 +97,5 @@\n     mueff = 1 / sum((weight ** 2 for weight in weights))\n     cc = (4 + mueff / n) / (n + 4 + 2 * mueff / n)\n-    cs = (mueff + 2) / (n + mueff + 5)\n+    cs = (mueff + 2) / (n - mueff + 5)\n     c1 = 2 / ((n + 1.3) ** 2 + mueff)\n     cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((n + 2) ** 2 + mueff))\n"
+killed = true
+detail = "3 failed"
+
+[[mutant]]
+id = "M048"
+line = 106
+end_line = 106
+operator = "constant"
+original = "5"
+mutated = "6"
+diff = "--- original\n+++ M048\n@@ -97,5 +97,5 @@\n     mueff = 1 / sum((weight ** 2 for weight in weights))\n     cc = (4 + mueff / n) / (n + 4 + 2 * mueff / n)\n-    cs = (mueff + 2) / (n + mueff + 5)\n+    cs = (mueff + 2) / (n + mueff + 6)\n     c1 = 2 / ((n + 1.3) ** 2 + mueff)\n     cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((n + 2) ** 2 + mueff))\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M049"
+line = 107
+end_line = 107
+operator = "operator"
+original = "2 / ((n + 1.3) ** 2 + mueff)"
+mutated = "2 * ((n + 1.3) ** 2 + mueff)"
+diff = "--- original\n+++ M049\n@@ -98,5 +98,5 @@\n     cc = (4 + mueff / n) / (n + 4 + 2 * mueff / n)\n     cs = (mueff + 2) / (n + mueff + 5)\n-    c1 = 2 / ((n + 1.3) ** 2 + mueff)\n+    c1 = 2 * ((n + 1.3) ** 2 + mueff)\n     cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((n + 2) ** 2 + mueff))\n     damps = 2 * mueff / popsize + 0.3 + cs\n"
+killed = true
+detail = "3 failed"
+
+[[mutant]]
+id = "M050"
+line = 107
+end_line = 107
+operator = "constant"
+original = "2"
+mutated = "3"
+diff = "--- original\n+++ M050\n@@ -98,5 +98,5 @@\n     cc = (4 + mueff / n) / (n + 4 + 2 * mueff / n)\n     cs = (mueff + 2) / (n + mueff + 5)\n-    c1 = 2 / ((n + 1.3) ** 2 + mueff)\n+    c1 = 3 / ((n + 1.3) ** 2 + mueff)\n     cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((n + 2) ** 2 + mueff))\n     damps = 2 * mueff / popsize + 0.3 + cs\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M051"
+line = 107
+end_line = 107
+operator = "operator"
+original = "(n + 1.3) ** 2 + mueff"
+mutated = "(n + 1.3) ** 2 - mueff"
+diff = "--- original\n+++ M051\n@@ -98,5 +98,5 @@\n     cc = (4 + mueff / n) / (n + 4 + 2 * mueff / n)\n     cs = (mueff + 2) / (n + mueff + 5)\n-    c1 = 2 / ((n + 1.3) ** 2 + mueff)\n+    c1 = 2 / ((n + 1.3) ** 2 - mueff)\n     cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((n + 2) ** 2 + mueff))\n     damps = 2 * mueff / popsize + 0.3 + cs\n"
+killed = true
+detail = "3 failed"
+
+[[mutant]]
+id = "M052"
+line = 107
+end_line = 107
+operator = "operator"
+original = "n + 1.3"
+mutated = "n - 1.3"
+diff = "--- original\n+++ M052\n@@ -98,5 +98,5 @@\n     cc = (4 + mueff / n) / (n + 4 + 2 * mueff / n)\n     cs = (mueff + 2) / (n + mueff + 5)\n-    c1 = 2 / ((n + 1.3) ** 2 + mueff)\n+    c1 = 2 / ((n - 1.3) ** 2 + mueff)\n     cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((n + 2) ** 2 + mueff))\n     damps = 2 * mueff / popsize + 0.3 + cs\n"
+killed = true
+detail = "3 failed"
+
+[[mutant]]
+id = "M053"
+line = 107
+end_line = 107
+operator = "constant"
+original = "1.3"
+mutated = "2.3"
+diff = "--- original\n+++ M053\n@@ -98,5 +98,5 @@\n     cc = (4 + mueff / n) / (n + 4 + 2 * mueff / n)\n     cs = (mueff + 2) / (n + mueff + 5)\n-    c1 = 2 / ((n + 1.3) ** 2 + mueff)\n+    c1 = 2 / ((n + 2.3) ** 2 + mueff)\n     cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((n + 2) ** 2 + mueff))\n     damps = 2 * mueff / popsize + 0.3 + cs\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M054"
+line = 107
+end_line = 107
+operator = "constant"
+original = "2"
+mutated = "3"
+diff = "--- original\n+++ M054\n@@ -98,5 +98,5 @@\n     cc = (4 + mueff / n) / (n + 4 + 2 * mueff / n)\n     cs = (mueff + 2) / (n + mueff + 5)\n-    c1 = 2 / ((n + 1.3) ** 2 + mueff)\n+    c1 = 2 / ((n + 1.3) ** 3 + mueff)\n     cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((n + 2) ** 2 + mueff))\n     damps = 2 * mueff / popsize + 0.3 + cs\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M055"
+line = 108
+end_line = 108
+operator = "operator"
+original = "1 - c1"
+mutated = "1 + c1"
+diff = "--- original\n+++ M055\n@@ -99,5 +99,5 @@\n     cs = (mueff + 2) / (n + mueff + 5)\n     c1 = 2 / ((n + 1.3) ** 2 + mueff)\n-    cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((n + 2) ** 2 + mueff))\n+    cmu = min(1 + c1, 2 * (mueff - 2 + 1 / mueff) / ((n + 2) ** 2 + mueff))\n     damps = 2 * mueff / popsize + 0.3 + cs\n     return StrategyParameters(dimension=n, popsize=popsize, mu=mu, weights=weights, mueff=mueff, cc=cc, cs=cs, c1=c1, cmu=cmu, damps=damps)\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M056"
+line = 108
+end_line = 108
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M056\n@@ -99,5 +99,5 @@\n     cs = (mueff + 2) / (n + mueff + 5)\n     c1 = 2 / ((n + 1.3) ** 2 + mueff)\n-    cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((n + 2) ** 2 + mueff))\n+    cmu = min(2 - c1, 2 * (mueff - 2 + 1 / mueff) / ((n + 2) ** 2 + mueff))\n     damps = 2 * mueff / popsize + 0.3 + cs\n     return StrategyParameters(dimension=n, popsize=popsize, mu=mu, weights=weights, mueff=mueff, cc=cc, cs=cs, c1=c1, cmu=cmu, damps=damps)\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M057"
+line = 108
+end_line = 108
+operator = "operator"
+original = "2 * (mueff - 2 + 1 / mueff) / ((n + 2) ** 2 + mueff)"
+mutated = "2 * (mueff - 2 + 1 / mueff) * ((n + 2) ** 2 + mueff)"
+diff = "--- original\n+++ M057\n@@ -99,5 +99,5 @@\n     cs = (mueff + 2) / (n + mueff + 5)\n     c1 = 2 / ((n + 1.3) ** 2 + mueff)\n-    cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((n + 2) ** 2 + mueff))\n+    cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) * ((n + 2) ** 2 + mueff))\n     damps = 2 * mueff / popsize + 0.3 + cs\n     return StrategyParameters(dimension=n, popsize=popsize, mu=mu, weights=weights, mueff=mueff, cc=cc, cs=cs, c1=c1, cmu=cmu, damps=damps)\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M058"
+line = 108
+end_line = 108
+operator = "operator"
+original = "2 * (mueff - 2 + 1 / mueff)"
+mutated = "2 / (mueff - 2 + 1 / mueff)"
+diff = "--- original\n+++ M058\n@@ -99,5 +99,5 @@\n     cs = (mueff + 2) / (n + mueff + 5)\n     c1 = 2 / ((n + 1.3) ** 2 + mueff)\n-    cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((n + 2) ** 2 + mueff))\n+    cmu = min(1 - c1, 2 / (mueff - 2 + 1 / mueff) / ((n + 2) ** 2 + mueff))\n     damps = 2 * mueff / popsize + 0.3 + cs\n     return StrategyParameters(dimension=n, popsize=popsize, mu=mu, weights=weights, mueff=mueff, cc=cc, cs=cs, c1=c1, cmu=cmu, damps=damps)\n"
+killed = true
+detail = "12 failed"
+
+[[mutant]]
+id = "M059"
+line = 108
+end_line = 108
+operator = "constant"
+original = "2"
+mutated = "3"
+diff = "--- original\n+++ M059\n@@ -99,5 +99,5 @@\n     cs = (mueff + 2) / (n + mueff + 5)\n     c1 = 2 / ((n + 1.3) ** 2 + mueff)\n-    cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((n + 2) ** 2 + mueff))\n+    cmu = min(1 - c1, 3 * (mueff - 2 + 1 / mueff) / ((n + 2) ** 2 + mueff))\n     damps = 2 * mueff / popsize + 0.3 + cs\n     return StrategyParameters(dimension=n, popsize=popsize, mu=mu, weights=weights, mueff=mueff, cc=cc, cs=cs, c1=c1, cmu=cmu, damps=damps)\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M060"
+line = 108
+end_line = 108
+operator = "operator"
+original = "mueff - 2 + 1 / mueff"
+mutated = "mueff - 2 - 1 / mueff"
+diff = "--- original\n+++ M060\n@@ -99,5 +99,5 @@\n     cs = (mueff + 2) / (n + mueff + 5)\n     c1 = 2 / ((n + 1.3) ** 2 + mueff)\n-    cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((n + 2) ** 2 + mueff))\n+    cmu = min(1 - c1, 2 * (mueff - 2 - 1 / mueff) / ((n + 2) ** 2 + mueff))\n     damps = 2 * mueff / popsize + 0.3 + cs\n     return StrategyParameters(dimension=n, popsize=popsize, mu=mu, weights=weights, mueff=mueff, cc=cc, cs=cs, c1=c1, cmu=cmu, damps=damps)\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M061"
+line = 108
+end_line = 108
+operator = "operator"
+original = "mueff - 2"
+mutated = "mueff + 2"
+diff = "--- original\n+++ M061\n@@ -99,5 +99,5 @@\n     cs = (mueff + 2) / (n + mueff + 5)\n     c1 = 2 / ((n + 1.3) ** 2 + mueff)\n-    cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((n + 2) ** 2 + mueff))\n+    cmu = min(1 - c1, 2 * (mueff + 2 + 1 / mueff) / ((n + 2) ** 2 + mueff))\n     damps = 2 * mueff / popsize + 0.3 + cs\n     return StrategyParameters(dimension=n, popsize=popsize, mu=mu, weights=weights, mueff=mueff, cc=cc, cs=cs, c1=c1, cmu=cmu, damps=damps)\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M062"
+line = 108
+end_line = 108
+operator = "constant"
+original = "2"
+mutated = "3"
+diff = "--- original\n+++ M062\n@@ -99,5 +99,5 @@\n     cs = (mueff + 2) / (n + mueff + 5)\n     c1 = 2 / ((n + 1.3) ** 2 + mueff)\n-    cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((n + 2) ** 2 + mueff))\n+    cmu = min(1 - c1, 2 * (mueff - 3 + 1 / mueff) / ((n + 2) ** 2 + mueff))\n     damps = 2 * mueff / popsize + 0.3 + cs\n     return StrategyParameters(dimension=n, popsize=popsize, mu=mu, weights=weights, mueff=mueff, cc=cc, cs=cs, c1=c1, cmu=cmu, damps=damps)\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M063"
+line = 108
+end_line = 108
+operator = "operator"
+original = "1 / mueff"
+mutated = "1 * mueff"
+diff = "--- original\n+++ M063\n@@ -99,5 +99,5 @@\n     cs = (mueff + 2) / (n + mueff + 5)\n     c1 = 2 / ((n + 1.3) ** 2 + mueff)\n-    cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((n + 2) ** 2 + mueff))\n+    cmu = min(1 - c1, 2 * (mueff - 2 + 1 * mueff) / ((n + 2) ** 2 + mueff))\n     damps = 2 * mueff / popsize + 0.3 + cs\n     return StrategyParameters(dimension=n, popsize=popsize, mu=mu, weights=weights, mueff=mueff, cc=cc, cs=cs, c1=c1, cmu=cmu, damps=damps)\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M064"
+line = 108
+end_line = 108
+operator = "constant"
+original = "1"
+mutated = "2"
+diff = "--- original\n+++ M064\n@@ -99,5 +99,5 @@\n     cs = (mueff + 2) / (n + mueff + 5)\n     c1 = 2 / ((n + 1.3) ** 2 + mueff)\n-    cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((n + 2) ** 2 + mueff))\n+    cmu = min(1 - c1, 2 * (mueff - 2 + 2 / mueff) / ((n + 2) ** 2 + mueff))\n     damps = 2 * mueff / popsize + 0.3 + cs\n     return StrategyParameters(dimension=n, popsize=popsize, mu=mu, weights=weights, mueff=mueff, cc=cc, cs=cs, c1=c1, cmu=cmu, damps=damps)\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M065"
+line = 108
+end_line = 108
+operator = "operator"
+original = "(n + 2) ** 2 + mueff"
+mutated = "(n + 2) ** 2 - mueff"
+diff = "--- original\n+++ M065\n@@ -99,5 +99,5 @@\n     cs = (mueff + 2) / (n + mueff + 5)\n     c1 = 2 / ((n + 1.3) ** 2 + mueff)\n-    cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((n + 2) ** 2 + mueff))\n+    cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((n + 2) ** 2 - mueff))\n     damps = 2 * mueff / popsize + 0.3 + cs\n     return StrategyParameters(dimension=n, popsize=popsize, mu=mu, weights=weights, mueff=mueff, cc=cc, cs=cs, c1=c1, cmu=cmu, damps=damps)\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M066"
+line = 108
+end_line = 108
+operator = "operator"
+original = "n + 2"
+mutated = "n - 2"
+diff = "--- original\n+++ M066\n@@ -99,5 +99,5 @@\n     cs = (mueff + 2) / (n + mueff + 5)\n     c1 = 2 / ((n + 1.3) ** 2 + mueff)\n-    cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((n + 2) ** 2 + mueff))\n+    cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((n - 2) ** 2 + mueff))\n     damps = 2 * mueff / popsize + 0.3 + cs\n     return StrategyParameters(dimension=n, popsize=popsize, mu=mu, weights=weights, mueff=mueff, cc=cc, cs=cs, c1=c1, cmu=cmu, damps=damps)\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M067"
+line = 108
+end_line = 108
+operator = "constant"
+original = "2"
+mutated = "3"
+diff = "--- original\n+++ M067\n@@ -99,5 +99,5 @@\n     cs = (mueff + 2) / (n + mueff + 5)\n     c1 = 2 / ((n + 1.3) ** 2 + mueff)\n-    cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((n + 2) ** 2 + mueff))\n+    cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((n + 3) ** 2 + mueff))\n     damps = 2 * mueff / popsize + 0.3 + cs\n     return StrategyParameters(dimension=n, popsize=popsize, mu=mu, weights=weights, mueff=mueff, cc=cc, cs=cs, c1=c1, cmu=cmu, damps=damps)\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M068"
+line = 108
+end_line = 108
+operator = "constant"
+original = "2"
+mutated = "3"
+diff = "--- original\n+++ M068\n@@ -99,5 +99,5 @@\n     cs = (mueff + 2) / (n + mueff + 5)\n     c1 = 2 / ((n + 1.3) ** 2 + mueff)\n-    cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((n + 2) ** 2 + mueff))\n+    cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((n + 2) ** 3 + mueff))\n     damps = 2 * mueff / popsize + 0.3 + cs\n     return StrategyParameters(dimension=n, popsize=popsize, mu=mu, weights=weights, mueff=mueff, cc=cc, cs=cs, c1=c1, cmu=cmu, damps=damps)\n"
+killed = true
+detail = "2 failed"
+
+[[mutant]]
+id = "M069"
+line = 109
+end_line = 109
+operator = "operator"
+original = "2 * mueff / popsize + 0.3 + cs"
+mutated = "2 * mueff / popsize + 0.3 - cs"
+diff = "--- original\n+++ M069\n@@ -100,4 +100,4 @@\n     c1 = 2 / ((n + 1.3) ** 2 + mueff)\n     cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((n + 2) ** 2 + mueff))\n-    damps = 2 * mueff / popsize + 0.3 + cs\n+    damps = 2 * mueff / popsize + 0.3 - cs\n     return StrategyParameters(dimension=n, popsize=popsize, mu=mu, weights=weights, mueff=mueff, cc=cc, cs=cs, c1=c1, cmu=cmu, damps=damps)\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M070"
+line = 109
+end_line = 109
+operator = "operator"
+original = "2 * mueff / popsize + 0.3"
+mutated = "2 * mueff / popsize - 0.3"
+diff = "--- original\n+++ M070\n@@ -100,4 +100,4 @@\n     c1 = 2 / ((n + 1.3) ** 2 + mueff)\n     cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((n + 2) ** 2 + mueff))\n-    damps = 2 * mueff / popsize + 0.3 + cs\n+    damps = 2 * mueff / popsize - 0.3 + cs\n     return StrategyParameters(dimension=n, popsize=popsize, mu=mu, weights=weights, mueff=mueff, cc=cc, cs=cs, c1=c1, cmu=cmu, damps=damps)\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M071"
+line = 109
+end_line = 109
+operator = "operator"
+original = "2 * mueff / popsize"
+mutated = "2 * mueff * popsize"
+diff = "--- original\n+++ M071\n@@ -100,4 +100,4 @@\n     c1 = 2 / ((n + 1.3) ** 2 + mueff)\n     cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((n + 2) ** 2 + mueff))\n-    damps = 2 * mueff / popsize + 0.3 + cs\n+    damps = 2 * mueff * popsize + 0.3 + cs\n     return StrategyParameters(dimension=n, popsize=popsize, mu=mu, weights=weights, mueff=mueff, cc=cc, cs=cs, c1=c1, cmu=cmu, damps=damps)\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M072"
+line = 109
+end_line = 109
+operator = "operator"
+original = "2 * mueff"
+mutated = "2 / mueff"
+diff = "--- original\n+++ M072\n@@ -100,4 +100,4 @@\n     c1 = 2 / ((n + 1.3) ** 2 + mueff)\n     cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((n + 2) ** 2 + mueff))\n-    damps = 2 * mueff / popsize + 0.3 + cs\n+    damps = 2 / mueff / popsize + 0.3 + cs\n     return StrategyParameters(dimension=n, popsize=popsize, mu=mu, weights=weights, mueff=mueff, cc=cc, cs=cs, c1=c1, cmu=cmu, damps=damps)\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M073"
+line = 109
+end_line = 109
+operator = "constant"
+original = "2"
+mutated = "3"
+diff = "--- original\n+++ M073\n@@ -100,4 +100,4 @@\n     c1 = 2 / ((n + 1.3) ** 2 + mueff)\n     cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((n + 2) ** 2 + mueff))\n-    damps = 2 * mueff / popsize + 0.3 + cs\n+    damps = 3 * mueff / popsize + 0.3 + cs\n     return StrategyParameters(dimension=n, popsize=popsize, mu=mu, weights=weights, mueff=mueff, cc=cc, cs=cs, c1=c1, cmu=cmu, damps=damps)\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M074"
+line = 109
+end_line = 109
+operator = "constant"
+original = "0.3"
+mutated = "1.3"
+diff = "--- original\n+++ M074\n@@ -100,4 +100,4 @@\n     c1 = 2 / ((n + 1.3) ** 2 + mueff)\n     cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((n + 2) ** 2 + mueff))\n-    damps = 2 * mueff / popsize + 0.3 + cs\n+    damps = 2 * mueff / popsize + 1.3 + cs\n     return StrategyParameters(dimension=n, popsize=popsize, mu=mu, weights=weights, mueff=mueff, cc=cc, cs=cs, c1=c1, cmu=cmu, damps=damps)\n"
+killed = true
+detail = "1 failed"
+
+[[mutant]]
+id = "M075"
+line = 110
+end_line = 121
+operator = "return"
+original = "return StrategyParameters(dimension=n, popsize=popsize, mu=mu, weig..."
+mutated = "return None"
+diff = "--- original\n+++ M075\n@@ -101,3 +101,3 @@\n     cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((n + 2) ** 2 + mueff))\n     damps = 2 * mueff / popsize + 0.3 + cs\n-    return StrategyParameters(dimension=n, popsize=popsize, mu=mu, weights=weights, mueff=mueff, cc=cc, cs=cs, c1=c1, cmu=cmu, damps=damps)\n+    return None\n"
+killed = true
+detail = "14 failed"

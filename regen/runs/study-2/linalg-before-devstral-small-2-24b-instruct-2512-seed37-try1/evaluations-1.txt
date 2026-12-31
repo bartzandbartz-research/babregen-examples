@@ -1,0 +1,101 @@
+....FF.F.                                                                [100%]
+=================================== FAILURES ===================================
+________ test_known_matrices_have_their_eigenvalues_in_increasing_order ________
+
+    def test_known_matrices_have_their_eigenvalues_in_increasing_order():
+        eigenvalues, basis = eigh([[2, 1], [1, 2]])
+        assert isclose(eigenvalues[0], 1.0, rel_tol=1e-12)
+        assert isclose(eigenvalues[1], 3.0, rel_tol=1e-12)
+>       assert isclose(abs(basis[0][0]), 0.5**0.5, rel_tol=1e-12)
+E       assert False
+E        +  where False = isclose(0.9999999999999998, (0.5 ** 0.5), rel_tol=1e-12)
+E        +    where 0.9999999999999998 = abs(0.9999999999999998)
+
+tests/test_regen_eval_linalg.py:83: AssertionError
+____________ test_the_basis_is_orthonormal_and_rebuilds_the_matrix _____________
+
+    def test_the_basis_is_orthonormal_and_rebuilds_the_matrix():
+        for n in range(1, 8):
+            for seed in range(3):
+                matrix = symmetric(n, seed)
+                eigenvalues, basis = eigh(matrix)
+                assert len(eigenvalues) == n and len(basis) == n
+                assert all(len(row) == n for row in basis)
+                assert eigenvalues == sorted(eigenvalues)
+                for k in range(n):
+                    for m in range(n):
+                        product = sum(basis[i][k] * basis[i][m] for i in range(n))
+                        assert isclose(product, 1.0 if k == m else 0.0, abs_tol=1e-10)
+                again = rebuilt(eigenvalues, basis)
+                for i in range(n):
+                    for j in range(n):
+>                       assert isclose(again[i][j], matrix[i][j], abs_tol=1e-9)
+E                       assert False
+E                        +  where False = isclose(1.9396807170684387, 2.8414709848078967, abs_tol=1e-09)
+
+tests/test_regen_eval_linalg.py:111: AssertionError
+_______ test_eigh_uses_the_mean_of_the_two_triangles_and_changes_nothing _______
+
+    def test_eigh_uses_the_mean_of_the_two_triangles_and_changes_nothing():
+        matrix = [[2.0, 3.0], [-1.0, 2.0]]
+        eigenvalues, _basis = eigh(matrix)
+        assert isclose(eigenvalues[0], 1.0, rel_tol=1e-12)
+        assert isclose(eigenvalues[1], 3.0, rel_tol=1e-12)
+        assert matrix == [[2.0, 3.0], [-1.0, 2.0]]
+        as_tuples = ((2.0, 1.0), (1.0, 2.0))
+>       eigenvalues, basis = eigh(as_tuples)
+                             ^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_linalg.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+matrix = ((2.0, 1.0), (1.0, 2.0))
+
+    def eigh(matrix: Matrix) -> tuple[list[float], list[list[float]]]:
+        """Return the eigenvalues and an orthonormal basis of eigenvectors of a symmetric matrix.
+    
+        The eigenvalues come in increasing order. Column ``k`` of the basis is the eigenvector
+        of eigenvalue ``k``: with ``basis[i][k]`` as its coordinate ``i``, the matrix equals
+        ``basis * diag(eigenvalues) * basis^T``, and ``basis^T * basis`` is the identity. Of
+        ``matrix[i][j]`` and ``matrix[j][i]`` the mean is used. The argument is not changed.
+    
+        Args:
+            matrix: A square matrix as a sequence of rows.
+    
+        Returns:
+            tuple: The list of the eigenvalues and the basis as a list of rows.
+    
+        Raises:
+            ValueError: If the matrix is empty or not square.
+    
+        Examples:
+            ```{python}
+            from cmaregen.linalg import eigh
+    
+            eigenvalues, basis = eigh([[2, 1], [1, 2]])
+            print([round(value, 6) for value in eigenvalues])
+            ```
+        """
+        if not matrix:
+            raise ValueError("Matrix must have at least one row.")
+        n = len(matrix)
+        for row in matrix:
+            if len(row) != n:
+                raise ValueError("Matrix must be square.")
+        # Make a copy to avoid modifying the input
+>       mat = [row.copy() for row in matrix]
+               ^^^^^^^^
+E       AttributeError: 'tuple' object has no attribute 'copy'
+
+src/cmaregen/linalg.py:151: AttributeError
+3 failed, 6 passed in <time>
+babregen: failing evaluations
+FAILED tests/test_regen_eval_linalg.py::test_known_matrices_have_their_eigenvalues_in_increasing_order
+    tests/test_regen_eval_linalg.py:83: assert False
+     +  where False = isclose(0.9999999999999998, (0.5 ** 0.5), rel_tol=1e-12)
+     +    where 0.9999999999999998 = abs(0.9999999999999998)
+FAILED tests/test_regen_eval_linalg.py::test_the_basis_is_orthonormal_and_rebuilds_the_matrix
+    tests/test_regen_eval_linalg.py:111: assert False
+     +  where False = isclose(1.9396807170684387, 2.8414709848078967, abs_tol=1e-09)
+FAILED tests/test_regen_eval_linalg.py::test_eigh_uses_the_mean_of_the_two_triangles_and_changes_nothing
+    src/cmaregen/linalg.py:151: AttributeError: 'tuple' object has no attribute 'copy'

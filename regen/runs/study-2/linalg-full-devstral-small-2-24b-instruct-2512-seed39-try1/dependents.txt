@@ -1,0 +1,17 @@
+PASS import cmaregen
+PASS import cmaregen.update
+PASS import cmaregen.strategy
+PASS docstring example plus #1
+PASS docstring example minus #1
+PASS docstring example eye #1
+PASS docstring example dot #1
+FAIL docstring example eigh #1
+    Traceback (most recent call last):
+      File "<string>", line 3, in <module>
+        eigenvalues, basis = eigh([[2, 1], [1, 2]])
+                             ~~~~^^^^^^^^^^^^^^^^^^
+      File "<worktree>/src/cmaregen/linalg.py", line 179, in eigh
+        phi = math.pi / 4.0
+              ^^^^
+    NameError: name 'math' is not defined. Did you mean: 'mat'? Or did you forget to import 'math'?
+

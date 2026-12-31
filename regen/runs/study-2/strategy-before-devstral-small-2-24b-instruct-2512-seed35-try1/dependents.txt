@@ -1,0 +1,32 @@
+PASS import cmaregen
+FAIL docstring example Result #1
+    Traceback (most recent call last):
+      File "<string>", line 4, in <module>
+        result = fmin(sphere, [1.0, 1.0], 0.5, seed=1, ftarget=1e-6)
+      File "<worktree>/src/cmaregen/strategy.py", line 138, in fmin
+        points = ask(state, parameters, rng)
+      File "<worktree>/src/cmaregen/strategy.py", line 76, in ask
+        point = [state.mean[i] + state.sigma * basis[i][j] * scaled_draws[j]
+                                                        ^
+    NameError: name 'j' is not defined
+
+FAIL docstring example ask #1
+    Traceback (most recent call last):
+      File "<string>", line 7, in <module>
+        points = ask(initial_state([0, 0], 1), strategy_parameters(2), random.Random(1))
+      File "<worktree>/src/cmaregen/strategy.py", line 76, in ask
+        point = [state.mean[i] + state.sigma * basis[i][j] * scaled_draws[j]
+                                                        ^
+    NameError: name 'j' is not defined
+
+FAIL docstring example fmin #1
+    Traceback (most recent call last):
+      File "<string>", line 4, in <module>
+        result = fmin(rosenbrock, [0.0, 0.0], 0.5, seed=1)
+      File "<worktree>/src/cmaregen/strategy.py", line 138, in fmin
+        points = ask(state, parameters, rng)
+      File "<worktree>/src/cmaregen/strategy.py", line 76, in ask
+        point = [state.mean[i] + state.sigma * basis[i][j] * scaled_draws[j]
+                                                        ^
+    NameError: name 'j' is not defined
+

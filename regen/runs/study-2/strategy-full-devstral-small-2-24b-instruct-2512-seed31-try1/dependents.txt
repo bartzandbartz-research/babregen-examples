@@ -1,0 +1,20 @@
+PASS import cmaregen
+FAIL docstring example Result #1
+    Traceback (most recent call last):
+      File "<string>", line 4, in <module>
+        result = fmin(sphere, [1.0, 1.0], 0.5, seed=1, ftarget=1e-6)
+      File "<worktree>/src/cmaregen/strategy.py", line 137, in fmin
+        popsize_default = 4 + int(3 * (n ** 0.5).bit_length())
+                                      ^^^^^^^^^^^^^^^^^^^^^
+    AttributeError: 'float' object has no attribute 'bit_length'
+
+PASS docstring example ask #1
+FAIL docstring example fmin #1
+    Traceback (most recent call last):
+      File "<string>", line 4, in <module>
+        result = fmin(rosenbrock, [0.0, 0.0], 0.5, seed=1)
+      File "<worktree>/src/cmaregen/strategy.py", line 137, in fmin
+        popsize_default = 4 + int(3 * (n ** 0.5).bit_length())
+                                      ^^^^^^^^^^^^^^^^^^^^^
+    AttributeError: 'float' object has no attribute 'bit_length'
+

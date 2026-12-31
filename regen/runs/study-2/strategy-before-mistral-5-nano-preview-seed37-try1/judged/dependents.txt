@@ -1,0 +1,4 @@
+PASS import cmaregen
+PASS docstring example Result #1
+PASS docstring example ask #1
+PASS docstring example fmin #1

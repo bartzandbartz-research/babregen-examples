@@ -1,0 +1,148 @@
+....FFFFFFFF.                                                            [100%]
+=================================== FAILURES ===================================
+__________ test_the_first_step_from_the_identity_follows_the_formulas __________
+
+    def test_the_first_step_from_the_identity_follows_the_formulas():
+        p, state = first_step()
+        w0, w1 = p.weights
+        y = (w0, w1)
+        csn = (p.cs * (2 - p.cs) * p.mueff) ** 0.5 / 0.5
+        ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / 0.5
+        square = sum((csn * value) ** 2 for value in y)
+        assert square / 2 / (1 - (1 - p.cs) ** 2) < 2 + 4 / 3
+        for i in range(2):
+>           assert close(state.path_sigma[i], csn * y[i])
+E           assert False
+E            +  where False = close(0.0, (1.9492143377109632 * 0.8041628599327295))
+
+tests/test_regen_eval_update.py:203: AssertionError
+________ test_a_very_long_step_stalls_the_path_of_the_covariance_matrix ________
+
+    def test_a_very_long_step_stalls_the_path_of_the_covariance_matrix():
+        p, state = first_step(far=100.0)
+        w0, w1 = p.weights
+>       assert state.path_c == (0.0, 0.0)
+E       assert (180.84175391...4024813499961) == (0.0, 0.0)
+E         
+E         At index 0 diff: 180.84175391972647 != 0.0
+E         Use -v to get more diff
+
+tests/test_regen_eval_update.py:224: AssertionError
+_______________ test_several_steps_reach_the_reference_state[2] ________________
+
+dimension = 2
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_several_steps_reach_the_reference_state(dimension):
+        state, reference = run(dimension)
+        assert state.evaluations == reference["evaluations"]
+>       assert close(state.sigma, reference["sigma"])
+E       assert False
+E        +  where False = close(0.3, 0.2742243786821375)
+E        +    where 0.3 = State(mean=(0.18571645577998117, -0.8374035500796101), sigma=0.3, covariance=((61.763508827237345, 6.022452157144752),...042565, 57.508395393075546)), path_sigma=(0.0, 0.0), path_c=(-0.6421229035571362, -0.1294852983439709), evaluations=36).sigma
+
+tests/test_regen_eval_update.py:243: AssertionError
+_______________ test_several_steps_reach_the_reference_state[3] ________________
+
+dimension = 3
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_several_steps_reach_the_reference_state(dimension):
+        state, reference = run(dimension)
+        assert state.evaluations == reference["evaluations"]
+>       assert close(state.sigma, reference["sigma"])
+E       assert False
+E        +  where False = close(0.3, 0.1962437823642613)
+E        +    where 0.3 = State(mean=(0.31796952145868934, 0.18886271306841254, -0.033201471171351596), sigma=0.3, covariance=((57.9290732475094...45)), path_sigma=(0.0, 0.0, 0.0), path_c=(0.18094412466078427, 0.4884400207645515, 0.5555279408709874), evaluations=42).sigma
+
+tests/test_regen_eval_update.py:243: AssertionError
+_______________ test_several_steps_reach_the_reference_state[5] ________________
+
+dimension = 5
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_several_steps_reach_the_reference_state(dimension):
+        state, reference = run(dimension)
+        assert state.evaluations == reference["evaluations"]
+>       assert close(state.sigma, reference["sigma"])
+E       assert False
+E        +  where False = close(0.3, 0.38079050383685314)
+E        +    where 0.3 = State(mean=(0.764255372029059, -0.26612230631784706, -1.1655157853571876, 0.5165568588974754, 2.1904802918524884), sig...32069908562909943, -0.3308728779330731, -0.1781925315205019, 0.06219337549218168, 0.27196798349805207), evaluations=32).sigma
+
+tests/test_regen_eval_update.py:243: AssertionError
+_____ test_the_covariance_matrix_stays_symmetric_and_positive_definite[2] ______
+
+dimension = 2
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_the_covariance_matrix_stays_symmetric_and_positive_definite(dimension):
+        state, _reference = run(dimension)
+        c = [list(row) for row in state.covariance]
+        for i in range(dimension):
+            for j in range(dimension):
+>               assert isclose(c[i][j], c[j][i], rel_tol=1e-12, abs_tol=1e-15)
+E               assert False
+E                +  where False = isclose(6.022452157144752, 6.1319253384042565, rel_tol=1e-12, abs_tol=1e-15)
+
+tests/test_regen_eval_update.py:260: AssertionError
+_____ test_the_covariance_matrix_stays_symmetric_and_positive_definite[3] ______
+
+dimension = 3
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_the_covariance_matrix_stays_symmetric_and_positive_definite(dimension):
+        state, _reference = run(dimension)
+        c = [list(row) for row in state.covariance]
+        for i in range(dimension):
+            for j in range(dimension):
+>               assert isclose(c[i][j], c[j][i], rel_tol=1e-12, abs_tol=1e-15)
+E               assert False
+E                +  where False = isclose(4.680358585877153, 4.516731293158076, rel_tol=1e-12, abs_tol=1e-15)
+
+tests/test_regen_eval_update.py:260: AssertionError
+_____ test_the_covariance_matrix_stays_symmetric_and_positive_definite[5] ______
+
+dimension = 5
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_the_covariance_matrix_stays_symmetric_and_positive_definite(dimension):
+        state, _reference = run(dimension)
+        c = [list(row) for row in state.covariance]
+        for i in range(dimension):
+            for j in range(dimension):
+>               assert isclose(c[i][j], c[j][i], rel_tol=1e-12, abs_tol=1e-15)
+E               assert False
+E                +  where False = isclose(0.41279537171922454, 0.41320856798358374, rel_tol=1e-12, abs_tol=1e-15)
+
+tests/test_regen_eval_update.py:260: AssertionError
+8 failed, 5 passed in <time>
+babregen: failing evaluations
+FAILED tests/test_regen_eval_update.py::test_the_first_step_from_the_identity_follows_the_formulas
+    tests/test_regen_eval_update.py:203: assert False
+     +  where False = close(0.0, (1.9492143377109632 * 0.8041628599327295))
+FAILED tests/test_regen_eval_update.py::test_a_very_long_step_stalls_the_path_of_the_covariance_matrix
+    tests/test_regen_eval_update.py:224: assert (180.84175391...4024813499961) == (0.0, 0.0)
+      
+      At index 0 diff: 180.84175391972647 != 0.0
+      Use -v to get more diff
+FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[2]
+    tests/test_regen_eval_update.py:243: assert False
+     +  where False = close(0.3, 0.2742243786821375)
+     +    where 0.3 = State(mean=(0.18571645577998117, -0.8374035500796101), sigma=0.3, covariance=((61.763508827237345, 6.022452157144752),...042565, 57.508395393075546)), path_sigma=(0.0, 0.0), path_c=(-0.6421229035571362, -0.1294852983439709
+FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[3]
+    tests/test_regen_eval_update.py:243: assert False
+     +  where False = close(0.3, 0.1962437823642613)
+     +    where 0.3 = State(mean=(0.31796952145868934, 0.18886271306841254, -0.033201471171351596), sigma=0.3, covariance=((57.9290732475094...45)), path_sigma=(0.0, 0.0, 0.0), path_c=(0.18094412466078427, 0.4884400207645515, 0.5555279408709874
+FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[5]
+    tests/test_regen_eval_update.py:243: assert False
+     +  where False = close(0.3, 0.38079050383685314)
+     +    where 0.3 = State(mean=(0.764255372029059, -0.26612230631784706, -1.1655157853571876, 0.5165568588974754, 2.1904802918524884), sig...32069908562909943, -0.3308728779330731, -0.1781925315205019, 0.06219337549218168, 0.27196798349805207
+FAILED tests/test_regen_eval_update.py::test_the_covariance_matrix_stays_symmetric_and_positive_definite[2]
+    tests/test_regen_eval_update.py:260: assert False
+     +  where False = isclose(6.022452157144752, 6.1319253384042565, rel_tol=1e-12, abs_tol=1e-15)
+FAILED tests/test_regen_eval_update.py::test_the_covariance_matrix_stays_symmetric_and_positive_definite[3]
+    tests/test_regen_eval_update.py:260: assert False
+     +  where False = isclose(4.680358585877153, 4.516731293158076, rel_tol=1e-12, abs_tol=1e-15)
+FAILED tests/test_regen_eval_update.py::test_the_covariance_matrix_stays_symmetric_and_positive_definite[5]
+    tests/test_regen_eval_update.py:260: assert False
+     +  where False = isclose(0.41279537171922454, 0.41320856798358374, rel_tol=1e-12, abs_tol=1e-15)

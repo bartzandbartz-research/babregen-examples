@@ -1,0 +1,94 @@
+session 1 generate: 9756 in, 29523 out (27716 of them reasoning), 733.8 s, stop
+unit = "strategy"
+protocol = "regeneration"
+protocol_record = "study-2-protocol"
+babregen_version = "4.0.0"
+host = "p040025"
+started = "2026-12-31T11:43:57Z"
+status = "completed"
+accepted = true
+rule = "accept/2"
+finished = "2026-12-31T11:56:16Z"
+
+[base]
+commit = "e6f9b8a1e14c56f6cc2cae213ee5f8b33bff92b8"
+
+[tool]
+python = "3.14.2"
+pytest = "9.2.0"
+packages_sha256 = "5a08810f1cbe5c23a9639f95885a2fe90968f26f5a14b3be2782cd701da3ad9f"
+scoring_timeout_s = 120.0
+requires = []
+requires_sha256 = []
+
+[generator]
+model = "mistralai/mistral-5-nano-preview"
+model_variant = "mistralai/mistral-5-nano-preview@bf16"
+model_sha256 = "af53fbca17c21ea4315ad24df4fd279fa24dbe194d386ac0b675353a3e29b8a6"
+context_length = 131072
+endpoint = "http://127.0.0.1:1234/v1/chat/completions"
+harness = "babregen 4.0.0 local (standard-library HTTP, no tools)"
+reasoning = "as the server applies it"
+max_tokens = 65536
+session_timeout_s = 3600.0
+temperature = 0.7
+top_p = 0.8
+top_k = 20
+seed = 31
+attempts = 3
+failure_chars = 12000
+
+[control]
+evaluations_passed = 16
+evaluations_failed = 0
+evaluations_errors = 0
+evaluations_skipped = 0
+dependents_passed = 4
+dependents_failed = 0
+
+[inputs]
+bundle = "full"
+bundle_sha256 = "dd6c8664b950337c7d2fec8ca95ead5acfaef945f73a0bed647ce7e0257882b4"
+module_sha256 = "8795eca7527f46a4f723a3ff6772e3660c3435c803f4ef735996cc123b9c5c5e"
+allowed = []
+allowed_sha256 = []
+nodes = ["unit:cmaregen.strategy", "pace:fast", "allowed:strategy", "imports:cmaregen.strategy", "conventions", "open-choices", "intent:cmaregen.strategy#STR-1", "intent:cmaregen.strategy#STR-2", "intent:cmaregen.strategy#STR-3", "intent:cmaregen.strategy#STR-4", "intent:cmaregen.strategy#STR-5", "intent:cmaregen.strategy#STR-6", "decision:argument-errors", "decision:floats-with-tolerance", "decision:follows-purecma", "contract:cmaregen.strategy", "dependency:cmaregen.linalg", "dependency:cmaregen.parameters", "dependency:cmaregen.update", "evaluation:tests/test_regen_eval_strategy.py", "consumers:cmaregen.strategy", "bundle:cmaregen.strategy", "module:src/cmaregen/strategy.py"]
+nodes_sha256 = ["8420075476474f1d0b38fbb8f151935df466c49ae484fc8e8cc5c2c3d611606d", "35ad165833613e06bc9d8d6e76765849a49358b1ef3e71dc98d0ce0f4f641f61", "b24887f563d57a617b782e7e7e06fbf284f388c4a2e3ef00f4f107728c03055d", "a94dc9778e139a49cf359407a013906b17e759fbf03221d951d8dce4760f0f07", "0aa44ed5bf96cead7a0eac2e5c45eb137b5052c57d9121974193b8f6d93c1937", "053e3bce4e973cbbcc3a1adf257e34a37a28920c5c7cf948867221e74b4985e6", "2aad8a585dc80cc9c258a312c522a2b15182dc535c0bf6e18f4ea8c15dcfe927", "902eece2d98519ed661e3580b045205051aec28b4a2143379e7d4de4afda9c25", "db99f1b19b8e0460675b0f309ad34f95b996ed1d485508b25d0e58dd02f52d5f", "5f9552cf28dbbfe4b4eb87155aaa335d7eac06904b7a309f2887a5e139026abe", "3bae3e6a655e1c546559c8caf96b45cbdb2da677d8a5a9aa5ace93c800d70b57", "263532398838795a79d3250d7893578f61cb4409d35e2fbaa5c0e022d2494a32", "9c0c746ef4389ead0e80c3d01d92d5bc06815f397a2177966a54def8880f16a3", "eafd7205a6eb903cf8c1b30a2a2d7b14f9e9d4cb7d5950e83d057131dc1165eb", "4234c4e5d1072ab11e67aa073f1c989e3244fd559df69f80e10b3c26935555a8", "f4ed29c0df9eb7c7942a65421bd1391dac7507767ef56e21ea142326dbd7f6da", "1d958477b785fd508fba2179c7d3f74e9eed3d1c2236967fe362a394182d1780", "f5d03f553356ed19bde741ca388a7130d89cd0ba4f40c70d634f1ed6ea4911c7", "38a1634968a8eb97b244e93066bfc349e0003552a57b4ce1dfc2cd3c2342bac9", "7bd79dc5aa7e633ddfbfca74fa1b11f96684dfd45f37ac2a03bea872b3880d72", "00c4237ec09b8d9e7a3a7b07523174032f78b01ad2c6b18ab3341dd3f0155720", "dd6c8664b950337c7d2fec8ca95ead5acfaef945f73a0bed647ce7e0257882b4", "8795eca7527f46a4f723a3ff6772e3660c3435c803f4ef735996cc123b9c5c5e"]
+
+[final]
+attempt = 1
+sha256 = "6332d6dfc87188a9cca9950aa2f383a4480e8c315d573293da9ba7cbc1701a27"
+unit_tests_passed = 1
+unit_tests_failed = 0
+unit_tests_errors = 0
+unit_tests_skipped = 0
+dependents_passed = 4
+dependents_failed = 0
+
+[egress]
+lsof_period_s = 0.25
+lsof_samples = 2375
+remotes = ["127.0.0.1:1234", "127.0.0.1:65383"]
+
+[[session]]
+n = 1
+kind = "generate"
+seed = 31
+prompt_sha256 = "82ca2f47904c0c9d43faacc8d08b9f0a9f187ed8dd8024efddfa2088fcfef987"
+prompt_tokens = 9756
+completion_tokens = 29523
+reasoning_tokens = 27716
+finish_reason = "stop"
+seconds = 733.8
+
+[[attempt]]
+n = 1
+session = 1
+wrote_module = true
+sha256 = "6332d6dfc87188a9cca9950aa2f383a4480e8c315d573293da9ba7cbc1701a27"
+evaluations_passed = 16
+evaluations_failed = 0
+evaluations_errors = 0
+evaluations_skipped = 0
+
+run directory: /Users/bartz/regen-cma-8/regen/runs/study-2/strategy-full-mistral-5-nano-preview-seed31-try1

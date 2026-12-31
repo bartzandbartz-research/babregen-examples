@@ -1,0 +1,861 @@
+....FFFFFFFF.                                                            [100%]
+=================================== FAILURES ===================================
+_____________ test_fmin_finds_the_minimum_of_the_test_functions[1] _____________
+
+seed = 1
+
+    @pytest.mark.parametrize("seed", [1, 2, 3])
+    def test_fmin_finds_the_minimum_of_the_test_functions(seed):
+        for objective, start, optimum in (
+            (sphere, [1.0] * 5, 0.0),
+            (elli, [1.0] * 5, 0.0),
+            (rosenbrock, [0.0, 0.0], 1.0),
+        ):
+>           result = fmin(objective, start, 0.5, seed=seed)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_strategy.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+objective = <function sphere at 0x<addr>>, start = [1.0, 1.0, 1.0, 1.0, 1.0]
+sigma = 0.5, seed = 1, popsize = None, ftarget = None, maxfevals = 27952
+
+    def fmin(objective: Callable[[list[float]], float], start: Sequence[float], sigma: float, *, seed: int=1, popsize: int | None=None, ftarget: float | None=None, maxfevals: int | None=None) -> Result:
+        """Minimise `objective` with the CMA-ES, from `start` with the step size `sigma`.
+    
+        Each step samples ``popsize`` points with `ask` from ``random.Random(seed)``, calls
+        `objective` once for each point in their order, and updates the state with
+        `cmaregen.update.tell`. After a step the loop ends with the first reason of this list
+        that holds:
+    
+        - ``"ftarget"``: `ftarget` is given and the best value of the step is at most it;
+        - ``"maxfevals"``: at least `maxfevals` points were evaluated;
+        - ``"condition"``: the largest eigenvalue of the covariance matrix is more than 1e14
+          times the smallest;
+        - ``"tolfun"``: the worst and the best value of the step differ by less than 1e-12;
+        - ``"tolx"``: ``sigma * sqrt(largest eigenvalue)`` is smaller than 1e-11.
+    
+        Args:
+            objective: The function to minimise; it gets a point as a list of floats.
+            start: The first mean, a sequence of at least one number.
+            sigma: The first step size, a positive number.
+            seed: The seed of the random numbers. Equal arguments give an equal result.
+            popsize: Number of points for each step, or ``None`` for the default of
+                `cmaregen.parameters.strategy_parameters`.
+            ftarget: A value of the objective that is good enough, or ``None``.
+            maxfevals: The budget of evaluations, or ``None`` for
+                ``int(100 * popsize + 150 * (N + 3)**2 * popsize**0.5)``.
+    
+        Returns:
+            Result: The best point of all steps, its value, the counts and the reason.
+    
+        Raises:
+            TypeError: As `cmaregen.parameters.strategy_parameters` for `popsize`.
+            ValueError: If `start` is empty, `sigma` is not positive or `popsize` is smaller
+                than 2.
+    
+        Examples:
+            ```{python}
+            from cmaregen.objectives import rosenbrock
+            from cmaregen.strategy import fmin
+    
+            result = fmin(rosenbrock, [0.0, 0.0], 0.5, seed=1)
+            print([round(value, 4) for value in result.x], result.stop)
+            ```
+        """
+        parameters = strategy_parameters(len(start), popsize)
+        state = initial_state(start, sigma)
+        rng = random.Random(seed)
+    
+        if maxfevals is None:
+            N = parameters.dimension
+            maxfevals = int(100 * parameters.popsize + 150 * (N + 3)**2 * parameters.popsize**0.5)
+    
+        best_f = float('inf')
+        best_x = tuple(start)
+        stop_reason = "condition"
+    
+        while True:
+            points = ask(state, parameters, rng)
+            fitnesses = [objective(point) for point in points]
+    
+            # Check stopping conditions
+            if ftarget is not None and min(fitnesses) <= ftarget:
+                stop_reason = "ftarget"
+                break
+            if state.evaluations >= maxfevals:
+                stop_reason = "maxfevals"
+                break
+            eigenvalues, _ = eigh(state.covariance)
+            if max(eigenvalues) > 1e14 * min(eigenvalues):
+                stop_reason = "condition"
+                break
+            if max(fitnesses) - min(fitnesses) < 1e-12:
+                stop_reason = "tolfun"
+                break
+            if sigma * max(eigenvalues) ** 0.5 < 1e-11:
+                stop_reason = "tolx"
+                break
+    
+            # Update state and track best
+            state = tell(state, points, fitnesses, parameters)
+            current_best_idx = min(range(len(fitnesses)), key=lambda i: fitnesses[i])
+            if fitnesses[current_best_idx] < best_f:
+                best_f = fitnesses[current_best_idx]
+                best_x = tuple(points[current_best_idx])
+    
+>       return Result(best_x, best_f, state.evaluations, state.iterations, stop_reason)
+                                                         ^^^^^^^^^^^^^^^^
+E       AttributeError: 'State' object has no attribute 'iterations'
+
+src/cmaregen/strategy.py:162: AttributeError
+_____________ test_fmin_finds_the_minimum_of_the_test_functions[2] _____________
+
+seed = 2
+
+    @pytest.mark.parametrize("seed", [1, 2, 3])
+    def test_fmin_finds_the_minimum_of_the_test_functions(seed):
+        for objective, start, optimum in (
+            (sphere, [1.0] * 5, 0.0),
+            (elli, [1.0] * 5, 0.0),
+            (rosenbrock, [0.0, 0.0], 1.0),
+        ):
+>           result = fmin(objective, start, 0.5, seed=seed)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_strategy.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+objective = <function sphere at 0x<addr>>, start = [1.0, 1.0, 1.0, 1.0, 1.0]
+sigma = 0.5, seed = 2, popsize = None, ftarget = None, maxfevals = 27952
+
+    def fmin(objective: Callable[[list[float]], float], start: Sequence[float], sigma: float, *, seed: int=1, popsize: int | None=None, ftarget: float | None=None, maxfevals: int | None=None) -> Result:
+        """Minimise `objective` with the CMA-ES, from `start` with the step size `sigma`.
+    
+        Each step samples ``popsize`` points with `ask` from ``random.Random(seed)``, calls
+        `objective` once for each point in their order, and updates the state with
+        `cmaregen.update.tell`. After a step the loop ends with the first reason of this list
+        that holds:
+    
+        - ``"ftarget"``: `ftarget` is given and the best value of the step is at most it;
+        - ``"maxfevals"``: at least `maxfevals` points were evaluated;
+        - ``"condition"``: the largest eigenvalue of the covariance matrix is more than 1e14
+          times the smallest;
+        - ``"tolfun"``: the worst and the best value of the step differ by less than 1e-12;
+        - ``"tolx"``: ``sigma * sqrt(largest eigenvalue)`` is smaller than 1e-11.
+    
+        Args:
+            objective: The function to minimise; it gets a point as a list of floats.
+            start: The first mean, a sequence of at least one number.
+            sigma: The first step size, a positive number.
+            seed: The seed of the random numbers. Equal arguments give an equal result.
+            popsize: Number of points for each step, or ``None`` for the default of
+                `cmaregen.parameters.strategy_parameters`.
+            ftarget: A value of the objective that is good enough, or ``None``.
+            maxfevals: The budget of evaluations, or ``None`` for
+                ``int(100 * popsize + 150 * (N + 3)**2 * popsize**0.5)``.
+    
+        Returns:
+            Result: The best point of all steps, its value, the counts and the reason.
+    
+        Raises:
+            TypeError: As `cmaregen.parameters.strategy_parameters` for `popsize`.
+            ValueError: If `start` is empty, `sigma` is not positive or `popsize` is smaller
+                than 2.
+    
+        Examples:
+            ```{python}
+            from cmaregen.objectives import rosenbrock
+            from cmaregen.strategy import fmin
+    
+            result = fmin(rosenbrock, [0.0, 0.0], 0.5, seed=1)
+            print([round(value, 4) for value in result.x], result.stop)
+            ```
+        """
+        parameters = strategy_parameters(len(start), popsize)
+        state = initial_state(start, sigma)
+        rng = random.Random(seed)
+    
+        if maxfevals is None:
+            N = parameters.dimension
+            maxfevals = int(100 * parameters.popsize + 150 * (N + 3)**2 * parameters.popsize**0.5)
+    
+        best_f = float('inf')
+        best_x = tuple(start)
+        stop_reason = "condition"
+    
+        while True:
+            points = ask(state, parameters, rng)
+            fitnesses = [objective(point) for point in points]
+    
+            # Check stopping conditions
+            if ftarget is not None and min(fitnesses) <= ftarget:
+                stop_reason = "ftarget"
+                break
+            if state.evaluations >= maxfevals:
+                stop_reason = "maxfevals"
+                break
+            eigenvalues, _ = eigh(state.covariance)
+            if max(eigenvalues) > 1e14 * min(eigenvalues):
+                stop_reason = "condition"
+                break
+            if max(fitnesses) - min(fitnesses) < 1e-12:
+                stop_reason = "tolfun"
+                break
+            if sigma * max(eigenvalues) ** 0.5 < 1e-11:
+                stop_reason = "tolx"
+                break
+    
+            # Update state and track best
+            state = tell(state, points, fitnesses, parameters)
+            current_best_idx = min(range(len(fitnesses)), key=lambda i: fitnesses[i])
+            if fitnesses[current_best_idx] < best_f:
+                best_f = fitnesses[current_best_idx]
+                best_x = tuple(points[current_best_idx])
+    
+>       return Result(best_x, best_f, state.evaluations, state.iterations, stop_reason)
+                                                         ^^^^^^^^^^^^^^^^
+E       AttributeError: 'State' object has no attribute 'iterations'
+
+src/cmaregen/strategy.py:162: AttributeError
+_____________ test_fmin_finds_the_minimum_of_the_test_functions[3] _____________
+
+seed = 3
+
+    @pytest.mark.parametrize("seed", [1, 2, 3])
+    def test_fmin_finds_the_minimum_of_the_test_functions(seed):
+        for objective, start, optimum in (
+            (sphere, [1.0] * 5, 0.0),
+            (elli, [1.0] * 5, 0.0),
+            (rosenbrock, [0.0, 0.0], 1.0),
+        ):
+>           result = fmin(objective, start, 0.5, seed=seed)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_strategy.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+objective = <function sphere at 0x<addr>>, start = [1.0, 1.0, 1.0, 1.0, 1.0]
+sigma = 0.5, seed = 3, popsize = None, ftarget = None, maxfevals = 27952
+
+    def fmin(objective: Callable[[list[float]], float], start: Sequence[float], sigma: float, *, seed: int=1, popsize: int | None=None, ftarget: float | None=None, maxfevals: int | None=None) -> Result:
+        """Minimise `objective` with the CMA-ES, from `start` with the step size `sigma`.
+    
+        Each step samples ``popsize`` points with `ask` from ``random.Random(seed)``, calls
+        `objective` once for each point in their order, and updates the state with
+        `cmaregen.update.tell`. After a step the loop ends with the first reason of this list
+        that holds:
+    
+        - ``"ftarget"``: `ftarget` is given and the best value of the step is at most it;
+        - ``"maxfevals"``: at least `maxfevals` points were evaluated;
+        - ``"condition"``: the largest eigenvalue of the covariance matrix is more than 1e14
+          times the smallest;
+        - ``"tolfun"``: the worst and the best value of the step differ by less than 1e-12;
+        - ``"tolx"``: ``sigma * sqrt(largest eigenvalue)`` is smaller than 1e-11.
+    
+        Args:
+            objective: The function to minimise; it gets a point as a list of floats.
+            start: The first mean, a sequence of at least one number.
+            sigma: The first step size, a positive number.
+            seed: The seed of the random numbers. Equal arguments give an equal result.
+            popsize: Number of points for each step, or ``None`` for the default of
+                `cmaregen.parameters.strategy_parameters`.
+            ftarget: A value of the objective that is good enough, or ``None``.
+            maxfevals: The budget of evaluations, or ``None`` for
+                ``int(100 * popsize + 150 * (N + 3)**2 * popsize**0.5)``.
+    
+        Returns:
+            Result: The best point of all steps, its value, the counts and the reason.
+    
+        Raises:
+            TypeError: As `cmaregen.parameters.strategy_parameters` for `popsize`.
+            ValueError: If `start` is empty, `sigma` is not positive or `popsize` is smaller
+                than 2.
+    
+        Examples:
+            ```{python}
+            from cmaregen.objectives import rosenbrock
+            from cmaregen.strategy import fmin
+    
+            result = fmin(rosenbrock, [0.0, 0.0], 0.5, seed=1)
+            print([round(value, 4) for value in result.x], result.stop)
+            ```
+        """
+        parameters = strategy_parameters(len(start), popsize)
+        state = initial_state(start, sigma)
+        rng = random.Random(seed)
+    
+        if maxfevals is None:
+            N = parameters.dimension
+            maxfevals = int(100 * parameters.popsize + 150 * (N + 3)**2 * parameters.popsize**0.5)
+    
+        best_f = float('inf')
+        best_x = tuple(start)
+        stop_reason = "condition"
+    
+        while True:
+            points = ask(state, parameters, rng)
+            fitnesses = [objective(point) for point in points]
+    
+            # Check stopping conditions
+            if ftarget is not None and min(fitnesses) <= ftarget:
+                stop_reason = "ftarget"
+                break
+            if state.evaluations >= maxfevals:
+                stop_reason = "maxfevals"
+                break
+            eigenvalues, _ = eigh(state.covariance)
+            if max(eigenvalues) > 1e14 * min(eigenvalues):
+                stop_reason = "condition"
+                break
+            if max(fitnesses) - min(fitnesses) < 1e-12:
+                stop_reason = "tolfun"
+                break
+            if sigma * max(eigenvalues) ** 0.5 < 1e-11:
+                stop_reason = "tolx"
+                break
+    
+            # Update state and track best
+            state = tell(state, points, fitnesses, parameters)
+            current_best_idx = min(range(len(fitnesses)), key=lambda i: fitnesses[i])
+            if fitnesses[current_best_idx] < best_f:
+                best_f = fitnesses[current_best_idx]
+                best_x = tuple(points[current_best_idx])
+    
+>       return Result(best_x, best_f, state.evaluations, state.iterations, stop_reason)
+                                                         ^^^^^^^^^^^^^^^^
+E       AttributeError: 'State' object has no attribute 'iterations'
+
+src/cmaregen/strategy.py:162: AttributeError
+__________ test_the_result_reports_the_best_point_of_all_evaluations ___________
+
+    def test_the_result_reports_the_best_point_of_all_evaluations():
+        seen = []
+    
+        def objective(x):
+            assert type(x) is list and len(x) == 3
+            seen.append((rosenbrock(x), tuple(x)))
+            return seen[-1][0]
+    
+>       result = fmin(objective, [0.0, 0.0, 0.0], 0.5, seed=4, maxfevals=400)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_strategy.py:109: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+objective = <function test_the_result_reports_the_best_point_of_all_evaluations.<locals>.objective at 0x<addr>>
+start = [0.0, 0.0, 0.0], sigma = 0.5, seed = 4, popsize = None, ftarget = None
+maxfevals = 400
+
+    def fmin(objective: Callable[[list[float]], float], start: Sequence[float], sigma: float, *, seed: int=1, popsize: int | None=None, ftarget: float | None=None, maxfevals: int | None=None) -> Result:
+        """Minimise `objective` with the CMA-ES, from `start` with the step size `sigma`.
+    
+        Each step samples ``popsize`` points with `ask` from ``random.Random(seed)``, calls
+        `objective` once for each point in their order, and updates the state with
+        `cmaregen.update.tell`. After a step the loop ends with the first reason of this list
+        that holds:
+    
+        - ``"ftarget"``: `ftarget` is given and the best value of the step is at most it;
+        - ``"maxfevals"``: at least `maxfevals` points were evaluated;
+        - ``"condition"``: the largest eigenvalue of the covariance matrix is more than 1e14
+          times the smallest;
+        - ``"tolfun"``: the worst and the best value of the step differ by less than 1e-12;
+        - ``"tolx"``: ``sigma * sqrt(largest eigenvalue)`` is smaller than 1e-11.
+    
+        Args:
+            objective: The function to minimise; it gets a point as a list of floats.
+            start: The first mean, a sequence of at least one number.
+            sigma: The first step size, a positive number.
+            seed: The seed of the random numbers. Equal arguments give an equal result.
+            popsize: Number of points for each step, or ``None`` for the default of
+                `cmaregen.parameters.strategy_parameters`.
+            ftarget: A value of the objective that is good enough, or ``None``.
+            maxfevals: The budget of evaluations, or ``None`` for
+                ``int(100 * popsize + 150 * (N + 3)**2 * popsize**0.5)``.
+    
+        Returns:
+            Result: The best point of all steps, its value, the counts and the reason.
+    
+        Raises:
+            TypeError: As `cmaregen.parameters.strategy_parameters` for `popsize`.
+            ValueError: If `start` is empty, `sigma` is not positive or `popsize` is smaller
+                than 2.
+    
+        Examples:
+            ```{python}
+            from cmaregen.objectives import rosenbrock
+            from cmaregen.strategy import fmin
+    
+            result = fmin(rosenbrock, [0.0, 0.0], 0.5, seed=1)
+            print([round(value, 4) for value in result.x], result.stop)
+            ```
+        """
+        parameters = strategy_parameters(len(start), popsize)
+        state = initial_state(start, sigma)
+        rng = random.Random(seed)
+    
+        if maxfevals is None:
+            N = parameters.dimension
+            maxfevals = int(100 * parameters.popsize + 150 * (N + 3)**2 * parameters.popsize**0.5)
+    
+        best_f = float('inf')
+        best_x = tuple(start)
+        stop_reason = "condition"
+    
+        while True:
+            points = ask(state, parameters, rng)
+            fitnesses = [objective(point) for point in points]
+    
+            # Check stopping conditions
+            if ftarget is not None and min(fitnesses) <= ftarget:
+                stop_reason = "ftarget"
+                break
+            if state.evaluations >= maxfevals:
+                stop_reason = "maxfevals"
+                break
+            eigenvalues, _ = eigh(state.covariance)
+            if max(eigenvalues) > 1e14 * min(eigenvalues):
+                stop_reason = "condition"
+                break
+            if max(fitnesses) - min(fitnesses) < 1e-12:
+                stop_reason = "tolfun"
+                break
+            if sigma * max(eigenvalues) ** 0.5 < 1e-11:
+                stop_reason = "tolx"
+                break
+    
+            # Update state and track best
+            state = tell(state, points, fitnesses, parameters)
+            current_best_idx = min(range(len(fitnesses)), key=lambda i: fitnesses[i])
+            if fitnesses[current_best_idx] < best_f:
+                best_f = fitnesses[current_best_idx]
+                best_x = tuple(points[current_best_idx])
+    
+>       return Result(best_x, best_f, state.evaluations, state.iterations, stop_reason)
+                                                         ^^^^^^^^^^^^^^^^
+E       AttributeError: 'State' object has no attribute 'iterations'
+
+src/cmaregen/strategy.py:162: AttributeError
+__________________ test_equal_arguments_give_an_equal_result ___________________
+
+    def test_equal_arguments_give_an_equal_result():
+>       first = fmin(rosenbrock, [0.0, 0.0], 0.5, seed=7, maxfevals=300)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_strategy.py:117: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+objective = <function rosenbrock at 0x<addr>>, start = [0.0, 0.0]
+sigma = 0.5, seed = 7, popsize = None, ftarget = None, maxfevals = 300
+
+    def fmin(objective: Callable[[list[float]], float], start: Sequence[float], sigma: float, *, seed: int=1, popsize: int | None=None, ftarget: float | None=None, maxfevals: int | None=None) -> Result:
+        """Minimise `objective` with the CMA-ES, from `start` with the step size `sigma`.
+    
+        Each step samples ``popsize`` points with `ask` from ``random.Random(seed)``, calls
+        `objective` once for each point in their order, and updates the state with
+        `cmaregen.update.tell`. After a step the loop ends with the first reason of this list
+        that holds:
+    
+        - ``"ftarget"``: `ftarget` is given and the best value of the step is at most it;
+        - ``"maxfevals"``: at least `maxfevals` points were evaluated;
+        - ``"condition"``: the largest eigenvalue of the covariance matrix is more than 1e14
+          times the smallest;
+        - ``"tolfun"``: the worst and the best value of the step differ by less than 1e-12;
+        - ``"tolx"``: ``sigma * sqrt(largest eigenvalue)`` is smaller than 1e-11.
+    
+        Args:
+            objective: The function to minimise; it gets a point as a list of floats.
+            start: The first mean, a sequence of at least one number.
+            sigma: The first step size, a positive number.
+            seed: The seed of the random numbers. Equal arguments give an equal result.
+            popsize: Number of points for each step, or ``None`` for the default of
+                `cmaregen.parameters.strategy_parameters`.
+            ftarget: A value of the objective that is good enough, or ``None``.
+            maxfevals: The budget of evaluations, or ``None`` for
+                ``int(100 * popsize + 150 * (N + 3)**2 * popsize**0.5)``.
+    
+        Returns:
+            Result: The best point of all steps, its value, the counts and the reason.
+    
+        Raises:
+            TypeError: As `cmaregen.parameters.strategy_parameters` for `popsize`.
+            ValueError: If `start` is empty, `sigma` is not positive or `popsize` is smaller
+                than 2.
+    
+        Examples:
+            ```{python}
+            from cmaregen.objectives import rosenbrock
+            from cmaregen.strategy import fmin
+    
+            result = fmin(rosenbrock, [0.0, 0.0], 0.5, seed=1)
+            print([round(value, 4) for value in result.x], result.stop)
+            ```
+        """
+        parameters = strategy_parameters(len(start), popsize)
+        state = initial_state(start, sigma)
+        rng = random.Random(seed)
+    
+        if maxfevals is None:
+            N = parameters.dimension
+            maxfevals = int(100 * parameters.popsize + 150 * (N + 3)**2 * parameters.popsize**0.5)
+    
+        best_f = float('inf')
+        best_x = tuple(start)
+        stop_reason = "condition"
+    
+        while True:
+            points = ask(state, parameters, rng)
+            fitnesses = [objective(point) for point in points]
+    
+            # Check stopping conditions
+            if ftarget is not None and min(fitnesses) <= ftarget:
+                stop_reason = "ftarget"
+                break
+            if state.evaluations >= maxfevals:
+                stop_reason = "maxfevals"
+                break
+            eigenvalues, _ = eigh(state.covariance)
+            if max(eigenvalues) > 1e14 * min(eigenvalues):
+                stop_reason = "condition"
+                break
+            if max(fitnesses) - min(fitnesses) < 1e-12:
+                stop_reason = "tolfun"
+                break
+            if sigma * max(eigenvalues) ** 0.5 < 1e-11:
+                stop_reason = "tolx"
+                break
+    
+            # Update state and track best
+            state = tell(state, points, fitnesses, parameters)
+            current_best_idx = min(range(len(fitnesses)), key=lambda i: fitnesses[i])
+            if fitnesses[current_best_idx] < best_f:
+                best_f = fitnesses[current_best_idx]
+                best_x = tuple(points[current_best_idx])
+    
+>       return Result(best_x, best_f, state.evaluations, state.iterations, stop_reason)
+                                                         ^^^^^^^^^^^^^^^^
+E       AttributeError: 'State' object has no attribute 'iterations'
+
+src/cmaregen/strategy.py:162: AttributeError
+___________________ test_a_target_value_ends_the_loop_early ____________________
+
+    def test_a_target_value_ends_the_loop_early():
+>       full = fmin(sphere, [1.0, 1.0, 1.0], 0.5, seed=1)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_strategy.py:123: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+objective = <function sphere at 0x<addr>>, start = [1.0, 1.0, 1.0]
+sigma = 0.5, seed = 1, popsize = None, ftarget = None, maxfevals = 14987
+
+    def fmin(objective: Callable[[list[float]], float], start: Sequence[float], sigma: float, *, seed: int=1, popsize: int | None=None, ftarget: float | None=None, maxfevals: int | None=None) -> Result:
+        """Minimise `objective` with the CMA-ES, from `start` with the step size `sigma`.
+    
+        Each step samples ``popsize`` points with `ask` from ``random.Random(seed)``, calls
+        `objective` once for each point in their order, and updates the state with
+        `cmaregen.update.tell`. After a step the loop ends with the first reason of this list
+        that holds:
+    
+        - ``"ftarget"``: `ftarget` is given and the best value of the step is at most it;
+        - ``"maxfevals"``: at least `maxfevals` points were evaluated;
+        - ``"condition"``: the largest eigenvalue of the covariance matrix is more than 1e14
+          times the smallest;
+        - ``"tolfun"``: the worst and the best value of the step differ by less than 1e-12;
+        - ``"tolx"``: ``sigma * sqrt(largest eigenvalue)`` is smaller than 1e-11.
+    
+        Args:
+            objective: The function to minimise; it gets a point as a list of floats.
+            start: The first mean, a sequence of at least one number.
+            sigma: The first step size, a positive number.
+            seed: The seed of the random numbers. Equal arguments give an equal result.
+            popsize: Number of points for each step, or ``None`` for the default of
+                `cmaregen.parameters.strategy_parameters`.
+            ftarget: A value of the objective that is good enough, or ``None``.
+            maxfevals: The budget of evaluations, or ``None`` for
+                ``int(100 * popsize + 150 * (N + 3)**2 * popsize**0.5)``.
+    
+        Returns:
+            Result: The best point of all steps, its value, the counts and the reason.
+    
+        Raises:
+            TypeError: As `cmaregen.parameters.strategy_parameters` for `popsize`.
+            ValueError: If `start` is empty, `sigma` is not positive or `popsize` is smaller
+                than 2.
+    
+        Examples:
+            ```{python}
+            from cmaregen.objectives import rosenbrock
+            from cmaregen.strategy import fmin
+    
+            result = fmin(rosenbrock, [0.0, 0.0], 0.5, seed=1)
+            print([round(value, 4) for value in result.x], result.stop)
+            ```
+        """
+        parameters = strategy_parameters(len(start), popsize)
+        state = initial_state(start, sigma)
+        rng = random.Random(seed)
+    
+        if maxfevals is None:
+            N = parameters.dimension
+            maxfevals = int(100 * parameters.popsize + 150 * (N + 3)**2 * parameters.popsize**0.5)
+    
+        best_f = float('inf')
+        best_x = tuple(start)
+        stop_reason = "condition"
+    
+        while True:
+            points = ask(state, parameters, rng)
+            fitnesses = [objective(point) for point in points]
+    
+            # Check stopping conditions
+            if ftarget is not None and min(fitnesses) <= ftarget:
+                stop_reason = "ftarget"
+                break
+            if state.evaluations >= maxfevals:
+                stop_reason = "maxfevals"
+                break
+            eigenvalues, _ = eigh(state.covariance)
+            if max(eigenvalues) > 1e14 * min(eigenvalues):
+                stop_reason = "condition"
+                break
+            if max(fitnesses) - min(fitnesses) < 1e-12:
+                stop_reason = "tolfun"
+                break
+            if sigma * max(eigenvalues) ** 0.5 < 1e-11:
+                stop_reason = "tolx"
+                break
+    
+            # Update state and track best
+            state = tell(state, points, fitnesses, parameters)
+            current_best_idx = min(range(len(fitnesses)), key=lambda i: fitnesses[i])
+            if fitnesses[current_best_idx] < best_f:
+                best_f = fitnesses[current_best_idx]
+                best_x = tuple(points[current_best_idx])
+    
+>       return Result(best_x, best_f, state.evaluations, state.iterations, stop_reason)
+                                                         ^^^^^^^^^^^^^^^^
+E       AttributeError: 'State' object has no attribute 'iterations'
+
+src/cmaregen/strategy.py:162: AttributeError
+________ test_the_budget_of_evaluations_ends_the_loop_after_a_full_step ________
+
+    def test_the_budget_of_evaluations_ends_the_loop_after_a_full_step():
+>       result = fmin(rosenbrock, [0.0, 0.0], 0.5, seed=1, maxfevals=50)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_strategy.py:131: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+objective = <function rosenbrock at 0x<addr>>, start = [0.0, 0.0]
+sigma = 0.5, seed = 1, popsize = None, ftarget = None, maxfevals = 50
+
+    def fmin(objective: Callable[[list[float]], float], start: Sequence[float], sigma: float, *, seed: int=1, popsize: int | None=None, ftarget: float | None=None, maxfevals: int | None=None) -> Result:
+        """Minimise `objective` with the CMA-ES, from `start` with the step size `sigma`.
+    
+        Each step samples ``popsize`` points with `ask` from ``random.Random(seed)``, calls
+        `objective` once for each point in their order, and updates the state with
+        `cmaregen.update.tell`. After a step the loop ends with the first reason of this list
+        that holds:
+    
+        - ``"ftarget"``: `ftarget` is given and the best value of the step is at most it;
+        - ``"maxfevals"``: at least `maxfevals` points were evaluated;
+        - ``"condition"``: the largest eigenvalue of the covariance matrix is more than 1e14
+          times the smallest;
+        - ``"tolfun"``: the worst and the best value of the step differ by less than 1e-12;
+        - ``"tolx"``: ``sigma * sqrt(largest eigenvalue)`` is smaller than 1e-11.
+    
+        Args:
+            objective: The function to minimise; it gets a point as a list of floats.
+            start: The first mean, a sequence of at least one number.
+            sigma: The first step size, a positive number.
+            seed: The seed of the random numbers. Equal arguments give an equal result.
+            popsize: Number of points for each step, or ``None`` for the default of
+                `cmaregen.parameters.strategy_parameters`.
+            ftarget: A value of the objective that is good enough, or ``None``.
+            maxfevals: The budget of evaluations, or ``None`` for
+                ``int(100 * popsize + 150 * (N + 3)**2 * popsize**0.5)``.
+    
+        Returns:
+            Result: The best point of all steps, its value, the counts and the reason.
+    
+        Raises:
+            TypeError: As `cmaregen.parameters.strategy_parameters` for `popsize`.
+            ValueError: If `start` is empty, `sigma` is not positive or `popsize` is smaller
+                than 2.
+    
+        Examples:
+            ```{python}
+            from cmaregen.objectives import rosenbrock
+            from cmaregen.strategy import fmin
+    
+            result = fmin(rosenbrock, [0.0, 0.0], 0.5, seed=1)
+            print([round(value, 4) for value in result.x], result.stop)
+            ```
+        """
+        parameters = strategy_parameters(len(start), popsize)
+        state = initial_state(start, sigma)
+        rng = random.Random(seed)
+    
+        if maxfevals is None:
+            N = parameters.dimension
+            maxfevals = int(100 * parameters.popsize + 150 * (N + 3)**2 * parameters.popsize**0.5)
+    
+        best_f = float('inf')
+        best_x = tuple(start)
+        stop_reason = "condition"
+    
+        while True:
+            points = ask(state, parameters, rng)
+            fitnesses = [objective(point) for point in points]
+    
+            # Check stopping conditions
+            if ftarget is not None and min(fitnesses) <= ftarget:
+                stop_reason = "ftarget"
+                break
+            if state.evaluations >= maxfevals:
+                stop_reason = "maxfevals"
+                break
+            eigenvalues, _ = eigh(state.covariance)
+            if max(eigenvalues) > 1e14 * min(eigenvalues):
+                stop_reason = "condition"
+                break
+            if max(fitnesses) - min(fitnesses) < 1e-12:
+                stop_reason = "tolfun"
+                break
+            if sigma * max(eigenvalues) ** 0.5 < 1e-11:
+                stop_reason = "tolx"
+                break
+    
+            # Update state and track best
+            state = tell(state, points, fitnesses, parameters)
+            current_best_idx = min(range(len(fitnesses)), key=lambda i: fitnesses[i])
+            if fitnesses[current_best_idx] < best_f:
+                best_f = fitnesses[current_best_idx]
+                best_x = tuple(points[current_best_idx])
+    
+>       return Result(best_x, best_f, state.evaluations, state.iterations, stop_reason)
+                                                         ^^^^^^^^^^^^^^^^
+E       AttributeError: 'State' object has no attribute 'iterations'
+
+src/cmaregen/strategy.py:162: AttributeError
+______________ test_equal_values_or_a_tiny_step_size_end_the_loop ______________
+
+    def test_equal_values_or_a_tiny_step_size_end_the_loop():
+>       flat = fmin(lambda x: 7.0, [1.0, 1.0], 0.5, seed=1)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_strategy.py:140: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+objective = <function test_equal_values_or_a_tiny_step_size_end_the_loop.<locals>.<lambda> at 0x<addr>>
+start = [1.0, 1.0], sigma = 0.5, seed = 1, popsize = None, ftarget = None
+maxfevals = 9785
+
+    def fmin(objective: Callable[[list[float]], float], start: Sequence[float], sigma: float, *, seed: int=1, popsize: int | None=None, ftarget: float | None=None, maxfevals: int | None=None) -> Result:
+        """Minimise `objective` with the CMA-ES, from `start` with the step size `sigma`.
+    
+        Each step samples ``popsize`` points with `ask` from ``random.Random(seed)``, calls
+        `objective` once for each point in their order, and updates the state with
+        `cmaregen.update.tell`. After a step the loop ends with the first reason of this list
+        that holds:
+    
+        - ``"ftarget"``: `ftarget` is given and the best value of the step is at most it;
+        - ``"maxfevals"``: at least `maxfevals` points were evaluated;
+        - ``"condition"``: the largest eigenvalue of the covariance matrix is more than 1e14
+          times the smallest;
+        - ``"tolfun"``: the worst and the best value of the step differ by less than 1e-12;
+        - ``"tolx"``: ``sigma * sqrt(largest eigenvalue)`` is smaller than 1e-11.
+    
+        Args:
+            objective: The function to minimise; it gets a point as a list of floats.
+            start: The first mean, a sequence of at least one number.
+            sigma: The first step size, a positive number.
+            seed: The seed of the random numbers. Equal arguments give an equal result.
+            popsize: Number of points for each step, or ``None`` for the default of
+                `cmaregen.parameters.strategy_parameters`.
+            ftarget: A value of the objective that is good enough, or ``None``.
+            maxfevals: The budget of evaluations, or ``None`` for
+                ``int(100 * popsize + 150 * (N + 3)**2 * popsize**0.5)``.
+    
+        Returns:
+            Result: The best point of all steps, its value, the counts and the reason.
+    
+        Raises:
+            TypeError: As `cmaregen.parameters.strategy_parameters` for `popsize`.
+            ValueError: If `start` is empty, `sigma` is not positive or `popsize` is smaller
+                than 2.
+    
+        Examples:
+            ```{python}
+            from cmaregen.objectives import rosenbrock
+            from cmaregen.strategy import fmin
+    
+            result = fmin(rosenbrock, [0.0, 0.0], 0.5, seed=1)
+            print([round(value, 4) for value in result.x], result.stop)
+            ```
+        """
+        parameters = strategy_parameters(len(start), popsize)
+        state = initial_state(start, sigma)
+        rng = random.Random(seed)
+    
+        if maxfevals is None:
+            N = parameters.dimension
+            maxfevals = int(100 * parameters.popsize + 150 * (N + 3)**2 * parameters.popsize**0.5)
+    
+        best_f = float('inf')
+        best_x = tuple(start)
+        stop_reason = "condition"
+    
+        while True:
+            points = ask(state, parameters, rng)
+            fitnesses = [objective(point) for point in points]
+    
+            # Check stopping conditions
+            if ftarget is not None and min(fitnesses) <= ftarget:
+                stop_reason = "ftarget"
+                break
+            if state.evaluations >= maxfevals:
+                stop_reason = "maxfevals"
+                break
+            eigenvalues, _ = eigh(state.covariance)
+            if max(eigenvalues) > 1e14 * min(eigenvalues):
+                stop_reason = "condition"
+                break
+            if max(fitnesses) - min(fitnesses) < 1e-12:
+                stop_reason = "tolfun"
+                break
+            if sigma * max(eigenvalues) ** 0.5 < 1e-11:
+                stop_reason = "tolx"
+                break
+    
+            # Update state and track best
+            state = tell(state, points, fitnesses, parameters)
+            current_best_idx = min(range(len(fitnesses)), key=lambda i: fitnesses[i])
+            if fitnesses[current_best_idx] < best_f:
+                best_f = fitnesses[current_best_idx]
+                best_x = tuple(points[current_best_idx])
+    
+>       return Result(best_x, best_f, state.evaluations, state.iterations, stop_reason)
+                                                         ^^^^^^^^^^^^^^^^
+E       AttributeError: 'State' object has no attribute 'iterations'
+
+src/cmaregen/strategy.py:162: AttributeError
+8 failed, 5 passed in <time>
+babregen: failing evaluations
+FAILED tests/test_regen_eval_strategy.py::test_fmin_finds_the_minimum_of_the_test_functions[1]
+    src/cmaregen/strategy.py:162: AttributeError: 'State' object has no attribute 'iterations'
+FAILED tests/test_regen_eval_strategy.py::test_fmin_finds_the_minimum_of_the_test_functions[2]
+    src/cmaregen/strategy.py:162: AttributeError: 'State' object has no attribute 'iterations'
+FAILED tests/test_regen_eval_strategy.py::test_fmin_finds_the_minimum_of_the_test_functions[3]
+    src/cmaregen/strategy.py:162: AttributeError: 'State' object has no attribute 'iterations'
+FAILED tests/test_regen_eval_strategy.py::test_the_result_reports_the_best_point_of_all_evaluations
+    src/cmaregen/strategy.py:162: AttributeError: 'State' object has no attribute 'iterations'
+FAILED tests/test_regen_eval_strategy.py::test_equal_arguments_give_an_equal_result
+    src/cmaregen/strategy.py:162: AttributeError: 'State' object has no attribute 'iterations'
+FAILED tests/test_regen_eval_strategy.py::test_a_target_value_ends_the_loop_early
+    src/cmaregen/strategy.py:162: AttributeError: 'State' object has no attribute 'iterations'
+FAILED tests/test_regen_eval_strategy.py::test_the_budget_of_evaluations_ends_the_loop_after_a_full_step
+    src/cmaregen/strategy.py:162: AttributeError: 'State' object has no attribute 'iterations'
+FAILED tests/test_regen_eval_strategy.py::test_equal_values_or_a_tiny_step_size_end_the_loop
+    src/cmaregen/strategy.py:162: AttributeError: 'State' object has no attribute 'iterations'

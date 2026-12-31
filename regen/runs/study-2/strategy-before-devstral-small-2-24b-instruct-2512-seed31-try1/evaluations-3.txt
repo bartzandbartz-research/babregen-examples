@@ -1,0 +1,109 @@
+..FFFFF......                                                            [100%]
+=================================== FAILURES ===================================
+__________ test_a_point_is_the_mean_plus_sigma_times_the_scaled_draws __________
+
+    def test_a_point_is_the_mean_plus_sigma_times_the_scaled_draws():
+        parameters = strategy_parameters(2)
+        identity = ((1.0, 0.0), (0.0, 1.0))
+        for point in ask(state_with(identity), parameters, Fixed(1.0)):
+            assert isclose(point[0], 1.5, rel_tol=1e-12)
+            assert isclose(point[1], -1.5, rel_tol=1e-12)
+        stretched = ((9.0, 0.0), (0.0, 4.0))
+        for point in ask(state_with(stretched), parameters, Fixed(1.0)):
+>           assert isclose(abs(point[0] - 1.0), 0.5 * 3.0, rel_tol=1e-9)
+E           assert False
+E            +  where False = isclose(1.0, (0.5 * 3.0), rel_tol=1e-09)
+E            +    where 1.0 = abs((2.0 - 1.0))
+
+tests/test_regen_eval_strategy.py:67: AssertionError
+_______________ test_the_points_have_the_covariance_of_the_state _______________
+
+    def test_the_points_have_the_covariance_of_the_state():
+        covariance = ((4.0, 1.5), (1.5, 1.0))
+        state = state_with(covariance, mean=(10.0, -10.0), sigma=2.0)
+        parameters = strategy_parameters(2, popsize=4000)
+        cloud = ask(state, parameters, random.Random(5))
+        centre = [sum(point[i] for point in cloud) / len(cloud) for i in range(2)]
+        assert abs(centre[0] - 10.0) < 0.4 and abs(centre[1] + 10.0) < 0.2
+        for i in range(2):
+            for j in range(2):
+                moment = sum((p[i] - centre[i]) * (p[j] - centre[j]) for p in cloud) / len(
+                    cloud
+                )
+>               assert isclose(moment, 4.0 * covariance[i][j], rel_tol=0.15)
+E               assert False
+E                +  where False = isclose(1.5469783152634458, (4.0 * 4.0), rel_tol=0.15)
+
+tests/test_regen_eval_strategy.py:83: AssertionError
+_____________ test_fmin_finds_the_minimum_of_the_test_functions[1] _____________
+
+seed = 1
+
+    @pytest.mark.parametrize("seed", [1, 2, 3])
+    def test_fmin_finds_the_minimum_of_the_test_functions(seed):
+        for objective, start, optimum in (
+            (sphere, [1.0] * 5, 0.0),
+            (elli, [1.0] * 5, 0.0),
+            (rosenbrock, [0.0, 0.0], 1.0),
+        ):
+            result = fmin(objective, start, 0.5, seed=seed)
+            assert isinstance(result, Result)
+>           assert result.f < 1e-10
+E           AssertionError: assert 40.61228302316767 < 1e-10
+E            +  where 40.61228302316767 = Result(x=(-0.5075830535654334, 1.1265466856085156, 0.014867038656216698, -0.00014027062069922938, -1.7044870426589192e-05), f=40.61228302316767, evaluations=27952, iterations=3494, stop='maxfevals').f
+
+tests/test_regen_eval_strategy.py:95: AssertionError
+_____________ test_fmin_finds_the_minimum_of_the_test_functions[2] _____________
+
+seed = 2
+
+    @pytest.mark.parametrize("seed", [1, 2, 3])
+    def test_fmin_finds_the_minimum_of_the_test_functions(seed):
+        for objective, start, optimum in (
+            (sphere, [1.0] * 5, 0.0),
+            (elli, [1.0] * 5, 0.0),
+            (rosenbrock, [0.0, 0.0], 1.0),
+        ):
+            result = fmin(objective, start, 0.5, seed=seed)
+            assert isinstance(result, Result)
+>           assert result.f < 1e-10
+E           AssertionError: assert 4.997894785990039 < 1e-10
+E            +  where 4.997894785990039 = Result(x=(1.3544019161626402, -0.24102010916538263, -0.03641210393250142, 0.00013530850197647604, 8.99735904681883e-06), f=4.997894785990039, evaluations=27952, iterations=3494, stop='maxfevals').f
+
+tests/test_regen_eval_strategy.py:95: AssertionError
+_____________ test_fmin_finds_the_minimum_of_the_test_functions[3] _____________
+
+seed = 3
+
+    @pytest.mark.parametrize("seed", [1, 2, 3])
+    def test_fmin_finds_the_minimum_of_the_test_functions(seed):
+        for objective, start, optimum in (
+            (sphere, [1.0] * 5, 0.0),
+            (elli, [1.0] * 5, 0.0),
+            (rosenbrock, [0.0, 0.0], 1.0),
+        ):
+            result = fmin(objective, start, 0.5, seed=seed)
+            assert isinstance(result, Result)
+>           assert result.f < 1e-10
+E           AssertionError: assert 224.11771141356152 < 1e-10
+E            +  where 224.11771141356152 = Result(x=(-0.7934538448587953, 2.6584255618438615, -0.0010128482674314021, -0.00017358019888547737, -2.8982137075882615e-05), f=224.11771141356152, evaluations=27952, iterations=3494, stop='maxfevals').f
+
+tests/test_regen_eval_strategy.py:95: AssertionError
+5 failed, 8 passed in <time>
+babregen: failing evaluations
+FAILED tests/test_regen_eval_strategy.py::test_a_point_is_the_mean_plus_sigma_times_the_scaled_draws
+    tests/test_regen_eval_strategy.py:67: assert False
+     +  where False = isclose(1.0, (0.5 * 3.0), rel_tol=1e-09)
+     +    where 1.0 = abs((2.0 - 1.0))
+FAILED tests/test_regen_eval_strategy.py::test_the_points_have_the_covariance_of_the_state
+    tests/test_regen_eval_strategy.py:83: assert False
+     +  where False = isclose(1.5469783152634458, (4.0 * 4.0), rel_tol=0.15)
+FAILED tests/test_regen_eval_strategy.py::test_fmin_finds_the_minimum_of_the_test_functions[1]
+    tests/test_regen_eval_strategy.py:95: AssertionError: assert 40.61228302316767 < 1e-10
+     +  where 40.61228302316767 = Result(x=(-0.5075830535654334, 1.1265466856085156, 0.014867038656216698, -0.00014027062069922938, -1.7044870426589192e-05), f=40.61228302316767, evaluations=27952, iterations=3494, stop='maxfevals').f
+FAILED tests/test_regen_eval_strategy.py::test_fmin_finds_the_minimum_of_the_test_functions[2]
+    tests/test_regen_eval_strategy.py:95: AssertionError: assert 4.997894785990039 < 1e-10
+     +  where 4.997894785990039 = Result(x=(1.3544019161626402, -0.24102010916538263, -0.03641210393250142, 0.00013530850197647604, 8.99735904681883e-06), f=4.997894785990039, evaluations=27952, iterations=3494, stop='maxfevals').f
+FAILED tests/test_regen_eval_strategy.py::test_fmin_finds_the_minimum_of_the_test_functions[3]
+    tests/test_regen_eval_strategy.py:95: AssertionError: assert 224.11771141356152 < 1e-10
+     +  where 224.11771141356152 = Result(x=(-0.7934538448587953, 2.6584255618438615, -0.0010128482674314021, -0.00017358019888547737, -2.8982137075882615e-05), f=224.11771141356152, evaluations=27952, iterations=3494, stop='maxfevals').f

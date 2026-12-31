@@ -1,0 +1,93 @@
+....FFFFF......                                                          [100%]
+=================================== FAILURES ===================================
+__________ test_the_first_step_from_the_identity_follows_the_formulas __________
+
+    def test_the_first_step_from_the_identity_follows_the_formulas():
+        p, state = first_step()
+        w0, w1 = p.weights
+        y = (w0, w1)
+        csn = (p.cs * (2 - p.cs) * p.mueff) ** 0.5 / 0.5
+        ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / 0.5
+        square = sum((csn * value) ** 2 for value in y)
+        assert square / 2 / (1 - (1 - p.cs) ** 2) < 2 + 4 / 3
+        for i in range(2):
+>           assert close(state.path_sigma[i], csn * y[i])
+E           assert False
+E            +  where False = close(1.9492143377109632, (1.9492143377109632 * 0.8041628599327295))
+
+tests/test_regen_eval_update.py:203: AssertionError
+________ test_a_very_long_step_stalls_the_path_of_the_covariance_matrix ________
+
+    def test_a_very_long_step_stalls_the_path_of_the_covariance_matrix():
+        p, state = first_step(far=100.0)
+        w0, w1 = p.weights
+        assert state.path_c == (0.0, 0.0)
+>       assert close(state.sigma, 0.5 * e)
+E       assert False
+E        +  where False = close(0.19892122343493512, (0.5 * 2.718281828459045))
+E        +    where 0.19892122343493512 = State(mean=(80.41628599327295, 19.583714006727053), sigma=0.19892122343493512, covariance=((130.91119398512447, 0.0), (0.0, 534.5711183631663)), path_sigma=(1.9492143377109632, 1.9492143377109632), path_c=(0.0, 0.0), evaluations=4).sigma
+
+tests/test_regen_eval_update.py:225: AssertionError
+_______________ test_several_steps_reach_the_reference_state[2] ________________
+
+dimension = 2
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_several_steps_reach_the_reference_state(dimension):
+        state, reference = run(dimension)
+        assert state.evaluations == reference["evaluations"]
+>       assert close(state.sigma, reference["sigma"])
+E       assert False
+E        +  where False = close(0.3, 0.2742243786821375)
+E        +    where 0.3 = State(mean=(0.31180276468666407, 0.23880764381048822), sigma=0.3, covariance=((0.7539867826167969, 0.10749337281747705...281747705, 0.7463025355466123)), path_sigma=(10.667084948238344, 9.486684423350443), path_c=(0.0, 0.0), evaluations=36).sigma
+
+tests/test_regen_eval_update.py:243: AssertionError
+_______________ test_several_steps_reach_the_reference_state[3] ________________
+
+dimension = 3
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_several_steps_reach_the_reference_state(dimension):
+        state, reference = run(dimension)
+        assert state.evaluations == reference["evaluations"]
+>       assert close(state.sigma, reference["sigma"])
+E       assert False
+E        +  where False = close(0.3, 0.1962437823642613)
+E        +    where 0.3 = State(mean=(0.5366430750445322, 0.3798423015907652, 0.036084859883922446), sigma=0.3, covariance=((0.7799844623249442,...1033)), path_sigma=(11.389773459822596, 10.357483605204202, 9.769423340886563), path_c=(0.0, 0.0, 0.0), evaluations=42).sigma
+
+tests/test_regen_eval_update.py:243: AssertionError
+_______________ test_several_steps_reach_the_reference_state[5] ________________
+
+dimension = 5
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_several_steps_reach_the_reference_state(dimension):
+        state, reference = run(dimension)
+        assert state.evaluations == reference["evaluations"]
+>       assert close(state.sigma, reference["sigma"])
+E       assert False
+E        +  where False = close(0.3, 0.38079050383685314)
+E        +    where 0.3 = State(mean=(0.674682646223527, 0.30140821630921294, -0.22021797871730692, 1.37435063117359, 2.5385678025738287), sigma...00852009254, 9.90880653568325, 9.700145957026816, 9.924965018396712), path_c=(0.0, 0.0, 0.0, 0.0, 0.0), evaluations=32).sigma
+
+tests/test_regen_eval_update.py:243: AssertionError
+5 failed, 10 passed in <time>
+babregen: failing evaluations
+FAILED tests/test_regen_eval_update.py::test_the_first_step_from_the_identity_follows_the_formulas
+    tests/test_regen_eval_update.py:203: assert False
+     +  where False = close(1.9492143377109632, (1.9492143377109632 * 0.8041628599327295))
+FAILED tests/test_regen_eval_update.py::test_a_very_long_step_stalls_the_path_of_the_covariance_matrix
+    tests/test_regen_eval_update.py:225: assert False
+     +  where False = close(0.19892122343493512, (0.5 * 2.718281828459045))
+     +    where 0.19892122343493512 = State(mean=(80.41628599327295, 19.583714006727053), sigma=0.19892122343493512, covariance=((130.91119398512447, 0.0), (0.0, 534.5711183631663)), path_sigma=(1.9492143377109632, 1.9492143377109632), path_c=(
+FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[2]
+    tests/test_regen_eval_update.py:243: assert False
+     +  where False = close(0.3, 0.2742243786821375)
+     +    where 0.3 = State(mean=(0.31180276468666407, 0.23880764381048822), sigma=0.3, covariance=((0.7539867826167969, 0.10749337281747705...281747705, 0.7463025355466123)), path_sigma=(10.667084948238344, 9.486684423350443), path_c=(0.0, 0.0
+FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[3]
+    tests/test_regen_eval_update.py:243: assert False
+     +  where False = close(0.3, 0.1962437823642613)
+     +    where 0.3 = State(mean=(0.5366430750445322, 0.3798423015907652, 0.036084859883922446), sigma=0.3, covariance=((0.7799844623249442,...1033)), path_sigma=(11.389773459822596, 10.357483605204202, 9.769423340886563), path_c=(0.0, 0.0, 0.0
+FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[5]
+    tests/test_regen_eval_update.py:243: assert False
+     +  where False = close(0.3, 0.38079050383685314)
+     +    where 0.3 = State(mean=(0.674682646223527, 0.30140821630921294, -0.22021797871730692, 1.37435063117359, 2.5385678025738287), sigma...00852009254, 9.90880653568325, 9.700145957026816, 9.924965018396712), path_c=(0.0, 0.0, 0.0, 0.0, 0.0

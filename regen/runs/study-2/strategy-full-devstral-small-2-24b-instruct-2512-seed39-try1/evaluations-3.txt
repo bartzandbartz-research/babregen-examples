@@ -1,0 +1,50 @@
+.........FF...F.                                                         [100%]
+=================================== FAILURES ===================================
+___________________ test_a_target_value_ends_the_loop_early ____________________
+
+    def test_a_target_value_ends_the_loop_early():
+        full = fmin(sphere, [1.0, 1.0, 1.0], 0.5, seed=1)
+        early = fmin(sphere, [1.0, 1.0, 1.0], 0.5, seed=1, ftarget=1e-3)
+        assert early.stop == "ftarget" and early.f <= 1e-3
+        assert early.evaluations < full.evaluations
+>       assert fmin(sphere, [0.0, 0.0], 0.5, seed=1, ftarget=1e9).iterations == 1
+E       AssertionError: assert 0 == 1
+E        +  where 0 = Result(x=(0.3037279288218531, -0.007112722755392445), f=0.09230124557140776, evaluations=0, iterations=0, stop='ftarget').iterations
+E        +    where Result(x=(0.3037279288218531, -0.007112722755392445), f=0.09230124557140776, evaluations=0, iterations=0, stop='ftarget') = fmin(sphere, [0.0, 0.0], 0.5, seed=1, ftarget=1000000000.0)
+
+tests/test_regen_eval_strategy.py:127: AssertionError
+________ test_the_budget_of_evaluations_ends_the_loop_after_a_full_step ________
+
+    def test_the_budget_of_evaluations_ends_the_loop_after_a_full_step():
+        result = fmin(rosenbrock, [0.0, 0.0], 0.5, seed=1, maxfevals=50)
+>       assert result.stop == "maxfevals"
+E       AssertionError: assert 'condition' == 'maxfevals'
+E         
+E         - maxfevals
+E         + condition
+
+tests/test_regen_eval_strategy.py:132: AssertionError
+___________ test_a_step_value_equal_to_the_target_ends_with_ftarget ____________
+
+    def test_a_step_value_equal_to_the_target_ends_with_ftarget():
+        result = fmin(lambda x: 7.0, [1.0, 1.0], 0.5, seed=1, ftarget=7.0)
+        assert result.stop == "ftarget"
+>       assert result.iterations == 1
+E       AssertionError: assert 0 == 1
+E        +  where 0 = Result(x=(1.303727928821853, 0.9928872772446076), f=7.0, evaluations=0, iterations=0, stop='ftarget').iterations
+
+tests/test_regen_eval_strategy.py:168: AssertionError
+3 failed, 13 passed in <time>
+babregen: failing evaluations
+FAILED tests/test_regen_eval_strategy.py::test_a_target_value_ends_the_loop_early
+    tests/test_regen_eval_strategy.py:127: AssertionError: assert 0 == 1
+     +  where 0 = Result(x=(0.3037279288218531, -0.007112722755392445), f=0.09230124557140776, evaluations=0, iterations=0, stop='ftarget').iterations
+     +    where Result(x=(0.3037279288218531, -0.007112722755392445), f=0.09230124557140776, evaluations=0, iterations=0, stop='ftarget') = fmin(sphere, [0.0, 0.0], 0.5, seed=1, ftarget=1000000000.0)
+FAILED tests/test_regen_eval_strategy.py::test_the_budget_of_evaluations_ends_the_loop_after_a_full_step
+    tests/test_regen_eval_strategy.py:132: AssertionError: assert 'condition' == 'maxfevals'
+      
+      - maxfevals
+      + condition
+FAILED tests/test_regen_eval_strategy.py::test_a_step_value_equal_to_the_target_ends_with_ftarget
+    tests/test_regen_eval_strategy.py:168: AssertionError: assert 0 == 1
+     +  where 0 = Result(x=(1.303727928821853, 0.9928872772446076), f=7.0, evaluations=0, iterations=0, stop='ftarget').iterations

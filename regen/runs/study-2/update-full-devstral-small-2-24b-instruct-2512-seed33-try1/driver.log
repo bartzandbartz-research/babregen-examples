@@ -1,0 +1,135 @@
+session 1 generate: 11111 in, 2474 out (0 of them reasoning), 93.1 s, stop
+session 2 repair: 14544 in, 2464 out (0 of them reasoning), 105.1 s, stop
+session 3 repair: 14534 in, 2464 out (0 of them reasoning), 101.5 s, stop
+unit = "update"
+protocol = "regeneration"
+protocol_record = "study-2-protocol"
+babregen_version = "4.0.0"
+host = "p040025"
+started = "2026-12-31T13:52:34Z"
+status = "completed"
+accepted = false
+rule = "accept/2"
+finished = "2026-12-31T13:57:39Z"
+
+[base]
+commit = "e6f9b8a1e14c56f6cc2cae213ee5f8b33bff92b8"
+
+[tool]
+python = "3.14.2"
+pytest = "9.2.0"
+packages_sha256 = "5a08810f1cbe5c23a9639f95885a2fe90968f26f5a14b3be2782cd701da3ad9f"
+scoring_timeout_s = 120.0
+requires = []
+requires_sha256 = []
+
+[generator]
+model = "devstral-small-2-24b-instruct-2512"
+model_variant = "devstral-small-2-24b-instruct-2512"
+model_sha256 = "d429692438fce3eeb7a3d736711daa7986591d49d72f702acccd0106014c545c"
+context_length = 131072
+endpoint = "http://127.0.0.1:1234/v1/chat/completions"
+harness = "babregen 4.0.0 local (standard-library HTTP, no tools)"
+reasoning = "as the server applies it"
+max_tokens = 65536
+session_timeout_s = 3600.0
+temperature = 0.7
+top_p = 0.8
+top_k = 20
+seed = 33
+attempts = 3
+failure_chars = 12000
+
+[control]
+evaluations_passed = 15
+evaluations_failed = 0
+evaluations_errors = 0
+evaluations_skipped = 0
+dependents_passed = 5
+dependents_failed = 0
+
+[inputs]
+bundle = "full"
+bundle_sha256 = "0bd2834142913d0f4551dedd193b775579382da6694ee8cdcb7e56758ab0fc21"
+module_sha256 = "70aa0ae1147915ca238b2164b56ffecf87831394fd7ec0076977b243ef5c945b"
+allowed = []
+allowed_sha256 = []
+nodes = ["unit:cmaregen.update", "pace:fast", "allowed:update", "imports:cmaregen.update", "conventions", "open-choices", "intent:cmaregen.update#UPD-1", "intent:cmaregen.update#UPD-2", "intent:cmaregen.update#UPD-3", "intent:cmaregen.update#UPD-4", "intent:cmaregen.update#UPD-5", "intent:cmaregen.update#UPD-6", "decision:argument-errors", "decision:floats-with-tolerance", "decision:follows-purecma", "contract:cmaregen.update", "dependency:cmaregen.linalg", "dependency:cmaregen.parameters", "dependency:cmaregen.recombination", "evaluation:tests/test_regen_eval_update.py", "consumers:cmaregen.update", "bundle:cmaregen.update", "module:src/cmaregen/update.py"]
+nodes_sha256 = ["d30634e0b9a6bf2b308352556a6dc3ea1e2bf5eb7c30b5fc447ef416c896fd65", "35ad165833613e06bc9d8d6e76765849a49358b1ef3e71dc98d0ce0f4f641f61", "70859621f1cd4c6d01a5f872dcc328b6a8768262153507bea93d8996a7e903da", "248456189c21cf4e21132f9ae5b76935154d7aebb6be19c019b649f5b8d8cd1e", "0aa44ed5bf96cead7a0eac2e5c45eb137b5052c57d9121974193b8f6d93c1937", "053e3bce4e973cbbcc3a1adf257e34a37a28920c5c7cf948867221e74b4985e6", "b79a3565afc9c0a1f7d9c9ee959f7d1ac9f09e943c4bfa40b1406117fd284d01", "23467f0d4538a377c19c4adcf771117a8f572782e3d8d6bbc73eed230dbf6f56", "599049d7de403cfe7cf52c5abec9ffbdbb50a4b4a0ef6d21240aaadb461c3a89", "036a32efa2c0779299af44d9befe5412b3383774c3e6ab5d04ddc182286dd8e9", "7eee6411d9b4752680f7d9a4c5cbf8888eba0305edbe512d5ed225b738df8ef5", "0f80b0073ef2c3b4ccfe95ef0ed9ec01477d79a938bed977650dd5a9a9f08a7f", "9c0c746ef4389ead0e80c3d01d92d5bc06815f397a2177966a54def8880f16a3", "eafd7205a6eb903cf8c1b30a2a2d7b14f9e9d4cb7d5950e83d057131dc1165eb", "4234c4e5d1072ab11e67aa073f1c989e3244fd559df69f80e10b3c26935555a8", "3d42a483e7594b2335fde6eae71876273ec6d2300fd0c67042f4490fa9e0bfd9", "1d958477b785fd508fba2179c7d3f74e9eed3d1c2236967fe362a394182d1780", "f5d03f553356ed19bde741ca388a7130d89cd0ba4f40c70d634f1ed6ea4911c7", "b75ce47ca1718df2f24d5835faf0cf2fd19b91d5d1f2b687272abaf30d9d7970", "0f3c29412b56e21f763a0cda4a9a27bd4630ec66d2535d3b29dea5945a18addb", "f94284e07765d08f2a75fb8890fed45ea85ec2466077fcb0d174f5961c534af5", "0bd2834142913d0f4551dedd193b775579382da6694ee8cdcb7e56758ab0fc21", "70aa0ae1147915ca238b2164b56ffecf87831394fd7ec0076977b243ef5c945b"]
+
+[final]
+attempt = 2
+sha256 = "ddf7d35163cc05518c7ede076ec2edf66e44abe7cc73cc50751d346b9dc6d278"
+unit_tests_passed = 1
+unit_tests_failed = 0
+unit_tests_errors = 0
+unit_tests_skipped = 0
+dependents_passed = 5
+dependents_failed = 0
+
+[egress]
+lsof_period_s = 0.25
+lsof_samples = 971
+remotes = ["127.0.0.1:1234", "127.0.0.1:65383"]
+
+[[session]]
+n = 1
+kind = "generate"
+seed = 33
+prompt_sha256 = "62b624b92e7285fc6b58bf90ade0200dd807f7abedfd2a248e77b59d0ed419dc"
+prompt_tokens = 11111
+completion_tokens = 2474
+reasoning_tokens = 0
+finish_reason = "stop"
+seconds = 93.1
+
+[[session]]
+n = 2
+kind = "repair"
+seed = 34
+prompt_sha256 = "2e6b214684f9a5b9b55f7f047bd007c7f8bef1238016a0e467da77644e709619"
+prompt_tokens = 14544
+completion_tokens = 2464
+reasoning_tokens = 0
+finish_reason = "stop"
+seconds = 105.1
+
+[[session]]
+n = 3
+kind = "repair"
+seed = 35
+prompt_sha256 = "c03af7b6cf2af13617458fa5e9e7ce86156c0f91b77424bacdfb74df63ba4a89"
+prompt_tokens = 14534
+completion_tokens = 2464
+reasoning_tokens = 0
+finish_reason = "stop"
+seconds = 101.5
+
+[[attempt]]
+n = 1
+session = 1
+wrote_module = true
+sha256 = "f458114eceb370a6a3104f5dd5aa0006564e12ec376bf8f00d2e738ba9648e10"
+evaluations_passed = 12
+evaluations_failed = 3
+evaluations_errors = 0
+evaluations_skipped = 0
+
+[[attempt]]
+n = 2
+session = 2
+wrote_module = true
+sha256 = "ddf7d35163cc05518c7ede076ec2edf66e44abe7cc73cc50751d346b9dc6d278"
+evaluations_passed = 12
+evaluations_failed = 3
+evaluations_errors = 0
+evaluations_skipped = 0
+
+[[attempt]]
+n = 3
+session = 3
+wrote_module = false
+candidate_class = "unchanged"
+candidate_error = "Model response returned the module of attempt 2 (sha256 ddf7d35163cc05518c7ede076ec2edf66e44abe7cc73cc50751d346b9dc6d278) unchanged; this response was not evaluated."
+
+run directory: /Users/bartz/regen-cma-8/regen/runs/study-2/update-full-devstral-small-2-24b-instruct-2512-seed33-try1

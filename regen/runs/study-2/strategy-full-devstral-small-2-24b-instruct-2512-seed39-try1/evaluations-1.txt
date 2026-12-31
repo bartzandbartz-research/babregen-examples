@@ -1,0 +1,478 @@
+FFFFFFFFFFFF.FFF                                                         [100%]
+=================================== FAILURES ===================================
+_________ test_ask_returns_one_point_for_each_member_of_the_population _________
+
+    def test_ask_returns_one_point_for_each_member_of_the_population():
+        for dimension, popsize in ((1, None), (2, None), (5, None), (3, 12)):
+            parameters = strategy_parameters(dimension, popsize)
+            state = initial_state([0.5] * dimension, 0.3)
+>           result = ask(state, parameters, random.Random(3))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_strategy.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cmaregen/strategy.py:79: in ask
+    scaled_draws = _scaled_draws(parameters, rng)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+parameters = StrategyParameters(dimension=1, popsize=4, mu=2, weights=(0.8041628599327295, 0.19583714006727054), mueff=1.4597898888...=0.6894039888609658, cs=0.46379186818956736, c1=0.2963055195692892, cmu=0.027690800889192065, damps=1.4936868126158604)
+rng = <random.Random object at 0x<addr>>
+
+    def _scaled_draws(parameters: StrategyParameters, rng: random.Random) -> list[list[float]]:
+        """Return the scaled draws for one point."""
+>       eigenvalues, basis = eigh(parameters.covariance)
+                                  ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'StrategyParameters' object has no attribute 'covariance'
+
+src/cmaregen/strategy.py:41: AttributeError
+________ test_ask_draws_one_standard_normal_number_for_each_coordinate _________
+
+    def test_ask_draws_one_standard_normal_number_for_each_coordinate():
+        parameters = strategy_parameters(3)
+        rng = Fixed(0.0)
+>       result = ask(initial_state([1.0, -2.0, 4.0], 0.5), parameters, rng)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_strategy.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cmaregen/strategy.py:79: in ask
+    scaled_draws = _scaled_draws(parameters, rng)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+parameters = StrategyParameters(dimension=3, popsize=7, mu=3, weights=(0.5856451065097651, 0.29282255325488254, 0.12153234023535246...c=0.5588013228860189, cs=0.4149090010980616, c1=0.09640963257927214, cmu=0.05124308701358615, damps=1.3591418817270915)
+rng = <test_regen_eval_strategy.Fixed object at 0x<addr>>
+
+    def _scaled_draws(parameters: StrategyParameters, rng: random.Random) -> list[list[float]]:
+        """Return the scaled draws for one point."""
+>       eigenvalues, basis = eigh(parameters.covariance)
+                                  ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'StrategyParameters' object has no attribute 'covariance'
+
+src/cmaregen/strategy.py:41: AttributeError
+__________ test_a_point_is_the_mean_plus_sigma_times_the_scaled_draws __________
+
+    def test_a_point_is_the_mean_plus_sigma_times_the_scaled_draws():
+        parameters = strategy_parameters(2)
+        identity = ((1.0, 0.0), (0.0, 1.0))
+>       for point in ask(state_with(identity), parameters, Fixed(1.0)):
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_strategy.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cmaregen/strategy.py:79: in ask
+    scaled_draws = _scaled_draws(parameters, rng)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+parameters = StrategyParameters(dimension=2, popsize=6, mu=3, weights=(0.6370425712412167, 0.2845702574380329, 0.07838717132075033)...c=0.6245545390268264, cs=0.44620498737831715, c1=0.1548153998964136, cmu=0.05785908507191638, damps=1.4224088089150047)
+rng = <test_regen_eval_strategy.Fixed object at 0x<addr>>
+
+    def _scaled_draws(parameters: StrategyParameters, rng: random.Random) -> list[list[float]]:
+        """Return the scaled draws for one point."""
+>       eigenvalues, basis = eigh(parameters.covariance)
+                                  ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'StrategyParameters' object has no attribute 'covariance'
+
+src/cmaregen/strategy.py:41: AttributeError
+_______________ test_the_points_have_the_covariance_of_the_state _______________
+
+    def test_the_points_have_the_covariance_of_the_state():
+        covariance = ((4.0, 1.5), (1.5, 1.0))
+        state = state_with(covariance, mean=(10.0, -10.0), sigma=2.0)
+        parameters = strategy_parameters(2, popsize=4000)
+>       cloud = ask(state, parameters, random.Random(5))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_strategy.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cmaregen/strategy.py:79: in ask
+    scaled_draws = _scaled_draws(parameters, rng)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+parameters = StrategyParameters(dimension=2, popsize=4000, mu=2000, weights=(0.003808611420513422, 0.003461305101783454, 0.00325814...=0.5009873363365674, cs=0.9950681876746765, c1=0.0019651846150421006, cmu=0.9980348153849579, damps=1.7984812320261874)
+rng = <random.Random object at 0x<addr>>
+
+    def _scaled_draws(parameters: StrategyParameters, rng: random.Random) -> list[list[float]]:
+        """Return the scaled draws for one point."""
+>       eigenvalues, basis = eigh(parameters.covariance)
+                                  ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'StrategyParameters' object has no attribute 'covariance'
+
+src/cmaregen/strategy.py:41: AttributeError
+_____________ test_fmin_finds_the_minimum_of_the_test_functions[1] _____________
+
+seed = 1
+
+    @pytest.mark.parametrize("seed", [1, 2, 3])
+    def test_fmin_finds_the_minimum_of_the_test_functions(seed):
+        for objective, start, optimum in (
+            (sphere, [1.0] * 5, 0.0),
+            (elli, [1.0] * 5, 0.0),
+            (rosenbrock, [0.0, 0.0], 1.0),
+        ):
+>           result = fmin(objective, start, 0.5, seed=seed)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_strategy.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cmaregen/strategy.py:139: in fmin
+    points = ask(state, parameters, rng)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/strategy.py:79: in ask
+    scaled_draws = _scaled_draws(parameters, rng)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+parameters = StrategyParameters(dimension=5, popsize=8, mu=4, weights=(0.5299301844787793, 0.28571428571428575, 0.14285714285714285... cc=0.4501995579928079, cs=0.3650883760934854, c1=0.047292304159400896, cmu=0.0381691607038578, damps=1.31513308262178)
+rng = <random.Random object at 0x<addr>>
+
+    def _scaled_draws(parameters: StrategyParameters, rng: random.Random) -> list[list[float]]:
+        """Return the scaled draws for one point."""
+>       eigenvalues, basis = eigh(parameters.covariance)
+                                  ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'StrategyParameters' object has no attribute 'covariance'
+
+src/cmaregen/strategy.py:41: AttributeError
+_____________ test_fmin_finds_the_minimum_of_the_test_functions[2] _____________
+
+seed = 2
+
+    @pytest.mark.parametrize("seed", [1, 2, 3])
+    def test_fmin_finds_the_minimum_of_the_test_functions(seed):
+        for objective, start, optimum in (
+            (sphere, [1.0] * 5, 0.0),
+            (elli, [1.0] * 5, 0.0),
+            (rosenbrock, [0.0, 0.0], 1.0),
+        ):
+>           result = fmin(objective, start, 0.5, seed=seed)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_strategy.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cmaregen/strategy.py:139: in fmin
+    points = ask(state, parameters, rng)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/strategy.py:79: in ask
+    scaled_draws = _scaled_draws(parameters, rng)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+parameters = StrategyParameters(dimension=5, popsize=8, mu=4, weights=(0.5299301844787793, 0.28571428571428575, 0.14285714285714285... cc=0.4501995579928079, cs=0.3650883760934854, c1=0.047292304159400896, cmu=0.0381691607038578, damps=1.31513308262178)
+rng = <random.Random object at 0x<addr>>
+
+    def _scaled_draws(parameters: StrategyParameters, rng: random.Random) -> list[list[float]]:
+        """Return the scaled draws for one point."""
+>       eigenvalues, basis = eigh(parameters.covariance)
+                                  ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'StrategyParameters' object has no attribute 'covariance'
+
+src/cmaregen/strategy.py:41: AttributeError
+_____________ test_fmin_finds_the_minimum_of_the_test_functions[3] _____________
+
+seed = 3
+
+    @pytest.mark.parametrize("seed", [1, 2, 3])
+    def test_fmin_finds_the_minimum_of_the_test_functions(seed):
+        for objective, start, optimum in (
+            (sphere, [1.0] * 5, 0.0),
+            (elli, [1.0] * 5, 0.0),
+            (rosenbrock, [0.0, 0.0], 1.0),
+        ):
+>           result = fmin(objective, start, 0.5, seed=seed)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_strategy.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cmaregen/strategy.py:139: in fmin
+    points = ask(state, parameters, rng)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/strategy.py:79: in ask
+    scaled_draws = _scaled_draws(parameters, rng)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+parameters = StrategyParameters(dimension=5, popsize=8, mu=4, weights=(0.5299301844787793, 0.28571428571428575, 0.14285714285714285... cc=0.4501995579928079, cs=0.3650883760934854, c1=0.047292304159400896, cmu=0.0381691607038578, damps=1.31513308262178)
+rng = <random.Random object at 0x<addr>>
+
+    def _scaled_draws(parameters: StrategyParameters, rng: random.Random) -> list[list[float]]:
+        """Return the scaled draws for one point."""
+>       eigenvalues, basis = eigh(parameters.covariance)
+                                  ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'StrategyParameters' object has no attribute 'covariance'
+
+src/cmaregen/strategy.py:41: AttributeError
+__________ test_the_result_reports_the_best_point_of_all_evaluations ___________
+
+    def test_the_result_reports_the_best_point_of_all_evaluations():
+        seen = []
+    
+        def objective(x):
+            assert type(x) is list and len(x) == 3
+            seen.append((rosenbrock(x), tuple(x)))
+            return seen[-1][0]
+    
+>       result = fmin(objective, [0.0, 0.0, 0.0], 0.5, seed=4, maxfevals=400)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_strategy.py:109: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cmaregen/strategy.py:139: in fmin
+    points = ask(state, parameters, rng)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/strategy.py:79: in ask
+    scaled_draws = _scaled_draws(parameters, rng)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+parameters = StrategyParameters(dimension=3, popsize=7, mu=3, weights=(0.5856451065097651, 0.29282255325488254, 0.12153234023535246...c=0.5588013228860189, cs=0.4149090010980616, c1=0.09640963257927214, cmu=0.05124308701358615, damps=1.3591418817270915)
+rng = <random.Random object at 0x<addr>>
+
+    def _scaled_draws(parameters: StrategyParameters, rng: random.Random) -> list[list[float]]:
+        """Return the scaled draws for one point."""
+>       eigenvalues, basis = eigh(parameters.covariance)
+                                  ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'StrategyParameters' object has no attribute 'covariance'
+
+src/cmaregen/strategy.py:41: AttributeError
+__________________ test_equal_arguments_give_an_equal_result ___________________
+
+    def test_equal_arguments_give_an_equal_result():
+>       first = fmin(rosenbrock, [0.0, 0.0], 0.5, seed=7, maxfevals=300)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_strategy.py:117: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cmaregen/strategy.py:139: in fmin
+    points = ask(state, parameters, rng)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/strategy.py:79: in ask
+    scaled_draws = _scaled_draws(parameters, rng)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+parameters = StrategyParameters(dimension=2, popsize=6, mu=3, weights=(0.6370425712412167, 0.2845702574380329, 0.07838717132075033)...c=0.6245545390268264, cs=0.44620498737831715, c1=0.1548153998964136, cmu=0.05785908507191638, damps=1.4224088089150047)
+rng = <random.Random object at 0x<addr>>
+
+    def _scaled_draws(parameters: StrategyParameters, rng: random.Random) -> list[list[float]]:
+        """Return the scaled draws for one point."""
+>       eigenvalues, basis = eigh(parameters.covariance)
+                                  ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'StrategyParameters' object has no attribute 'covariance'
+
+src/cmaregen/strategy.py:41: AttributeError
+___________________ test_a_target_value_ends_the_loop_early ____________________
+
+    def test_a_target_value_ends_the_loop_early():
+>       full = fmin(sphere, [1.0, 1.0, 1.0], 0.5, seed=1)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_strategy.py:123: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cmaregen/strategy.py:139: in fmin
+    points = ask(state, parameters, rng)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/strategy.py:79: in ask
+    scaled_draws = _scaled_draws(parameters, rng)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+parameters = StrategyParameters(dimension=3, popsize=7, mu=3, weights=(0.5856451065097651, 0.29282255325488254, 0.12153234023535246...c=0.5588013228860189, cs=0.4149090010980616, c1=0.09640963257927214, cmu=0.05124308701358615, damps=1.3591418817270915)
+rng = <random.Random object at 0x<addr>>
+
+    def _scaled_draws(parameters: StrategyParameters, rng: random.Random) -> list[list[float]]:
+        """Return the scaled draws for one point."""
+>       eigenvalues, basis = eigh(parameters.covariance)
+                                  ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'StrategyParameters' object has no attribute 'covariance'
+
+src/cmaregen/strategy.py:41: AttributeError
+________ test_the_budget_of_evaluations_ends_the_loop_after_a_full_step ________
+
+    def test_the_budget_of_evaluations_ends_the_loop_after_a_full_step():
+>       result = fmin(rosenbrock, [0.0, 0.0], 0.5, seed=1, maxfevals=50)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_strategy.py:131: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cmaregen/strategy.py:139: in fmin
+    points = ask(state, parameters, rng)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/strategy.py:79: in ask
+    scaled_draws = _scaled_draws(parameters, rng)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+parameters = StrategyParameters(dimension=2, popsize=6, mu=3, weights=(0.6370425712412167, 0.2845702574380329, 0.07838717132075033)...c=0.6245545390268264, cs=0.44620498737831715, c1=0.1548153998964136, cmu=0.05785908507191638, damps=1.4224088089150047)
+rng = <random.Random object at 0x<addr>>
+
+    def _scaled_draws(parameters: StrategyParameters, rng: random.Random) -> list[list[float]]:
+        """Return the scaled draws for one point."""
+>       eigenvalues, basis = eigh(parameters.covariance)
+                                  ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'StrategyParameters' object has no attribute 'covariance'
+
+src/cmaregen/strategy.py:41: AttributeError
+______________ test_equal_values_or_a_tiny_step_size_end_the_loop ______________
+
+    def test_equal_values_or_a_tiny_step_size_end_the_loop():
+>       flat = fmin(lambda x: 7.0, [1.0, 1.0], 0.5, seed=1)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_strategy.py:140: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cmaregen/strategy.py:139: in fmin
+    points = ask(state, parameters, rng)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/strategy.py:79: in ask
+    scaled_draws = _scaled_draws(parameters, rng)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+parameters = StrategyParameters(dimension=2, popsize=6, mu=3, weights=(0.6370425712412167, 0.2845702574380329, 0.07838717132075033)...c=0.6245545390268264, cs=0.44620498737831715, c1=0.1548153998964136, cmu=0.05785908507191638, damps=1.4224088089150047)
+rng = <random.Random object at 0x<addr>>
+
+    def _scaled_draws(parameters: StrategyParameters, rng: random.Random) -> list[list[float]]:
+        """Return the scaled draws for one point."""
+>       eigenvalues, basis = eigh(parameters.covariance)
+                                  ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'StrategyParameters' object has no attribute 'covariance'
+
+src/cmaregen/strategy.py:41: AttributeError
+________________________ test_fmin_defaults_to_seed_one ________________________
+
+    def test_fmin_defaults_to_seed_one():
+>       implicit = fmin(rosenbrock, [0.0, 0.0], 0.5, maxfevals=300)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_strategy.py:160: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cmaregen/strategy.py:139: in fmin
+    points = ask(state, parameters, rng)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/strategy.py:79: in ask
+    scaled_draws = _scaled_draws(parameters, rng)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+parameters = StrategyParameters(dimension=2, popsize=6, mu=3, weights=(0.6370425712412167, 0.2845702574380329, 0.07838717132075033)...c=0.6245545390268264, cs=0.44620498737831715, c1=0.1548153998964136, cmu=0.05785908507191638, damps=1.4224088089150047)
+rng = <random.Random object at 0x<addr>>
+
+    def _scaled_draws(parameters: StrategyParameters, rng: random.Random) -> list[list[float]]:
+        """Return the scaled draws for one point."""
+>       eigenvalues, basis = eigh(parameters.covariance)
+                                  ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'StrategyParameters' object has no attribute 'covariance'
+
+src/cmaregen/strategy.py:41: AttributeError
+___________ test_a_step_value_equal_to_the_target_ends_with_ftarget ____________
+
+    def test_a_step_value_equal_to_the_target_ends_with_ftarget():
+>       result = fmin(lambda x: 7.0, [1.0, 1.0], 0.5, seed=1, ftarget=7.0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_strategy.py:166: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cmaregen/strategy.py:139: in fmin
+    points = ask(state, parameters, rng)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/strategy.py:79: in ask
+    scaled_draws = _scaled_draws(parameters, rng)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+parameters = StrategyParameters(dimension=2, popsize=6, mu=3, weights=(0.6370425712412167, 0.2845702574380329, 0.07838717132075033)...c=0.6245545390268264, cs=0.44620498737831715, c1=0.1548153998964136, cmu=0.05785908507191638, damps=1.4224088089150047)
+rng = <random.Random object at 0x<addr>>
+
+    def _scaled_draws(parameters: StrategyParameters, rng: random.Random) -> list[list[float]]:
+        """Return the scaled draws for one point."""
+>       eigenvalues, basis = eigh(parameters.covariance)
+                                  ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'StrategyParameters' object has no attribute 'covariance'
+
+src/cmaregen/strategy.py:41: AttributeError
+__________ test_condition_uses_a_strict_largest_eigenvalue_threshold ___________
+
+    def test_condition_uses_a_strict_largest_eigenvalue_threshold():
+        patch = pytest.MonkeyPatch()
+        identity = [[1.0, 0.0], [0.0, 1.0]]
+    
+        def run(smallest, largest):
+            calls = []
+    
+            def fake_eigh(matrix):
+                calls.append(matrix)
+                if len(calls) == 1:
+                    return [1.0, 1.0], identity
+                return [smallest, largest], identity
+    
+            patch.setattr("cmaregen.strategy.eigh", fake_eigh)
+            return fmin(
+                lambda x: 7.0,
+                [0.0, 0.0],
+                0.5,
+                seed=1,
+                popsize=4,
+                maxfevals=100,
+            )
+    
+        try:
+>           assert run(0.001, 100000000000.0005).stop == "condition"
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_strategy.py:195: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_strategy.py:185: in run
+    return fmin(
+src/cmaregen/strategy.py:139: in fmin
+    points = ask(state, parameters, rng)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/strategy.py:79: in ask
+    scaled_draws = _scaled_draws(parameters, rng)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+parameters = StrategyParameters(dimension=2, popsize=4, mu=2, weights=(0.8041628599327295, 0.19583714006727054), mueff=1.4597898888...=0.6340520329526083, cs=0.4089687727837697, c1=0.16194607503446515, cmu=0.016588971631321035, damps=1.4388637172100627)
+rng = <random.Random object at 0x<addr>>
+
+    def _scaled_draws(parameters: StrategyParameters, rng: random.Random) -> list[list[float]]:
+        """Return the scaled draws for one point."""
+>       eigenvalues, basis = eigh(parameters.covariance)
+                                  ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'StrategyParameters' object has no attribute 'covariance'
+
+src/cmaregen/strategy.py:41: AttributeError
+15 failed, 1 passed in <time>
+babregen: failing evaluations
+FAILED tests/test_regen_eval_strategy.py::test_ask_returns_one_point_for_each_member_of_the_population
+    src/cmaregen/strategy.py:41: AttributeError: 'StrategyParameters' object has no attribute 'covariance'
+FAILED tests/test_regen_eval_strategy.py::test_ask_draws_one_standard_normal_number_for_each_coordinate
+    src/cmaregen/strategy.py:41: AttributeError: 'StrategyParameters' object has no attribute 'covariance'
+FAILED tests/test_regen_eval_strategy.py::test_a_point_is_the_mean_plus_sigma_times_the_scaled_draws
+    src/cmaregen/strategy.py:41: AttributeError: 'StrategyParameters' object has no attribute 'covariance'
+FAILED tests/test_regen_eval_strategy.py::test_the_points_have_the_covariance_of_the_state
+    src/cmaregen/strategy.py:41: AttributeError: 'StrategyParameters' object has no attribute 'covariance'
+FAILED tests/test_regen_eval_strategy.py::test_fmin_finds_the_minimum_of_the_test_functions[1]
+    src/cmaregen/strategy.py:41: AttributeError: 'StrategyParameters' object has no attribute 'covariance'
+FAILED tests/test_regen_eval_strategy.py::test_fmin_finds_the_minimum_of_the_test_functions[2]
+    src/cmaregen/strategy.py:41: AttributeError: 'StrategyParameters' object has no attribute 'covariance'
+FAILED tests/test_regen_eval_strategy.py::test_fmin_finds_the_minimum_of_the_test_functions[3]
+    src/cmaregen/strategy.py:41: AttributeError: 'StrategyParameters' object has no attribute 'covariance'
+FAILED tests/test_regen_eval_strategy.py::test_the_result_reports_the_best_point_of_all_evaluations
+    src/cmaregen/strategy.py:41: AttributeError: 'StrategyParameters' object has no attribute 'covariance'
+FAILED tests/test_regen_eval_strategy.py::test_equal_arguments_give_an_equal_result
+    src/cmaregen/strategy.py:41: AttributeError: 'StrategyParameters' object has no attribute 'covariance'
+FAILED tests/test_regen_eval_strategy.py::test_a_target_value_ends_the_loop_early
+    src/cmaregen/strategy.py:41: AttributeError: 'StrategyParameters' object has no attribute 'covariance'
+FAILED tests/test_regen_eval_strategy.py::test_the_budget_of_evaluations_ends_the_loop_after_a_full_step
+    src/cmaregen/strategy.py:41: AttributeError: 'StrategyParameters' object has no attribute 'covariance'
+FAILED tests/test_regen_eval_strategy.py::test_equal_values_or_a_tiny_step_size_end_the_loop
+    src/cmaregen/strategy.py:41: AttributeError: 'StrategyParameters' object has no attribute 'covariance'
+FAILED tests/test_regen_eval_strategy.py::test_fmin_defaults_to_seed_one
+    src/cmaregen/strategy.py:41: AttributeError: 'StrategyParameters' object has no attribute 'covariance'
+FAILED tests/test_regen_eval_strategy.py::test_a_step_value_equal_to_the_target_ends_with_ftarget
+    src/cmaregen/strategy.py:41: AttributeError: 'StrategyParameters' object has no attribute 'covariance'
+FAILED tests/test_regen_eval_strategy.py::test_condition_uses_a_strict_largest_eigenvalue_threshold
+    src/cmaregen/strategy.py:41: AttributeError: 'StrategyParameters' object has no attribute 'covariance'

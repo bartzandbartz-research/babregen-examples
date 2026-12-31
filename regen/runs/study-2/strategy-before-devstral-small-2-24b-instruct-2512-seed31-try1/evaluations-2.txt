@@ -1,0 +1,128 @@
+..FFFFF....F.                                                            [100%]
+=================================== FAILURES ===================================
+__________ test_a_point_is_the_mean_plus_sigma_times_the_scaled_draws __________
+
+    def test_a_point_is_the_mean_plus_sigma_times_the_scaled_draws():
+        parameters = strategy_parameters(2)
+        identity = ((1.0, 0.0), (0.0, 1.0))
+        for point in ask(state_with(identity), parameters, Fixed(1.0)):
+            assert isclose(point[0], 1.5, rel_tol=1e-12)
+            assert isclose(point[1], -1.5, rel_tol=1e-12)
+        stretched = ((9.0, 0.0), (0.0, 4.0))
+        for point in ask(state_with(stretched), parameters, Fixed(1.0)):
+>           assert isclose(abs(point[0] - 1.0), 0.5 * 3.0, rel_tol=1e-9)
+E           assert False
+E            +  where False = isclose(1.0, (0.5 * 3.0), rel_tol=1e-09)
+E            +    where 1.0 = abs((2.0 - 1.0))
+
+tests/test_regen_eval_strategy.py:67: AssertionError
+_______________ test_the_points_have_the_covariance_of_the_state _______________
+
+    def test_the_points_have_the_covariance_of_the_state():
+        covariance = ((4.0, 1.5), (1.5, 1.0))
+        state = state_with(covariance, mean=(10.0, -10.0), sigma=2.0)
+        parameters = strategy_parameters(2, popsize=4000)
+        cloud = ask(state, parameters, random.Random(5))
+        centre = [sum(point[i] for point in cloud) / len(cloud) for i in range(2)]
+        assert abs(centre[0] - 10.0) < 0.4 and abs(centre[1] + 10.0) < 0.2
+        for i in range(2):
+            for j in range(2):
+                moment = sum((p[i] - centre[i]) * (p[j] - centre[j]) for p in cloud) / len(
+                    cloud
+                )
+>               assert isclose(moment, 4.0 * covariance[i][j], rel_tol=0.15)
+E               assert False
+E                +  where False = isclose(1.5469783152634458, (4.0 * 4.0), rel_tol=0.15)
+
+tests/test_regen_eval_strategy.py:83: AssertionError
+_____________ test_fmin_finds_the_minimum_of_the_test_functions[1] _____________
+
+seed = 1
+
+    @pytest.mark.parametrize("seed", [1, 2, 3])
+    def test_fmin_finds_the_minimum_of_the_test_functions(seed):
+        for objective, start, optimum in (
+            (sphere, [1.0] * 5, 0.0),
+            (elli, [1.0] * 5, 0.0),
+            (rosenbrock, [0.0, 0.0], 1.0),
+        ):
+            result = fmin(objective, start, 0.5, seed=seed)
+            assert isinstance(result, Result)
+>           assert result.f < 1e-10
+E           AssertionError: assert 41.94356943763237 < 1e-10
+E            +  where 41.94356943763237 = Result(x=(-0.5073372368885241, 1.1394093654790942, 0.025135259647336542, -1.4245279648235432e-05, 1.9687265916218017e-06), f=41.94356943763237, evaluations=23160, iterations=2895, stop='tolx').f
+
+tests/test_regen_eval_strategy.py:95: AssertionError
+_____________ test_fmin_finds_the_minimum_of_the_test_functions[2] _____________
+
+seed = 2
+
+    @pytest.mark.parametrize("seed", [1, 2, 3])
+    def test_fmin_finds_the_minimum_of_the_test_functions(seed):
+        for objective, start, optimum in (
+            (sphere, [1.0] * 5, 0.0),
+            (elli, [1.0] * 5, 0.0),
+            (rosenbrock, [0.0, 0.0], 1.0),
+        ):
+            result = fmin(objective, start, 0.5, seed=seed)
+            assert isinstance(result, Result)
+>           assert result.f < 1e-10
+E           AssertionError: assert 6.988115142033123 < 1e-10
+E            +  where 6.988115142033123 = Result(x=(1.354672740547069, -0.24226026865623823, -0.057418594036600594, 1.4180477998141695e-05, 1.1560920798455927e-05), f=6.988115142033123, evaluations=22968, iterations=2871, stop='tolx').f
+
+tests/test_regen_eval_strategy.py:95: AssertionError
+_____________ test_fmin_finds_the_minimum_of_the_test_functions[3] _____________
+
+seed = 3
+
+    @pytest.mark.parametrize("seed", [1, 2, 3])
+    def test_fmin_finds_the_minimum_of_the_test_functions(seed):
+        for objective, start, optimum in (
+            (sphere, [1.0] * 5, 0.0),
+            (elli, [1.0] * 5, 0.0),
+            (rosenbrock, [0.0, 0.0], 1.0),
+        ):
+            result = fmin(objective, start, 0.5, seed=seed)
+            assert isinstance(result, Result)
+>           assert result.f < 1e-10
+E           AssertionError: assert 230.26301286463044 < 1e-10
+E            +  where 230.26301286463044 = Result(x=(-0.7935000009796093, 2.6942827276428702, -0.008644173040145905, 0.0003477590943801519, 6.928056504798364e-06), f=230.26301286463044, evaluations=22560, iterations=2820, stop='tolx').f
+
+tests/test_regen_eval_strategy.py:95: AssertionError
+______________ test_equal_values_or_a_tiny_step_size_end_the_loop ______________
+
+    def test_equal_values_or_a_tiny_step_size_end_the_loop():
+        flat = fmin(lambda x: 7.0, [1.0, 1.0], 0.5, seed=1)
+        assert flat.stop == "tolfun" and flat.iterations == 1 and flat.f == 7.0
+        for seed in (1, 2, 3):
+            result = fmin(lambda x: sphere(x) ** 0.25, [1.0, 1.0], 0.5, seed=seed)
+>           assert result.stop == "tolx"
+E           AssertionError: assert 'tolfun' == 'tolx'
+E             
+E             - tolx
+E             + tolfun
+
+tests/test_regen_eval_strategy.py:144: AssertionError
+6 failed, 7 passed in <time>
+babregen: failing evaluations
+FAILED tests/test_regen_eval_strategy.py::test_a_point_is_the_mean_plus_sigma_times_the_scaled_draws
+    tests/test_regen_eval_strategy.py:67: assert False
+     +  where False = isclose(1.0, (0.5 * 3.0), rel_tol=1e-09)
+     +    where 1.0 = abs((2.0 - 1.0))
+FAILED tests/test_regen_eval_strategy.py::test_the_points_have_the_covariance_of_the_state
+    tests/test_regen_eval_strategy.py:83: assert False
+     +  where False = isclose(1.5469783152634458, (4.0 * 4.0), rel_tol=0.15)
+FAILED tests/test_regen_eval_strategy.py::test_fmin_finds_the_minimum_of_the_test_functions[1]
+    tests/test_regen_eval_strategy.py:95: AssertionError: assert 41.94356943763237 < 1e-10
+     +  where 41.94356943763237 = Result(x=(-0.5073372368885241, 1.1394093654790942, 0.025135259647336542, -1.4245279648235432e-05, 1.9687265916218017e-06), f=41.94356943763237, evaluations=23160, iterations=2895, stop='tolx').f
+FAILED tests/test_regen_eval_strategy.py::test_fmin_finds_the_minimum_of_the_test_functions[2]
+    tests/test_regen_eval_strategy.py:95: AssertionError: assert 6.988115142033123 < 1e-10
+     +  where 6.988115142033123 = Result(x=(1.354672740547069, -0.24226026865623823, -0.057418594036600594, 1.4180477998141695e-05, 1.1560920798455927e-05), f=6.988115142033123, evaluations=22968, iterations=2871, stop='tolx').f
+FAILED tests/test_regen_eval_strategy.py::test_fmin_finds_the_minimum_of_the_test_functions[3]
+    tests/test_regen_eval_strategy.py:95: AssertionError: assert 230.26301286463044 < 1e-10
+     +  where 230.26301286463044 = Result(x=(-0.7935000009796093, 2.6942827276428702, -0.008644173040145905, 0.0003477590943801519, 6.928056504798364e-06), f=230.26301286463044, evaluations=22560, iterations=2820, stop='tolx').f
+FAILED tests/test_regen_eval_strategy.py::test_equal_values_or_a_tiny_step_size_end_the_loop
+    tests/test_regen_eval_strategy.py:144: AssertionError: assert 'tolfun' == 'tolx'
+      
+      - tolx
+      + tolfun

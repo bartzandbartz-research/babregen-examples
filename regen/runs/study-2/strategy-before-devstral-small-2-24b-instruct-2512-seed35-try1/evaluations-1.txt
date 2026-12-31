@@ -1,0 +1,23 @@
+...........F.                                                            [100%]
+=================================== FAILURES ===================================
+______________ test_equal_values_or_a_tiny_step_size_end_the_loop ______________
+
+    def test_equal_values_or_a_tiny_step_size_end_the_loop():
+        flat = fmin(lambda x: 7.0, [1.0, 1.0], 0.5, seed=1)
+        assert flat.stop == "tolfun" and flat.iterations == 1 and flat.f == 7.0
+        for seed in (1, 2, 3):
+            result = fmin(lambda x: sphere(x) ** 0.25, [1.0, 1.0], 0.5, seed=seed)
+>           assert result.stop == "tolx"
+E           AssertionError: assert 'tolfun' == 'tolx'
+E             
+E             - tolx
+E             + tolfun
+
+tests/test_regen_eval_strategy.py:144: AssertionError
+1 failed, 12 passed in <time>
+babregen: failing evaluations
+FAILED tests/test_regen_eval_strategy.py::test_equal_values_or_a_tiny_step_size_end_the_loop
+    tests/test_regen_eval_strategy.py:144: AssertionError: assert 'tolfun' == 'tolx'
+      
+      - tolx
+      + tolfun

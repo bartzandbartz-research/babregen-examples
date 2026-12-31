@@ -1,0 +1,16 @@
+PASS import cmaregen
+PASS import cmaregen.update
+PASS import cmaregen.strategy
+PASS docstring example plus #1
+PASS docstring example minus #1
+PASS docstring example eye #1
+FAIL docstring example dot #1
+    Traceback (most recent call last):
+      File "<string>", line 4, in <module>
+        print(dot(matrix, [1, 0, 1]), dot(matrix, [1, 1], transpose=True))
+                                      ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "<worktree>/src/cmaregen/linalg.py", line 113, in dot
+        raise ValueError("Vector length must match matrix columns for transpose product")
+    ValueError: Vector length must match matrix columns for transpose product
+
+PASS docstring example eigh #1

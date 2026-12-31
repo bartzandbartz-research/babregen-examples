@@ -1,0 +1,84 @@
+....FFFF.F                                                               [100%]
+=================================== FAILURES ===================================
+________ test_known_matrices_have_their_eigenvalues_in_increasing_order ________
+
+    def test_known_matrices_have_their_eigenvalues_in_increasing_order():
+        eigenvalues, basis = eigh([[2, 1], [1, 2]])
+>       assert isclose(eigenvalues[0], 1.0, rel_tol=1e-12)
+E       assert False
+E        +  where False = isclose(-2.840168048400166, 1.0, rel_tol=1e-12)
+
+tests/test_regen_eval_linalg.py:81: AssertionError
+____________ test_the_basis_is_orthonormal_and_rebuilds_the_matrix _____________
+
+    def test_the_basis_is_orthonormal_and_rebuilds_the_matrix():
+        for n in range(1, 8):
+            for seed in range(3):
+                matrix = symmetric(n, seed)
+                eigenvalues, basis = eigh(matrix)
+                assert len(eigenvalues) == n and len(basis) == n
+                assert all(len(row) == n for row in basis)
+                assert eigenvalues == sorted(eigenvalues)
+                for k in range(n):
+                    for m in range(n):
+                        product = sum(basis[i][k] * basis[i][m] for i in range(n))
+                        assert isclose(product, 1.0 if k == m else 0.0, abs_tol=1e-10)
+                again = rebuilt(eigenvalues, basis)
+                for i in range(n):
+                    for j in range(n):
+>                       assert isclose(again[i][j], matrix[i][j], abs_tol=1e-9)
+E                       assert False
+E                        +  where False = isclose(-2.8597628916034323, 2.8414709848078967, abs_tol=1e-09)
+
+tests/test_regen_eval_linalg.py:111: AssertionError
+______________ test_eigenvalues_of_very_different_size_are_found _______________
+
+    def test_eigenvalues_of_very_different_size_are_found():
+        large, small = 2.0**20, 2.0**-20
+        mixed = [[(large + small) / 2, (large - small) / 2]] * 2
+        mixed = [mixed[0], mixed[1][::-1]]
+        eigenvalues, _basis = eigh(mixed)
+>       assert isclose(eigenvalues[0], small, rel_tol=1e-3)
+E       assert False
+E        +  where False = isclose(-897293.471825888, 9.5367431640625e-07, rel_tol=0.001)
+
+tests/test_regen_eval_linalg.py:119: AssertionError
+_______ test_eigh_uses_the_mean_of_the_two_triangles_and_changes_nothing _______
+
+    def test_eigh_uses_the_mean_of_the_two_triangles_and_changes_nothing():
+        matrix = [[2.0, 3.0], [-1.0, 2.0]]
+        eigenvalues, _basis = eigh(matrix)
+>       assert isclose(eigenvalues[0], 1.0, rel_tol=1e-12)
+E       assert False
+E        +  where False = isclose(-2.840168048400166, 1.0, rel_tol=1e-12)
+
+tests/test_regen_eval_linalg.py:128: AssertionError
+___________ test_eigh_handles_zero_and_nonzero_off_diagonal_entries ____________
+
+    def test_eigh_handles_zero_and_nonzero_off_diagonal_entries():
+        eigenvalues, _basis = eigh(
+            [[2.0, 1.0, 0.0], [1.0, 2.0, 0.0], [0.0, 0.0, 4.0]]
+        )
+        for value, expected in zip(eigenvalues, [1.0, 3.0, 4.0]):
+>           assert isclose(value, expected, rel_tol=1e-12)
+E           assert False
+E            +  where False = isclose(-2.9272627613314293, 1.0, rel_tol=1e-12)
+
+tests/test_regen_eval_linalg.py:151: AssertionError
+5 failed, 5 passed in <time>
+babregen: failing evaluations
+FAILED tests/test_regen_eval_linalg.py::test_known_matrices_have_their_eigenvalues_in_increasing_order
+    tests/test_regen_eval_linalg.py:81: assert False
+     +  where False = isclose(-2.840168048400166, 1.0, rel_tol=1e-12)
+FAILED tests/test_regen_eval_linalg.py::test_the_basis_is_orthonormal_and_rebuilds_the_matrix
+    tests/test_regen_eval_linalg.py:111: assert False
+     +  where False = isclose(-2.8597628916034323, 2.8414709848078967, abs_tol=1e-09)
+FAILED tests/test_regen_eval_linalg.py::test_eigenvalues_of_very_different_size_are_found
+    tests/test_regen_eval_linalg.py:119: assert False
+     +  where False = isclose(-897293.471825888, 9.5367431640625e-07, rel_tol=0.001)
+FAILED tests/test_regen_eval_linalg.py::test_eigh_uses_the_mean_of_the_two_triangles_and_changes_nothing
+    tests/test_regen_eval_linalg.py:128: assert False
+     +  where False = isclose(-2.840168048400166, 1.0, rel_tol=1e-12)
+FAILED tests/test_regen_eval_linalg.py::test_eigh_handles_zero_and_nonzero_off_diagonal_entries
+    tests/test_regen_eval_linalg.py:151: assert False
+     +  where False = isclose(-2.9272627613314293, 1.0, rel_tol=1e-12)

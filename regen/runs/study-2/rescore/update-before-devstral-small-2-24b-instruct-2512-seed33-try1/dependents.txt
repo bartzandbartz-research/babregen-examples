@@ -1,0 +1,13 @@
+PASS import cmaregen
+PASS import cmaregen.strategy
+PASS docstring example State #1
+PASS docstring example initial_state #1
+FAIL docstring example tell #1
+    Traceback (most recent call last):
+      File "<string>", line 6, in <module>
+        state = tell(initial_state([0, 0], 1), points, [1.0, 2.0, 3.0, 4.0], parameters)
+      File "<worktree>/src/cmaregen/update.py", line 198, in tell
+        sigma = state.sigma * e ** min(1.0, parameters.cs / parameters.damps * (sum_path_sigma_sq / parameters.dimension - 1) / 2)
+                              ^
+    NameError: name 'e' is not defined
+
