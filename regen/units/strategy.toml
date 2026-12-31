@@ -71,6 +71,7 @@ objective never returned for that point."""
 evaluations = [
     "test_the_result_reports_the_best_point_of_all_evaluations",
     "test_equal_arguments_give_an_equal_result",
+  "test_fmin_defaults_to_seed_one",
 ]
 decisions = ["follows-purecma"]
 

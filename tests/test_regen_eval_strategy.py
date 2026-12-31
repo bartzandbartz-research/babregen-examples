@@ -154,3 +154,9 @@ def test_arguments_out_of_range_raise_the_errors_of_the_units_below():
         fmin(sphere, [1.0, 1.0], 0.5, popsize=1)
     with pytest.raises(TypeError):
         fmin(sphere, [1.0, 1.0], 0.5, popsize=6.0)
+
+
+def test_fmin_defaults_to_seed_one():
+    implicit = fmin(rosenbrock, [0.0, 0.0], 0.5, maxfevals=300)
+    assert implicit == fmin(rosenbrock, [0.0, 0.0], 0.5, seed=1, maxfevals=300)
+    assert implicit != fmin(rosenbrock, [0.0, 0.0], 0.5, seed=2, maxfevals=300)
