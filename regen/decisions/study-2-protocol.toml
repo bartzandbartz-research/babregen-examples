@@ -1,0 +1,46 @@
+title = "Protocol of the study study-2"
+date = 2026-12-31
+status = "active"
+driver = """
+What a study does must be fixed before its first result, so that no number can move the rules
+that count it."""
+decision = """
+(1) This study follows study. The units cmaregen.linalg, cmaregen.parameters, cmaregen.strategy,
+cmaregen.update are rebuilt from the full bundle of their records twice: as it was at commit
+3a6f9f1201bb6035a21613511f9df4bde245efda (before) and as it is when a run starts (full). A run
+before is built and repaired with the records and evaluations of that commit; if they accept it,
+it is scored against the evaluations of the start of the run, and that verdict counts. (2)
+Controls before any rebuild: linalg-positive must be accepted; linalg-negative must be rejected;
+parameters-positive must be accepted; parameters-negative must be rejected; strategy-positive
+must be accepted; strategy-negative must be rejected; update-positive must be accepted;
+update-negative must be rejected. A control with another verdict stops the study. (3) The
+evaluations of each unit are tested with planted faults, with 60 seconds for one evaluation run.
+(4) The generators are the models mistralai/mistral-5-nano-preview (build
+mistralai/mistral-5-nano-preview@bf16, SHA-256
+af53fbca17c21ea4315ad24df4fd279fa24dbe194d386ac0b675353a3e29b8a6) and
+devstral-small-2-24b-instruct-2512 (build devstral-small-2-24b-instruct-2512, SHA-256
+d429692438fce3eeb7a3d736711daa7986591d49d72f702acccd0106014c545c), each loaded with a context of
+131072 tokens, with at most 65536 tokens and 3600 seconds for a session, temperature 0.7, top-p
+0.8, top-k 20. A run has at most 3 attempts. (5) Each unit with each bundle and each model runs
+seed after seed from seed 31 and stops at the first of: 5 failed runs, 30 runs, or 8 machine
+hours of each machine. All arms advance together, and a run past the stop is not counted. The
+seeds from seed 31 on are dealt out in turn over 2 machines: the first to machine 1, the next to
+machine 2, and so on; counting ends at the first missing seed, and a machine other than number 1
+writes its deviations into a file of its own. (6) An aborted run is repeated with its seed, at
+most 3 tries, not counting an interrupted one. A seed that stays aborted is left out only by a
+written deviation. (7) Every final module is scored again, and another result stops the study.
+(8) Surviving mutants are rated by place and failed runs of the full bundle by kind of failure,
+one case for each of the 3 kinds of a unit with the most failed runs, over all models; the other
+kinds are counted only. Failures under the contract bundle and of the records before are counted
+only. Before each question the model mistral-5-nano gives one advice; a machine with too little
+memory for it asks without advice. A second answer comes only when the person asks for it, and
+so do answers to questions that the person types, which are counted. The study counts how often
+an answer was that of the first advice, which does not show that the advice was right. The time
+of the advice does not count against the machine hours. (9) Arms that differ in the bundle or in
+the model alone are compared seed by seed. Each question is tested once: the seeds at which the
+two arms differ are pooled over all units, with the exact two-sided sign test (McNemar). A test
+of a single unit only describes it. (10) The failure rate of an arm that stopped at its F-th
+failure in run n is (F-1)/(n-1), else the fraction of failed runs, with the Clopper-Pearson
+interval of 95 %. A study that the time limit cut is described only. (11) A deviation from these
+clauses is written into deviations.toml of the study when it occurs."""
+approved_by = "bartzbeielstein, 2026-12-31"

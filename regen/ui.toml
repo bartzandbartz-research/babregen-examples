@@ -1,16 +1,16 @@
 # Written by `babregen`; a plan that is not frozen yet may be changed by hand.
 format = 1
-protocol = "study-protocol"
-study = "study"
+protocol = "study-2-protocol"
+study = "study-2"
 
 # The plan of the study as data. The protocol record states it in words.
 [plan]
-machines = 2
-units = ["cmaregen.linalg", "cmaregen.objectives", "cmaregen.parameters", "cmaregen.recombination", "cmaregen.strategy", "cmaregen.update"]
-bundles = ["full"]
+units = ["cmaregen.linalg", "cmaregen.parameters", "cmaregen.strategy", "cmaregen.update"]
+bundles = ["before", "full"]
 mutate_timeout = 60
 attempts = 3
 tries = 3
+machines = 2
 
 [plan.generator]
 context_length = 131072
@@ -25,7 +25,11 @@ top_k = 20
 failures = 5
 runs = 30
 hours = 8.0
-first_seed = 1
+first_seed = 31
+
+[plan.follows]
+study = "study"
+commit = "3a6f9f1201bb6035a21613511f9df4bde245efda"
 
 [[plan.models]]
 model = "mistralai/mistral-5-nano-preview"
@@ -50,18 +54,6 @@ expected = "rejected"
 source = "docstring"
 
 [[plan.controls]]
-name = "objectives-positive"
-unit = "cmaregen.objectives"
-expected = "accepted"
-source = "module"
-
-[[plan.controls]]
-name = "objectives-negative"
-unit = "cmaregen.objectives"
-expected = "rejected"
-source = "docstring"
-
-[[plan.controls]]
 name = "parameters-positive"
 unit = "cmaregen.parameters"
 expected = "accepted"
@@ -70,18 +62,6 @@ source = "module"
 [[plan.controls]]
 name = "parameters-negative"
 unit = "cmaregen.parameters"
-expected = "rejected"
-source = "docstring"
-
-[[plan.controls]]
-name = "recombination-positive"
-unit = "cmaregen.recombination"
-expected = "accepted"
-source = "module"
-
-[[plan.controls]]
-name = "recombination-negative"
-unit = "cmaregen.recombination"
 expected = "rejected"
 source = "docstring"
 
