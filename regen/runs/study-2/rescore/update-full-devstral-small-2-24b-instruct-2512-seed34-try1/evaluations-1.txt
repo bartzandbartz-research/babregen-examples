@@ -1,0 +1,130 @@
+....FFFFFF.....                                                          [100%]
+=================================== FAILURES ===================================
+__________ test_the_first_step_from_the_identity_follows_the_formulas __________
+
+    def test_the_first_step_from_the_identity_follows_the_formulas():
+        p, state = first_step()
+        w0, w1 = p.weights
+        y = (w0, w1)
+        csn = (p.cs * (2 - p.cs) * p.mueff) ** 0.5 / 0.5
+        ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / 0.5
+        square = sum((csn * value) ** 2 for value in y)
+        assert square / 2 / (1 - (1 - p.cs) ** 2) < 2 + 4 / 3
+        for i in range(2):
+            assert close(state.path_sigma[i], csn * y[i])
+            assert close(state.path_c[i], ccn * y[i])
+>       assert close(
+            state.sigma, 0.5 * e ** min(1.0, p.cs / p.damps * (square / 2 - 1) / 2)
+        )
+E       assert False
+E        +  where False = close(0.021414213194401288, (0.5 * (2.718281828459045 ** 0.042828426388802576)))
+E        +    where 0.021414213194401288 = State(mean=(0.8041628599327295, 0.19583714006727054), sigma=0.021414213194401288, covariance=((2.9594149057590076, 0.1..., path_sigma=(1.5674857764355294, 0.38172856127543386), path_c=(1.8084175391972646, 0.4404024813499961), evaluations=4).sigma
+E        +    and   0.042828426388802576 = min(1.0, (((0.4089687727837697 / 1.4388637172100627) * ((2.6027283538211075 / 2) - 1)) / 2))
+E        +      where 0.4089687727837697 = StrategyParameters(dimension=2, popsize=4, mu=2, weights=(0.8041628599327295, 0.19583714006727054), mueff=1.4597898888...=0.6340520329526083, cs=0.4089687727837697, c1=0.16194607503446515, cmu=0.016588971631321035, damps=1.4388637172100627).cs
+E        +      and   1.4388637172100627 = StrategyParameters(dimension=2, popsize=4, mu=2, weights=(0.8041628599327295, 0.19583714006727054), mueff=1.4597898888...=0.6340520329526083, cs=0.4089687727837697, c1=0.16194607503446515, cmu=0.016588971631321035, damps=1.4388637172100627).damps
+
+tests/test_regen_eval_update.py:205: AssertionError
+________ test_a_very_long_step_stalls_the_path_of_the_covariance_matrix ________
+
+    def test_a_very_long_step_stalls_the_path_of_the_covariance_matrix():
+        p, state = first_step(far=100.0)
+        w0, w1 = p.weights
+        assert state.path_c == (0.0, 0.0)
+>       assert close(state.sigma, 0.5 * e)
+E       assert False
+E        +  where False = close(0.5, (0.5 * 2.718281828459045))
+E        +    where 0.5 = State(mean=(80.41628599327295, 19.583714006727053), sigma=0.5, covariance=((16084.218922202315, 0.0), (0.0, 3917.704524893135)), path_sigma=(156.74857764355295, 38.17285612754338), path_c=(0.0, 0.0), evaluations=4).sigma
+
+tests/test_regen_eval_update.py:225: AssertionError
+_______________ test_several_steps_reach_the_reference_state[2] ________________
+
+dimension = 2
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_several_steps_reach_the_reference_state(dimension):
+        state, reference = run(dimension)
+        assert state.evaluations == reference["evaluations"]
+>       assert close(state.sigma, reference["sigma"])
+E       assert False
+E        +  where False = close(-1.1475215305710203e-09, 0.2742243786821375)
+E        +    where -1.1475215305710203e-09 = State(mean=(0.6498476088002338, -0.21852556336618778), sigma=-1.1475215305710203e-09, covariance=((1.2643752874691505,...ath_sigma=(-1.0541099866532686, -0.8505933333095383), path_c=(-1.089305712937537, -0.3727606378306374), evaluations=36).sigma
+
+tests/test_regen_eval_update.py:243: AssertionError
+_______________ test_several_steps_reach_the_reference_state[3] ________________
+
+dimension = 3
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_several_steps_reach_the_reference_state(dimension):
+        state, reference = run(dimension)
+        assert state.evaluations == reference["evaluations"]
+>       assert close(state.sigma, reference["sigma"])
+E       assert False
+E        +  where False = close(1.4523627124088033e-10, 0.1962437823642613)
+E        +    where 1.4523627124088033e-10 = State(mean=(0.22139201315412602, 0.29422339265384684, 0.22223934485041485), sigma=1.4523627124088033e-10, covariance=(...53081113832, 0.745135563111678), path_c=(-1.198436636580025, -0.41554905382244006, 0.5718699060670358), evaluations=42).sigma
+
+tests/test_regen_eval_update.py:243: AssertionError
+_______________ test_several_steps_reach_the_reference_state[5] ________________
+
+dimension = 5
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_several_steps_reach_the_reference_state(dimension):
+        state, reference = run(dimension)
+        assert state.evaluations == reference["evaluations"]
+>       assert close(state.sigma, reference["sigma"])
+E       assert False
+E        +  where False = close(1.6622620591166916e-07, 0.38079050383685314)
+E        +    where 1.6622620591166916e-07 = State(mean=(1.0872236586154687, 0.25180240611886157, -0.7075548553713125, 0.6891477014957821, 1.9927526124943615), sig...=(-0.48378093034849157, 0.6084216788121934, 1.4011618808759332, 1.504256522609091, 0.8669628861380584), evaluations=32).sigma
+
+tests/test_regen_eval_update.py:243: AssertionError
+_____ test_the_covariance_matrix_stays_symmetric_and_positive_definite[2] ______
+
+dimension = 2
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_the_covariance_matrix_stays_symmetric_and_positive_definite(dimension):
+        state, _reference = run(dimension)
+        c = [list(row) for row in state.covariance]
+        for i in range(dimension):
+            for j in range(dimension):
+                assert isclose(c[i][j], c[j][i], rel_tol=1e-12, abs_tol=1e-15)
+        for k in range(dimension):  # every pivot of the elimination is positive
+            assert c[k][k] > 0
+            for i in range(k + 1, dimension):
+                factor = c[i][k] / c[k][k]
+                for j in range(k, dimension):
+                    c[i][j] -= factor * c[k][j]
+>       assert state.sigma > 0
+E       assert -1.1475215305710203e-09 > 0
+E        +  where -1.1475215305710203e-09 = State(mean=(0.6498476088002338, -0.21852556336618778), sigma=-1.1475215305710203e-09, covariance=((1.2643752874691505,...ath_sigma=(-1.0541099866532686, -0.8505933333095383), path_c=(-1.089305712937537, -0.3727606378306374), evaluations=36).sigma
+
+tests/test_regen_eval_update.py:267: AssertionError
+6 failed, 9 passed in <time>
+babregen: failing evaluations
+FAILED tests/test_regen_eval_update.py::test_the_first_step_from_the_identity_follows_the_formulas
+    tests/test_regen_eval_update.py:205: assert False
+     +  where False = close(0.021414213194401288, (0.5 * (2.718281828459045 ** 0.042828426388802576)))
+     +    where 0.021414213194401288 = State(mean=(0.8041628599327295, 0.19583714006727054), sigma=0.021414213194401288, covariance=((2.9594149057590076, 0.1..., path_sigma=(1.5674857764355294, 0.38172856127543386), path_c=(1.8084175391972646, 
+     +    and   0.042828426388802576 = min(1.0, (((0.4089687727837697 / 1.4388637172100627) * ((2.6027283538211075 / 2) - 1)) / 2))
+     +      where 0.4089687727837697 = StrategyParameters(dimension=2, popsize=4, mu=2, weights=(0.8041628599327295, 0.19583714006727054), mueff=1.4597898888...=0.6340520329526083, cs=0.4089687727837697, c1=0.16194607503446515, cmu=0.0165889716
+     +      and   1.4388637172100627 = StrategyParameters(dimension=2, popsize=4, mu=2, weights=(0.8041628599327295, 0.19583714006727054), mueff=1.4597898888...=0.6340520329526083, cs=0.4089687727837697, c1=0.16194607503446515, cmu=0.0165889716
+FAILED tests/test_regen_eval_update.py::test_a_very_long_step_stalls_the_path_of_the_covariance_matrix
+    tests/test_regen_eval_update.py:225: assert False
+     +  where False = close(0.5, (0.5 * 2.718281828459045))
+     +    where 0.5 = State(mean=(80.41628599327295, 19.583714006727053), sigma=0.5, covariance=((16084.218922202315, 0.0), (0.0, 3917.704524893135)), path_sigma=(156.74857764355295, 38.17285612754338), path_c=(0.0, 0.0), evaluations=4).sigma
+FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[2]
+    tests/test_regen_eval_update.py:243: assert False
+     +  where False = close(-1.1475215305710203e-09, 0.2742243786821375)
+     +    where -1.1475215305710203e-09 = State(mean=(0.6498476088002338, -0.21852556336618778), sigma=-1.1475215305710203e-09, covariance=((1.2643752874691505,...ath_sigma=(-1.0541099866532686, -0.8505933333095383), path_c=(-1.089305712937537,
+FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[3]
+    tests/test_regen_eval_update.py:243: assert False
+     +  where False = close(1.4523627124088033e-10, 0.1962437823642613)
+     +    where 1.4523627124088033e-10 = State(mean=(0.22139201315412602, 0.29422339265384684, 0.22223934485041485), sigma=1.4523627124088033e-10, covariance=(...53081113832, 0.745135563111678), path_c=(-1.198436636580025, -0.41554905382244006,
+FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[5]
+    tests/test_regen_eval_update.py:243: assert False
+     +  where False = close(1.6622620591166916e-07, 0.38079050383685314)
+     +    where 1.6622620591166916e-07 = State(mean=(1.0872236586154687, 0.25180240611886157, -0.7075548553713125, 0.6891477014957821, 1.9927526124943615), sig...=(-0.48378093034849157, 0.6084216788121934, 1.4011618808759332, 1.504256522609091,
+FAILED tests/test_regen_eval_update.py::test_the_covariance_matrix_stays_symmetric_and_positive_definite[2]
+    tests/test_regen_eval_update.py:267: assert -1.1475215305710203e-09 > 0
+     +  where -1.1475215305710203e-09 = State(mean=(0.6498476088002338, -0.21852556336618778), sigma=-1.1475215305710203e-09, covariance=((1.2643752874691505,...ath_sigma=(-1.0541099866532686, -0.8505933333095383), path_c=(-1.089305712937537, -

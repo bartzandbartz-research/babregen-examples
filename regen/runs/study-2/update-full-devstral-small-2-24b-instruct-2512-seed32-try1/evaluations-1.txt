@@ -1,0 +1,405 @@
+....FFFFFFFF...                                                          [100%]
+=================================== FAILURES ===================================
+__________ test_the_first_step_from_the_identity_follows_the_formulas __________
+
+    def test_the_first_step_from_the_identity_follows_the_formulas():
+        p, state = first_step()
+        w0, w1 = p.weights
+        y = (w0, w1)
+        csn = (p.cs * (2 - p.cs) * p.mueff) ** 0.5 / 0.5
+        ccn = (p.cc * (2 - p.cc) * p.mueff) ** 0.5 / 0.5
+        square = sum((csn * value) ** 2 for value in y)
+        assert square / 2 / (1 - (1 - p.cs) ** 2) < 2 + 4 / 3
+        for i in range(2):
+            assert close(state.path_sigma[i], csn * y[i])
+            assert close(state.path_c[i], ccn * y[i])
+>       assert close(
+            state.sigma, 0.5 * e ** min(1.0, p.cs / p.damps * (square / 2 - 1) / 2)
+        )
+E       assert False
+E        +  where False = close(0.2919780166112875, (0.5 * (2.718281828459045 ** 0.042828426388802576)))
+E        +    where 0.2919780166112875 = State(mean=(0.8041628599327295, 0.19583714006727054), sigma=0.2919780166112875, covariance=((4.145199888892048, 0.7964..., path_sigma=(1.5674857764355294, 0.38172856127543386), path_c=(1.8084175391972646, 0.4404024813499961), evaluations=4).sigma
+E        +    and   0.042828426388802576 = min(1.0, (((0.4089687727837697 / 1.4388637172100627) * ((2.6027283538211075 / 2) - 1)) / 2))
+E        +      where 0.4089687727837697 = StrategyParameters(dimension=2, popsize=4, mu=2, weights=(0.8041628599327295, 0.19583714006727054), mueff=1.4597898888...=0.6340520329526083, cs=0.4089687727837697, c1=0.16194607503446515, cmu=0.016588971631321035, damps=1.4388637172100627).cs
+E        +      and   1.4388637172100627 = StrategyParameters(dimension=2, popsize=4, mu=2, weights=(0.8041628599327295, 0.19583714006727054), mueff=1.4597898888...=0.6340520329526083, cs=0.4089687727837697, c1=0.16194607503446515, cmu=0.016588971631321035, damps=1.4388637172100627).damps
+
+tests/test_regen_eval_update.py:205: AssertionError
+________ test_a_very_long_step_stalls_the_path_of_the_covariance_matrix ________
+
+    def test_a_very_long_step_stalls_the_path_of_the_covariance_matrix():
+        p, state = first_step(far=100.0)
+        w0, w1 = p.weights
+        assert state.path_c == (0.0, 0.0)
+>       assert close(state.sigma, 0.5 * e)
+E       assert False
+E        +  where False = close(6.065069395564516, (0.5 * 2.718281828459045))
+E        +    where 6.065069395564516 = State(mean=(80.41628599327295, 19.583714006727053), sigma=6.065069395564516, covariance=((534.5711183631663, 0.0), (0.0, 130.91119398512444)), path_sigma=(156.74857764355295, 38.17285612754338), path_c=(0.0, 0.0), evaluations=4).sigma
+
+tests/test_regen_eval_update.py:225: AssertionError
+_______________ test_several_steps_reach_the_reference_state[2] ________________
+
+dimension = 2
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_several_steps_reach_the_reference_state(dimension):
+>       state, reference = run(dimension)
+                           ^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:241: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:134: in run
+    state = tell(state, solutions, [rosenbrock(x) for x in solutions], parameters)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/update.py:130: in tell
+    ranked_solutions = ranked(solutions, fitnesses)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+solutions = [[(0.4073688884099422-0.10619282145951324j), (-0.5581451181027545+0.02966210785646664j)], [(0.5630437865373542+0.12869...234731-0.07996284585626366j)], [(0.6031919097509795+0.18927578117752356j), (-0.5084065337649825+0.10471043420126142j)]]
+fitnesses = [(49.8010177753284-16.43736491484575j), (75.36088711855393+25.68567376753129j), (51.00898870422723-12.223422825159899j...2.11564593049476+24.105017892684693j), (53.072564238019424-6.857524472136686j), (68.55334793488781+20.53095064552488j)]
+
+    def ranked(
+        solutions: Sequence[Sequence[float]], fitnesses: Sequence[float]
+    ) -> list[Sequence[float]]:
+        """Return the solutions in the order of their fitness, the smallest fitness first.
+    
+        The CMA-ES minimises, so the best solution is the first of the result. Solutions with
+        equal fitness keep the order that they have in `solutions`. The arguments are not
+        changed.
+    
+        Args:
+            solutions: The points of one step.
+            fitnesses: The value of the objective function for each point, in the same order.
+    
+        Returns:
+            list: A new list with the same solutions, the best first.
+    
+        Raises:
+            ValueError: If `solutions` and `fitnesses` differ in length.
+    
+        Examples:
+            ```{python}
+            from cmaregen.recombination import ranked
+    
+            print(ranked([[0, 0], [1, 1], [2, 2]], [5.0, 0.5, 3.0]))
+            ```
+        """
+        if len(solutions) != len(fitnesses):
+            raise ValueError(
+                f"{len(solutions)} solutions do not fit {len(fitnesses)} fitness values"
+            )
+>       order = sorted(range(len(fitnesses)), key=lambda k: fitnesses[k])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: '<' not supported between instances of 'complex' and 'complex'
+
+src/cmaregen/recombination.py:40: TypeError
+_______________ test_several_steps_reach_the_reference_state[3] ________________
+
+dimension = 3
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_several_steps_reach_the_reference_state(dimension):
+>       state, reference = run(dimension)
+                           ^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:241: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:134: in run
+    state = tell(state, solutions, [rosenbrock(x) for x in solutions], parameters)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/update.py:130: in tell
+    ranked_solutions = ranked(solutions, fitnesses)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+solutions = [[(0.11704970274780577-0.08154257258831973j), (0.23914879744966397+0.02277672397969627j), (0.24353993229377824+0.11588...19+0.1453397123624168j), (0.27957639790897965+0.08040428782529471j), (0.14533158733780208-0.024105764661701577j)], ...]
+fitnesses = [(8.952564165139833+5.976599811030468j), (3.0758018629527033-2.700670839957237j), (8.286945793190124+3.575348473277494...303036735-2.2156280173280054j), (7.342074419646018+1.0285519605386388j), (6.1162646293375635-1.3381958332769601j), ...]
+
+    def ranked(
+        solutions: Sequence[Sequence[float]], fitnesses: Sequence[float]
+    ) -> list[Sequence[float]]:
+        """Return the solutions in the order of their fitness, the smallest fitness first.
+    
+        The CMA-ES minimises, so the best solution is the first of the result. Solutions with
+        equal fitness keep the order that they have in `solutions`. The arguments are not
+        changed.
+    
+        Args:
+            solutions: The points of one step.
+            fitnesses: The value of the objective function for each point, in the same order.
+    
+        Returns:
+            list: A new list with the same solutions, the best first.
+    
+        Raises:
+            ValueError: If `solutions` and `fitnesses` differ in length.
+    
+        Examples:
+            ```{python}
+            from cmaregen.recombination import ranked
+    
+            print(ranked([[0, 0], [1, 1], [2, 2]], [5.0, 0.5, 3.0]))
+            ```
+        """
+        if len(solutions) != len(fitnesses):
+            raise ValueError(
+                f"{len(solutions)} solutions do not fit {len(fitnesses)} fitness values"
+            )
+>       order = sorted(range(len(fitnesses)), key=lambda k: fitnesses[k])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: '<' not supported between instances of 'complex' and 'complex'
+
+src/cmaregen/recombination.py:40: TypeError
+_______________ test_several_steps_reach_the_reference_state[5] ________________
+
+dimension = 5
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_several_steps_reach_the_reference_state(dimension):
+>       state, reference = run(dimension)
+                           ^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:241: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:134: in run
+    state = tell(state, solutions, [rosenbrock(x) for x in solutions], parameters)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/update.py:130: in tell
+    ranked_solutions = ranked(solutions, fitnesses)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+solutions = [[(0.8407297858782838-0.09363247880517082j), (-0.14632699903145607+0.026153714036557384j), (-1.0613622947604944+0.1330...2711-0.027679804881364713j), (0.29461876369650486-0.1340611608976203j), (1.8867184588146708-0.1744582179598281j)], ...]
+fitnesses = [(546.5730093602756-136.5169659376682j), (817.5999185237297+190.7225283792755j), (581.0682879456144-109.74959788992193...1413876452559+134.32717459874868j), (624.3228960390718-67.9088186185079j), (737.8384046953507+75.50632712296209j), ...]
+
+    def ranked(
+        solutions: Sequence[Sequence[float]], fitnesses: Sequence[float]
+    ) -> list[Sequence[float]]:
+        """Return the solutions in the order of their fitness, the smallest fitness first.
+    
+        The CMA-ES minimises, so the best solution is the first of the result. Solutions with
+        equal fitness keep the order that they have in `solutions`. The arguments are not
+        changed.
+    
+        Args:
+            solutions: The points of one step.
+            fitnesses: The value of the objective function for each point, in the same order.
+    
+        Returns:
+            list: A new list with the same solutions, the best first.
+    
+        Raises:
+            ValueError: If `solutions` and `fitnesses` differ in length.
+    
+        Examples:
+            ```{python}
+            from cmaregen.recombination import ranked
+    
+            print(ranked([[0, 0], [1, 1], [2, 2]], [5.0, 0.5, 3.0]))
+            ```
+        """
+        if len(solutions) != len(fitnesses):
+            raise ValueError(
+                f"{len(solutions)} solutions do not fit {len(fitnesses)} fitness values"
+            )
+>       order = sorted(range(len(fitnesses)), key=lambda k: fitnesses[k])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: '<' not supported between instances of 'complex' and 'complex'
+
+src/cmaregen/recombination.py:40: TypeError
+_____ test_the_covariance_matrix_stays_symmetric_and_positive_definite[2] ______
+
+dimension = 2
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_the_covariance_matrix_stays_symmetric_and_positive_definite(dimension):
+>       state, _reference = run(dimension)
+                            ^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:134: in run
+    state = tell(state, solutions, [rosenbrock(x) for x in solutions], parameters)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/update.py:130: in tell
+    ranked_solutions = ranked(solutions, fitnesses)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+solutions = [[(0.4073688884099422-0.10619282145951324j), (-0.5581451181027545+0.02966210785646664j)], [(0.5630437865373542+0.12869...234731-0.07996284585626366j)], [(0.6031919097509795+0.18927578117752356j), (-0.5084065337649825+0.10471043420126142j)]]
+fitnesses = [(49.8010177753284-16.43736491484575j), (75.36088711855393+25.68567376753129j), (51.00898870422723-12.223422825159899j...2.11564593049476+24.105017892684693j), (53.072564238019424-6.857524472136686j), (68.55334793488781+20.53095064552488j)]
+
+    def ranked(
+        solutions: Sequence[Sequence[float]], fitnesses: Sequence[float]
+    ) -> list[Sequence[float]]:
+        """Return the solutions in the order of their fitness, the smallest fitness first.
+    
+        The CMA-ES minimises, so the best solution is the first of the result. Solutions with
+        equal fitness keep the order that they have in `solutions`. The arguments are not
+        changed.
+    
+        Args:
+            solutions: The points of one step.
+            fitnesses: The value of the objective function for each point, in the same order.
+    
+        Returns:
+            list: A new list with the same solutions, the best first.
+    
+        Raises:
+            ValueError: If `solutions` and `fitnesses` differ in length.
+    
+        Examples:
+            ```{python}
+            from cmaregen.recombination import ranked
+    
+            print(ranked([[0, 0], [1, 1], [2, 2]], [5.0, 0.5, 3.0]))
+            ```
+        """
+        if len(solutions) != len(fitnesses):
+            raise ValueError(
+                f"{len(solutions)} solutions do not fit {len(fitnesses)} fitness values"
+            )
+>       order = sorted(range(len(fitnesses)), key=lambda k: fitnesses[k])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: '<' not supported between instances of 'complex' and 'complex'
+
+src/cmaregen/recombination.py:40: TypeError
+_____ test_the_covariance_matrix_stays_symmetric_and_positive_definite[3] ______
+
+dimension = 3
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_the_covariance_matrix_stays_symmetric_and_positive_definite(dimension):
+>       state, _reference = run(dimension)
+                            ^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:134: in run
+    state = tell(state, solutions, [rosenbrock(x) for x in solutions], parameters)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/update.py:130: in tell
+    ranked_solutions = ranked(solutions, fitnesses)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+solutions = [[(0.11704970274780577-0.08154257258831973j), (0.23914879744966397+0.02277672397969627j), (0.24353993229377824+0.11588...19+0.1453397123624168j), (0.27957639790897965+0.08040428782529471j), (0.14533158733780208-0.024105764661701577j)], ...]
+fitnesses = [(8.952564165139833+5.976599811030468j), (3.0758018629527033-2.700670839957237j), (8.286945793190124+3.575348473277494...303036735-2.2156280173280054j), (7.342074419646018+1.0285519605386388j), (6.1162646293375635-1.3381958332769601j), ...]
+
+    def ranked(
+        solutions: Sequence[Sequence[float]], fitnesses: Sequence[float]
+    ) -> list[Sequence[float]]:
+        """Return the solutions in the order of their fitness, the smallest fitness first.
+    
+        The CMA-ES minimises, so the best solution is the first of the result. Solutions with
+        equal fitness keep the order that they have in `solutions`. The arguments are not
+        changed.
+    
+        Args:
+            solutions: The points of one step.
+            fitnesses: The value of the objective function for each point, in the same order.
+    
+        Returns:
+            list: A new list with the same solutions, the best first.
+    
+        Raises:
+            ValueError: If `solutions` and `fitnesses` differ in length.
+    
+        Examples:
+            ```{python}
+            from cmaregen.recombination import ranked
+    
+            print(ranked([[0, 0], [1, 1], [2, 2]], [5.0, 0.5, 3.0]))
+            ```
+        """
+        if len(solutions) != len(fitnesses):
+            raise ValueError(
+                f"{len(solutions)} solutions do not fit {len(fitnesses)} fitness values"
+            )
+>       order = sorted(range(len(fitnesses)), key=lambda k: fitnesses[k])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: '<' not supported between instances of 'complex' and 'complex'
+
+src/cmaregen/recombination.py:40: TypeError
+_____ test_the_covariance_matrix_stays_symmetric_and_positive_definite[5] ______
+
+dimension = 5
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_the_covariance_matrix_stays_symmetric_and_positive_definite(dimension):
+>       state, _reference = run(dimension)
+                            ^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:134: in run
+    state = tell(state, solutions, [rosenbrock(x) for x in solutions], parameters)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/update.py:130: in tell
+    ranked_solutions = ranked(solutions, fitnesses)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+solutions = [[(0.8407297858782838-0.09363247880517082j), (-0.14632699903145607+0.026153714036557384j), (-1.0613622947604944+0.1330...2711-0.027679804881364713j), (0.29461876369650486-0.1340611608976203j), (1.8867184588146708-0.1744582179598281j)], ...]
+fitnesses = [(546.5730093602756-136.5169659376682j), (817.5999185237297+190.7225283792755j), (581.0682879456144-109.74959788992193...1413876452559+134.32717459874868j), (624.3228960390718-67.9088186185079j), (737.8384046953507+75.50632712296209j), ...]
+
+    def ranked(
+        solutions: Sequence[Sequence[float]], fitnesses: Sequence[float]
+    ) -> list[Sequence[float]]:
+        """Return the solutions in the order of their fitness, the smallest fitness first.
+    
+        The CMA-ES minimises, so the best solution is the first of the result. Solutions with
+        equal fitness keep the order that they have in `solutions`. The arguments are not
+        changed.
+    
+        Args:
+            solutions: The points of one step.
+            fitnesses: The value of the objective function for each point, in the same order.
+    
+        Returns:
+            list: A new list with the same solutions, the best first.
+    
+        Raises:
+            ValueError: If `solutions` and `fitnesses` differ in length.
+    
+        Examples:
+            ```{python}
+            from cmaregen.recombination import ranked
+    
+            print(ranked([[0, 0], [1, 1], [2, 2]], [5.0, 0.5, 3.0]))
+            ```
+        """
+        if len(solutions) != len(fitnesses):
+            raise ValueError(
+                f"{len(solutions)} solutions do not fit {len(fitnesses)} fitness values"
+            )
+>       order = sorted(range(len(fitnesses)), key=lambda k: fitnesses[k])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: '<' not supported between instances of 'complex' and 'complex'
+
+src/cmaregen/recombination.py:40: TypeError
+8 failed, 7 passed in <time>
+babregen: failing evaluations
+FAILED tests/test_regen_eval_update.py::test_the_first_step_from_the_identity_follows_the_formulas
+    tests/test_regen_eval_update.py:205: assert False
+     +  where False = close(0.2919780166112875, (0.5 * (2.718281828459045 ** 0.042828426388802576)))
+     +    where 0.2919780166112875 = State(mean=(0.8041628599327295, 0.19583714006727054), sigma=0.2919780166112875, covariance=((4.145199888892048, 0.7964..., path_sigma=(1.5674857764355294, 0.38172856127543386), path_c=(1.8084175391972646, 0.
+     +    and   0.042828426388802576 = min(1.0, (((0.4089687727837697 / 1.4388637172100627) * ((2.6027283538211075 / 2) - 1)) / 2))
+     +      where 0.4089687727837697 = StrategyParameters(dimension=2, popsize=4, mu=2, weights=(0.8041628599327295, 0.19583714006727054), mueff=1.4597898888...=0.6340520329526083, cs=0.4089687727837697, c1=0.16194607503446515, cmu=0.0165889716
+     +      and   1.4388637172100627 = StrategyParameters(dimension=2, popsize=4, mu=2, weights=(0.8041628599327295, 0.19583714006727054), mueff=1.4597898888...=0.6340520329526083, cs=0.4089687727837697, c1=0.16194607503446515, cmu=0.0165889716
+FAILED tests/test_regen_eval_update.py::test_a_very_long_step_stalls_the_path_of_the_covariance_matrix
+    tests/test_regen_eval_update.py:225: assert False
+     +  where False = close(6.065069395564516, (0.5 * 2.718281828459045))
+     +    where 6.065069395564516 = State(mean=(80.41628599327295, 19.583714006727053), sigma=6.065069395564516, covariance=((534.5711183631663, 0.0), (0.0, 130.91119398512444)), path_sigma=(156.74857764355295, 38.17285612754338), path_c=(0.0, 
+FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[2]
+    src/cmaregen/recombination.py:40: TypeError: '<' not supported between instances of 'complex' and 'complex'
+FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[3]
+    src/cmaregen/recombination.py:40: TypeError: '<' not supported between instances of 'complex' and 'complex'
+FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[5]
+    src/cmaregen/recombination.py:40: TypeError: '<' not supported between instances of 'complex' and 'complex'
+FAILED tests/test_regen_eval_update.py::test_the_covariance_matrix_stays_symmetric_and_positive_definite[2]
+    src/cmaregen/recombination.py:40: TypeError: '<' not supported between instances of 'complex' and 'complex'
+FAILED tests/test_regen_eval_update.py::test_the_covariance_matrix_stays_symmetric_and_positive_definite[3]
+    src/cmaregen/recombination.py:40: TypeError: '<' not supported between instances of 'complex' and 'complex'
+FAILED tests/test_regen_eval_update.py::test_the_covariance_matrix_stays_symmetric_and_positive_definite[5]
+    src/cmaregen/recombination.py:40: TypeError: '<' not supported between instances of 'complex' and 'complex'

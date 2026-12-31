@@ -1,0 +1,393 @@
+..FFFFFF.                                                                [100%]
+=================================== FAILURES ===================================
+_________ test_dot_multiplies_a_matrix_or_its_transpose_with_a_vector __________
+
+    def test_dot_multiplies_a_matrix_or_its_transpose_with_a_vector():
+        matrix = [[1, 2, 3], [4, 5, 6]]
+>       assert dot(matrix, [1, 0, 1]) == [4, 10]
+               ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_linalg.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+matrix = [[1, 2, 3], [4, 5, 6]], vector = [1, 0, 1], transpose = False
+
+    def dot(matrix: Matrix, vector: Sequence[float], transpose: bool=False) -> list[float]:
+        """Return the product of `matrix` with `vector`.
+    
+        ``matrix[i]`` is row ``i``. With ``transpose=True`` the transposed matrix is used, so
+        that the result is the sum of ``vector[i]`` times row ``i``.
+    
+        Args:
+            matrix: A matrix as a sequence of rows of equal length.
+            vector: A vector with one coordinate for each column of the matrix, or for each
+                row if `transpose` is true.
+            transpose: Whether the transposed matrix is multiplied.
+    
+        Returns:
+            list[float]: The product, a vector.
+    
+        Raises:
+            ValueError: If the length of `vector` does not fit the matrix.
+    
+        Examples:
+            ```{python}
+            from cmaregen.linalg import dot
+    
+            matrix = [[1, 2, 3], [4, 5, 6]]
+            print(dot(matrix, [1, 0, 1]), dot(matrix, [1, 1], transpose=True))
+            ```
+        """
+        if not matrix:
+            raise ValueError("Matrix must have at least one row.")
+        rows = len(matrix)
+        cols = len(matrix[0])
+        if any(len(row) != cols for row in matrix):
+            raise ValueError("All rows must have the same length.")
+        if transpose:
+            if len(vector) != cols:
+                raise ValueError("Vector length must match matrix columns when transposed.")
+            return [sum(matrix[i][j] * vector[j] for j in range(cols)) for i in range(rows)]
+        else:
+            if len(vector) != rows:
+>               raise ValueError("Vector length must match matrix rows.")
+E               ValueError: Vector length must match matrix rows.
+
+src/cmaregen/linalg.py:118: ValueError
+________________ test_lengths_that_do_not_fit_raise_value_error ________________
+
+    def test_lengths_that_do_not_fit_raise_value_error():
+        with pytest.raises(ValueError):
+            plus([1, 2], [1, 2, 3])
+        with pytest.raises(ValueError):
+            minus([1, 2, 3], [1, 2])
+        with pytest.raises(ValueError):
+>           dot([[1, 2, 3], [4, 5, 6]], [1, 1])
+
+tests/test_regen_eval_linalg.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cmaregen/linalg.py:119: in dot
+    return [sum(matrix[i][j] * vector[j] for j in range(cols)) for i in range(rows)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+.0 = <range_iterator object at 0x<addr>>
+
+>   return [sum(matrix[i][j] * vector[j] for j in range(cols)) for i in range(rows)]
+                               ^^^^^^^^^
+E   IndexError: list index out of range
+
+src/cmaregen/linalg.py:119: IndexError
+________ test_known_matrices_have_their_eigenvalues_in_increasing_order ________
+
+    def test_known_matrices_have_their_eigenvalues_in_increasing_order():
+>       eigenvalues, basis = eigh([[2, 1], [1, 2]])
+                             ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_linalg.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+matrix = [[2, 1], [1, 2]]
+
+    def eigh(matrix: Matrix) -> tuple[list[float], list[list[float]]]:
+        """Return the eigenvalues and an orthonormal basis of eigenvectors of a symmetric matrix.
+    
+        The eigenvalues come in increasing order. Column ``k`` of the basis is the eigenvector
+        of eigenvalue ``k``: with ``basis[i][k]`` as its coordinate ``i``, the matrix equals
+        ``basis * diag(eigenvalues) * basis^T``, and ``basis^T * basis`` is the identity. Of
+        ``matrix[i][j]`` and ``matrix[j][i]`` the mean is used. The argument is not changed.
+    
+        Args:
+            matrix: A square matrix as a sequence of rows.
+    
+        Returns:
+            tuple: The list of the eigenvalues and the basis as a list of rows.
+    
+        Raises:
+            ValueError: If the matrix is empty or not square.
+    
+        Examples:
+            ```{python}
+            from cmaregen.linalg import eigh
+    
+            eigenvalues, basis = eigh([[2, 1], [1, 2]])
+            print([round(value, 6) for value in eigenvalues])
+            ```
+        """
+        if not matrix:
+            raise ValueError("Matrix must not be empty.")
+        n = len(matrix)
+        if any(len(row) != n for row in matrix):
+            raise ValueError("Matrix must be square.")
+    
+        # Make a copy to avoid modifying the input
+        mat = [row.copy() for row in matrix]
+    
+        # Symmetrize the matrix
+        for i in range(n):
+            for j in range(i, n):
+                mat[i][j] = mat[j][i] = (mat[i][j] + mat[j][i]) / 2
+    
+        # Cyclic Jacobi method
+        basis = eye(n)
+        for p in range(n):
+            for q in range(p + 1, n):
+                # Compute off-diagonal element
+                sum_pq = mat[p][p] + mat[q][q]
+                delta_sq = (mat[p][p] - mat[q][q]) ** 2 + 4 * mat[p][q] ** 2
+                tau = (delta_sq == 0) * 1 + (delta_sq != 0) * ((sum_pq - delta_sq ** 0.5) / (2 * mat[p][q]))
+                t = tau / (1 + tau ** 2) ** 0.5
+    
+                # Apply rotation to basis
+                c = (1 + t ** 2) ** -0.5
+                s = t * c
+                for i in range(n):
+                    basis[i][p], basis[i][q] = c * basis[i][p] - s * basis[i][q], s * basis[i][p] + c * basis[i][q]
+    
+                # Apply rotation to matrix
+>               mat[p], mat[q] = (mat[p] * c ** 2 + mat[q] * s ** 2 - t * (mat[p][q] + mat[q][p]) / 2,
+                                  ^^^^^^^^^^^^^^^
+                                  mat[q] * c ** 2 + mat[p] * s ** 2 + t * (mat[p][q] + mat[q][p]) / 2)
+E               TypeError: can't multiply sequence by non-int of type 'float'
+
+src/cmaregen/linalg.py:177: TypeError
+____________ test_the_basis_is_orthonormal_and_rebuilds_the_matrix _____________
+
+    def test_the_basis_is_orthonormal_and_rebuilds_the_matrix():
+        for n in range(1, 8):
+            for seed in range(3):
+                matrix = symmetric(n, seed)
+>               eigenvalues, basis = eigh(matrix)
+                                     ^^^^^^^^^^^^
+
+tests/test_regen_eval_linalg.py:100: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+matrix = [[2.8414709848078967, 0.9893582466233818], [0.9893582466233818, 2.0000097934492964]]
+
+    def eigh(matrix: Matrix) -> tuple[list[float], list[list[float]]]:
+        """Return the eigenvalues and an orthonormal basis of eigenvectors of a symmetric matrix.
+    
+        The eigenvalues come in increasing order. Column ``k`` of the basis is the eigenvector
+        of eigenvalue ``k``: with ``basis[i][k]`` as its coordinate ``i``, the matrix equals
+        ``basis * diag(eigenvalues) * basis^T``, and ``basis^T * basis`` is the identity. Of
+        ``matrix[i][j]`` and ``matrix[j][i]`` the mean is used. The argument is not changed.
+    
+        Args:
+            matrix: A square matrix as a sequence of rows.
+    
+        Returns:
+            tuple: The list of the eigenvalues and the basis as a list of rows.
+    
+        Raises:
+            ValueError: If the matrix is empty or not square.
+    
+        Examples:
+            ```{python}
+            from cmaregen.linalg import eigh
+    
+            eigenvalues, basis = eigh([[2, 1], [1, 2]])
+            print([round(value, 6) for value in eigenvalues])
+            ```
+        """
+        if not matrix:
+            raise ValueError("Matrix must not be empty.")
+        n = len(matrix)
+        if any(len(row) != n for row in matrix):
+            raise ValueError("Matrix must be square.")
+    
+        # Make a copy to avoid modifying the input
+        mat = [row.copy() for row in matrix]
+    
+        # Symmetrize the matrix
+        for i in range(n):
+            for j in range(i, n):
+                mat[i][j] = mat[j][i] = (mat[i][j] + mat[j][i]) / 2
+    
+        # Cyclic Jacobi method
+        basis = eye(n)
+        for p in range(n):
+            for q in range(p + 1, n):
+                # Compute off-diagonal element
+                sum_pq = mat[p][p] + mat[q][q]
+                delta_sq = (mat[p][p] - mat[q][q]) ** 2 + 4 * mat[p][q] ** 2
+                tau = (delta_sq == 0) * 1 + (delta_sq != 0) * ((sum_pq - delta_sq ** 0.5) / (2 * mat[p][q]))
+                t = tau / (1 + tau ** 2) ** 0.5
+    
+                # Apply rotation to basis
+                c = (1 + t ** 2) ** -0.5
+                s = t * c
+                for i in range(n):
+                    basis[i][p], basis[i][q] = c * basis[i][p] - s * basis[i][q], s * basis[i][p] + c * basis[i][q]
+    
+                # Apply rotation to matrix
+>               mat[p], mat[q] = (mat[p] * c ** 2 + mat[q] * s ** 2 - t * (mat[p][q] + mat[q][p]) / 2,
+                                  ^^^^^^^^^^^^^^^
+                                  mat[q] * c ** 2 + mat[p] * s ** 2 + t * (mat[p][q] + mat[q][p]) / 2)
+E               TypeError: can't multiply sequence by non-int of type 'float'
+
+src/cmaregen/linalg.py:177: TypeError
+______________ test_eigenvalues_of_very_different_size_are_found _______________
+
+    def test_eigenvalues_of_very_different_size_are_found():
+        large, small = 2.0**20, 2.0**-20
+        mixed = [[(large + small) / 2, (large - small) / 2]] * 2
+        mixed = [mixed[0], mixed[1][::-1]]
+>       eigenvalues, _basis = eigh(mixed)
+                              ^^^^^^^^^^^
+
+tests/test_regen_eval_linalg.py:118: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+matrix = [[524288.0000004768, 524287.99999952316], [524287.99999952316, 524288.0000004768]]
+
+    def eigh(matrix: Matrix) -> tuple[list[float], list[list[float]]]:
+        """Return the eigenvalues and an orthonormal basis of eigenvectors of a symmetric matrix.
+    
+        The eigenvalues come in increasing order. Column ``k`` of the basis is the eigenvector
+        of eigenvalue ``k``: with ``basis[i][k]`` as its coordinate ``i``, the matrix equals
+        ``basis * diag(eigenvalues) * basis^T``, and ``basis^T * basis`` is the identity. Of
+        ``matrix[i][j]`` and ``matrix[j][i]`` the mean is used. The argument is not changed.
+    
+        Args:
+            matrix: A square matrix as a sequence of rows.
+    
+        Returns:
+            tuple: The list of the eigenvalues and the basis as a list of rows.
+    
+        Raises:
+            ValueError: If the matrix is empty or not square.
+    
+        Examples:
+            ```{python}
+            from cmaregen.linalg import eigh
+    
+            eigenvalues, basis = eigh([[2, 1], [1, 2]])
+            print([round(value, 6) for value in eigenvalues])
+            ```
+        """
+        if not matrix:
+            raise ValueError("Matrix must not be empty.")
+        n = len(matrix)
+        if any(len(row) != n for row in matrix):
+            raise ValueError("Matrix must be square.")
+    
+        # Make a copy to avoid modifying the input
+        mat = [row.copy() for row in matrix]
+    
+        # Symmetrize the matrix
+        for i in range(n):
+            for j in range(i, n):
+                mat[i][j] = mat[j][i] = (mat[i][j] + mat[j][i]) / 2
+    
+        # Cyclic Jacobi method
+        basis = eye(n)
+        for p in range(n):
+            for q in range(p + 1, n):
+                # Compute off-diagonal element
+                sum_pq = mat[p][p] + mat[q][q]
+                delta_sq = (mat[p][p] - mat[q][q]) ** 2 + 4 * mat[p][q] ** 2
+                tau = (delta_sq == 0) * 1 + (delta_sq != 0) * ((sum_pq - delta_sq ** 0.5) / (2 * mat[p][q]))
+                t = tau / (1 + tau ** 2) ** 0.5
+    
+                # Apply rotation to basis
+                c = (1 + t ** 2) ** -0.5
+                s = t * c
+                for i in range(n):
+                    basis[i][p], basis[i][q] = c * basis[i][p] - s * basis[i][q], s * basis[i][p] + c * basis[i][q]
+    
+                # Apply rotation to matrix
+>               mat[p], mat[q] = (mat[p] * c ** 2 + mat[q] * s ** 2 - t * (mat[p][q] + mat[q][p]) / 2,
+                                  ^^^^^^^^^^^^^^^
+                                  mat[q] * c ** 2 + mat[p] * s ** 2 + t * (mat[p][q] + mat[q][p]) / 2)
+E               TypeError: can't multiply sequence by non-int of type 'float'
+
+src/cmaregen/linalg.py:177: TypeError
+_______ test_eigh_uses_the_mean_of_the_two_triangles_and_changes_nothing _______
+
+    def test_eigh_uses_the_mean_of_the_two_triangles_and_changes_nothing():
+        matrix = [[2.0, 3.0], [-1.0, 2.0]]
+>       eigenvalues, _basis = eigh(matrix)
+                              ^^^^^^^^^^^^
+
+tests/test_regen_eval_linalg.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+matrix = [[2.0, 3.0], [-1.0, 2.0]]
+
+    def eigh(matrix: Matrix) -> tuple[list[float], list[list[float]]]:
+        """Return the eigenvalues and an orthonormal basis of eigenvectors of a symmetric matrix.
+    
+        The eigenvalues come in increasing order. Column ``k`` of the basis is the eigenvector
+        of eigenvalue ``k``: with ``basis[i][k]`` as its coordinate ``i``, the matrix equals
+        ``basis * diag(eigenvalues) * basis^T``, and ``basis^T * basis`` is the identity. Of
+        ``matrix[i][j]`` and ``matrix[j][i]`` the mean is used. The argument is not changed.
+    
+        Args:
+            matrix: A square matrix as a sequence of rows.
+    
+        Returns:
+            tuple: The list of the eigenvalues and the basis as a list of rows.
+    
+        Raises:
+            ValueError: If the matrix is empty or not square.
+    
+        Examples:
+            ```{python}
+            from cmaregen.linalg import eigh
+    
+            eigenvalues, basis = eigh([[2, 1], [1, 2]])
+            print([round(value, 6) for value in eigenvalues])
+            ```
+        """
+        if not matrix:
+            raise ValueError("Matrix must not be empty.")
+        n = len(matrix)
+        if any(len(row) != n for row in matrix):
+            raise ValueError("Matrix must be square.")
+    
+        # Make a copy to avoid modifying the input
+        mat = [row.copy() for row in matrix]
+    
+        # Symmetrize the matrix
+        for i in range(n):
+            for j in range(i, n):
+                mat[i][j] = mat[j][i] = (mat[i][j] + mat[j][i]) / 2
+    
+        # Cyclic Jacobi method
+        basis = eye(n)
+        for p in range(n):
+            for q in range(p + 1, n):
+                # Compute off-diagonal element
+                sum_pq = mat[p][p] + mat[q][q]
+                delta_sq = (mat[p][p] - mat[q][q]) ** 2 + 4 * mat[p][q] ** 2
+                tau = (delta_sq == 0) * 1 + (delta_sq != 0) * ((sum_pq - delta_sq ** 0.5) / (2 * mat[p][q]))
+                t = tau / (1 + tau ** 2) ** 0.5
+    
+                # Apply rotation to basis
+                c = (1 + t ** 2) ** -0.5
+                s = t * c
+                for i in range(n):
+                    basis[i][p], basis[i][q] = c * basis[i][p] - s * basis[i][q], s * basis[i][p] + c * basis[i][q]
+    
+                # Apply rotation to matrix
+>               mat[p], mat[q] = (mat[p] * c ** 2 + mat[q] * s ** 2 - t * (mat[p][q] + mat[q][p]) / 2,
+                                  ^^^^^^^^^^^^^^^
+                                  mat[q] * c ** 2 + mat[p] * s ** 2 + t * (mat[p][q] + mat[q][p]) / 2)
+E               TypeError: can't multiply sequence by non-int of type 'float'
+
+src/cmaregen/linalg.py:177: TypeError
+6 failed, 3 passed in <time>
+babregen: failing evaluations
+FAILED tests/test_regen_eval_linalg.py::test_dot_multiplies_a_matrix_or_its_transpose_with_a_vector
+    src/cmaregen/linalg.py:118: ValueError: Vector length must match matrix rows.
+FAILED tests/test_regen_eval_linalg.py::test_lengths_that_do_not_fit_raise_value_error
+    src/cmaregen/linalg.py:119: IndexError: list index out of range
+FAILED tests/test_regen_eval_linalg.py::test_known_matrices_have_their_eigenvalues_in_increasing_order
+    src/cmaregen/linalg.py:177: TypeError: can't multiply sequence by non-int of type 'float'
+FAILED tests/test_regen_eval_linalg.py::test_the_basis_is_orthonormal_and_rebuilds_the_matrix
+    src/cmaregen/linalg.py:177: TypeError: can't multiply sequence by non-int of type 'float'
+FAILED tests/test_regen_eval_linalg.py::test_eigenvalues_of_very_different_size_are_found
+    src/cmaregen/linalg.py:177: TypeError: can't multiply sequence by non-int of type 'float'
+FAILED tests/test_regen_eval_linalg.py::test_eigh_uses_the_mean_of_the_two_triangles_and_changes_nothing
+    src/cmaregen/linalg.py:177: TypeError: can't multiply sequence by non-int of type 'float'

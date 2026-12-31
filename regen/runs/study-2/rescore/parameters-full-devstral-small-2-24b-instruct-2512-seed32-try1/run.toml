@@ -1,0 +1,48 @@
+unit = "parameters"
+protocol = "score"
+babregen_version = "4.0.0"
+started = "2026-12-31T18:51:48Z"
+finished = "2026-12-31T18:51:51Z"
+status = "completed"
+accepted = false
+rule = "accept/2"
+
+[base]
+commit = "e6f9b8a1e14c56f6cc2cae213ee5f8b33bff92b8"
+
+[tool]
+python = "3.13.9"
+pytest = "9.1.1"
+packages_sha256 = "3ccb1bd87643ed2a42e5a68ad831fea2972081df41bdf8e2ac914f0125cceddb"
+scoring_timeout_s = 120.0
+requires = []
+requires_sha256 = []
+
+[inputs]
+bundle = "full"
+bundle_sha256 = "9fc18a6868d1daeb9b0ceafe78bf68a9abbe0b4fc89468b0d39d018ea12113fe"
+module_sha256 = "a8190641225109dc14706bb5f67b525fc513b510231d24686e641af36467a1a3"
+allowed = []
+allowed_sha256 = []
+nodes = ["unit:cmaregen.parameters", "pace:fast", "allowed:parameters", "imports:cmaregen.parameters", "conventions", "open-choices", "intent:cmaregen.parameters#PAR-1", "intent:cmaregen.parameters#PAR-2", "intent:cmaregen.parameters#PAR-3", "intent:cmaregen.parameters#PAR-4", "intent:cmaregen.parameters#PAR-5", "intent:cmaregen.parameters#PAR-6", "decision:argument-errors", "decision:floats-with-tolerance", "decision:follows-purecma", "contract:cmaregen.parameters", "evaluation:tests/test_regen_eval_parameters.py", "consumers:cmaregen.parameters", "bundle:cmaregen.parameters", "module:src/cmaregen/parameters.py"]
+nodes_sha256 = ["e066dd8553fef74d6561d7ed0c2fbdec0fdd5b81e7577618edecc77fcf4cfa12", "35ad165833613e06bc9d8d6e76765849a49358b1ef3e71dc98d0ce0f4f641f61", "67f887060362a6c2c26f2f1746806be7a2621c1213f74f1bf15d0dc7bb6c80ab", "df23d10825807bfa2aacbe40db8c32eb06462bea1948ff95a37785e2c41ceaf3", "0aa44ed5bf96cead7a0eac2e5c45eb137b5052c57d9121974193b8f6d93c1937", "053e3bce4e973cbbcc3a1adf257e34a37a28920c5c7cf948867221e74b4985e6", "1c6009c1374ebd1c098b8b641fac87e28f2522d070f39c293a659506fa27a1cc", "8ae7f14f890bdc9386c730e05921ec814625c59398beaf4964cef74458643ff7", "54a29d56999bf6df7d638b427ca4e71b49cce57530f8f488619b83b1c136c0af", "4aa817ca113e7b17ef0011d8eddacf4889b40469e75c9634d376238279671770", "a8fe15a1a53143026cc0e6519b8023f12ce2f4110666d0e1532a8a9bb5aeecf4", "9be65db55b114dba39ed1c24681dde498607da65bf2b3e22ccbec22ccb7e7f45", "9c0c746ef4389ead0e80c3d01d92d5bc06815f397a2177966a54def8880f16a3", "eafd7205a6eb903cf8c1b30a2a2d7b14f9e9d4cb7d5950e83d057131dc1165eb", "4234c4e5d1072ab11e67aa073f1c989e3244fd559df69f80e10b3c26935555a8", "4f0c50f38c3b4d221ffcf8fc9f4b182b02c0bf5fc94573eb8ac13977abab2e97", "327417fd7f94637e9dfc54211746064f5a1fc72075890c0985d5ea2ca2955ce5", "bac2bd19b385036e8db28ca8e6ebb6f29af8371020abd3059fe3161472d7ab6e", "9fc18a6868d1daeb9b0ceafe78bf68a9abbe0b4fc89468b0d39d018ea12113fe", "a8190641225109dc14706bb5f67b525fc513b510231d24686e641af36467a1a3"]
+candidate_sha256 = "b2c9b4ca56af70cffc2f03a9804fd0313271c28a8b24617508e26a5d8041c813"
+
+[final]
+attempt = 1
+sha256 = "b2c9b4ca56af70cffc2f03a9804fd0313271c28a8b24617508e26a5d8041c813"
+unit_tests_passed = 2
+unit_tests_failed = 0
+unit_tests_errors = 0
+unit_tests_skipped = 0
+dependents_passed = 6
+dependents_failed = 0
+
+[[attempt]]
+n = 1
+wrote_module = true
+sha256 = "b2c9b4ca56af70cffc2f03a9804fd0313271c28a8b24617508e26a5d8041c813"
+evaluations_passed = 18
+evaluations_failed = 2
+evaluations_errors = 0
+evaluations_skipped = 0

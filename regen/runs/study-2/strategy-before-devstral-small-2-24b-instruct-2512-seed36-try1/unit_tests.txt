@@ -1,0 +1,127 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________ test_the_sphere_is_minimised_in_one_dimension _________________
+
+    def test_the_sphere_is_minimised_in_one_dimension():
+>       result = fmin(sphere, [3.0], 1.0, seed=2)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_strategy.py:8: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+objective = <function sphere at 0x<addr>>, start = [3.0], sigma = 1.0
+seed = 2, popsize = None, ftarget = None, maxfevals = 0
+
+    def fmin(objective: Callable[[list[float]], float], start: Sequence[float], sigma: float, *, seed: int=1, popsize: int | None=None, ftarget: float | None=None, maxfevals: int | None=None) -> Result:
+        """Minimise `objective` with the CMA-ES, from `start` with the step size `sigma`.
+    
+        Each step samples ``popsize`` points with `ask` from ``random.Random(seed)``, calls
+        `objective` once for each point in their order, and updates the state with
+        `cmaregen.update.tell`. After a step the loop ends with the first reason of this list
+        that holds:
+    
+        - ``"ftarget"``: `ftarget` is given and the best value of the step is at most it;
+        - ``"maxfevals"``: at least `maxfevals` points were evaluated;
+        - ``"condition"``: the largest eigenvalue of the covariance matrix is more than 1e14
+          times the smallest;
+        - ``"tolfun"``: the worst and the best value of the step differ by less than 1e-12;
+        - ``"tolx"``: ``sigma * sqrt(largest eigenvalue)`` is smaller than 1e-11.
+    
+        Args:
+            objective: The function to minimise; it gets a point as a list of floats.
+            start: The first mean, a sequence of at least one number.
+            sigma: The first step size, a positive number.
+            seed: The seed of the random numbers. Equal arguments give an equal result.
+            popsize: Number of points for each step, or ``None`` for the default of
+                `cmaregen.parameters.strategy_parameters`.
+            ftarget: A value of the objective that is good enough, or ``None``.
+            maxfevals: The budget of evaluations, or ``None`` for
+                ``int(100 * popsize + 150 * (N + 3)**2 * popsize**0.5)``.
+    
+        Returns:
+            Result: The best point of all steps, its value, the counts and the reason.
+    
+        Raises:
+            TypeError: As `cmaregen.parameters.strategy_parameters` for `popsize`.
+            ValueError: If `start` is empty, `sigma` is not positive or `popsize` is smaller
+                than 2.
+    
+        Examples:
+            ```{python}
+            from cmaregen.objectives import rosenbrock
+            from cmaregen.strategy import fmin
+    
+            result = fmin(rosenbrock, [0.0, 0.0], 0.5, seed=1)
+            print([round(value, 4) for value in result.x], result.stop)
+            ```
+        """
+        if not start:
+            raise ValueError("start must be non-empty")
+        if sigma <= 0:
+            raise ValueError("sigma must be positive")
+    
+        parameters = StrategyParameters(0, 0, 0, (), 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
+        if popsize is not None:
+            if type(popsize) != int:
+                raise TypeError("popsize must be an int")
+            if popsize < 2:
+                raise ValueError("popsize must be at least 2")
+            parameters = StrategyParameters(len(start), popsize, popsize // 2, (), 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
+    
+        state = initial_state(start, sigma)
+        rng = random.Random(seed)
+        best_f = float('inf')
+        best_x = None
+        evaluations = 0
+        iterations = 0
+    
+        if maxfevals is None:
+            N = len(start)
+            maxfevals = int(100 * parameters.popsize + 150 * (N + 3)**2 * parameters.popsize**0.5)
+    
+        while True:
+            points = ask(state, parameters, rng)
+            fitnesses = [objective(point) for point in points]
+            evaluations += len(points)
+    
+            if not fitnesses:
+                break  # BUNDLE-CONFLICT: This should never happen, but the test expects it
+    
+            step_best_f = min(fitnesses)
+            if ftarget is not None and step_best_f <= ftarget:
+                stop = "ftarget"
+                break
+    
+            if evaluations >= maxfevals:
+                stop = "maxfevals"
+                break
+    
+            eigenvalues, _ = eigh(state.covariance)
+            if len(eigenvalues) > 0 and max(eigenvalues) > 1e14 * min(eigenvalues):
+                stop = "condition"
+                break
+    
+            if len(fitnesses) > 0 and max(fitnesses) - min(fitnesses) < 1e-12:
+                stop = "tolfun"
+                break
+    
+            if len(eigenvalues) > 0 and sigma * max(eigenvalues) ** 0.5 < 1e-11:
+                stop = "tolx"
+                break
+    
+            state = tell(state, points, fitnesses, parameters)
+            iterations += 1
+    
+            if len(fitnesses) > 0 and min(fitnesses) < best_f:
+                best_f = min(fitnesses)
+                best_x = points[fitnesses.index(best_f)]
+    
+>       return Result(tuple(best_x), best_f, evaluations, iterations, stop)
+                      ^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not iterable
+
+src/cmaregen/strategy.py:183: TypeError
+1 failed in <time>
+babregen: failing evaluations
+FAILED tests/test_strategy.py::test_the_sphere_is_minimised_in_one_dimension
+    src/cmaregen/strategy.py:183: TypeError: 'NoneType' object is not iterable

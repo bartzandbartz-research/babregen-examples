@@ -1,0 +1,299 @@
+..FFFFFFFFFF.                                                            [100%]
+=================================== FAILURES ===================================
+__________ test_a_state_cannot_be_changed_and_tell_returns_a_new_one ___________
+
+    def test_a_state_cannot_be_changed_and_tell_returns_a_new_one():
+        parameters = strategy_parameters(2, popsize=4)
+        before = initial_state([0, 0], 0.5)
+        solutions = [[1.0, 0.0], [0.0, 1.0], [-1.0, 0.0], [0.0, -1.0]]
+>       after = tell(before, solutions, [1.0, 2.0, 3.0, 4.0], parameters)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cmaregen/update.py:143: in tell
+    z = dot(basis, sqrt_inv_eigenvalues_diag)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/linalg.py:125: in dot
+    return [sum(matrix[i][j] * vector[j] for j in range(columns)) for i in range(rows)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+.0 = <range_iterator object at 0x<addr>>
+
+>   return [sum(matrix[i][j] * vector[j] for j in range(columns)) for i in range(rows)]
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: can't multiply sequence by non-int of type 'float'
+
+src/cmaregen/linalg.py:125: TypeError
+___ test_a_step_counts_the_evaluations_and_moves_the_mean_to_the_best_points ___
+
+    def test_a_step_counts_the_evaluations_and_moves_the_mean_to_the_best_points():
+>       parameters, state = first_step()
+                            ^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:185: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:146: in first_step
+    state = tell(
+src/cmaregen/update.py:143: in tell
+    z = dot(basis, sqrt_inv_eigenvalues_diag)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/linalg.py:125: in dot
+    return [sum(matrix[i][j] * vector[j] for j in range(columns)) for i in range(rows)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+.0 = <range_iterator object at 0x<addr>>
+
+>   return [sum(matrix[i][j] * vector[j] for j in range(columns)) for i in range(rows)]
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: can't multiply sequence by non-int of type 'float'
+
+src/cmaregen/linalg.py:125: TypeError
+__________ test_the_first_step_from_the_identity_follows_the_formulas __________
+
+    def test_the_first_step_from_the_identity_follows_the_formulas():
+>       p, state = first_step()
+                   ^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:195: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:146: in first_step
+    state = tell(
+src/cmaregen/update.py:143: in tell
+    z = dot(basis, sqrt_inv_eigenvalues_diag)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/linalg.py:125: in dot
+    return [sum(matrix[i][j] * vector[j] for j in range(columns)) for i in range(rows)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+.0 = <range_iterator object at 0x<addr>>
+
+>   return [sum(matrix[i][j] * vector[j] for j in range(columns)) for i in range(rows)]
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: can't multiply sequence by non-int of type 'float'
+
+src/cmaregen/linalg.py:125: TypeError
+________ test_a_very_long_step_stalls_the_path_of_the_covariance_matrix ________
+
+    def test_a_very_long_step_stalls_the_path_of_the_covariance_matrix():
+>       p, state = first_step(far=100.0)
+                   ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:222: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:146: in first_step
+    state = tell(
+src/cmaregen/update.py:143: in tell
+    z = dot(basis, sqrt_inv_eigenvalues_diag)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/linalg.py:125: in dot
+    return [sum(matrix[i][j] * vector[j] for j in range(columns)) for i in range(rows)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+.0 = <range_iterator object at 0x<addr>>
+
+>   return [sum(matrix[i][j] * vector[j] for j in range(columns)) for i in range(rows)]
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: can't multiply sequence by non-int of type 'float'
+
+src/cmaregen/linalg.py:125: TypeError
+_______________ test_several_steps_reach_the_reference_state[2] ________________
+
+dimension = 2
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_several_steps_reach_the_reference_state(dimension):
+>       state, reference = run(dimension)
+                           ^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:241: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:134: in run
+    state = tell(state, solutions, [rosenbrock(x) for x in solutions], parameters)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/update.py:143: in tell
+    z = dot(basis, sqrt_inv_eigenvalues_diag)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/linalg.py:125: in dot
+    return [sum(matrix[i][j] * vector[j] for j in range(columns)) for i in range(rows)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+.0 = <range_iterator object at 0x<addr>>
+
+>   return [sum(matrix[i][j] * vector[j] for j in range(columns)) for i in range(rows)]
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: can't multiply sequence by non-int of type 'float'
+
+src/cmaregen/linalg.py:125: TypeError
+_______________ test_several_steps_reach_the_reference_state[3] ________________
+
+dimension = 3
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_several_steps_reach_the_reference_state(dimension):
+>       state, reference = run(dimension)
+                           ^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:241: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:134: in run
+    state = tell(state, solutions, [rosenbrock(x) for x in solutions], parameters)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/update.py:143: in tell
+    z = dot(basis, sqrt_inv_eigenvalues_diag)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/linalg.py:125: in dot
+    return [sum(matrix[i][j] * vector[j] for j in range(columns)) for i in range(rows)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+.0 = <range_iterator object at 0x<addr>>
+
+>   return [sum(matrix[i][j] * vector[j] for j in range(columns)) for i in range(rows)]
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: can't multiply sequence by non-int of type 'float'
+
+src/cmaregen/linalg.py:125: TypeError
+_______________ test_several_steps_reach_the_reference_state[5] ________________
+
+dimension = 5
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_several_steps_reach_the_reference_state(dimension):
+>       state, reference = run(dimension)
+                           ^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:241: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:134: in run
+    state = tell(state, solutions, [rosenbrock(x) for x in solutions], parameters)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/update.py:143: in tell
+    z = dot(basis, sqrt_inv_eigenvalues_diag)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/linalg.py:125: in dot
+    return [sum(matrix[i][j] * vector[j] for j in range(columns)) for i in range(rows)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+.0 = <range_iterator object at 0x<addr>>
+
+>   return [sum(matrix[i][j] * vector[j] for j in range(columns)) for i in range(rows)]
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: can't multiply sequence by non-int of type 'float'
+
+src/cmaregen/linalg.py:125: TypeError
+_____ test_the_covariance_matrix_stays_symmetric_and_positive_definite[2] ______
+
+dimension = 2
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_the_covariance_matrix_stays_symmetric_and_positive_definite(dimension):
+>       state, _reference = run(dimension)
+                            ^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:134: in run
+    state = tell(state, solutions, [rosenbrock(x) for x in solutions], parameters)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/update.py:143: in tell
+    z = dot(basis, sqrt_inv_eigenvalues_diag)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/linalg.py:125: in dot
+    return [sum(matrix[i][j] * vector[j] for j in range(columns)) for i in range(rows)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+.0 = <range_iterator object at 0x<addr>>
+
+>   return [sum(matrix[i][j] * vector[j] for j in range(columns)) for i in range(rows)]
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: can't multiply sequence by non-int of type 'float'
+
+src/cmaregen/linalg.py:125: TypeError
+_____ test_the_covariance_matrix_stays_symmetric_and_positive_definite[3] ______
+
+dimension = 3
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_the_covariance_matrix_stays_symmetric_and_positive_definite(dimension):
+>       state, _reference = run(dimension)
+                            ^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:134: in run
+    state = tell(state, solutions, [rosenbrock(x) for x in solutions], parameters)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/update.py:143: in tell
+    z = dot(basis, sqrt_inv_eigenvalues_diag)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/linalg.py:125: in dot
+    return [sum(matrix[i][j] * vector[j] for j in range(columns)) for i in range(rows)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+.0 = <range_iterator object at 0x<addr>>
+
+>   return [sum(matrix[i][j] * vector[j] for j in range(columns)) for i in range(rows)]
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: can't multiply sequence by non-int of type 'float'
+
+src/cmaregen/linalg.py:125: TypeError
+_____ test_the_covariance_matrix_stays_symmetric_and_positive_definite[5] ______
+
+dimension = 5
+
+    @pytest.mark.parametrize("dimension", [2, 3, 5])
+    def test_the_covariance_matrix_stays_symmetric_and_positive_definite(dimension):
+>       state, _reference = run(dimension)
+                            ^^^^^^^^^^^^^^
+
+tests/test_regen_eval_update.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_regen_eval_update.py:134: in run
+    state = tell(state, solutions, [rosenbrock(x) for x in solutions], parameters)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/update.py:143: in tell
+    z = dot(basis, sqrt_inv_eigenvalues_diag)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/cmaregen/linalg.py:125: in dot
+    return [sum(matrix[i][j] * vector[j] for j in range(columns)) for i in range(rows)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+.0 = <range_iterator object at 0x<addr>>
+
+>   return [sum(matrix[i][j] * vector[j] for j in range(columns)) for i in range(rows)]
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: can't multiply sequence by non-int of type 'float'
+
+src/cmaregen/linalg.py:125: TypeError
+10 failed, 3 passed in <time>
+babregen: failing evaluations
+FAILED tests/test_regen_eval_update.py::test_a_state_cannot_be_changed_and_tell_returns_a_new_one
+    src/cmaregen/linalg.py:125: TypeError: can't multiply sequence by non-int of type 'float'
+FAILED tests/test_regen_eval_update.py::test_a_step_counts_the_evaluations_and_moves_the_mean_to_the_best_points
+    src/cmaregen/linalg.py:125: TypeError: can't multiply sequence by non-int of type 'float'
+FAILED tests/test_regen_eval_update.py::test_the_first_step_from_the_identity_follows_the_formulas
+    src/cmaregen/linalg.py:125: TypeError: can't multiply sequence by non-int of type 'float'
+FAILED tests/test_regen_eval_update.py::test_a_very_long_step_stalls_the_path_of_the_covariance_matrix
+    src/cmaregen/linalg.py:125: TypeError: can't multiply sequence by non-int of type 'float'
+FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[2]
+    src/cmaregen/linalg.py:125: TypeError: can't multiply sequence by non-int of type 'float'
+FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[3]
+    src/cmaregen/linalg.py:125: TypeError: can't multiply sequence by non-int of type 'float'
+FAILED tests/test_regen_eval_update.py::test_several_steps_reach_the_reference_state[5]
+    src/cmaregen/linalg.py:125: TypeError: can't multiply sequence by non-int of type 'float'
+FAILED tests/test_regen_eval_update.py::test_the_covariance_matrix_stays_symmetric_and_positive_definite[2]
+    src/cmaregen/linalg.py:125: TypeError: can't multiply sequence by non-int of type 'float'
+FAILED tests/test_regen_eval_update.py::test_the_covariance_matrix_stays_symmetric_and_positive_definite[3]
+    src/cmaregen/linalg.py:125: TypeError: can't multiply sequence by non-int of type 'float'
+FAILED tests/test_regen_eval_update.py::test_the_covariance_matrix_stays_symmetric_and_positive_definite[5]
+    src/cmaregen/linalg.py:125: TypeError: can't multiply sequence by non-int of type 'float'
