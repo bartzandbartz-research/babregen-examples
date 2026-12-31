@@ -160,3 +160,9 @@ def test_fmin_defaults_to_seed_one():
     implicit = fmin(rosenbrock, [0.0, 0.0], 0.5, maxfevals=300)
     assert implicit == fmin(rosenbrock, [0.0, 0.0], 0.5, seed=1, maxfevals=300)
     assert implicit != fmin(rosenbrock, [0.0, 0.0], 0.5, seed=2, maxfevals=300)
+
+
+def test_a_step_value_equal_to_the_target_ends_with_ftarget():
+    result = fmin(lambda x: 7.0, [1.0, 1.0], 0.5, seed=1, ftarget=7.0)
+    assert result.stop == "ftarget"
+    assert result.iterations == 1

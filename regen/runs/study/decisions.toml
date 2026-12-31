@@ -1261,3 +1261,13 @@ answer = "accept"
 reason = "required"
 decided_by = "bartzbeielstein"
 decided_at = "2026-12-31T08:21:36Z"
+[[decision]]
+id = "suggest-gate-cmaregen.strategy-158"
+place = "suggestions"
+unit = "cmaregen.strategy"
+names = ["M030"]
+members = ["gate-cmaregen.strategy-158"]
+answer = "accept"
+reason = "required"
+decided_by = "bartzbeielstein"
+decided_at = "2026-12-31T08:22:00Z"
