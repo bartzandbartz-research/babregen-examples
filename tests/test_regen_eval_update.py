@@ -284,3 +284,12 @@ def test_parameters_or_points_that_do_not_fit_the_state_raise_value_error():
             values,
             strategy_parameters(2, popsize=4),
         )
+
+
+def test_a_single_coordinate_start_is_accepted():
+    state = initial_state([3], 2)
+    assert state.mean == (3.0,)
+    assert state.sigma == 2.0
+    assert state.covariance == ((1.0,),)
+    assert state.path_sigma == (0.0,) and state.path_c == (0.0,)
+    assert state.evaluations == 0
