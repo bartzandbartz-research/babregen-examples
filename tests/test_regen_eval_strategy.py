@@ -166,3 +166,33 @@ def test_a_step_value_equal_to_the_target_ends_with_ftarget():
     result = fmin(lambda x: 7.0, [1.0, 1.0], 0.5, seed=1, ftarget=7.0)
     assert result.stop == "ftarget"
     assert result.iterations == 1
+
+
+def test_condition_uses_a_strict_largest_eigenvalue_threshold():
+    patch = pytest.MonkeyPatch()
+    identity = [[1.0, 0.0], [0.0, 1.0]]
+
+    def run(smallest, largest):
+        calls = []
+
+        def fake_eigh(matrix):
+            calls.append(matrix)
+            if len(calls) == 1:
+                return [1.0, 1.0], identity
+            return [smallest, largest], identity
+
+        patch.setattr("cmaregen.strategy.eigh", fake_eigh)
+        return fmin(
+            lambda x: 7.0,
+            [0.0, 0.0],
+            0.5,
+            seed=1,
+            popsize=4,
+            maxfevals=100,
+        )
+
+    try:
+        assert run(0.001, 100000000000.0005).stop == "condition"
+        assert run(1.0, 100000000000000.0).stop == "tolfun"
+    finally:
+        patch.undo()
