@@ -54,7 +54,7 @@ website:
     search: true
     right:
       - text: "babregen docs"
-        href: "https://advm1.gm.fh-koeln.de/~bartz/babregen/"
+        href: "https://bartzandbartz-research.github.io/babregen/"
       - icon: github
         href: "https://github.com/bartzandbartz-research/babregen-examples"
         aria-label: "GitHub repository"
@@ -169,4 +169,4 @@ website:
                     file: docs/cmaregen/reference/strategy.fmin.qmd
   page-footer:
     left: "babregen-examples · mathregen v{{< var mathregen_version >}} · spanregen v{{< var spanregen_version >}} · cmaregen v{{< var cmaregen_version >}} (AGPL-3.0-or-later)"
-    right: "Example projects for [babregen](https://advm1.gm.fh-koeln.de/~bartz/babregen/)"
+    right: "Example projects for [babregen](https://bartzandbartz-research.github.io/babregen/)"

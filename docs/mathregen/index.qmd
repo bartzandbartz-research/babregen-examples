@@ -4,7 +4,7 @@ subtitle: "Exact Fibonacci numbers and primes — version {{< var mathregen_vers
 ---
 
 `mathregen` is the smallest complete example project for
-[babregen](https://advm1.gm.fh-koeln.de/~bartz/babregen/). It has two independent
+[babregen](https://bartzandbartz-research.github.io/babregen/). It has two independent
 modules, two public functions, exact integer arithmetic, and no external runtime
 dependencies beyond standard library Python.
 

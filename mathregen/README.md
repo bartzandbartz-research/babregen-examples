@@ -1,7 +1,7 @@
 # mathregen
 
 Math functions that are kept regenerable with
-[babregen](https://advm1.gm.fh-koeln.de/~bartz/babregen/): each module can be deleted and
+[babregen](https://bartzandbartz-research.github.io/babregen/): each module can be deleted and
 written again from the records in `regen/`. The package is an example of the repository
 [babregen-examples](https://github.com/bartzandbartz-research/babregen-examples).
 

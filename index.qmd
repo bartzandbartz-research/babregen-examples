@@ -7,7 +7,7 @@ This site documents the three example projects in
 [babregen-examples](https://github.com/bartzandbartz-research/babregen-examples).
 Each example is a self-contained Python package with its source code, tests, durable
 evaluations, and `regen/` records for
-[babregen](https://advm1.gm.fh-koeln.de/~bartz/babregen/): every module can be deleted
+[babregen](https://bartzandbartz-research.github.io/babregen/): every module can be deleted
 and written again from its records and judged by its durable evaluations.
 
 ::: {.callout-note}

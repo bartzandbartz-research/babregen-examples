@@ -4,7 +4,7 @@ Complete, runnable example projects for [babregen](https://github.com/bartzandba
 one folder per example. Each folder is an ordinary Python project with its code, its
 tests and its `regen/` records, so that you can read it, run the commands of babregen on
 it, and copy it as a starting point. Documentation of babregen:
-<https://advm1.gm.fh-koeln.de/~bartz/babregen/>.
+<https://bartzandbartz-research.github.io/babregen/>.
 
 This repository is not a package and is not published on PyPI. Only babregen is.
 
