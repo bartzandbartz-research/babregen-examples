@@ -141,3 +141,11 @@ def test_a_matrix_that_is_not_square_raises_value_error():
         eigh([[1.0, 2.0, 3.0], [2.0, 1.0, 4.0]])
     with pytest.raises(ValueError):
         eigh([[1.0, 2.0], [2.0]])
+
+
+def test_eigh_handles_zero_and_nonzero_off_diagonal_entries():
+    eigenvalues, _basis = eigh(
+        [[2.0, 1.0, 0.0], [1.0, 2.0, 0.0], [0.0, 0.0, 4.0]]
+    )
+    for value, expected in zip(eigenvalues, [1.0, 3.0, 4.0]):
+        assert isclose(value, expected, rel_tol=1e-12)

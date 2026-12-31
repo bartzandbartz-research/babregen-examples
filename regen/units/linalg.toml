@@ -54,6 +54,7 @@ evaluations = [
     "test_known_matrices_have_their_eigenvalues_in_increasing_order",
     "test_the_basis_is_orthonormal_and_rebuilds_the_matrix",
     "test_eigenvalues_of_very_different_size_are_found",
+  "test_eigh_handles_zero_and_nonzero_off_diagonal_entries",
 ]
 decisions = ["follows-purecma", "floats-with-tolerance"]
 
