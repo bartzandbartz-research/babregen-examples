@@ -62,8 +62,9 @@ scope = "fmin, Result"
 invariant = """
 The objective is called once for each point with a list of floats. `evaluations` is the
 number of these calls and `iterations` times `popsize`. `x` and `f` are the best point of
-all calls and its value. Equal arguments give an equal result, and another seed gives
-another one."""
+all calls and its value; if several points have that same best value, `x` is the first one
+evaluated and a later equal value does not replace it. Equal arguments give an equal
+result, and another seed gives another one."""
 reason = """
 The mean of the last state is no point that was evaluated, and the best point of the
 last step is not the best of the run. A report of either would state a value that the
