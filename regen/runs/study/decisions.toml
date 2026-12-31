@@ -931,3 +931,293 @@ reason = ""
 followed = true
 decided_by = "bartzbeielstein"
 decided_at = "2026-12-30T23:15:31Z"
+[[decision]]
+id = "after-account"
+place = "account"
+unit = ""
+names = []
+members = []
+answer = "go"
+reason = ""
+decided_by = "bartzbeielstein"
+decided_at = "2026-12-30T23:17:01Z"
+[[decision]]
+id = "say-gate-cmaregen.linalg-169"
+place = "improve"
+unit = "cmaregen.linalg"
+names = []
+members = ["gate-cmaregen.linalg-169"]
+answer = "said"
+reason = "Each Jacobi rotation uses t = sign / (abs(theta) + (theta * theta + 1) ** 0.5) with sign = 1.0 for theta >= 0 and -1.0 otherwise."
+decided_by = "bartzbeielstein"
+decided_at = "2026-12-30T23:19:24Z"
+[[decision]]
+id = "say-gate-cmaregen.strategy-155"
+place = "improve"
+unit = "cmaregen.strategy"
+names = []
+members = ["gate-cmaregen.strategy-155"]
+answer = "model"
+reason = ""
+decided_by = "bartzbeielstein"
+decided_at = "2026-12-30T23:19:49Z"
+[[suggestion]]
+id = "suggest-gate-cmaregen.linalg-167"
+for = "gate-cmaregen.linalg-167"
+kind = "evaluation"
+unit = "cmaregen.linalg"
+intent = "LIN-3"
+n = 1
+reason = "The test calls `eigh` on a symmetric matrix mixing nonzero and exactly zero off-diagonal entries, then expects the eigenvalues 1, 3, and 4 in increasing order. The current module returns them; the changed version divides by zero at a zero entry."
+file = "tests/test_regen_eval_linalg.py"
+name = "test_eigh_handles_zero_and_nonzero_off_diagonal_entries"
+text = "def test_eigh_handles_zero_and_nonzero_off_diagonal_entries():\n    eigenvalues, _basis = eigh(\n        [[2.0, 1.0, 0.0], [1.0, 2.0, 0.0], [0.0, 0.0, 4.0]]\n    )\n    for value, expected in zip(eigenvalues, [1.0, 3.0, 4.0]):\n        assert isclose(value, expected, rel_tol=1e-12)\n"
+old = ""
+notices = ["M053"]
+how = ["M053: src/cmaregen/linalg.py:153: ZeroDivisionError: division by zero"]
+rebuilds = 19
+fails = 0
+problem = ""
+seed = 1
+model = "mistralai/mistral-5-nano-preview@bf16"
+seconds = 38.5
+[[suggestion]]
+id = "suggest-gate-cmaregen.linalg-168"
+for = "gate-cmaregen.linalg-168"
+kind = "evaluation"
+unit = "cmaregen.linalg"
+intent = ""
+n = 1
+reason = ""
+file = ""
+name = ""
+text = ""
+old = ""
+notices = []
+how = []
+rebuilds = 0
+fails = 0
+problem = "the reply was cut off before its end"
+seed = 2
+model = "mistralai/mistral-5-nano-preview@bf16"
+seconds = 793.2
+[[suggestion]]
+id = "suggest-gate-cmaregen.linalg-169"
+for = "gate-cmaregen.linalg-169"
+kind = "sentence"
+unit = "cmaregen.linalg"
+intent = ""
+n = 1
+reason = "No intent item can be rewritten under the stated constraint: the requested Jacobi rotation formula appears in neither the records nor the contract, and there are no failed evaluations supporting a new invariant."
+file = ""
+name = ""
+text = ""
+old = ""
+notices = []
+how = []
+rebuilds = 0
+fails = 0
+problem = "no intent item promises this behaviour"
+seed = 2
+model = "mistralai/mistral-5-nano-preview@bf16"
+seconds = 39.9
+[[suggestion]]
+id = "suggest-gate-cmaregen.parameters-92"
+for = "gate-cmaregen.parameters-92"
+kind = "evaluation"
+unit = "cmaregen.parameters"
+intent = "PAR-5"
+n = 1
+reason = "The test calls `strategy_parameters` with invalid dimensions and an explicit valid population size, expecting `ValueError`; this ensures the dimension check runs before any logarithmic or arithmetic computation."
+file = "tests/test_regen_eval_parameters.py"
+name = "test_a_dimension_below_one_raises_value_error_with_an_explicit_population_size"
+text = "def test_a_dimension_below_one_raises_value_error_with_an_explicit_population_size():\n    for dimension in (0, -1):\n        with pytest.raises(ValueError):\n            strategy_parameters(dimension, 6)\n"
+old = ""
+notices = ["M008"]
+how = ["M008: src/cmaregen/parameters.py:98: ZeroDivisionError: division by zero"]
+rebuilds = 18
+fails = 0
+problem = ""
+seed = 1
+model = "mistralai/mistral-5-nano-preview@bf16"
+seconds = 23.3
+[[suggestion]]
+id = "suggest-gate-cmaregen.strategy-14"
+for = "gate-cmaregen.strategy-14"
+kind = "evaluation"
+unit = "cmaregen.strategy"
+intent = ""
+n = 1
+reason = "The public contract requires `Result` to be a frozen dataclass, but no intent item promises that behaviour, so no test is supplied."
+file = ""
+name = ""
+text = ""
+old = ""
+notices = []
+how = []
+rebuilds = 0
+fails = 0
+problem = "no intent item promises this behaviour"
+seed = 1
+model = "mistralai/mistral-5-nano-preview@bf16"
+seconds = 28.5
+[[suggestion]]
+id = "suggest-gate-cmaregen.strategy-86"
+for = "gate-cmaregen.strategy-86"
+kind = "evaluation"
+unit = "cmaregen.strategy"
+intent = "STR-4"
+n = 1
+reason = "The test calls `fmin` without a seed and expects the same result as an explicit `seed=1`, but a different result with `seed=2`. This guards the documented default of 1."
+file = "tests/test_regen_eval_strategy.py"
+name = "test_fmin_defaults_to_seed_one"
+text = "def test_fmin_defaults_to_seed_one():\n    implicit = fmin(rosenbrock, [0.0, 0.0], 0.5, maxfevals=300)\n    assert implicit == fmin(rosenbrock, [0.0, 0.0], 0.5, seed=1, maxfevals=300)\n    assert implicit != fmin(rosenbrock, [0.0, 0.0], 0.5, seed=2, maxfevals=300)\n"
+old = ""
+notices = ["M009"]
+how = ["M009: tests/test_regen_eval_strategy.py:161: AssertionError: assert Result(x=(0.7...p='maxfevals') == Result(x=(0.9...p='maxfe"]
+rebuilds = 20
+fails = 0
+problem = ""
+seed = 1
+model = "mistralai/mistral-5-nano-preview@bf16"
+seconds = 17.2
+[[suggestion]]
+id = "suggest-gate-cmaregen.strategy-142"
+for = "gate-cmaregen.strategy-142"
+kind = "evaluation"
+unit = "cmaregen.strategy"
+intent = ""
+n = 1
+reason = ""
+file = ""
+name = ""
+text = ""
+old = ""
+notices = []
+how = []
+rebuilds = 0
+fails = 0
+problem = "the reply was cut off before its end"
+seed = 2
+model = "mistralai/mistral-5-nano-preview@bf16"
+seconds = 588.7
+[[suggestion]]
+id = "suggest-gate-cmaregen.strategy-155"
+for = "gate-cmaregen.strategy-155"
+kind = "sentence"
+unit = "cmaregen.strategy"
+intent = "STR-4"
+n = 1
+reason = "The old invariant does not specify which point is reported when several evaluated points share the best value, so updating on `<=` can select a different `x`. The new invariant requires keeping the first evaluated best point."
+file = "regen/units/strategy.toml"
+name = ""
+text = "The objective is called once for each point with a list of floats. `evaluations` is the number of these calls and `iterations` times `popsize`. `x` and `f` are the best point of all calls and its value; if several points have that same best value, `x` is the first one evaluated and a later equal value does not replace it. Equal arguments give an equal result, and another seed gives another one."
+old = "The objective is called once for each point with a list of floats. `evaluations` is the number of these calls and `iterations` times `popsize`. `x` and `f` are the best point of all calls and its value. Equal arguments give an equal result, and another seed gives another one."
+notices = []
+how = []
+rebuilds = 0
+fails = 0
+problem = ""
+seed = 2
+model = "mistralai/mistral-5-nano-preview@bf16"
+seconds = 122.8
+[[suggestion]]
+id = "suggest-gate-cmaregen.strategy-158"
+for = "gate-cmaregen.strategy-158"
+kind = "evaluation"
+unit = "cmaregen.strategy"
+intent = "STR-5"
+n = 1
+reason = "The test calls `fmin` with a constant objective whose value exactly equals `ftarget`. It expects the first step to stop with `\"ftarget\"`, since the target condition is “at most” the target rather than strictly below it."
+file = "tests/test_regen_eval_strategy.py"
+name = "test_a_step_value_equal_to_the_target_ends_with_ftarget"
+text = "def test_a_step_value_equal_to_the_target_ends_with_ftarget():\n    result = fmin(lambda x: 7.0, [1.0, 1.0], 0.5, seed=1, ftarget=7.0)\n    assert result.stop == \"ftarget\"\n    assert result.iterations == 1\n"
+old = ""
+notices = ["M030"]
+how = ["M030: tests/test_regen_eval_strategy.py:161: AssertionError: assert 'tolfun' == 'ftarget'"]
+rebuilds = 20
+fails = 0
+problem = ""
+seed = 1
+model = "mistralai/mistral-5-nano-preview@bf16"
+seconds = 17.8
+[[suggestion]]
+id = "suggest-gate-cmaregen.strategy-162"
+for = "gate-cmaregen.strategy-162"
+kind = "evaluation"
+unit = "cmaregen.strategy"
+intent = "STR-5"
+n = 1
+reason = "The test stubs the eigendecomposition used by `fmin` to supply controlled eigenvalue pairs after one step. It expects `condition` only when the largest eigenvalue is strictly more than 1e14 times the smallest, with equality falling through to `tolfun`."
+file = "tests/test_regen_eval_strategy.py"
+name = "test_condition_uses_a_strict_largest_eigenvalue_threshold"
+text = "def test_condition_uses_a_strict_largest_eigenvalue_threshold():\n    patch = pytest.MonkeyPatch()\n    identity = [[1.0, 0.0], [0.0, 1.0]]\n\n    def run(smallest, largest):\n        calls = []\n\n        def fake_eigh(matrix):\n            calls.append(matrix)\n            if len(calls) == 1:\n                return [1.0, 1.0], identity\n            return [smallest, largest], identity\n\n        patch.setattr(\"cmaregen.strategy.eigh\", fake_eigh)\n        return fmin(\n            lambda x: 7.0,\n            [0.0, 0.0],\n            0.5,\n            seed=1,\n            popsize=4,\n            maxfevals=100,\n        )\n\n    try:\n        assert run(0.001, 100000000000.0005).stop == \"condition\"\n        assert run(1.0, 100000000000000.0).stop == \"tolfun\"\n    finally:\n        patch.undo()\n"
+old = ""
+notices = ["M032", "M033", "M034", "M035", "M036"]
+how = ["M032: tests/test_regen_eval_strategy.py:184: AssertionError: assert 'condition' == 'tolfun'", "M033: tests/test_regen_eval_strategy.py:183: AssertionError: assert 'tolfun' == 'condition'", "M034: tests/test_regen_eval_strategy.py:183: AssertionError: assert 'tolfun' == 'condition'", "M035: tests/test_regen_eval_strategy.py:183: AssertionError: assert 'tolfun' == 'condition'", "M036: tests/test_regen_eval_strategy.py:183: AssertionError: assert 'tolfun' == 'condition'"]
+rebuilds = 20
+fails = 0
+problem = ""
+seed = 1
+model = "mistralai/mistral-5-nano-preview@bf16"
+seconds = 252.9
+[[suggestion]]
+id = "suggest-gate-cmaregen.update-70"
+for = "gate-cmaregen.update-70"
+kind = "evaluation"
+unit = "cmaregen.update"
+intent = "UPD-1"
+n = 1
+reason = "The test calls `initial_state` with a one-coordinate start and expects it to be accepted, since only an empty start is invalid. It checks the resulting singleton mean, identity covariance, zero paths, step size, and evaluation count."
+file = "tests/test_regen_eval_update.py"
+name = "test_a_single_coordinate_start_is_accepted"
+text = "def test_a_single_coordinate_start_is_accepted():\n    state = initial_state([3], 2)\n    assert state.mean == (3.0,)\n    assert state.sigma == 2.0\n    assert state.covariance == ((1.0,),)\n    assert state.path_sigma == (0.0,) and state.path_c == (0.0,)\n    assert state.evaluations == 0\n"
+old = ""
+notices = ["M002", "M003"]
+how = ["M002: src/cmaregen/update.py:65: ValueError: start must have at least one coordinate", "M003: src/cmaregen/update.py:65: ValueError: start must have at least one coordinate"]
+rebuilds = 17
+fails = 0
+problem = ""
+seed = 1
+model = "mistralai/mistral-5-nano-preview@bf16"
+seconds = 27.3
+[[suggestion]]
+id = "suggest-gate-cmaregen.update-141"
+for = "gate-cmaregen.update-141"
+kind = "evaluation"
+unit = "cmaregen.update"
+intent = "UPD-6"
+n = 1
+reason = "Calls `tell` with parameters for three coordinates and a two-dimensional state, using points that would fail if recombination were reached; the dimension mismatch must raise `ValueError` before any point is read."
+file = "tests/test_regen_eval_update.py"
+name = "test_tell_rejects_a_dimension_mismatch_before_reading_the_solutions"
+text = "def test_tell_rejects_a_dimension_mismatch_before_reading_the_solutions():\n    state = initial_state([0.0, 0.0], 0.5)\n    with pytest.raises(ValueError):\n        tell(state, None, [], strategy_parameters(3, popsize=4))\n"
+old = ""
+notices = ["M019"]
+how = ["M019: src/cmaregen/recombination.py:36: TypeError: object of type 'NoneType' has no len()"]
+rebuilds = 17
+fails = 0
+problem = ""
+seed = 1
+model = "mistralai/mistral-5-nano-preview@bf16"
+seconds = 86.1
+[[suggestion]]
+id = "suggest-gate-cmaregen.update-159"
+for = "gate-cmaregen.update-159"
+kind = "evaluation"
+unit = "cmaregen.update"
+intent = "UPD-4"
+n = 1
+reason = "The test calls `tell` with steps tuned to put the `hsig` ratio just above the threshold, between two thresholds, and exactly on it, expecting `path_c` to be zero only when `hsig` is 0."
+file = ""
+name = ""
+text = ""
+old = ""
+notices = []
+how = []
+rebuilds = 0
+fails = 0
+problem = "the test fails on the module as it is: tests/test_regen_eval_update.py:336: assert (0.0,) == (0.0, 0.0)"
+seed = 2
+model = "mistralai/mistral-5-nano-preview@bf16"
+seconds = 582.5
