@@ -200,3 +200,9 @@ def test_the_parameters_are_a_value_that_cannot_be_changed():
         parameters.popsize = 20
     with pytest.raises(FrozenInstanceError):
         parameters.weights = (1.0,)
+
+
+def test_a_dimension_below_one_raises_value_error_with_an_explicit_population_size():
+    for dimension in (0, -1):
+        with pytest.raises(ValueError):
+            strategy_parameters(dimension, 6)

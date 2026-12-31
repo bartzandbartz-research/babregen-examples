@@ -1231,3 +1231,13 @@ answer = "accept"
 reason = "test required"
 decided_by = "bartzbeielstein"
 decided_at = "2026-12-31T08:15:34Z"
+[[decision]]
+id = "suggest-gate-cmaregen.parameters-92"
+place = "suggestions"
+unit = "cmaregen.parameters"
+names = ["M008"]
+members = ["gate-cmaregen.parameters-92"]
+answer = "accept"
+reason = "test required"
+decided_by = "bartzbeielstein"
+decided_at = "2026-12-31T08:16:40Z"
