@@ -1,0 +1,372 @@
+.FFFFFFFFFFF....FF.                                                      [100%]
+=================================== FAILURES ===================================
+_____________ test_mu_is_half_of_the_population_size_rounded_down ______________
+
+    def test_mu_is_half_of_the_population_size_rounded_down():
+        for dimension, popsize in SETTINGS:
+>           parameters = strategy_parameters(dimension, popsize)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_parameters.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+dimension = 20, popsize = 3
+
+    def strategy_parameters(dimension: int, popsize: int | None = None) -> StrategyParameters:
+        """Return the default strategy parameters for a search space of `dimension` coordinates.
+    
+        With N for `dimension` and ``log`` for the natural logarithm, the fields are:
+    
+        - ``popsize``: the argument, or ``4 + int(3 * log(N))`` if it is ``None``;
+        - ``mu = popsize // 2``;
+        - ``weights``: weight ``k`` (from 0 to ``mu - 1``) is
+          ``log(popsize / 2 + 0.5) - log(k + 1)``, divided by the sum of these `mu` numbers;
+        - ``mueff = 1 / sum(w**2 for w in weights)``;
+        - ``cc = (4 + mueff / N) / (N + 4 + 2 * mueff / N)``;
+        - ``cs = (mueff + 2) / (N + mueff + 5)``;
+        - ``c1 = 2 / ((N + 1.3)**2 + mueff)``;
+        - ``cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((N + 2)**2 + mueff))``;
+        - ``damps = 2 * mueff / popsize + 0.3 + cs``.
+    
+        Args:
+            dimension: Number of coordinates of a point, an ``int`` of at least 1.
+            popsize: Number of points sampled in one step, an ``int`` of at least 2, or
+                ``None`` for the default.
+    
+        Returns:
+            StrategyParameters: The parameters, with `weights` as a ``tuple`` of `mu` floats.
+    
+        Raises:
+            TypeError: If `dimension` is not an ``int``, or if `popsize` is neither ``None``
+                nor an ``int``. A ``bool`` is not an ``int`` here.
+            ValueError: If `dimension` is smaller than 1 or `popsize` is smaller than 2.
+    
+        Examples:
+            ```{python}
+            from cmaregen.parameters import strategy_parameters
+    
+            parameters = strategy_parameters(2)
+            print(parameters.popsize, [round(w, 4) for w in parameters.weights])
+            ```
+        """
+        if not isinstance(dimension, int):
+            raise TypeError("dimension must be an int")
+        if dimension < 1:
+            raise ValueError("dimension must be at least 1")
+        if popsize is None:
+            popsize = 4 + int(3 * math.log(dimension))
+        elif not isinstance(popsize, int):
+            raise TypeError("popsize must be None or an int")
+        elif popsize < 2:
+            raise ValueError("popsize must be at least 2")
+    
+        mu = popsize // 2
+        top = math.log(popsize / 2 + 0.5)
+        weights_sum = sum(top - math.log(k + 1) for k in range(1, mu + 1))
+        weights = tuple((top - math.log(k + 1)) / top for k in range(1, mu + 1))
+    
+>       mueff = 1 / sum(w**2 for w in weights)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ZeroDivisionError: float division by zero
+
+src/cmaregen/parameters.py:98: ZeroDivisionError
+____________ test_the_weights_are_positive_decrease_and_sum_to_one _____________
+
+    def test_the_weights_are_positive_decrease_and_sum_to_one():
+        for dimension, popsize in SETTINGS:
+            parameters = strategy_parameters(dimension, popsize)
+            weights = parameters.weights
+            assert type(weights) is tuple
+            assert len(weights) == parameters.mu
+>           assert all(type(weight) is float and weight > 0 for weight in weights)
+E           assert False
+E            +  where False = all(<generator object test_the_weights_are_positive_decrease_and_sum_to_one.<locals>.<genexpr> at 0x<addr>>)
+
+tests/test_regen_eval_parameters.py:117: AssertionError
+______________ test_the_weights_follow_the_logarithm_of_the_rank _______________
+
+    def test_the_weights_follow_the_logarithm_of_the_rank():
+        for dimension, popsize in SETTINGS:
+            parameters = strategy_parameters(dimension, popsize)
+            top = log(parameters.popsize / 2 + 0.5)
+            for k, weight in enumerate(parameters.weights):
+                expected = (top - log(k + 1)) / top
+>               assert isclose(weight / parameters.weights[0], expected, rel_tol=1e-10)
+E               assert False
+E                +  where False = isclose((-0.19897784671579 / 0.24352920263397004), 0.24352920263397004, rel_tol=1e-10)
+
+tests/test_regen_eval_parameters.py:128: AssertionError
+__________________ test_the_weights_have_the_reference_values __________________
+
+    def test_the_weights_have_the_reference_values():
+        for (dimension, popsize), reference in REFERENCE.items():
+            if "weights" not in reference:
+                continue
+            weights = strategy_parameters(dimension, popsize).weights
+            assert len(weights) == len(reference["weights"])
+            for weight, expected in zip(weights, reference["weights"]):
+>               assert isclose(weight, expected, rel_tol=1e-12)
+E               assert False
+E                +  where False = isclose(0.44670524433488784, 0.6370425712412167, rel_tol=1e-12)
+
+tests/test_regen_eval_parameters.py:138: AssertionError
+_________ test_mueff_is_the_inverse_of_the_sum_of_the_squared_weights __________
+
+    def test_mueff_is_the_inverse_of_the_sum_of_the_squared_weights():
+        for dimension, popsize in SETTINGS:
+            parameters = strategy_parameters(dimension, popsize)
+            expected = 1 / sum(weight**2 for weight in parameters.weights)
+            assert isclose(parameters.mueff, expected, rel_tol=1e-12)
+>           assert 1 - 1e-12 <= parameters.mueff <= parameters.mu + 1e-12
+E           assert 10.111360864256502 <= (2 + 1e-12)
+E            +  where 10.111360864256502 = StrategyParameters(dimension=1, popsize=4, mu=2, weights=(0.24352920263397004, -0.19897784671579), mueff=10.1113608642..., cc=0.559470187878429, cs=0.7517279866237674, c1=0.12985865454536571, cmu=0.8592019771476487, damps=6.107408418752018).mueff
+E            +  and   2 = StrategyParameters(dimension=1, popsize=4, mu=2, weights=(0.24352920263397004, -0.19897784671579), mueff=10.1113608642..., cc=0.559470187878429, cs=0.7517279866237674, c1=0.12985865454536571, cmu=0.8592019771476487, damps=6.107408418752018).mu
+
+tests/test_regen_eval_parameters.py:147: AssertionError
+____________ test_the_learning_rates_have_the_reference_values[cc] _____________
+
+name = 'cc'
+
+    @pytest.mark.parametrize("name", ["cc", "cs", "c1", "cmu", "damps"])
+    def test_the_learning_rates_have_the_reference_values(name):
+        for key, reference in REFERENCE.items():
+            value = getattr(strategy_parameters(*key), name)
+            assert type(value) is float
+>           assert isclose(value, reference[name], rel_tol=1e-12, abs_tol=1e-15)
+E           assert False
+E            +  where False = isclose(0.5959339160851775, 0.6245545390268264, rel_tol=1e-12, abs_tol=1e-15)
+
+tests/test_regen_eval_parameters.py:159: AssertionError
+____________ test_the_learning_rates_have_the_reference_values[cs] _____________
+
+name = 'cs'
+
+    @pytest.mark.parametrize("name", ["cc", "cs", "c1", "cmu", "damps"])
+    def test_the_learning_rates_have_the_reference_values(name):
+        for key, reference in REFERENCE.items():
+            value = getattr(strategy_parameters(*key), name)
+            assert type(value) is float
+>           assert isclose(value, reference[name], rel_tol=1e-12, abs_tol=1e-15)
+E           assert False
+E            +  where False = isclose(0.5623188831135626, 0.44620498737831715, rel_tol=1e-12, abs_tol=1e-15)
+
+tests/test_regen_eval_parameters.py:159: AssertionError
+____________ test_the_learning_rates_have_the_reference_values[c1] _____________
+
+name = 'c1'
+
+    @pytest.mark.parametrize("name", ["cc", "cs", "c1", "cmu", "damps"])
+    def test_the_learning_rates_have_the_reference_values(name):
+        for key, reference in REFERENCE.items():
+            value = getattr(strategy_parameters(*key), name)
+            assert type(value) is float
+>           assert isclose(value, reference[name], rel_tol=1e-12, abs_tol=1e-15)
+E           assert False
+E            +  where False = isclose(0.1306007974894673, 0.1548153998964136, rel_tol=1e-12, abs_tol=1e-15)
+
+tests/test_regen_eval_parameters.py:159: AssertionError
+____________ test_the_learning_rates_have_the_reference_values[cmu] ____________
+
+name = 'cmu'
+
+    @pytest.mark.parametrize("name", ["cc", "cs", "c1", "cmu", "damps"])
+    def test_the_learning_rates_have_the_reference_values(name):
+        for key, reference in REFERENCE.items():
+            value = getattr(strategy_parameters(*key), name)
+            assert type(value) is float
+>           assert isclose(value, reference[name], rel_tol=1e-12, abs_tol=1e-15)
+E           assert False
+E            +  where False = isclose(0.25948986436627985, 0.05785908507191633, rel_tol=1e-12, abs_tol=1e-15)
+
+tests/test_regen_eval_parameters.py:159: AssertionError
+___________ test_the_learning_rates_have_the_reference_values[damps] ___________
+
+name = 'damps'
+
+    @pytest.mark.parametrize("name", ["cc", "cs", "c1", "cmu", "damps"])
+    def test_the_learning_rates_have_the_reference_values(name):
+        for key, reference in REFERENCE.items():
+            value = getattr(strategy_parameters(*key), name)
+            assert type(value) is float
+>           assert isclose(value, reference[name], rel_tol=1e-12, abs_tol=1e-15)
+E           assert False
+E            +  where False = isclose(2.3369329397040834, 1.4224088089150044, rel_tol=1e-12, abs_tol=1e-15)
+
+tests/test_regen_eval_parameters.py:159: AssertionError
+_____ test_the_learning_rates_of_the_covariance_matrix_sum_to_one_at_most ______
+
+    def test_the_learning_rates_of_the_covariance_matrix_sum_to_one_at_most():
+        for dimension, popsize in SETTINGS + [(1, 30), (2, 200)]:
+>           parameters = strategy_parameters(dimension, popsize)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_parameters.py:164: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+dimension = 20, popsize = 3
+
+    def strategy_parameters(dimension: int, popsize: int | None = None) -> StrategyParameters:
+        """Return the default strategy parameters for a search space of `dimension` coordinates.
+    
+        With N for `dimension` and ``log`` for the natural logarithm, the fields are:
+    
+        - ``popsize``: the argument, or ``4 + int(3 * log(N))`` if it is ``None``;
+        - ``mu = popsize // 2``;
+        - ``weights``: weight ``k`` (from 0 to ``mu - 1``) is
+          ``log(popsize / 2 + 0.5) - log(k + 1)``, divided by the sum of these `mu` numbers;
+        - ``mueff = 1 / sum(w**2 for w in weights)``;
+        - ``cc = (4 + mueff / N) / (N + 4 + 2 * mueff / N)``;
+        - ``cs = (mueff + 2) / (N + mueff + 5)``;
+        - ``c1 = 2 / ((N + 1.3)**2 + mueff)``;
+        - ``cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((N + 2)**2 + mueff))``;
+        - ``damps = 2 * mueff / popsize + 0.3 + cs``.
+    
+        Args:
+            dimension: Number of coordinates of a point, an ``int`` of at least 1.
+            popsize: Number of points sampled in one step, an ``int`` of at least 2, or
+                ``None`` for the default.
+    
+        Returns:
+            StrategyParameters: The parameters, with `weights` as a ``tuple`` of `mu` floats.
+    
+        Raises:
+            TypeError: If `dimension` is not an ``int``, or if `popsize` is neither ``None``
+                nor an ``int``. A ``bool`` is not an ``int`` here.
+            ValueError: If `dimension` is smaller than 1 or `popsize` is smaller than 2.
+    
+        Examples:
+            ```{python}
+            from cmaregen.parameters import strategy_parameters
+    
+            parameters = strategy_parameters(2)
+            print(parameters.popsize, [round(w, 4) for w in parameters.weights])
+            ```
+        """
+        if not isinstance(dimension, int):
+            raise TypeError("dimension must be an int")
+        if dimension < 1:
+            raise ValueError("dimension must be at least 1")
+        if popsize is None:
+            popsize = 4 + int(3 * math.log(dimension))
+        elif not isinstance(popsize, int):
+            raise TypeError("popsize must be None or an int")
+        elif popsize < 2:
+            raise ValueError("popsize must be at least 2")
+    
+        mu = popsize // 2
+        top = math.log(popsize / 2 + 0.5)
+        weights_sum = sum(top - math.log(k + 1) for k in range(1, mu + 1))
+        weights = tuple((top - math.log(k + 1)) / top for k in range(1, mu + 1))
+    
+>       mueff = 1 / sum(w**2 for w in weights)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ZeroDivisionError: float division by zero
+
+src/cmaregen/parameters.py:98: ZeroDivisionError
+_________ test_an_argument_that_is_not_an_int_raises_type_error[True] __________
+
+value = True
+
+    @pytest.mark.parametrize("value", [2.0, "2", [2], True, False])
+    def test_an_argument_that_is_not_an_int_raises_type_error(value):
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_regen_eval_parameters.py:186: Failed
+_________ test_an_argument_that_is_not_an_int_raises_type_error[False] _________
+
+value = False
+
+    @pytest.mark.parametrize("value", [2.0, "2", [2], True, False])
+    def test_an_argument_that_is_not_an_int_raises_type_error(value):
+        with pytest.raises(TypeError):
+>           strategy_parameters(value)
+
+tests/test_regen_eval_parameters.py:187: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+dimension = False, popsize = None
+
+    def strategy_parameters(dimension: int, popsize: int | None = None) -> StrategyParameters:
+        """Return the default strategy parameters for a search space of `dimension` coordinates.
+    
+        With N for `dimension` and ``log`` for the natural logarithm, the fields are:
+    
+        - ``popsize``: the argument, or ``4 + int(3 * log(N))`` if it is ``None``;
+        - ``mu = popsize // 2``;
+        - ``weights``: weight ``k`` (from 0 to ``mu - 1``) is
+          ``log(popsize / 2 + 0.5) - log(k + 1)``, divided by the sum of these `mu` numbers;
+        - ``mueff = 1 / sum(w**2 for w in weights)``;
+        - ``cc = (4 + mueff / N) / (N + 4 + 2 * mueff / N)``;
+        - ``cs = (mueff + 2) / (N + mueff + 5)``;
+        - ``c1 = 2 / ((N + 1.3)**2 + mueff)``;
+        - ``cmu = min(1 - c1, 2 * (mueff - 2 + 1 / mueff) / ((N + 2)**2 + mueff))``;
+        - ``damps = 2 * mueff / popsize + 0.3 + cs``.
+    
+        Args:
+            dimension: Number of coordinates of a point, an ``int`` of at least 1.
+            popsize: Number of points sampled in one step, an ``int`` of at least 2, or
+                ``None`` for the default.
+    
+        Returns:
+            StrategyParameters: The parameters, with `weights` as a ``tuple`` of `mu` floats.
+    
+        Raises:
+            TypeError: If `dimension` is not an ``int``, or if `popsize` is neither ``None``
+                nor an ``int``. A ``bool`` is not an ``int`` here.
+            ValueError: If `dimension` is smaller than 1 or `popsize` is smaller than 2.
+    
+        Examples:
+            ```{python}
+            from cmaregen.parameters import strategy_parameters
+    
+            parameters = strategy_parameters(2)
+            print(parameters.popsize, [round(w, 4) for w in parameters.weights])
+            ```
+        """
+        if not isinstance(dimension, int):
+            raise TypeError("dimension must be an int")
+        if dimension < 1:
+>           raise ValueError("dimension must be at least 1")
+E           ValueError: dimension must be at least 1
+
+src/cmaregen/parameters.py:85: ValueError
+13 failed, 6 passed in <time>
+babregen: failing evaluations
+FAILED tests/test_regen_eval_parameters.py::test_mu_is_half_of_the_population_size_rounded_down
+    src/cmaregen/parameters.py:98: ZeroDivisionError: float division by zero
+FAILED tests/test_regen_eval_parameters.py::test_the_weights_are_positive_decrease_and_sum_to_one
+    tests/test_regen_eval_parameters.py:117: assert False
+     +  where False = all(<generator object test_the_weights_are_positive_decrease_and_sum_to_one.<locals>.<genexpr> at 0x<addr>>)
+FAILED tests/test_regen_eval_parameters.py::test_the_weights_follow_the_logarithm_of_the_rank
+    tests/test_regen_eval_parameters.py:128: assert False
+     +  where False = isclose((-0.19897784671579 / 0.24352920263397004), 0.24352920263397004, rel_tol=1e-10)
+FAILED tests/test_regen_eval_parameters.py::test_the_weights_have_the_reference_values
+    tests/test_regen_eval_parameters.py:138: assert False
+     +  where False = isclose(0.44670524433488784, 0.6370425712412167, rel_tol=1e-12)
+FAILED tests/test_regen_eval_parameters.py::test_mueff_is_the_inverse_of_the_sum_of_the_squared_weights
+    tests/test_regen_eval_parameters.py:147: assert 10.111360864256502 <= (2 + 1e-12)
+     +  where 10.111360864256502 = StrategyParameters(dimension=1, popsize=4, mu=2, weights=(0.24352920263397004, -0.19897784671579), mueff=10.1113608642..., cc=0.559470187878429, cs=0.7517279866237674, c1=0.12985865454536571, cmu=0.85920197714
+     +  and   2 = StrategyParameters(dimension=1, popsize=4, mu=2, weights=(0.24352920263397004, -0.19897784671579), mueff=10.1113608642..., cc=0.559470187878429, cs=0.7517279866237674, c1=0.12985865454536571, cmu=0.8592019771476487, damps=6.10
+FAILED tests/test_regen_eval_parameters.py::test_the_learning_rates_have_the_reference_values[cc]
+    tests/test_regen_eval_parameters.py:159: assert False
+     +  where False = isclose(0.5959339160851775, 0.6245545390268264, rel_tol=1e-12, abs_tol=1e-15)
+FAILED tests/test_regen_eval_parameters.py::test_the_learning_rates_have_the_reference_values[cs]
+    tests/test_regen_eval_parameters.py:159: assert False
+     +  where False = isclose(0.5623188831135626, 0.44620498737831715, rel_tol=1e-12, abs_tol=1e-15)
+FAILED tests/test_regen_eval_parameters.py::test_the_learning_rates_have_the_reference_values[c1]
+    tests/test_regen_eval_parameters.py:159: assert False
+     +  where False = isclose(0.1306007974894673, 0.1548153998964136, rel_tol=1e-12, abs_tol=1e-15)
+FAILED tests/test_regen_eval_parameters.py::test_the_learning_rates_have_the_reference_values[cmu]
+    tests/test_regen_eval_parameters.py:159: assert False
+     +  where False = isclose(0.25948986436627985, 0.05785908507191633, rel_tol=1e-12, abs_tol=1e-15)
+FAILED tests/test_regen_eval_parameters.py::test_the_learning_rates_have_the_reference_values[damps]
+    tests/test_regen_eval_parameters.py:159: assert False
+     +  where False = isclose(2.3369329397040834, 1.4224088089150044, rel_tol=1e-12, abs_tol=1e-15)
+FAILED tests/test_regen_eval_parameters.py::test_the_learning_rates_of_the_covariance_matrix_sum_to_one_at_most
+    src/cmaregen/parameters.py:98: ZeroDivisionError: float division by zero
+FAILED tests/test_regen_eval_parameters.py::test_an_argument_that_is_not_an_int_raises_type_error[True]
+    tests/test_regen_eval_parameters.py:186: Failed: DID NOT RAISE TypeError
+FAILED tests/test_regen_eval_parameters.py::test_an_argument_that_is_not_an_int_raises_type_error[False]
+    src/cmaregen/parameters.py:85: ValueError: dimension must be at least 1

@@ -1,0 +1,69 @@
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+_________ test_the_identity_keeps_a_vector_and_has_the_eigenvalue_one __________
+
+    def test_the_identity_keeps_a_vector_and_has_the_eigenvalue_one():
+        assert dot(eye(3), [1.0, 2.0, 3.0]) == [1.0, 2.0, 3.0]
+>       assert eigh(eye(3))[0] == [1.0, 1.0, 1.0]
+               ^^^^^^^^^^^^
+
+tests/test_linalg.py:12: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+matrix = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]
+
+    def eigh(matrix: Matrix) -> tuple[list[float], list[list[float]]]:
+        """Return the eigenvalues and an orthonormal basis of eigenvectors of a symmetric matrix.
+    
+        The eigenvalues come in increasing order. Column ``k`` of the basis is the eigenvector
+        of eigenvalue ``k``: with ``basis[i][k]`` as its coordinate ``i``, the matrix equals
+        ``basis * diag(eigenvalues) * basis^T``, and ``basis^T * basis`` is the identity. Of
+        ``matrix[i][j]`` and ``matrix[j][i]`` the mean is used. The argument is not changed.
+    
+        Args:
+            matrix: A square matrix as a sequence of rows.
+    
+        Returns:
+            tuple: The list of the eigenvalues and the basis as a list of rows.
+    
+        Raises:
+            ValueError: If the matrix is empty or not square.
+    
+        Examples:
+            ```{python}
+            from cmaregen.linalg import eigh
+    
+            eigenvalues, basis = eigh([[2, 1], [1, 2]])
+            print([round(value, 6) for value in eigenvalues])
+            ```
+        """
+        if not matrix:
+            raise ValueError("Matrix must not be empty.")
+        n = len(matrix)
+        if any(len(row) != n for row in matrix):
+            raise ValueError("Matrix must be square.")
+    
+        # Make a copy to avoid modifying the input
+        mat = [row.copy() for row in matrix]
+    
+        # Symmetrize the matrix
+        for i in range(n):
+            for j in range(i, n):
+                mat[i][j] = mat[j][i] = (mat[i][j] + mat[j][i]) / 2
+    
+        # Cyclic Jacobi method
+        basis = eye(n)
+        for p in range(n):
+            for q in range(p + 1, n):
+                # Compute off-diagonal element
+                sum_pq = mat[p][p] + mat[q][q]
+                delta_sq = (mat[p][p] - mat[q][q]) ** 2 + 4 * mat[p][q] ** 2
+>               tau = (delta_sq == 0) * 1 + (delta_sq != 0) * ((sum_pq - delta_sq ** 0.5) / (2 * mat[p][q]))
+                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               ZeroDivisionError: float division by zero
+
+src/cmaregen/linalg.py:167: ZeroDivisionError
+1 failed, 1 passed in <time>
+babregen: failing evaluations
+FAILED tests/test_linalg.py::test_the_identity_keeps_a_vector_and_has_the_eigenvalue_one
+    src/cmaregen/linalg.py:167: ZeroDivisionError: float division by zero

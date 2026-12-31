@@ -1,0 +1,60 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________ test_a_step_keeps_the_dimension_of_every_field ________________
+
+    def test_a_step_keeps_the_dimension_of_every_field():
+        parameters = strategy_parameters(3)
+        state = initial_state([0.0, 0.0, 0.0], 1.0)
+        points = [[float(k), float(-k), 0.5 * k] for k in range(parameters.popsize)]
+>       state = tell(
+            state, points, [float(k) for k in range(parameters.popsize)], parameters
+        )
+
+tests/test_update.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/cmaregen/update.py:148: in tell
+    z = linalg.dot(sqrt_inv_c, y)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+matrix = [1.0, 1.0, 1.0]
+vector = [0.5358872337255874, -0.5358872337255874, 0.2679436168627937]
+transpose = False
+
+    def dot(
+        matrix: Matrix, vector: Sequence[float], transpose: bool = False
+    ) -> list[float]:
+        """Return the product of `matrix` with `vector`.
+    
+        ``matrix[i]`` is row ``i``. With ``transpose=True`` the transposed matrix is used, so
+        that the result is the sum of ``vector[i]`` times row ``i``.
+    
+        Args:
+            matrix: A matrix as a sequence of rows of equal length.
+            vector: A vector with one coordinate for each column of the matrix, or for each
+                row if `transpose` is true.
+            transpose: Whether the transposed matrix is multiplied.
+    
+        Returns:
+            list[float]: The product, a vector.
+    
+        Raises:
+            ValueError: If the length of `vector` does not fit the matrix.
+    
+        Examples:
+            ```{python}
+            from cmaregen.linalg import dot
+    
+            matrix = [[1, 2, 3], [4, 5, 6]]
+            print(dot(matrix, [1, 0, 1]), dot(matrix, [1, 1], transpose=True))
+            ```
+        """
+>       rows, columns = len(matrix), len(matrix[0])
+                                     ^^^^^^^^^^^^^^
+E       TypeError: object of type 'float' has no len()
+
+src/cmaregen/linalg.py:116: TypeError
+1 failed in <time>
+babregen: failing evaluations
+FAILED tests/test_update.py::test_a_step_keeps_the_dimension_of_every_field
+    src/cmaregen/linalg.py:116: TypeError: object of type 'float' has no len()

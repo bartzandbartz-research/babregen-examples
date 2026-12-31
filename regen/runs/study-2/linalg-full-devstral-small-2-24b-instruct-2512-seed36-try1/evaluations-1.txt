@@ -1,0 +1,349 @@
+..F.FFFF.F                                                               [100%]
+=================================== FAILURES ===================================
+_________ test_dot_multiplies_a_matrix_or_its_transpose_with_a_vector __________
+
+    def test_dot_multiplies_a_matrix_or_its_transpose_with_a_vector():
+        matrix = [[1, 2, 3], [4, 5, 6]]
+        assert dot(matrix, [1, 0, 1]) == [4, 10]
+>       assert dot(matrix, [1, 1], transpose=True) == [5, 7, 9]
+E       assert [6, 15] == [5, 7, 9]
+E         
+E         At index 0 diff: 6 != 5
+E         Right contains one more item: 9
+E         Use -v to get more diff
+
+tests/test_regen_eval_linalg.py:59: AssertionError
+________ test_known_matrices_have_their_eigenvalues_in_increasing_order ________
+
+    def test_known_matrices_have_their_eigenvalues_in_increasing_order():
+>       eigenvalues, basis = eigh([[2, 1], [1, 2]])
+                             ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_regen_eval_linalg.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+matrix = [[2, 1], [1, 2]]
+
+    def eigh(matrix: Matrix) -> tuple[list[float], list[list[float]]]:
+        """Return the eigenvalues and an orthonormal basis of eigenvectors of a symmetric matrix.
+    
+        The eigenvalues come in increasing order. Column ``k`` of the basis is the eigenvector
+        of eigenvalue ``k``: with ``basis[i][k]`` as its coordinate ``i``, the matrix equals
+        ``basis * diag(eigenvalues) * basis^T``, and ``basis^T * basis`` is the identity. Of
+        ``matrix[i][j]`` and ``matrix[j][i]`` the mean is used. The argument is not changed.
+    
+        Args:
+            matrix: A square matrix as a sequence of rows.
+    
+        Returns:
+            tuple: The list of the eigenvalues and the basis as a list of rows.
+    
+        Raises:
+            ValueError: If the matrix is empty or not square.
+    
+        Examples:
+            ```{python}
+            from cmaregen.linalg import eigh
+    
+            eigenvalues, basis = eigh([[2, 1], [1, 2]])
+            print([round(value, 6) for value in eigenvalues])
+            ```
+        """
+        if not matrix:
+            raise ValueError("Matrix must not be empty")
+        n = len(matrix)
+        if any(len(row) != n for row in matrix):
+            raise ValueError("Matrix must be square")
+    
+        # Make a copy to avoid modifying the input
+        mat = [row.copy() for row in matrix]
+    
+        # Symmetrize the matrix
+        for i in range(n):
+            for j in range(i, n):
+                mean = (mat[i][j] + mat[j][i]) / 2
+                mat[i][j] = mean
+                mat[j][i] = mean
+    
+        # Cyclic Jacobi method for eigendecomposition
+        basis = eye(n)
+        for _ in range(10 * n):  # Sufficient iterations for convergence
+            max_off_diag = 0.0
+            p, q = 0, 1
+            for i in range(n):
+                for j in range(i + 1, n):
+                    if abs(mat[i][j]) > max_off_diag:
+                        max_off_diag = abs(mat[i][j])
+                        p, q = i, j
+            if max_off_diag < 1e-10:
+                break
+    
+            # Compute Jacobi rotation
+            delta = mat[q][q] - mat[p][p]
+>           s, c = 2 * mat[p][q] / delta, (delta + ((delta**2 + 4 * mat[p][q]**2)**0.5)) / delta
+                   ^^^^^^^^^^^^^^^^^^^^^
+E           ZeroDivisionError: float division by zero
+
+src/cmaregen/linalg.py:178: ZeroDivisionError
+____________ test_the_basis_is_orthonormal_and_rebuilds_the_matrix _____________
+
+    def test_the_basis_is_orthonormal_and_rebuilds_the_matrix():
+        for n in range(1, 8):
+            for seed in range(3):
+                matrix = symmetric(n, seed)
+                eigenvalues, basis = eigh(matrix)
+                assert len(eigenvalues) == n and len(basis) == n
+                assert all(len(row) == n for row in basis)
+                assert eigenvalues == sorted(eigenvalues)
+                for k in range(n):
+                    for m in range(n):
+                        product = sum(basis[i][k] * basis[i][m] for i in range(n))
+                        assert isclose(product, 1.0 if k == m else 0.0, abs_tol=1e-10)
+                again = rebuilt(eigenvalues, basis)
+                for i in range(n):
+                    for j in range(n):
+>                       assert isclose(again[i][j], matrix[i][j], abs_tol=1e-9)
+E                       assert False
+E                        +  where False = isclose(-0.7349225498949834, 2.8414709848078967, abs_tol=1e-09)
+
+tests/test_regen_eval_linalg.py:111: AssertionError
+______________ test_eigenvalues_of_very_different_size_are_found _______________
+
+    def test_eigenvalues_of_very_different_size_are_found():
+        large, small = 2.0**20, 2.0**-20
+        mixed = [[(large + small) / 2, (large - small) / 2]] * 2
+        mixed = [mixed[0], mixed[1][::-1]]
+>       eigenvalues, _basis = eigh(mixed)
+                              ^^^^^^^^^^^
+
+tests/test_regen_eval_linalg.py:118: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+matrix = [[524288.0000004768, 524287.99999952316], [524287.99999952316, 524288.0000004768]]
+
+    def eigh(matrix: Matrix) -> tuple[list[float], list[list[float]]]:
+        """Return the eigenvalues and an orthonormal basis of eigenvectors of a symmetric matrix.
+    
+        The eigenvalues come in increasing order. Column ``k`` of the basis is the eigenvector
+        of eigenvalue ``k``: with ``basis[i][k]`` as its coordinate ``i``, the matrix equals
+        ``basis * diag(eigenvalues) * basis^T``, and ``basis^T * basis`` is the identity. Of
+        ``matrix[i][j]`` and ``matrix[j][i]`` the mean is used. The argument is not changed.
+    
+        Args:
+            matrix: A square matrix as a sequence of rows.
+    
+        Returns:
+            tuple: The list of the eigenvalues and the basis as a list of rows.
+    
+        Raises:
+            ValueError: If the matrix is empty or not square.
+    
+        Examples:
+            ```{python}
+            from cmaregen.linalg import eigh
+    
+            eigenvalues, basis = eigh([[2, 1], [1, 2]])
+            print([round(value, 6) for value in eigenvalues])
+            ```
+        """
+        if not matrix:
+            raise ValueError("Matrix must not be empty")
+        n = len(matrix)
+        if any(len(row) != n for row in matrix):
+            raise ValueError("Matrix must be square")
+    
+        # Make a copy to avoid modifying the input
+        mat = [row.copy() for row in matrix]
+    
+        # Symmetrize the matrix
+        for i in range(n):
+            for j in range(i, n):
+                mean = (mat[i][j] + mat[j][i]) / 2
+                mat[i][j] = mean
+                mat[j][i] = mean
+    
+        # Cyclic Jacobi method for eigendecomposition
+        basis = eye(n)
+        for _ in range(10 * n):  # Sufficient iterations for convergence
+            max_off_diag = 0.0
+            p, q = 0, 1
+            for i in range(n):
+                for j in range(i + 1, n):
+                    if abs(mat[i][j]) > max_off_diag:
+                        max_off_diag = abs(mat[i][j])
+                        p, q = i, j
+            if max_off_diag < 1e-10:
+                break
+    
+            # Compute Jacobi rotation
+            delta = mat[q][q] - mat[p][p]
+>           s, c = 2 * mat[p][q] / delta, (delta + ((delta**2 + 4 * mat[p][q]**2)**0.5)) / delta
+                   ^^^^^^^^^^^^^^^^^^^^^
+E           ZeroDivisionError: float division by zero
+
+src/cmaregen/linalg.py:178: ZeroDivisionError
+_______ test_eigh_uses_the_mean_of_the_two_triangles_and_changes_nothing _______
+
+    def test_eigh_uses_the_mean_of_the_two_triangles_and_changes_nothing():
+        matrix = [[2.0, 3.0], [-1.0, 2.0]]
+>       eigenvalues, _basis = eigh(matrix)
+                              ^^^^^^^^^^^^
+
+tests/test_regen_eval_linalg.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+matrix = [[2.0, 3.0], [-1.0, 2.0]]
+
+    def eigh(matrix: Matrix) -> tuple[list[float], list[list[float]]]:
+        """Return the eigenvalues and an orthonormal basis of eigenvectors of a symmetric matrix.
+    
+        The eigenvalues come in increasing order. Column ``k`` of the basis is the eigenvector
+        of eigenvalue ``k``: with ``basis[i][k]`` as its coordinate ``i``, the matrix equals
+        ``basis * diag(eigenvalues) * basis^T``, and ``basis^T * basis`` is the identity. Of
+        ``matrix[i][j]`` and ``matrix[j][i]`` the mean is used. The argument is not changed.
+    
+        Args:
+            matrix: A square matrix as a sequence of rows.
+    
+        Returns:
+            tuple: The list of the eigenvalues and the basis as a list of rows.
+    
+        Raises:
+            ValueError: If the matrix is empty or not square.
+    
+        Examples:
+            ```{python}
+            from cmaregen.linalg import eigh
+    
+            eigenvalues, basis = eigh([[2, 1], [1, 2]])
+            print([round(value, 6) for value in eigenvalues])
+            ```
+        """
+        if not matrix:
+            raise ValueError("Matrix must not be empty")
+        n = len(matrix)
+        if any(len(row) != n for row in matrix):
+            raise ValueError("Matrix must be square")
+    
+        # Make a copy to avoid modifying the input
+        mat = [row.copy() for row in matrix]
+    
+        # Symmetrize the matrix
+        for i in range(n):
+            for j in range(i, n):
+                mean = (mat[i][j] + mat[j][i]) / 2
+                mat[i][j] = mean
+                mat[j][i] = mean
+    
+        # Cyclic Jacobi method for eigendecomposition
+        basis = eye(n)
+        for _ in range(10 * n):  # Sufficient iterations for convergence
+            max_off_diag = 0.0
+            p, q = 0, 1
+            for i in range(n):
+                for j in range(i + 1, n):
+                    if abs(mat[i][j]) > max_off_diag:
+                        max_off_diag = abs(mat[i][j])
+                        p, q = i, j
+            if max_off_diag < 1e-10:
+                break
+    
+            # Compute Jacobi rotation
+            delta = mat[q][q] - mat[p][p]
+>           s, c = 2 * mat[p][q] / delta, (delta + ((delta**2 + 4 * mat[p][q]**2)**0.5)) / delta
+                   ^^^^^^^^^^^^^^^^^^^^^
+E           ZeroDivisionError: float division by zero
+
+src/cmaregen/linalg.py:178: ZeroDivisionError
+___________ test_eigh_handles_zero_and_nonzero_off_diagonal_entries ____________
+
+    def test_eigh_handles_zero_and_nonzero_off_diagonal_entries():
+>       eigenvalues, _basis = eigh(
+            [[2.0, 1.0, 0.0], [1.0, 2.0, 0.0], [0.0, 0.0, 4.0]]
+        )
+
+tests/test_regen_eval_linalg.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+matrix = [[2.0, 1.0, 0.0], [1.0, 2.0, 0.0], [0.0, 0.0, 4.0]]
+
+    def eigh(matrix: Matrix) -> tuple[list[float], list[list[float]]]:
+        """Return the eigenvalues and an orthonormal basis of eigenvectors of a symmetric matrix.
+    
+        The eigenvalues come in increasing order. Column ``k`` of the basis is the eigenvector
+        of eigenvalue ``k``: with ``basis[i][k]`` as its coordinate ``i``, the matrix equals
+        ``basis * diag(eigenvalues) * basis^T``, and ``basis^T * basis`` is the identity. Of
+        ``matrix[i][j]`` and ``matrix[j][i]`` the mean is used. The argument is not changed.
+    
+        Args:
+            matrix: A square matrix as a sequence of rows.
+    
+        Returns:
+            tuple: The list of the eigenvalues and the basis as a list of rows.
+    
+        Raises:
+            ValueError: If the matrix is empty or not square.
+    
+        Examples:
+            ```{python}
+            from cmaregen.linalg import eigh
+    
+            eigenvalues, basis = eigh([[2, 1], [1, 2]])
+            print([round(value, 6) for value in eigenvalues])
+            ```
+        """
+        if not matrix:
+            raise ValueError("Matrix must not be empty")
+        n = len(matrix)
+        if any(len(row) != n for row in matrix):
+            raise ValueError("Matrix must be square")
+    
+        # Make a copy to avoid modifying the input
+        mat = [row.copy() for row in matrix]
+    
+        # Symmetrize the matrix
+        for i in range(n):
+            for j in range(i, n):
+                mean = (mat[i][j] + mat[j][i]) / 2
+                mat[i][j] = mean
+                mat[j][i] = mean
+    
+        # Cyclic Jacobi method for eigendecomposition
+        basis = eye(n)
+        for _ in range(10 * n):  # Sufficient iterations for convergence
+            max_off_diag = 0.0
+            p, q = 0, 1
+            for i in range(n):
+                for j in range(i + 1, n):
+                    if abs(mat[i][j]) > max_off_diag:
+                        max_off_diag = abs(mat[i][j])
+                        p, q = i, j
+            if max_off_diag < 1e-10:
+                break
+    
+            # Compute Jacobi rotation
+            delta = mat[q][q] - mat[p][p]
+>           s, c = 2 * mat[p][q] / delta, (delta + ((delta**2 + 4 * mat[p][q]**2)**0.5)) / delta
+                   ^^^^^^^^^^^^^^^^^^^^^
+E           ZeroDivisionError: float division by zero
+
+src/cmaregen/linalg.py:178: ZeroDivisionError
+6 failed, 4 passed in <time>
+babregen: failing evaluations
+FAILED tests/test_regen_eval_linalg.py::test_dot_multiplies_a_matrix_or_its_transpose_with_a_vector
+    tests/test_regen_eval_linalg.py:59: assert [6, 15] == [5, 7, 9]
+      
+      At index 0 diff: 6 != 5
+      Right contains one more item: 9
+      Use -v to get more diff
+FAILED tests/test_regen_eval_linalg.py::test_known_matrices_have_their_eigenvalues_in_increasing_order
+    src/cmaregen/linalg.py:178: ZeroDivisionError: float division by zero
+FAILED tests/test_regen_eval_linalg.py::test_the_basis_is_orthonormal_and_rebuilds_the_matrix
+    tests/test_regen_eval_linalg.py:111: assert False
+     +  where False = isclose(-0.7349225498949834, 2.8414709848078967, abs_tol=1e-09)
+FAILED tests/test_regen_eval_linalg.py::test_eigenvalues_of_very_different_size_are_found
+    src/cmaregen/linalg.py:178: ZeroDivisionError: float division by zero
+FAILED tests/test_regen_eval_linalg.py::test_eigh_uses_the_mean_of_the_two_triangles_and_changes_nothing
+    src/cmaregen/linalg.py:178: ZeroDivisionError: float division by zero
+FAILED tests/test_regen_eval_linalg.py::test_eigh_handles_zero_and_nonzero_off_diagonal_entries
+    src/cmaregen/linalg.py:178: ZeroDivisionError: float division by zero

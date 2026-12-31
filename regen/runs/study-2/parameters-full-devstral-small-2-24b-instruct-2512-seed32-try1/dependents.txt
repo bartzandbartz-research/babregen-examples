@@ -1,0 +1,6 @@
+PASS import cmaregen
+PASS import cmaregen.recombination
+PASS import cmaregen.update
+PASS import cmaregen.strategy
+PASS docstring example StrategyParameters #1
+PASS docstring example strategy_parameters #1
