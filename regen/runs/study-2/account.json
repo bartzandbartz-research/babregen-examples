@@ -1,0 +1,1617 @@
+{
+ "format": 1,
+ "project": "cmaregen",
+ "study": "study-2",
+ "protocol": "study-2-protocol",
+ "hosts": [
+  {
+   "host": "bartz11",
+   "hours": 8.08
+  },
+  {
+   "host": "p040025",
+   "hours": 8.09
+  }
+ ],
+ "controls": {
+  "right": 8,
+  "planned": 8
+ },
+ "mutation": [
+  {
+   "unit": "cmaregen.linalg",
+   "planted": 93,
+   "killed": 79,
+   "survivors": 14,
+   "places": 7,
+   "judged": {
+    "evaluation-gap": [
+     "M017",
+     "M038",
+     "M040",
+     "M041",
+     "M042",
+     "M046",
+     "M057",
+     "M058",
+     "M059",
+     "M060",
+     "M061",
+     "M066"
+    ],
+    "harmless": [
+     "M036",
+     "M047"
+    ]
+   }
+  },
+  {
+   "unit": "cmaregen.parameters",
+   "planted": 75,
+   "killed": 75,
+   "survivors": 0,
+   "places": 0,
+   "judged": {}
+  },
+  {
+   "unit": "cmaregen.strategy",
+   "planted": 46,
+   "killed": 33,
+   "survivors": 13,
+   "places": 5,
+   "judged": {
+    "evaluation-gap": [
+     "M001",
+     "M012",
+     "M013",
+     "M014",
+     "M016",
+     "M017",
+     "M018",
+     "M019",
+     "M020",
+     "M026",
+     "M040",
+     "M042"
+    ],
+    "harmless": [
+     "M037"
+    ]
+   }
+  },
+  {
+   "unit": "cmaregen.update",
+   "planted": 97,
+   "killed": 86,
+   "survivors": 11,
+   "places": 1,
+   "judged": {
+    "evaluation-gap": [
+     "M036",
+     "M037",
+     "M040",
+     "M042",
+     "M043",
+     "M044",
+     "M047",
+     "M048",
+     "M049",
+     "M050",
+     "M051"
+    ]
+   }
+  }
+ ],
+ "units": [
+  {
+   "unit": "cmaregen.linalg",
+   "bundle": "before",
+   "model": "mistral-5-nano-preview",
+   "generator": "mistral-5-nano-preview",
+   "seeds": [
+    {
+     "seed": 31,
+     "outcome": true,
+     "host": "p040025",
+     "minutes": 8.5
+    },
+    {
+     "seed": 32,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 18.1
+    },
+    {
+     "seed": 33,
+     "outcome": true,
+     "host": "p040025",
+     "minutes": 14.8
+    },
+    {
+     "seed": 34,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 10.7
+    },
+    {
+     "seed": 35,
+     "outcome": true,
+     "host": "p040025",
+     "minutes": 9.8
+    },
+    {
+     "seed": 36,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 16.9
+    },
+    {
+     "seed": 37,
+     "outcome": true,
+     "host": "p040025",
+     "minutes": 14.2
+    },
+    {
+     "seed": 38,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 12.7
+    },
+    {
+     "seed": 39,
+     "outcome": true,
+     "host": "p040025",
+     "minutes": 15.7
+    }
+   ],
+   "outcomes": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "runs": 9,
+   "failed": 0,
+   "stop": "time",
+   "rate": 0.0,
+   "low": 0.0,
+   "high": 0.3362671168799427,
+   "sentence": "0 of 9 runs failed. It stopped because the time limit of the study is used up. About 0% of rebuilds would fail; with 9 runs, the true share can lie anywhere between 0% and 34%."
+  },
+  {
+   "unit": "cmaregen.linalg",
+   "bundle": "before",
+   "model": "devstral-small-2-24b-instruct-2512",
+   "generator": "devstral-small-2-24b-instruct-2512",
+   "seeds": [
+    {
+     "seed": 31,
+     "outcome": false,
+     "host": "p040025",
+     "minutes": 3.5
+    },
+    {
+     "seed": 32,
+     "outcome": false,
+     "host": "bartz11",
+     "minutes": 4.3
+    },
+    {
+     "seed": 33,
+     "outcome": false,
+     "host": "p040025",
+     "minutes": 3.7
+    },
+    {
+     "seed": 34,
+     "outcome": false,
+     "host": "bartz11",
+     "minutes": 4.4
+    },
+    {
+     "seed": 35,
+     "outcome": false,
+     "host": "p040025",
+     "minutes": 3.7
+    }
+   ],
+   "outcomes": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "runs": 5,
+   "failed": 5,
+   "stop": "failures",
+   "rate": 1.0,
+   "low": 0.4781762498950185,
+   "high": 1.0,
+   "sentence": "5 of 5 runs failed. It stopped because a unit stops at 5 failed runs. About 100% of rebuilds would fail; with 5 runs, the true share can lie anywhere between 48% and 100%."
+  },
+  {
+   "unit": "cmaregen.linalg",
+   "bundle": "full",
+   "model": "mistral-5-nano-preview",
+   "generator": "mistral-5-nano-preview",
+   "seeds": [
+    {
+     "seed": 31,
+     "outcome": true,
+     "host": "p040025",
+     "minutes": 15.8
+    },
+    {
+     "seed": 32,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 13.8
+    },
+    {
+     "seed": 33,
+     "outcome": true,
+     "host": "p040025",
+     "minutes": 12.8
+    },
+    {
+     "seed": 34,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 14.1
+    },
+    {
+     "seed": 35,
+     "outcome": true,
+     "host": "p040025",
+     "minutes": 14.2
+    },
+    {
+     "seed": 36,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 19.4
+    },
+    {
+     "seed": 37,
+     "outcome": true,
+     "host": "p040025",
+     "minutes": 15.5
+    },
+    {
+     "seed": 38,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 21.4
+    },
+    {
+     "seed": 39,
+     "outcome": true,
+     "host": "p040025",
+     "minutes": 17.6
+    }
+   ],
+   "outcomes": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "runs": 9,
+   "failed": 0,
+   "stop": "time",
+   "rate": 0.0,
+   "low": 0.0,
+   "high": 0.3362671168799427,
+   "sentence": "0 of 9 runs failed. It stopped because the time limit of the study is used up. About 0% of rebuilds would fail; with 9 runs, the true share can lie anywhere between 0% and 34%."
+  },
+  {
+   "unit": "cmaregen.linalg",
+   "bundle": "full",
+   "model": "devstral-small-2-24b-instruct-2512",
+   "generator": "devstral-small-2-24b-instruct-2512",
+   "seeds": [
+    {
+     "seed": 31,
+     "outcome": false,
+     "host": "p040025",
+     "minutes": 3.7
+    },
+    {
+     "seed": 32,
+     "outcome": false,
+     "host": "bartz11",
+     "minutes": 5.1
+    },
+    {
+     "seed": 33,
+     "outcome": false,
+     "host": "p040025",
+     "minutes": 3.2
+    },
+    {
+     "seed": 34,
+     "outcome": false,
+     "host": "bartz11",
+     "minutes": 4.6
+    },
+    {
+     "seed": 35,
+     "outcome": false,
+     "host": "p040025",
+     "minutes": 3.4
+    }
+   ],
+   "outcomes": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "runs": 5,
+   "failed": 5,
+   "stop": "failures",
+   "rate": 1.0,
+   "low": 0.4781762498950185,
+   "high": 1.0,
+   "sentence": "5 of 5 runs failed. It stopped because a unit stops at 5 failed runs. About 100% of rebuilds would fail; with 5 runs, the true share can lie anywhere between 48% and 100%."
+  },
+  {
+   "unit": "cmaregen.parameters",
+   "bundle": "before",
+   "model": "mistral-5-nano-preview",
+   "generator": "mistral-5-nano-preview",
+   "seeds": [
+    {
+     "seed": 31,
+     "outcome": true,
+     "host": "p040025",
+     "minutes": 3.1
+    },
+    {
+     "seed": 32,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 2.3
+    },
+    {
+     "seed": 33,
+     "outcome": true,
+     "host": "p040025",
+     "minutes": 1.5
+    },
+    {
+     "seed": 34,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 3.5
+    },
+    {
+     "seed": 35,
+     "outcome": true,
+     "host": "p040025",
+     "minutes": 1.5
+    },
+    {
+     "seed": 36,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 3.1
+    },
+    {
+     "seed": 37,
+     "outcome": true,
+     "host": "p040025",
+     "minutes": 1.5
+    },
+    {
+     "seed": 38,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 2.4
+    },
+    {
+     "seed": 39,
+     "outcome": true,
+     "host": "p040025",
+     "minutes": 1.6
+    }
+   ],
+   "outcomes": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "runs": 9,
+   "failed": 0,
+   "stop": "time",
+   "rate": 0.0,
+   "low": 0.0,
+   "high": 0.3362671168799427,
+   "sentence": "0 of 9 runs failed. It stopped because the time limit of the study is used up. About 0% of rebuilds would fail; with 9 runs, the true share can lie anywhere between 0% and 34%."
+  },
+  {
+   "unit": "cmaregen.parameters",
+   "bundle": "before",
+   "model": "devstral-small-2-24b-instruct-2512",
+   "generator": "devstral-small-2-24b-instruct-2512",
+   "seeds": [
+    {
+     "seed": 31,
+     "outcome": false,
+     "host": "p040025",
+     "minutes": 2.6
+    },
+    {
+     "seed": 32,
+     "outcome": false,
+     "host": "bartz11",
+     "minutes": 3.6
+    },
+    {
+     "seed": 33,
+     "outcome": false,
+     "host": "p040025",
+     "minutes": 2.3
+    },
+    {
+     "seed": 34,
+     "outcome": false,
+     "host": "bartz11",
+     "minutes": 3.7
+    },
+    {
+     "seed": 35,
+     "outcome": false,
+     "host": "p040025",
+     "minutes": 2.5
+    }
+   ],
+   "outcomes": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "runs": 5,
+   "failed": 5,
+   "stop": "failures",
+   "rate": 1.0,
+   "low": 0.4781762498950185,
+   "high": 1.0,
+   "sentence": "5 of 5 runs failed. It stopped because a unit stops at 5 failed runs. About 100% of rebuilds would fail; with 5 runs, the true share can lie anywhere between 48% and 100%."
+  },
+  {
+   "unit": "cmaregen.parameters",
+   "bundle": "full",
+   "model": "mistral-5-nano-preview",
+   "generator": "mistral-5-nano-preview",
+   "seeds": [
+    {
+     "seed": 31,
+     "outcome": true,
+     "host": "p040025",
+     "minutes": 2.9
+    },
+    {
+     "seed": 32,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 2.6
+    },
+    {
+     "seed": 33,
+     "outcome": true,
+     "host": "p040025",
+     "minutes": 1.8
+    },
+    {
+     "seed": 34,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 3.8
+    },
+    {
+     "seed": 35,
+     "outcome": true,
+     "host": "p040025",
+     "minutes": 1.6
+    },
+    {
+     "seed": 36,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 3.1
+    },
+    {
+     "seed": 37,
+     "outcome": true,
+     "host": "p040025",
+     "minutes": 2.6
+    },
+    {
+     "seed": 38,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 2.9
+    },
+    {
+     "seed": 39,
+     "outcome": true,
+     "host": "p040025",
+     "minutes": 3.1
+    }
+   ],
+   "outcomes": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "runs": 9,
+   "failed": 0,
+   "stop": "time",
+   "rate": 0.0,
+   "low": 0.0,
+   "high": 0.3362671168799427,
+   "sentence": "0 of 9 runs failed. It stopped because the time limit of the study is used up. About 0% of rebuilds would fail; with 9 runs, the true share can lie anywhere between 0% and 34%."
+  },
+  {
+   "unit": "cmaregen.parameters",
+   "bundle": "full",
+   "model": "devstral-small-2-24b-instruct-2512",
+   "generator": "devstral-small-2-24b-instruct-2512",
+   "seeds": [
+    {
+     "seed": 31,
+     "outcome": false,
+     "host": "p040025",
+     "minutes": 2.7
+    },
+    {
+     "seed": 32,
+     "outcome": false,
+     "host": "bartz11",
+     "minutes": 3.9
+    },
+    {
+     "seed": 33,
+     "outcome": false,
+     "host": "p040025",
+     "minutes": 2.4
+    },
+    {
+     "seed": 34,
+     "outcome": false,
+     "host": "bartz11",
+     "minutes": 3.7
+    },
+    {
+     "seed": 35,
+     "outcome": false,
+     "host": "p040025",
+     "minutes": 2.5
+    }
+   ],
+   "outcomes": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "runs": 5,
+   "failed": 5,
+   "stop": "failures",
+   "rate": 1.0,
+   "low": 0.4781762498950185,
+   "high": 1.0,
+   "sentence": "5 of 5 runs failed. It stopped because a unit stops at 5 failed runs. About 100% of rebuilds would fail; with 5 runs, the true share can lie anywhere between 48% and 100%."
+  },
+  {
+   "unit": "cmaregen.strategy",
+   "bundle": "before",
+   "model": "mistral-5-nano-preview",
+   "generator": "mistral-5-nano-preview",
+   "seeds": [
+    {
+     "seed": 31,
+     "outcome": true,
+     "host": "p040025",
+     "minutes": 12.8
+    },
+    {
+     "seed": 32,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 14.8
+    },
+    {
+     "seed": 33,
+     "outcome": true,
+     "host": "p040025",
+     "minutes": 6.1
+    },
+    {
+     "seed": 34,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 13.9
+    },
+    {
+     "seed": 35,
+     "outcome": true,
+     "host": "p040025",
+     "minutes": 12.1
+    },
+    {
+     "seed": 36,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 19.4
+    },
+    {
+     "seed": 37,
+     "outcome": true,
+     "host": "p040025",
+     "minutes": 11.5
+    },
+    {
+     "seed": 38,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 13.1
+    },
+    {
+     "seed": 39,
+     "outcome": true,
+     "host": "p040025",
+     "minutes": 13.2
+    }
+   ],
+   "outcomes": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "runs": 9,
+   "failed": 0,
+   "stop": "time",
+   "rate": 0.0,
+   "low": 0.0,
+   "high": 0.3362671168799427,
+   "sentence": "0 of 9 runs failed. It stopped because the time limit of the study is used up. About 0% of rebuilds would fail; with 9 runs, the true share can lie anywhere between 0% and 34%."
+  },
+  {
+   "unit": "cmaregen.strategy",
+   "bundle": "before",
+   "model": "devstral-small-2-24b-instruct-2512",
+   "generator": "devstral-small-2-24b-instruct-2512",
+   "seeds": [
+    {
+     "seed": 31,
+     "outcome": false,
+     "host": "p040025",
+     "minutes": 3.8
+    },
+    {
+     "seed": 32,
+     "outcome": false,
+     "host": "bartz11",
+     "minutes": 5.8
+    },
+    {
+     "seed": 33,
+     "outcome": true,
+     "host": "p040025",
+     "minutes": 1.2
+    },
+    {
+     "seed": 34,
+     "outcome": false,
+     "host": "bartz11",
+     "minutes": 4.6
+    },
+    {
+     "seed": 35,
+     "outcome": false,
+     "host": "p040025",
+     "minutes": 3.2
+    },
+    {
+     "seed": 36,
+     "outcome": false,
+     "host": "bartz11",
+     "minutes": 5.8
+    }
+   ],
+   "outcomes": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "runs": 6,
+   "failed": 5,
+   "stop": "failures",
+   "rate": 0.8,
+   "low": 0.3587654210023251,
+   "high": 0.9957892554855106,
+   "sentence": "5 of 6 runs failed. It stopped because a unit stops at 5 failed runs. About 80% of rebuilds would fail; with 6 runs, the true share can lie anywhere between 36% and 100%."
+  },
+  {
+   "unit": "cmaregen.strategy",
+   "bundle": "full",
+   "model": "mistral-5-nano-preview",
+   "generator": "mistral-5-nano-preview",
+   "seeds": [
+    {
+     "seed": 31,
+     "outcome": true,
+     "host": "p040025",
+     "minutes": 12.3
+    },
+    {
+     "seed": 32,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 9.9
+    },
+    {
+     "seed": 33,
+     "outcome": true,
+     "host": "p040025",
+     "minutes": 11.9
+    },
+    {
+     "seed": 34,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 13.1
+    },
+    {
+     "seed": 35,
+     "outcome": true,
+     "host": "p040025",
+     "minutes": 14.3
+    },
+    {
+     "seed": 36,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 15.6
+    },
+    {
+     "seed": 37,
+     "outcome": true,
+     "host": "p040025",
+     "minutes": 11.6
+    },
+    {
+     "seed": 38,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 14.2
+    },
+    {
+     "seed": 39,
+     "outcome": true,
+     "host": "p040025",
+     "minutes": 10.5
+    }
+   ],
+   "outcomes": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "runs": 9,
+   "failed": 0,
+   "stop": "time",
+   "rate": 0.0,
+   "low": 0.0,
+   "high": 0.3362671168799427,
+   "sentence": "0 of 9 runs failed. It stopped because the time limit of the study is used up. About 0% of rebuilds would fail; with 9 runs, the true share can lie anywhere between 0% and 34%."
+  },
+  {
+   "unit": "cmaregen.strategy",
+   "bundle": "full",
+   "model": "devstral-small-2-24b-instruct-2512",
+   "generator": "devstral-small-2-24b-instruct-2512",
+   "seeds": [
+    {
+     "seed": 31,
+     "outcome": false,
+     "host": "p040025",
+     "minutes": 3.8
+    },
+    {
+     "seed": 32,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 4.7
+    },
+    {
+     "seed": 33,
+     "outcome": true,
+     "host": "p040025",
+     "minutes": 3.5
+    },
+    {
+     "seed": 34,
+     "outcome": false,
+     "host": "bartz11",
+     "minutes": 4.7
+    },
+    {
+     "seed": 35,
+     "outcome": false,
+     "host": "p040025",
+     "minutes": 3.5
+    },
+    {
+     "seed": 36,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 6.0
+    },
+    {
+     "seed": 37,
+     "outcome": false,
+     "host": "p040025",
+     "minutes": 3.4
+    },
+    {
+     "seed": 38,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 1.8
+    },
+    {
+     "seed": 39,
+     "outcome": false,
+     "host": "p040025",
+     "minutes": 3.4
+    }
+   ],
+   "outcomes": [
+    false,
+    true,
+    true,
+    false,
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   "runs": 9,
+   "failed": 5,
+   "stop": "failures",
+   "rate": 0.5,
+   "low": 0.21200850677886796,
+   "high": 0.8630043377348333,
+   "sentence": "5 of 9 runs failed. It stopped because a unit stops at 5 failed runs. About 50% of rebuilds would fail; with 9 runs, the true share can lie anywhere between 21% and 86%."
+  },
+  {
+   "unit": "cmaregen.update",
+   "bundle": "before",
+   "model": "mistral-5-nano-preview",
+   "generator": "mistral-5-nano-preview",
+   "seeds": [
+    {
+     "seed": 31,
+     "outcome": true,
+     "host": "p040025",
+     "minutes": 6.3
+    },
+    {
+     "seed": 32,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 9.0
+    },
+    {
+     "seed": 33,
+     "outcome": true,
+     "host": "p040025",
+     "minutes": 7.6
+    },
+    {
+     "seed": 34,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 7.2
+    },
+    {
+     "seed": 35,
+     "outcome": true,
+     "host": "p040025",
+     "minutes": 10.6
+    },
+    {
+     "seed": 36,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 4.8
+    },
+    {
+     "seed": 37,
+     "outcome": true,
+     "host": "p040025",
+     "minutes": 6.4
+    },
+    {
+     "seed": 38,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 11.9
+    },
+    {
+     "seed": 39,
+     "outcome": true,
+     "host": "p040025",
+     "minutes": 12.3
+    }
+   ],
+   "outcomes": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "runs": 9,
+   "failed": 0,
+   "stop": "time",
+   "rate": 0.0,
+   "low": 0.0,
+   "high": 0.3362671168799427,
+   "sentence": "0 of 9 runs failed. It stopped because the time limit of the study is used up. About 0% of rebuilds would fail; with 9 runs, the true share can lie anywhere between 0% and 34%."
+  },
+  {
+   "unit": "cmaregen.update",
+   "bundle": "before",
+   "model": "devstral-small-2-24b-instruct-2512",
+   "generator": "devstral-small-2-24b-instruct-2512",
+   "seeds": [
+    {
+     "seed": 31,
+     "outcome": false,
+     "host": "p040025",
+     "minutes": 5.0
+    },
+    {
+     "seed": 32,
+     "outcome": false,
+     "host": "bartz11",
+     "minutes": 6.0
+    },
+    {
+     "seed": 33,
+     "outcome": false,
+     "host": "p040025",
+     "minutes": 4.3
+    },
+    {
+     "seed": 34,
+     "outcome": false,
+     "host": "bartz11",
+     "minutes": 6.5
+    },
+    {
+     "seed": 35,
+     "outcome": false,
+     "host": "p040025",
+     "minutes": 4.2
+    }
+   ],
+   "outcomes": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "runs": 5,
+   "failed": 5,
+   "stop": "failures",
+   "rate": 1.0,
+   "low": 0.4781762498950185,
+   "high": 1.0,
+   "sentence": "5 of 5 runs failed. It stopped because a unit stops at 5 failed runs. About 100% of rebuilds would fail; with 5 runs, the true share can lie anywhere between 48% and 100%."
+  },
+  {
+   "unit": "cmaregen.update",
+   "bundle": "full",
+   "model": "mistral-5-nano-preview",
+   "generator": "mistral-5-nano-preview",
+   "seeds": [
+    {
+     "seed": 31,
+     "outcome": true,
+     "host": "p040025",
+     "minutes": 11.4
+    },
+    {
+     "seed": 32,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 12.9
+    },
+    {
+     "seed": 33,
+     "outcome": true,
+     "host": "p040025",
+     "minutes": 8.0
+    },
+    {
+     "seed": 34,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 10.3
+    },
+    {
+     "seed": 35,
+     "outcome": true,
+     "host": "p040025",
+     "minutes": 8.2
+    },
+    {
+     "seed": 36,
+     "outcome": true,
+     "host": "bartz11",
+     "minutes": 11.3
+    },
+    {
+     "seed": 37,
+     "outcome": true,
+     "host": "p040025",
+     "minutes": 10.2
+    }
+   ],
+   "outcomes": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "runs": 7,
+   "failed": 0,
+   "stop": "time",
+   "rate": 0.0,
+   "low": 0.0,
+   "high": 0.4096163972250033,
+   "sentence": "0 of 7 runs failed. It stopped because the time limit of the study is used up. About 0% of rebuilds would fail; with 7 runs, the true share can lie anywhere between 0% and 41%."
+  },
+  {
+   "unit": "cmaregen.update",
+   "bundle": "full",
+   "model": "devstral-small-2-24b-instruct-2512",
+   "generator": "devstral-small-2-24b-instruct-2512",
+   "seeds": [
+    {
+     "seed": 31,
+     "outcome": false,
+     "host": "p040025",
+     "minutes": 4.6
+    },
+    {
+     "seed": 32,
+     "outcome": false,
+     "host": "bartz11",
+     "minutes": 7.0
+    },
+    {
+     "seed": 33,
+     "outcome": false,
+     "host": "p040025",
+     "minutes": 5.1
+    },
+    {
+     "seed": 34,
+     "outcome": false,
+     "host": "bartz11",
+     "minutes": 6.9
+    },
+    {
+     "seed": 35,
+     "outcome": false,
+     "host": "p040025",
+     "minutes": 4.6
+    }
+   ],
+   "outcomes": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "runs": 5,
+   "failed": 5,
+   "stop": "failures",
+   "rate": 1.0,
+   "low": 0.4781762498950185,
+   "high": 1.0,
+   "sentence": "5 of 5 runs failed. It stopped because a unit stops at 5 failed runs. About 100% of rebuilds would fail; with 5 runs, the true share can lie anywhere between 48% and 100%."
+  }
+ ],
+ "advice": {
+  "followed": 20,
+  "not_followed": 1,
+  "undecided": 0,
+  "second": 0,
+  "differ": 0
+ },
+ "comparisons": [
+  {
+   "unit": "cmaregen.linalg",
+   "differ_in": "model",
+   "first": "mistral-5-nano-preview",
+   "second": "devstral-small-2-24b-instruct-2512",
+   "same": "before",
+   "both": 0,
+   "first_only": 5,
+   "second_only": 0,
+   "neither": 0,
+   "p": 0.0625
+  },
+  {
+   "unit": "cmaregen.parameters",
+   "differ_in": "model",
+   "first": "mistral-5-nano-preview",
+   "second": "devstral-small-2-24b-instruct-2512",
+   "same": "before",
+   "both": 0,
+   "first_only": 5,
+   "second_only": 0,
+   "neither": 0,
+   "p": 0.0625
+  },
+  {
+   "unit": "cmaregen.strategy",
+   "differ_in": "model",
+   "first": "mistral-5-nano-preview",
+   "second": "devstral-small-2-24b-instruct-2512",
+   "same": "before",
+   "both": 1,
+   "first_only": 5,
+   "second_only": 0,
+   "neither": 0,
+   "p": 0.0625
+  },
+  {
+   "unit": "cmaregen.update",
+   "differ_in": "model",
+   "first": "mistral-5-nano-preview",
+   "second": "devstral-small-2-24b-instruct-2512",
+   "same": "before",
+   "both": 0,
+   "first_only": 5,
+   "second_only": 0,
+   "neither": 0,
+   "p": 0.0625
+  },
+  {
+   "unit": "",
+   "differ_in": "model",
+   "first": "mistral-5-nano-preview",
+   "second": "devstral-small-2-24b-instruct-2512",
+   "same": "before",
+   "both": 1,
+   "first_only": 20,
+   "second_only": 0,
+   "neither": 0,
+   "p": 1.9073486328125e-06
+  },
+  {
+   "unit": "cmaregen.linalg",
+   "differ_in": "bundle",
+   "first": "before",
+   "second": "full",
+   "same": "mistral-5-nano-preview",
+   "both": 9,
+   "first_only": 0,
+   "second_only": 0,
+   "neither": 0,
+   "p": 1.0
+  },
+  {
+   "unit": "cmaregen.parameters",
+   "differ_in": "bundle",
+   "first": "before",
+   "second": "full",
+   "same": "mistral-5-nano-preview",
+   "both": 9,
+   "first_only": 0,
+   "second_only": 0,
+   "neither": 0,
+   "p": 1.0
+  },
+  {
+   "unit": "cmaregen.strategy",
+   "differ_in": "bundle",
+   "first": "before",
+   "second": "full",
+   "same": "mistral-5-nano-preview",
+   "both": 9,
+   "first_only": 0,
+   "second_only": 0,
+   "neither": 0,
+   "p": 1.0
+  },
+  {
+   "unit": "cmaregen.update",
+   "differ_in": "bundle",
+   "first": "before",
+   "second": "full",
+   "same": "mistral-5-nano-preview",
+   "both": 7,
+   "first_only": 0,
+   "second_only": 0,
+   "neither": 0,
+   "p": 1.0
+  },
+  {
+   "unit": "",
+   "differ_in": "bundle",
+   "first": "before",
+   "second": "full",
+   "same": "mistral-5-nano-preview",
+   "both": 34,
+   "first_only": 0,
+   "second_only": 0,
+   "neither": 0,
+   "p": 1.0
+  },
+  {
+   "unit": "cmaregen.linalg",
+   "differ_in": "bundle",
+   "first": "before",
+   "second": "full",
+   "same": "devstral-small-2-24b-instruct-2512",
+   "both": 0,
+   "first_only": 0,
+   "second_only": 0,
+   "neither": 5,
+   "p": 1.0
+  },
+  {
+   "unit": "cmaregen.parameters",
+   "differ_in": "bundle",
+   "first": "before",
+   "second": "full",
+   "same": "devstral-small-2-24b-instruct-2512",
+   "both": 0,
+   "first_only": 0,
+   "second_only": 0,
+   "neither": 5,
+   "p": 1.0
+  },
+  {
+   "unit": "cmaregen.strategy",
+   "differ_in": "bundle",
+   "first": "before",
+   "second": "full",
+   "same": "devstral-small-2-24b-instruct-2512",
+   "both": 1,
+   "first_only": 0,
+   "second_only": 2,
+   "neither": 3,
+   "p": 0.5
+  },
+  {
+   "unit": "cmaregen.update",
+   "differ_in": "bundle",
+   "first": "before",
+   "second": "full",
+   "same": "devstral-small-2-24b-instruct-2512",
+   "both": 0,
+   "first_only": 0,
+   "second_only": 0,
+   "neither": 5,
+   "p": 1.0
+  },
+  {
+   "unit": "",
+   "differ_in": "bundle",
+   "first": "before",
+   "second": "full",
+   "same": "devstral-small-2-24b-instruct-2512",
+   "both": 1,
+   "first_only": 0,
+   "second_only": 2,
+   "neither": 18,
+   "p": 0.5
+  },
+  {
+   "unit": "cmaregen.linalg",
+   "differ_in": "model",
+   "first": "mistral-5-nano-preview",
+   "second": "devstral-small-2-24b-instruct-2512",
+   "same": "full",
+   "both": 0,
+   "first_only": 5,
+   "second_only": 0,
+   "neither": 0,
+   "p": 0.0625
+  },
+  {
+   "unit": "cmaregen.parameters",
+   "differ_in": "model",
+   "first": "mistral-5-nano-preview",
+   "second": "devstral-small-2-24b-instruct-2512",
+   "same": "full",
+   "both": 0,
+   "first_only": 5,
+   "second_only": 0,
+   "neither": 0,
+   "p": 0.0625
+  },
+  {
+   "unit": "cmaregen.strategy",
+   "differ_in": "model",
+   "first": "mistral-5-nano-preview",
+   "second": "devstral-small-2-24b-instruct-2512",
+   "same": "full",
+   "both": 4,
+   "first_only": 5,
+   "second_only": 0,
+   "neither": 0,
+   "p": 0.0625
+  },
+  {
+   "unit": "cmaregen.update",
+   "differ_in": "model",
+   "first": "mistral-5-nano-preview",
+   "second": "devstral-small-2-24b-instruct-2512",
+   "same": "full",
+   "both": 0,
+   "first_only": 5,
+   "second_only": 0,
+   "neither": 0,
+   "p": 0.0625
+  },
+  {
+   "unit": "",
+   "differ_in": "model",
+   "first": "mistral-5-nano-preview",
+   "second": "devstral-small-2-24b-instruct-2512",
+   "same": "full",
+   "both": 4,
+   "first_only": 20,
+   "second_only": 0,
+   "neither": 0,
+   "p": 1.9073486328125e-06
+  }
+ ],
+ "suggestions": {
+  "made": 0,
+  "failed": 0,
+  "accepted": 0,
+  "refused": 0,
+  "open": []
+ },
+ "todo": [
+  {
+   "answer": "evaluation-gap",
+   "unit": "linalg",
+   "about": "change M017 at src/cmaregen/linalg.py:116",
+   "tests": "tests/test_regen_eval_linalg.py",
+   "records": "regen/units/linalg.toml",
+   "suggestion": "no suggestion yet"
+  },
+  {
+   "answer": "evaluation-gap",
+   "unit": "linalg",
+   "about": "changes M038, M040, M041, M042 at src/cmaregen/linalg.py:161, src/cmaregen/linalg.py:162",
+   "tests": "tests/test_regen_eval_linalg.py",
+   "records": "regen/units/linalg.toml",
+   "suggestion": "no suggestion yet"
+  },
+  {
+   "answer": "evaluation-gap",
+   "unit": "linalg",
+   "about": "change M046 at src/cmaregen/linalg.py:163",
+   "tests": "tests/test_regen_eval_linalg.py",
+   "records": "regen/units/linalg.toml",
+   "suggestion": "no suggestion yet"
+  },
+  {
+   "answer": "evaluation-gap",
+   "unit": "linalg",
+   "about": "change M057 at src/cmaregen/linalg.py:168",
+   "tests": "tests/test_regen_eval_linalg.py",
+   "records": "regen/units/linalg.toml",
+   "suggestion": "no suggestion yet"
+  },
+  {
+   "answer": "evaluation-gap",
+   "unit": "linalg",
+   "about": "changes M058, M059, M060, M061, M066 at src/cmaregen/linalg.py:169, src/cmaregen/linalg.py:170",
+   "tests": "tests/test_regen_eval_linalg.py",
+   "records": "regen/units/linalg.toml",
+   "suggestion": "no suggestion yet"
+  },
+  {
+   "answer": "evaluation-gap",
+   "unit": "strategy",
+   "about": "change M001 at src/cmaregen/strategy.py:14",
+   "tests": "tests/test_regen_eval_strategy.py",
+   "records": "regen/units/strategy.toml",
+   "suggestion": "no suggestion yet"
+  },
+  {
+   "answer": "evaluation-gap",
+   "unit": "strategy",
+   "about": "changes M012, M013, M014, M016, M017, M018, M019, M020 at src/cmaregen/strategy.py:143",
+   "tests": "tests/test_regen_eval_strategy.py",
+   "records": "regen/units/strategy.toml",
+   "suggestion": "no suggestion yet"
+  },
+  {
+   "answer": "evaluation-gap",
+   "unit": "strategy",
+   "about": "change M026 at src/cmaregen/strategy.py:155",
+   "tests": "tests/test_regen_eval_strategy.py",
+   "records": "regen/units/strategy.toml",
+   "suggestion": "no suggestion yet"
+  },
+  {
+   "answer": "evaluation-gap",
+   "unit": "strategy",
+   "about": "changes M040, M042 at src/cmaregen/strategy.py:166",
+   "tests": "tests/test_regen_eval_strategy.py",
+   "records": "regen/units/strategy.toml",
+   "suggestion": "no suggestion yet"
+  },
+  {
+   "answer": "evaluation-gap",
+   "unit": "update",
+   "about": "changes M036, M037, M040, M042, M043, M044, M047, M048, M049, M050, M051 at src/cmaregen/update.py:159, src/cmaregen/update.py:160",
+   "tests": "tests/test_regen_eval_update.py",
+   "records": "regen/units/update.toml",
+   "suggestion": "no suggestion yet"
+  }
+ ],
+ "follow": {
+  "offer": "",
+  "ceiling": ""
+ },
+ "judged": {
+  "evaluation-gap": 10,
+  "harmless": 3,
+  "model-gap": 11
+ },
+ "questions": {
+  "asked": 0,
+  "judgements": 0,
+  "of": 24,
+  "unanswered": 0
+ },
+ "changes": [],
+ "recheck": [],
+ "failures": [
+  {
+   "unit": "cmaregen.linalg",
+   "failed": 5,
+   "kinds": 3,
+   "answers": {
+    "model-gap": {
+     "kinds": 3,
+     "runs": 5
+    }
+   },
+   "not_asked": {
+    "kinds": 0,
+    "runs": 0
+   },
+   "contract_failed": 0,
+   "before_failed": 5
+  },
+  {
+   "unit": "cmaregen.parameters",
+   "failed": 5,
+   "kinds": 2,
+   "answers": {
+    "model-gap": {
+     "kinds": 2,
+     "runs": 5
+    }
+   },
+   "not_asked": {
+    "kinds": 0,
+    "runs": 0
+   },
+   "contract_failed": 0,
+   "before_failed": 5
+  },
+  {
+   "unit": "cmaregen.strategy",
+   "failed": 5,
+   "kinds": 5,
+   "answers": {
+    "model-gap": {
+     "kinds": 3,
+     "runs": 3
+    }
+   },
+   "not_asked": {
+    "kinds": 2,
+    "runs": 2
+   },
+   "contract_failed": 0,
+   "before_failed": 5
+  },
+  {
+   "unit": "cmaregen.update",
+   "failed": 5,
+   "kinds": 4,
+   "answers": {
+    "model-gap": {
+     "kinds": 3,
+     "runs": 4
+    }
+   },
+   "not_asked": {
+    "kinds": 1,
+    "runs": 1
+   },
+   "contract_failed": 0,
+   "before_failed": 5
+  }
+ ],
+ "checks": {
+  "scored_again": 139,
+  "same_result": 139,
+  "mixed_arms": 0,
+  "aborted": 0,
+  "left_out": 0,
+  "deviations": 0
+ }
+}
